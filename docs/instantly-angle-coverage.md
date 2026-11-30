@@ -6573,3 +6573,108 @@ slot clean for an eighth morning.
    days.
 4. **Whether to pause the campaigns on `no_push_dates`.** Next affected day
    2026-12-24.
+
+## 2026-11-30 — first send day back: B4 on cap, B2 four days from empty
+
+Push as a set, which is the thing to read on a Monday after a four-day gap:
+**B4 75 — exactly cap — and B2 17 against a cap of 50.** A1, A2 and A4 pushed 0,
+which is correct with queues of 0, 1 and 0. `rows_in_database` agreed with
+`per_angle` on both angles, `reconciled: true`, and the 06:50 and 07:15 runs each
+read `already_pushed_today_before_this_run {B4: 75, B2: 17}` and pushed nothing.
+The budget-reading rule is holding.
+
+### The holiday weekend cost 47 queued assignments to staleness
+
+| angle | ready at 05:00 | ready now | pushed today | newly stale |
+|---|---|---|---|---|
+| B4 | 476 | **372** | 75 | ~29 |
+| B2 | 39 | **5** | 17 | **17** |
+
+B2 lost 17 of its 39 to solicitation close windows that passed over Thursday
+through Sunday. **B2 now has 5 ready against a cap of 50**: it sends about five
+tomorrow and then stops. B4 is at 372, which is 5.0 days at cap — exactly the
+line the routine says to flag.
+
+This is the second-order cost of a holiday that nobody paused for, and it runs
+the opposite way to the first. The sends did not stop (224 people were
+first-emailed across the two days), and the queue behind them decayed anyway,
+because an A2/B2 assignment is only valid inside a 16–30 day close window and
+four days is a seventh of it.
+
+### A1 is finished, not merely queue-empty
+
+A1's `new_leads_contacted_count` has been stuck at **973** since Friday while
+`sent` rose 3,221 → 3,332. It first-emailed nobody today. Its queue is 0, and
+the pushed-but-not-yet-emailed pool inside Instantly that was still draining at
+37/day over the holidays is now empty too. From here A1 only sends follow-ups to
+people already contacted.
+
+With A2 at 0 ready, A4's campaign `completed`, and A-line assignable supply at
+six live signals, the whole A line is now a follow-up tail. Everything new is
+B4 75 plus whatever B2 can get, and B2 cannot get anything until the judge runs.
+
+### The hand correction froze, exactly on schedule
+
+On 11-27 I wrote that two reverted `outcomes` rows would leave the 3-day re-read
+window about 11-29 and keep whatever value they held. Checked tonight:
+
+- **"I will be away from the office starting Thursday 11/20"** — last touched
+  11-28 23:02, untouched since, frozen at `human_reply = true`. Corrected
+  tonight, and this time it is durable.
+- **"…want to thank you for e-mailing us…"** — its `replied_at` has moved from
+  11-24 to **11-30**. That is not a revert: the robot answered again today, as
+  it answers every email in the sequence. So this row's `replied_at` keeps
+  advancing and it **never leaves the re-read window**. A hand correction would
+  be undone tomorrow. It needs the deploy, not a write, and I have left it
+  alone.
+
+That second case is worth keeping as a shape: an autoresponder that replies to
+every step is permanently inside any incremental window, so for that row the
+classifier version in production is the only version that matters.
+
+`outcomes` reads 100 human / 79 auto of 179, against a true 99.
+
+### Two new accepts, one of them from Thanksgiving
+
+- **A1, today 22:28:** "Earl Lets try the 3 minute video thanks" — a clear yes.
+- **B4, 11-26:** "I'm intrigued 🤔 Happy Holidays" — which I did not see on the
+  26th or 27th; it had no lead-level reply flag when I looked.
+
+`sync-proposal-accepts.mjs` now reports **insert=7**, and tonight's A1 yes is not
+yet among them because the script reads the reply desk and the desk has not
+ingested a reply that arrived 34 minutes ago. Call it **eight** once it catches
+up. Oldest is still 11-05, now 25 days.
+
+### The rest
+
+Fit judge dead for an **eighth day**: 360 of 360 `unknown`, same credit error.
+
+`opportunities` shard 0 took a 500 and **its guarded retry fired and succeeded** —
+the retry machinery doing its job, and a useful contrast with last Friday's
+`awards` 500, which had no retry to fall back on. Every other job 2xx on first
+attempt. `metrics` came back **200** tonight, which is the coin flip landing
+heads rather than a fix: `RUN_BUDGET_MS` is still unshipped.
+
+Bounce **144 / 7,630 = 1.89%**, under the gate. A1 1.03%, A2 2.18%, A4 2.11%,
+A5 1.68%, B4 **2.23%** (its highest, still far under the 5% per-campaign line),
+B2 **1 of 100** — its first bounce.
+
+Audit: **0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers** across 816 B4, 100 B2 and the A line. The 761 flagged are the known
+raw-caps names (663 B4, 96 B2) and A5's pair; the count rose only because 92
+leads were pushed.
+
+Reply desk **needs_human 10, drafted 49**, unchanged.
+
+### Waiting on a person
+
+1. **Top up the Anthropic API credit.** Day eight, and now it is the binding
+   constraint on nearly all new sending: B2 has four days of queue and the A
+   line has no new supply at all.
+2. **The two deploys** (`outreach-assign` `8606fd8b`, `outreach-metrics`
+   `5908b2e7`). The metrics deadline I set has passed — one row froze and was
+   fixed by hand, and the National Fuse row cannot be fixed any other way.
+3. **Seven accepts** behind `sync-proposal-accepts.mjs --apply`, eight once the
+   desk ingests tonight's, oldest 25 days.
+4. **Whether to pause the campaigns on `no_push_dates`** — now with both sides
+   of the cost measured: 224 people mailed, 47 queued assignments decayed.
