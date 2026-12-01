@@ -6678,3 +6678,151 @@ Reply desk **needs_human 10, drafted 49**, unchanged.
    desk ingests tonight's, oldest 25 days.
 4. **Whether to pause the campaigns on `no_push_dates`** — now with both sides
    of the cost measured: 224 people mailed, 47 queued assignments decayed.
+
+## 2026-12-01 — I was wrong about the signals index, and B4's queue was never a supply problem
+
+### Correcting 11-27: the query does want an index
+
+Two jobs have now died on the same error, three send days apart, each on the
+first page of a signals read:
+
+```
+2026-11-27 09:45  awards      {"error":"signals page 0: canceling statement
+                               due to statement timeout"}
+2026-12-01 01:00  recompetes  the same error, same shape
+```
+
+On 11-27 I measured the page-0 query at **25.8 ms** and wrote in this file that
+it "does not want an index". **That 25.8 ms was a warm cache.** Re-measured
+tonight, on a table that had grown by 171 rows — which is to say not at all:
+
+| predicate | page 0 | rows removed by filter |
+|---|---|---|
+| `kind='rfp_match'` | **818 ms** | 2,015 |
+| `kind='recompete'` | **695 ms** | 8,686 |
+| `kind='competitor_award'` | **550 ms** | 32,130 |
+
+That is one page, and `fetchAllRows` pages until a short batch while ordering by
+`id` with a growing offset, so each page re-walks everything before it.
+`competitor_award` shows the shape plainest: awards are about 2% of the table,
+so the planner walks all 32,875 rows through `signals_pkey` to collect 745 —
+every page, every run.
+
+No existing index can serve these. `signals_company_kind_status_idx` leads with
+`company_id`, which none of these queries constrain.
+`signals_valid_until_idx` covers the range, but 17,000 of 32,875 rows match
+`valid_until >= today`, far too little selectivity for the planner to prefer
+it. So every read falls back to a full pkey walk with a filter.
+
+The predicate is identical at all three call sites — `outreach-signals`'
+`a2Covered` set and `companiesToSkip()`, and `outreach-assign`'s loader — so one
+index serves all of them:
+
+```sql
+create index concurrently if not exists signals_kind_status_valid_idx
+  on outreach.signals (kind, status, valid_until)
+  include (company_id);
+```
+
+`INCLUDE (company_id)` makes it index-only, because every one of those call
+sites selects `company_id` alone. Committed as a migration
+(`20261201233000_signals_kind_status_index.sql`, `b51d4a37`). **Creating it was
+refused**, so it is a statement ready to run, not a change in effect.
+
+The lesson is cheaper than the bug: **one timing on a hot cache is not a
+measurement.** I had the right instinct on 11-27 — measure before prescribing —
+and then trusted a single reading of a query I had just run twice.
+
+### B4's four-day queue was assign, not supply
+
+This morning B4 pushed its full 75 and dropped to **300 ready — 4.0 days**,
+under the flag line, and B2 pushed 4 and fell to **1 ready**. On the face of it
+both angles were running out.
+
+B4 was not. There are **441 live `competitor_award` signals on unassigned
+B-line companies**, and the awards job is accelerating hard:
+
+| day | award signals written |
+|---|---|
+| 11-25 | 2 |
+| 11-26 | 4 |
+| 11-27 | 5 |
+| 11-28 | 0 |
+| 11-29 | 28 |
+| 11-30 | 47 |
+| 12-01 | **87** |
+
+The 05:00 `assign` run wrote **1** row against all that. A hand run at
+`?limit=12000` wrote **317** — 304 B4, 10 B2, and one each for A1, A2 and A4.
+B4's queue went 300 → **604**, which is 8.1 days at cap.
+
+So B4's queue was never short of supply; `assign` could not reach it. At its
+cron limit of 1,200 companies the sample is almost entirely B-line companies
+with no usable signal, and the companies holding those 441 awards are past it.
+That is the slot-priority fix committed as `8606fd8b` on 11-18 and refused for
+deployment four times since. **It is now the only thing standing between a
+4-day queue and an 8-day one, and it has to be hand-run every night to keep
+B4 sending at cap.**
+
+B2's 10 is the honest number: its supply needs fit verdicts, and the judge has
+none to give.
+
+Also worth noting: A1, A2 and A4 each took their first new assignment in days,
+off those six live A-line signals. The A line is a tail, not quite a flat line.
+
+### A process correction: merge the desk before running the accept sync
+
+I first read tonight's accept backlog as **seven** and it is **eight**.
+`sync-proposal-accepts.mjs` reads the working-copy file at
+`/home/user/govhub-marketing/data/reply-desk.json`, not `origin/main`, and the
+working copy was a day stale. After merging, it reports
+`accepts: 39 addresses (of 271 entries)` and `insert=8`.
+
+The eighth is Monday's A1 yes — "Earl Lets try the 3 minute video thanks" —
+which the desk holds as `category: accept`, `status: drafted`, `playbook: A1`,
+`deliverable: recompete`. I had briefly concluded the desk was missing it
+because I searched the file for the company name rather than the address; it
+was there under the lead's own address all along. **Merge
+govhub-marketing's main before running the sync, or the count is yesterday's.**
+
+### The rest
+
+Fit judge dead for a **ninth day**: 360 of 360 `unknown`.
+
+`metrics` **504'd again** — the budget fix is still unshipped. `opportunities_2`
+took a 500 and its guarded retry fired and succeeded. `recompetes` took the 500
+above and has no retry, so that run was simply lost; it runs six times a day, so
+nothing was left behind.
+
+Push as a set: **B4 75 — exactly cap — and B2 4** against a cap of 50, with
+`rows_in_database` agreeing on both and the 06:50 and 07:15 runs reading the day
+as already spent and pushing nothing. `held_for_award_pace` 11, which is the
+`award_daily_max = 5` guard doing its job against a day with 87 new awards.
+
+Bounce **145 / 7,659 = 1.89%**, under the gate. A1 1.03%, A2 2.18%, A4 2.11%,
+A5 1.73%, B4 **2.16%**, B2 **1 of 104**. Nothing near the 5% line.
+
+Audit: **0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers** across 891 B4, 104 B2 and the A line. The 823 flagged are the known
+raw-caps names and A5's pair, up only because 79 leads were pushed.
+
+One new reply, an out-of-office, classified correctly. Reply desk
+**needs_human 10, drafted 50**.
+
+The `outcomes` human/auto split still reads one high (100 against a true 99):
+the National Fuse autoresponder answers every step of the sequence, so its
+`replied_at` keeps advancing and it never leaves the classifier's re-read
+window. That row cannot be fixed by hand.
+
+### Waiting on a person
+
+1. **Top up the Anthropic API credit.** Day nine. B2 has one day of queue.
+2. **Deploy `outreach-assign`** (`8606fd8b`). Tonight quantified it: 1 row on
+   the cron against 317 by hand. Every night it is not deployed is a night
+   B4 runs on a queue I topped up manually.
+3. **Deploy `outreach-metrics`** (`5908b2e7`). Five 504s in eleven nights, and
+   one reply row that only the deploy can correct.
+4. **Apply the signals index** (`20261201233000`, refused tonight). Two lost
+   job runs so far.
+5. **Eight accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 26 days.
+6. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
