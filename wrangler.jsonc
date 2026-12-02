@@ -1,8 +1,21 @@
 // Cloudflare Pages configuration
 // https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+//
+// This file is the source of truth for the Pages project: Cloudflare syncs the
+// project's settings to it after a deploy, and a plain-text variable set only
+// in the dashboard is dropped. Set build variables here, in `vars`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "govhub-marketing",
   "compatibility_date": "2026-06-01",
-  "pages_build_output_dir": "./dist"
+  "pages_build_output_dir": "./dist",
+  "vars": {
+    // Deploy with Wrangler 4, which allows 100,000 files per site on a paid
+    // plan (govhub.online is on Pro); Wrangler 3 stops at 20,000. The site is
+    // about 28,700 files (src/lib/bids/load.ts, MAX_BID_PAGES). Set in the
+    // dashboard on 2026-12-02, it was gone after one production deploy and
+    // the next three preview builds failed "Pages only supports up to 20,000
+    // files in a deployment".
+    "PAGES_WRANGLER_MAJOR_VERSION": "4"
+  }
 }

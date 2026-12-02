@@ -169,9 +169,9 @@ export const RECENT_CLOSED = 10;
 /**
  * Cloudflare Pages takes 100,000 files per deploy on a paid plan (20,000 on the
  * free one), and a deploy over the limit fails outright, blog posts and all.
- * govhub.online moved to Pro on 2026-12-02. The higher limit also needs the
- * PAGES_WRANGLER_MAJOR_VERSION=4 variable, set in the Pages project's
- * dashboard settings for Production and Preview.
+ * govhub.online moved to Pro on 2026-12-02. The higher limit also needs
+ * PAGES_WRANGLER_MAJOR_VERSION=4, which is set in wrangler.jsonc: set only in
+ * the dashboard, it was dropped after one deploy.
  * The rest of the site is about 2,400 files, and bids grow by the thousand when
  * sources are added, so bid pages are still capped: every open bid first
  * (soonest deadline first, no date last), then closed ones, most recently closed
