@@ -8,6 +8,7 @@ import BidsLayout from './BidsLayout.astro';
 import BidList from './BidList.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
 import CTABand from '../CTABand.astro';
+import CompareBidServices from './CompareBidServices.astro';
 import Pager from './Pager.astro';
 import type { BidIndex, Hub } from '../../lib/bids/load';
 import { DLA_SEGMENT, FEDERAL_SEGMENT, HUB_PAGE_SIZE, INSIGHTS_STATE_SLUGS, PLACE_BY_SLUG, categoryName, categoryPhrase, formatMonthDay, formatMonthYear, formatShortDate, hubOverflowPages, listLastmod, newlyPosted, placeName } from '../../lib/bids/load';
@@ -260,6 +261,8 @@ const crumbs = [
     secondaryHref={CALENDLY_URL}
     secondaryLabel="Book a demo"
   />
+
+  <CompareBidServices />
 
   <p class="updated-line">
     Federal bids from SAM.gov; state and local bids from {index.sourceCount.toLocaleString('en-US')} official sources. Updated

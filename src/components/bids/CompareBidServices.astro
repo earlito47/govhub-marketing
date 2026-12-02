@@ -1,0 +1,30 @@
+---
+/**
+ * "Comparing bid services?": links to the /vs/ page for every bid service in
+ * competitors.ts (category 'bid-search'), on /bids/ and every bid hub.
+ *
+ * People on the bid lists are the people who shop for a bid service, so these
+ * comparisons are the ones that fit them. Until 2026-12-02 nothing on /bids/
+ * linked to them, and Search Console showed none of the four with a single
+ * impression in 30 days; /vs/planetbids/ had never been seen by Google at all.
+ * A new bid service added to competitors.ts shows up here on its own.
+ */
+import { competitors } from '../../data/competitors';
+
+const services = competitors.filter((c) => c.category === 'bid-search');
+---
+
+{services.length > 0 && (
+  <section class="compare-services" aria-labelledby="compare-services-heading">
+    <h2 id="compare-services-heading">Comparing bid services?</h2>
+    <p class="muted">
+      Side-by-side comparisons with the bid services contractors already use, including where each one is the better fit.
+    </p>
+    <ul class="chip-list">
+      {services.map((c) => (
+        <li><a href={`/vs/${c.slug}/`}>GovHub vs {c.shortName ?? c.name}</a></li>
+      ))}
+      <li><a href="/vs/">All comparisons</a></li>
+    </ul>
+  </section>
+)}
