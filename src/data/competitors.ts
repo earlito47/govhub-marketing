@@ -79,7 +79,7 @@ export interface Competitor {
    * what makes the page worth ranking. Each entry stays honest about who the
    * tool actually suits; `fit` is the one-line "pick this when".
    */
-  alternativesRoster?: { name: string; fit: string; note: string }[];
+  alternativesRoster?: AlternativeEntry[];
   /**
    * Very short price statement for meta descriptions, e.g. "starts around
    * $15,000/year". Must stay consistent with pricingEstimate above; it is the
@@ -125,6 +125,53 @@ export interface Competitor {
     together: string;
   };
 }
+
+export interface AlternativeEntry {
+  name: string;
+  fit: string;
+  note: string;
+}
+
+// Enterprise RFP tools that belong on both the Loopio and the Responsive
+// alternatives pages, kept in one place so the two lists cannot drift apart.
+// Each page adds the other platform with its own framing.
+const ENTERPRISE_RFP_TOOLS: AlternativeEntry[] = [
+  {
+    name: 'Privia',
+    fit: 'Federal teams that live in Word and run color team cycles',
+    note: 'A longtime federal staple for proposal collaboration, with strong document control, versioning, and review workflows. Handles hard page limits and Word-based authoring well.',
+  },
+  {
+    name: 'Expedience Software',
+    fit: 'Firms that must hit an exact format, font, and page count',
+    note: 'A Microsoft Word add-in for templates, styles, boilerplate, and compliance outlines, rather than a separate platform to move your work into.',
+  },
+  {
+    name: 'SiftHub',
+    fit: 'Teams whose pain is answering recurring questionnaires',
+    note: 'AI-first knowledge base that auto-answers RFP and security questionnaires. Strong at Q&A, still maturing on strict compliance packaging and page-count control.',
+  },
+  {
+    name: 'XaitPorter',
+    fit: 'Large teams needing strict change control',
+    note: 'Structured document authoring with heavyweight workflow and auditability. Worth the weight only if your process genuinely requires it.',
+  },
+  {
+    name: 'RocketDocs',
+    fit: 'Regulated industries with mature content governance',
+    note: 'Content library and proposal automation, enterprise leaning, with ISO-style controls.',
+  },
+  {
+    name: 'Qvidian (Upland)',
+    fit: 'Large content operations, mostly commercial',
+    note: 'Deep search and business rules over a big answer library. Little federal-specific guidance.',
+  },
+  {
+    name: 'Zbizlink',
+    fit: 'Small firms building a first formal process',
+    note: 'SMB-friendly proposal management covering pipeline, teaming, templates, and content library at a lower entry price.',
+  },
+];
 
 export const competitors: Competitor[] = [
   // ── Bid services (category 'bid-search'), added 2026-10-31 ──────────────
@@ -455,47 +502,16 @@ export const competitors: Competitor[] = [
       href: '/blog/loopio-pricing-real-ranges-addons-roi/',
       label: 'Loopio pricing: real ranges, add-ons, ROI math',
     },
+    // Order kept from before ENTERPRISE_RFP_TOOLS existed: Privia, Expedience,
+    // then Responsive, then the rest.
     alternativesRoster: [
-      {
-        name: 'Privia',
-        fit: 'Federal teams that live in Word and run color team cycles',
-        note: 'A longtime federal staple for proposal collaboration, with strong document control, versioning, and review workflows. Handles hard page limits and Word-based authoring well.',
-      },
-      {
-        name: 'Expedience Software',
-        fit: 'Firms that must hit an exact format, font, and page count',
-        note: 'A Microsoft Word add-in for templates, styles, boilerplate, and compliance outlines, rather than a separate platform to move your work into.',
-      },
+      ...ENTERPRISE_RFP_TOOLS.slice(0, 2),
       {
         name: 'Responsive (formerly RFPIO)',
         fit: 'Enterprise teams with a dedicated proposal desk',
         note: 'Scales further than Loopio on governance, SSO, and audit trails. Like Loopio, it is a general enterprise RFx tool, so Section L/M structure is not built in.',
       },
-      {
-        name: 'SiftHub',
-        fit: 'Teams whose pain is answering recurring questionnaires',
-        note: 'AI-first knowledge base that auto-answers RFP and security questionnaires. Strong at Q&A, still maturing on strict compliance packaging and page-count control.',
-      },
-      {
-        name: 'XaitPorter',
-        fit: 'Large teams needing strict change control',
-        note: 'Structured document authoring with heavyweight workflow and auditability. Worth the weight only if your process genuinely requires it.',
-      },
-      {
-        name: 'RocketDocs',
-        fit: 'Regulated industries with mature content governance',
-        note: 'Content library and proposal automation, enterprise leaning, with ISO-style controls.',
-      },
-      {
-        name: 'Qvidian (Upland)',
-        fit: 'Large content operations, mostly commercial',
-        note: 'Deep search and business rules over a big answer library. Little federal-specific guidance.',
-      },
-      {
-        name: 'Zbizlink',
-        fit: 'Small firms building a first formal process',
-        note: 'SMB-friendly proposal management covering pipeline, teaming, templates, and content library at a lower entry price.',
-      },
+      ...ENTERPRISE_RFP_TOOLS.slice(2),
     ],
   },
   {
@@ -571,6 +587,16 @@ export const competitors: Competitor[] = [
       href: '/blog/rfpio-pricing-real-ranges/',
       label: 'RFPIO pricing: real ranges, addons, and ROI math',
     },
+    // Loopio plus the enterprise RFP tools from the Loopio page. Every fact is
+    // the same one the Loopio page and record already state.
+    alternativesRoster: [
+      {
+        name: 'Loopio',
+        fit: 'Enterprise teams that want an easier start',
+        note: 'The other big RFP content library, commonly rated easier to onboard than Responsive, with deep Salesforce integration. Quote only, estimated from about $15,000 a year. Like Responsive, it is a general enterprise RFx tool, so Section L/M structure is not built in.',
+      },
+      ...ENTERPRISE_RFP_TOOLS,
+    ],
   },
   {
     // Read 2026-10-31 from govspend.com (home, FAQ, platform, data pages).
@@ -731,6 +757,13 @@ export const competitors: Competitor[] = [
       href: '/blog/govwin-iq-pricing-real-ranges-terms-roi/',
       label: 'GovWin IQ pricing: real ranges, terms, and ROI math',
     },
+    // The research tools from the GovSpend page, with GovSpend in GovWin IQ's
+    // place. GovSpend's facts are the ones its own record states.
+    alternativesRoster: [
+      { name: 'GovSpend', fit: 'Pick it for state and local sales intelligence', note: 'Purchase orders, contracts, public meeting records and agency contacts, for planning accounts around what each agency already buys; quote only, reported at $3,000 to $6,000 a user a year, with at least 3 users recommended.' },
+      { name: 'HigherGov', fit: 'Pick it for low-cost market research and award data', note: 'Search, alerts, award data and pipelines from $500 a year for one user, 2-week trial; proposal help is a pricing-page mention, not a product.' },
+      { name: 'GovTribe', fit: 'Pick it for federal capture with AI drafting in Office files', note: 'Federal, state and local search with profile matching, and AI that fills Word, Excel and PowerPoint templates; $1,900 a seat a year, billed annually, 7-day trial.' },
+    ],
   },
 ];
 
