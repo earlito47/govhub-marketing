@@ -6826,3 +6826,90 @@ window. That row cannot be fixed by hand.
    job runs so far.
 5. **Eight accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 26 days.
 6. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-02 — B2's queue is at zero, and A1 was not finished after all
+
+### B2 has run out
+
+B2 pushed its last **11** this morning and `assign` wrote **0** for it, both on
+the cron and on a hand run at `?limit=12000`. Its queue is **0**. From tomorrow
+B2 sends no new leads at all; the three-step sequences already in flight carry
+on.
+
+This is day **ten** of the fit judge returning 360 of 360 verdicts `unknown` on
+a credit error, and B2 is the first thing to actually stop because of it. The
+supply is there — 11,000-odd live `rfp_match` signals — and not one of them can
+become a B2 assignment without a verdict.
+
+### B4 held, because the queue is hand-filled
+
+Push took B4's full **75** (`rows_in_database` agreeing, `held_for_award_pace`
+5, the 06:50 and 07:15 runs reading the day as spent and pushing nothing). The
+05:00 `assign` cron wrote **6**; a hand run at `?limit=12000` wrote **108**,
+taking B4 from 535 to **643 ready — 8.6 days at cap**.
+
+Second night running that the nightly hand run is the difference between a
+B4 queue that lasts a week and one that lasts four days. Push also carried
+A1 1 and A4 1 out of last night's refill, which is the only reason those two
+angles sent anything new today.
+
+### Correcting 12-01: A1 was not finished
+
+Yesterday I wrote that A1 was "finished, not merely queue-empty", on the
+grounds that its `new_leads_contacted_count` had been stuck at 973 since Friday
+while `sent` kept climbing — so its pushed-but-not-yet-emailed pool inside
+Instantly must be empty too.
+
+It was not empty. The daily first-touch series:
+
+| date | sent | first-touched |
+|---|---|---|
+| 11-25 | 101 | 37 |
+| 11-26 | 42 | 37 |
+| 11-27 | 41 | 37 |
+| 11-30 | 111 | **0** |
+| 12-01 | 111 | **0** |
+| 12-02 | 88 | **37** |
+
+A1 stalled for exactly two days and today resumed at its cap of 37. It holds
+1,064 leads of which 1,010 are contacted, so **54 are still waiting**.
+
+I do not have a cause, and the obvious one does not survive the data. "High
+follow-up volume crowds out first sends on a halved mailbox pool" fits 11-30
+and 12-01 (111 sent, 0 first-touched) until you put 11-25 next to it (101 sent,
+37 first-touched). So: a two-day stall, cause unknown, 54 leads outstanding,
+and I will watch whether it holds at 37.
+
+**This is the second time in a week I read a short flat reading as a steady
+state** — the first was timing the signals query once on a warm cache and
+declaring it needed no index. Two points are not a trend, and a plateau is not
+an end. Both calls were made in the direction of "this thing is done", which is
+the comfortable direction, and both were wrong.
+
+### The rest
+
+`metrics` returned **200** tonight; the budget fix is still unshipped, so this
+is the coin flip, not a repair. `opportunities` shard 0 took a 500 and its
+guarded retry fired and succeeded. Every other job 2xx on first attempt.
+
+Bounce **146 / 7,783 = 1.88%**, under the gate. A1 0.99%, A2 2.18%, A4 2.11%,
+A5 1.73%, B4 **2.08%**, B2 **1 of 115**. Nothing near the 5% line.
+
+Audit: **0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers** across 966 B4, 115 B2 and the A line. The 902 flagged are the known
+raw-caps names and A5's pair, up only because 88 leads were pushed.
+
+**No replies at all today.** Reply desk **needs_human 10, drafted 50**,
+unchanged. Accepts behind `--apply` still **eight** (desk merged first, per
+yesterday's note), oldest 27 days.
+
+### Waiting on a person
+
+1. **Top up the Anthropic API credit.** Day ten, and B2 is now stopped, not
+   merely short.
+2. **Deploy `outreach-assign`** (`8606fd8b`). Two nights measured: 6 rows on
+   the cron against 108 by hand tonight, 1 against 317 last night.
+3. **Deploy `outreach-metrics`** (`5908b2e7`).
+4. **Apply the signals index** (`20261201233000`). No failure today.
+5. **Eight accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 27 days.
+6. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
