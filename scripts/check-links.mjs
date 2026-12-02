@@ -37,6 +37,14 @@ function walk(dir, out = []) {
 }
 const toUrlPath = (file) => '/' + relative(DIST, file).split(sep).join('/');
 
+// A regex match is a slice of the page's HTML, and V8 keeps the whole page in
+// memory for as long as the slice lives. Kept as is, the ids and hrefs below
+// held every built page at once: about 2 GB for 28,000 pages, which ran the
+// verify job out of heap (Node's 2 GB default on GitHub) on 2026-12-02, the
+// day bid pages went from 14,000 to 26,000. own() copies a match into a
+// string of its own so each page's HTML can be freed once it is read.
+const own = (s) => Buffer.from(s, 'utf8').toString('utf8');
+
 const files = new Set();
 const pages = new Map(); // path -> { ids, hrefs, follow }
 for (const file of walk(DIST)) {
@@ -47,8 +55,8 @@ for (const file of walk(DIST)) {
   const html = readFileSync(file, 'utf8');
   const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] || '';
   pages.set(path, {
-    ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])),
-    hrefs: [...new Set([...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')))],
+    ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => own(m[1]))),
+    hrefs: [...new Set([...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map((m) => own(m[1].replace(/&amp;/g, '&'))))],
     follow: !/nofollow/.test(robots),
   });
 }

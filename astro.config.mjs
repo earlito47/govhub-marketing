@@ -60,9 +60,12 @@ function builtPageMeta(pathname) {
     fd = openSync(`${DIST_DIR}${pathname.replace(/^\//, '')}index.html`, 'r');
     const buf = Buffer.alloc(8192);
     const head = buf.toString('utf8', 0, readSync(fd, buf, 0, buf.length, 0));
+    const lastmod = head.match(/<meta name="gh:lastmod" content="([^"]+)"/)?.[1];
     meta = {
       noindex: /<meta name="robots" content="noindex/.test(head),
-      lastmod: head.match(/<meta name="gh:lastmod" content="([^"]+)"/)?.[1] ?? null,
+      // A copy: the match is a slice of `head`, which V8 would otherwise keep
+      // for every page in metaCache (8 KB x 28,000 pages).
+      lastmod: lastmod ? Buffer.from(lastmod, 'utf8').toString('utf8') : null,
       fresh: /<meta name="gh:fresh" content="1"/.test(head),
     };
   } catch {

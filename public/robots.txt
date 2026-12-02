@@ -1,37 +1,46 @@
 # GovHub marketing site
 # /bids/posted.json is a data file for our weekly report, not a page.
+# /data/ holds data files the 404 page reads (open bids by state), not pages.
 
 User-agent: Googlebot
 Allow: /
 Disallow: /bids/posted.json
+Disallow: /data/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /bids/posted.json
+Disallow: /data/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /bids/posted.json
+Disallow: /data/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /bids/posted.json
+Disallow: /data/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /bids/posted.json
+Disallow: /data/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /bids/posted.json
+Disallow: /data/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /bids/posted.json
+Disallow: /data/
 
 User-agent: *
 Allow: /
 Disallow: /bids/posted.json
+Disallow: /data/
 
 Sitemap: https://www.govhub.online/sitemap-index.xml
 Sitemap: https://www.govhub.online/bids/new.xml
