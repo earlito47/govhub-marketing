@@ -29,9 +29,19 @@ const isBidSearch = competitor.category === 'bid-search';
 // Research tools (GovWin IQ, GovSpend): see the intel docs in competitors.ts.
 const intel = competitor.intel;
 
+// How many alternatives the page lists: GovHub plus every tool in the roster,
+// the count a reader can make on the page. Searches for "<x> alternatives" are
+// list searches, and the results people click carry a number ("9 Loopio
+// alternatives ..."). GSC Nov 3-30, 2026, before the count: "loopio
+// alternatives" 151 impressions at position 12.5 and "responsive alternatives"
+// 127 at position 6.5, no clicks on either. A page with no roster keeps the
+// plain title rather than claim a count it does not show.
+const listed = competitor.alternativesRoster?.length ? competitor.alternativesRoster.length + 1 : null;
+const count = listed ? `${listed} ` : '';
+
 const title = isOpportunityIntel
   ? `Looking for a proposal writing tool, not just ${competitor.name}?`
-  : `${competitor.name} alternatives for government contractors`;
+  : `${count}${competitor.name} alternatives for government contractors`;
 
 // <title>/description use the compact competitor name to stay inside the
 // ~60/~160-char SERP budgets; the H1 keeps the full name. Every variant
@@ -42,9 +52,14 @@ const shortName = competitor.shortName ?? competitor.name;
 // The year is the year the facts were last checked, not the build year, so
 // "(2027)" only appears once someone has actually reviewed the page in 2027.
 const YEAR = competitor.reviewed ? Number(competitor.reviewed.slice(0, 4)) : new Date().getFullYear();
+// Bid services say "for government bids": it is what they are for, and with a
+// count "7 BidNet Direct alternatives for government contractors (2026)" runs
+// past 60 characters.
 const metaTitle = isOpportunityIntel
-  ? `${shortName} alternatives: proposal-first options (${YEAR})`
-  : `${shortName} alternatives for government contractors (${YEAR})`;
+  ? `${count}${shortName} alternatives: proposal-first options (${YEAR})`
+  : isBidSearch
+    ? `${count}${shortName} alternatives for government bids (${YEAR})`
+    : `${count}${shortName} alternatives for government contractors (${YEAR})`;
 
 // Descriptions lead with a price and a named federal requirement. The pages
 // above us on these SERPs are review-aggregator listicles (Gartner, G2,
