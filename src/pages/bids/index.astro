@@ -4,6 +4,7 @@ import BidsLayout from '../../components/bids/BidsLayout.astro';
 import BidList from '../../components/bids/BidList.astro';
 import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
 import CTABand from '../../components/CTABand.astro';
+import CompareBidServices from '../../components/bids/CompareBidServices.astro';
 import { DLA_SEGMENT, FEDERAL_SEGMENT, formatShortDate, getBidIndex, listLastmod, newlyPosted, placeName } from '../../lib/bids/load';
 import { CATEGORIES } from '../../lib/bids/categories';
 import { CALENDLY_URL, ctaHref } from '../../config';
@@ -102,6 +103,8 @@ const lede =
     secondaryHref={CALENDLY_URL}
     secondaryLabel="Book a demo"
   />
+
+  <CompareBidServices />
 
   <p class="updated-line">
     Federal bids from SAM.gov; state and local bids from official procurement portals. City bids from sites whose terms
