@@ -1,0 +1,195 @@
+---
+/**
+ * The locked part of a bid page and its free-trial card ("See the full
+ * solicitation, free"). BidPage renders it twice, in two slots:
+ *
+ *   early  right after the summary. Shown only to the "test" variant of the
+ *          PostHog experiment bid-trial-card (backlog line 0081).
+ *   late   after Bid details and Documents posted, where it has always been.
+ *          Shown to everyone else: control, bots, previews.
+ *
+ * Analytics.astro sets <html data-ab-bid-trial-card> in the head before the
+ * page paints, so the card never jumps. Why test it: the card's button
+ * converts best on the page (9 of 17 clickers started a trial, against 8 of 41
+ * for the top button, 90 days to Nov 16), but it sat about 2,100px down on a
+ * phone and only about half of phone visitors scrolled that far.
+ *
+ * Both copies carry the same links and placements (gh_cta=bid_gate,
+ * bid_forms), so reports stay comparable; the variant rides on every event as
+ * $feature/bid-trial-card.
+ */
+interface Props {
+  /** Not `slot`: Astro reserves that attribute for named slots. */
+  position: 'early' | 'late';
+  gated: string[];
+  unlocks: string | undefined;
+  hasDocs: boolean;
+  gateHref: string;
+  formsHref: string;
+  demoHref: string;
+}
+
+const { position, gated, unlocks, hasDocs, gateHref, formsHref, demoHref } = Astro.props;
+const headingId = `gate-heading-${position}`;
+---
+
+<section class="gate" data-gate-slot={position} aria-labelledby={headingId}>
+  {gated.length > 0 && (
+    <dl class="facts gated" aria-hidden="true">
+      {gated.map((label) => (
+        <div>
+          <dt>{label}</dt>
+          <dd><span class="redacted"></span></dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  <div class="gate-card">
+    <h2 id={headingId}>
+      <span class="when-open-inline">See the full solicitation, free</span><span class="when-closed-inline">Find the next bid like this, free</span>
+    </h2>
+    <p>
+      <span class="when-open-inline">
+        {unlocks ? `Start a free GovHub trial to see the ${unlocks} for this bid. ` : 'Start a free GovHub trial to save this bid and get new bids like it in your GovHub inbox. '}
+        Then GovHub fills out its forms, builds the compliance matrix and drafts your response.
+      </span>
+      <span class="when-closed-inline">
+        Start a free GovHub trial and new bids like this one land in your GovHub inbox with a plain-English summary, every
+        detail and its documents. GovHub fills out the forms and drafts the response.
+      </span>
+    </p>
+    <p class="free-vs-trial when-open-block">
+      <strong>Free on this page:</strong> GovHub's summary, the deadline, the set-aside, the NAICS code{hasDocs ? ' and the names of the posted files' : ''}.
+      <strong> In GovHub:</strong> the full solicitation and its documents, Analyze this RFP, the forms filled out
+      from your company profile, and a drafted, scored proposal.
+    </p>
+    <div class="gate-actions">
+      <a class="btn primary" href={gateHref}>
+        <span class="when-open-inline">Start free trial to see full details</span><span class="when-closed-inline">Start free trial</span>
+      </a>
+      <a class="btn secondary" href={formsHref}>Fill out this bid's forms with GovHub</a>
+      <a class="btn ghost" href={demoHref} data-demo-cta="bid_gate">Book a demo</a>
+    </div>
+    <p class="fine">14-day free trial. No credit card.</p>
+  </div>
+</section>
+
+<style>
+  .gate {
+    position: relative;
+    margin-top: 0.75rem;
+  }
+  /* The slots. Control (and anyone outside the test) sees the late card only. */
+  .gate[data-gate-slot='early'] {
+    display: none;
+  }
+  :global(html[data-ab-bid-trial-card='test']) .gate[data-gate-slot='early'] {
+    display: block;
+    margin: 1.25rem 0 1.5rem;
+  }
+  :global(html[data-ab-bid-trial-card='test']) .gate[data-gate-slot='late'] {
+    display: none;
+  }
+  /* .facts and .btn as on BidPage (scoped styles do not cross components). */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.75rem 2rem;
+    margin: 1rem 0 0;
+  }
+  .facts div {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.6rem;
+  }
+  .facts dt {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .facts dd {
+    margin: 0.2rem 0 0;
+    overflow-wrap: anywhere;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid transparent;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn.primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn.secondary {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .btn.ghost {
+    border-color: var(--border);
+    color: var(--fg);
+    background: var(--bg-elevated);
+  }
+  .btn.ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .gated {
+    margin-top: 0;
+    filter: blur(2px);
+    user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  }
+  .redacted {
+    display: inline-block;
+    height: 0.85rem;
+    width: 70%;
+    border-radius: 4px;
+    background: var(--border);
+  }
+  .gate-card {
+    position: relative;
+    margin: -2.5rem auto 0;
+    max-width: 40rem;
+    padding: 1.5rem 1.5rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .gate-card h2 {
+    margin: 0 0 0.5rem;
+  }
+  .gate-card p {
+    margin: 0 auto;
+    max-width: 34rem;
+  }
+  .gate-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 1.1rem auto 0;
+    max-width: 24rem;
+  }
+  .gate-card .fine {
+    margin-top: 0.75rem;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+  }
+  .free-vs-trial {
+    font-size: 0.95rem;
+  }
+  .when-closed-inline {
+    display: none;
+  }
+</style>

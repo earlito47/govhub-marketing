@@ -63,12 +63,19 @@ export const PRIMARY_KEYWORD = {
 export const TRIAL_DAYS = 14;
 
 /**
- * Social profile URLs — rendered in the Footer and emitted as Organization
- * `sameAs` schema. Empty until real profiles exist: nothing renders and no
- * schema entry is emitted, so this is safe to ship blank. Add entries like
- * { label: 'LinkedIn', href: 'https://www.linkedin.com/company/…' }.
+ * Official GovHub profiles, rendered in the Footer and emitted as Organization
+ * `sameAs` schema. Only profiles GovHub runs: other organizations use the name
+ * "GovHub" (Georgia's state web platform, Neota's municipal product, a GitHub
+ * account), and sameAs is how Google tells this one apart, so never add a
+ * profile here that is not ours.
+ *
+ * LinkedIn: the page the daily posts go to (the Postiz channel "GovHub",
+ * handle govhub-online), checked 2026-12-03. Add others as they are created
+ * (backlog line 0031: free profiles worth creating).
  */
-export const SOCIAL_LINKS: { label: string; href: string }[] = [];
+export const SOCIAL_LINKS: { label: string; href: string }[] = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/govhub-online/' },
+];
 
 /**
  * PostHog project token. Hardcoded for exactly the reason GA_MEASUREMENT_ID is

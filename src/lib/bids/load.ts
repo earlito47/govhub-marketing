@@ -261,13 +261,23 @@ function toBid(row: BidRow, now: number): Omit<Bid, 'slug' | 'path' | 'indexable
   };
 }
 
+// Rows per public_bid_listings call. Was 1,000 (the function's own maximum):
+// on the Micro instance a 1,000-row page averaged 0.2-0.4 s but its slowest
+// calls took 2.96 s against anon's 3 s statement_timeout, and 10 calls timed
+// out in the 24 hours to 2026-12-03 when builds ran alongside heavy app
+// queries. Half the rows per call halves that worst case; the retries below
+// cover the rest. About 80 calls for today's 39,000 listings.
+const FETCH_PAGE = 500;
+/** Calls before giving up: 100,000 listings, well past today's 39,000. */
+const FETCH_MAX_PAGES = 200;
+
 async function fetchRows(): Promise<BidRow[]> {
   const file = process.env.BIDS_SNAPSHOT;
   if (file) return JSON.parse(readFileSync(file, 'utf8')) as BidRow[];
 
   const rows: BidRow[] = [];
   let after: string | null = null;
-  for (let page = 0; page < 100; page++) {
+  for (let page = 0; page < FETCH_MAX_PAGES; page++) {
     let res: Response | null = null;
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
@@ -278,7 +288,7 @@ async function fetchRows(): Promise<BidRow[]> {
             Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ p_after: after, p_limit: 1000 }),
+          body: JSON.stringify({ p_after: after, p_limit: FETCH_PAGE }),
         });
         if (res.ok) break;
       } catch (e) {
@@ -289,7 +299,7 @@ async function fetchRows(): Promise<BidRow[]> {
     if (!res || !res.ok) throw new Error(`public_bid_listings HTTP ${res?.status}: ${(await res?.text())?.slice(0, 300)}`);
     const batch = (await res.json()) as BidRow[];
     rows.push(...batch);
-    if (batch.length < 1000) break;
+    if (batch.length < FETCH_PAGE) break;
     after = batch[batch.length - 1].id;
   }
   if (rows.length < MIN_LIVE_ROWS) {

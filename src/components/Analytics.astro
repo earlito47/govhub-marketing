@@ -254,6 +254,97 @@ const { enabled } = Astro.props;
       enabled: SEND,
     };
 
+    /* ---------------- 9b. A/B tests: the variant before first paint ----
+     * Bid pages run PostHog experiments (backlog line 0021). A test that
+     * moves page content cannot wait for PostHog's flag request: the page
+     * would paint control and then jump. So the variant is decided here, in
+     * the head, by the same hash PostHog's servers use, on the visitor's
+     * PostHog distinct_id, and handed to posthog.init() as a bootstrap value.
+     * Server and page then agree, PostHog's experiment results work as normal,
+     * and the page sets <html data-ab-<flag>="control|test"> for CSS before
+     * anything renders.
+     *
+     * PostHog's flag hash (posthog-node local evaluation, read 2026-12-03):
+     *   in rollout: sha1("<flag>.<id>")[0:15] / 0xfffffffffffffff <= rollout/100
+     *   variant:    sha1("<flag>.<id>variant")[0:15] / 0xfffffffffffffff, then
+     *               the first variant whose [min, max) range holds it.
+     * AB_TESTS must match the flag in PostHog: same keys, rollout and split,
+     * in the same order. If they drift, bid pages send ab_variant_mismatch.
+     *
+     * Who is in: only visitors PostHog would record. Bots, opt-outs and
+     * previews (SEND false) always get control; on a preview, ?ab=test or
+     * ?ab=control picks a variant to look at.
+     * ---------------------------------------------------------------- */
+    var AB_TESTS = {
+      'bid-trial-card': { rollout: 100, variants: [['control', 50], ['test', 50]] },
+    };
+    function rol(x, n) { return (x << n) | (x >>> (32 - n)); }
+    /* SHA-1, hex. Synchronous because the variant is needed before paint
+       (crypto.subtle is async). Checked against Node's sha1 on 6,000 strings. */
+    function sha1Hex(msg) {
+      msg = unescape(encodeURIComponent(msg));
+      var n = msg.length, words = [], w = [], i, j;
+      for (i = 0; i < n; i++) words[i >> 2] |= msg.charCodeAt(i) << (24 - (i % 4) * 8);
+      words[n >> 2] |= 0x80 << (24 - (n % 4) * 8);
+      words[(((n + 8) >> 6) << 4) + 15] = n * 8;
+      var h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0;
+      for (i = 0; i < words.length; i += 16) {
+        var a = h0, b = h1, c = h2, d = h3, e = h4;
+        for (j = 0; j < 80; j++) {
+          w[j] = j < 16 ? words[i + j] | 0 : rol(w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16], 1);
+          var f = j < 20 ? ((b & c) | (~b & d)) + 0x5a827999
+            : j < 40 ? (b ^ c ^ d) + 0x6ed9eba1
+            : j < 60 ? ((b & c) | (b & d) | (c & d)) + 0x8f1bbcdc
+            : (b ^ c ^ d) + 0xca62c1d6;
+          var t = (rol(a, 5) + e + w[j] + f) | 0;
+          e = d; d = c; c = rol(b, 30); b = a; a = t;
+        }
+        h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
+      }
+      return [h0, h1, h2, h3, h4].map(function (v) { return ('00000000' + (v >>> 0).toString(16)).slice(-8); }).join('');
+    }
+    function flagHash(flag, id, salt) {
+      return parseInt(sha1Hex(flag + '.' + id + salt).slice(0, 15), 16) / 0xfffffffffffffff;
+    }
+    function abVariant(flag, id) {
+      var cfg = AB_TESTS[flag];
+      if (flagHash(flag, id, '') > cfg.rollout / 100) return null;
+      var h = flagHash(flag, id, 'variant'), lo = 0;
+      for (var i = 0; i < cfg.variants.length; i++) {
+        var hi = lo + cfg.variants[i][1] / 100;
+        if (h >= lo && h < hi) return cfg.variants[i][0];
+        lo = hi;
+      }
+      return null;
+    }
+    /* A PostHog-style anonymous id (UUIDv7) for a first visit, so the variant
+       can be decided before PostHog has made one; posthog.init() adopts it. */
+    function uuidv7() {
+      var r = new Uint8Array(10);
+      (window.crypto || window.msCrypto).getRandomValues(r);
+      var x = ('000000000000' + Date.now().toString(16)).slice(-12);
+      for (var i = 0; i < r.length; i++) x += ('0' + r[i].toString(16)).slice(-2);
+      return x.slice(0, 8) + '-' + x.slice(8, 12) + '-7' + x.slice(13, 16) + '-' +
+        ((parseInt(x[16], 16) & 3) | 8).toString(16) + x.slice(17, 20) + '-' + x.slice(20, 32);
+    }
+
+    var AB = {};
+    var AB_BOOTSTRAP_ID = null;
+    var abId = null;
+    if (SEND) {
+      try { abId = JSON.parse(readCookie('ph_' + phToken + '_posthog') || 'null').distinct_id || null; }
+      catch (e) { abId = null; }
+      if (!abId) { try { abId = AB_BOOTSTRAP_ID = uuidv7(); } catch (e) { abId = null; } }
+    }
+    var abForce = SEND ? null : new URLSearchParams(location.search).get('ab');
+    for (var abFlag in AB_TESTS) {
+      if (!Object.prototype.hasOwnProperty.call(AB_TESTS, abFlag)) continue;
+      /* null: outside the test (no id, or outside the rollout). Pages treat it as control. */
+      AB[abFlag] = abId ? abVariant(abFlag, abId) : (abForce === 'test' || abForce === 'control' ? abForce : null);
+      document.documentElement.setAttribute('data-ab-' + abFlag, AB[abFlag] || 'control');
+    }
+    window.gh.ab = AB;
+
     if (!SEND) return;
 
     /* ---------------- 10. PostHog ------------------------------------
@@ -264,8 +355,15 @@ const { enabled } = Astro.props;
      * ---------------------------------------------------------------- */
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 
+    /* The variants from 9b, so posthog-js has them before its flag request
+       returns, and the first visit's id that decided them. */
+    var abBootstrap = { featureFlags: {} };
+    for (var bf in AB) if (Object.prototype.hasOwnProperty.call(AB, bf) && AB[bf]) abBootstrap.featureFlags[bf] = AB[bf];
+    if (AB_BOOTSTRAP_ID) { abBootstrap.distinctID = AB_BOOTSTRAP_ID; abBootstrap.isIdentifiedID = false; }
+
     window.posthog.init(phToken, {
       api_host: phApiHost,
+      bootstrap: abBootstrap,
       /* Byte-parity with strata-parse/src/main.tsx:21 so the two hosts agree
          on persistence shape. */
       defaults: '2026-01-30',
