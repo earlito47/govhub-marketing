@@ -6913,3 +6913,131 @@ yesterday's note), oldest 27 days.
 4. **Apply the signals index** (`20261201233000`). No failure today.
 5. **Eight accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 27 days.
 6. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-03 — the fit judge is back, and a failure class the daily check cannot see
+
+### The judge is working again
+
+The Anthropic credit was topped up. Today's runs, after ten days of 360-of-360
+`unknown`:
+
+| run | fit | plausible | mismatch | unknown |
+|---|---|---|---|---|
+| 03:12 | 4 | 6 | 30 | 0 |
+| 03:32 | 0 | 8 | 32 | 0 |
+| 03:52 | 2 | 11 | 27 | 0 |
+| 04:12 | 11 | 4 | 25 | 0 |
+| 04:32 | 12 | 5 | 22 | 1 |
+| 04:52 | 5 | 10 | 24 | 1 |
+| 09:12 | 15 | 8 | 15 | 2 |
+| 13:12 | 25 | 7 | 8 | 0 |
+| **total** | **74** | **59** | **183** | **4** |
+
+**133 usable verdicts from 320 judged — 42%**, below the 80% the instructions
+quote but on real signals rather than a stalled queue.
+
+And the self-healing held exactly as recorded on 11-26: poisoned `unknown`
+verdicts on live `rfp_match` signals have fallen **381 → 18**. Nothing had to be
+repaired by hand. The live usable pool is now **140 fit + 140 plausible**.
+
+### B2 is back from zero
+
+Yesterday B2's queue was 0 and I wrote that it would send nothing new from
+today. It pushed **4** this morning off a cron run that found 10, and the
+nightly hand run at `?limit=12000` has now written **108 B2 rows** — the first
+real B2 supply in eleven days. Queue **6 → 114**, which is 2.3 days at cap 50.
+
+B4 the same night: 108 written, queue **680 — 9.1 days**. Push took its full 75
+with `rows_in_database` agreeing and the 06:50 and 07:15 runs reading the day as
+spent. A1, A2 and A4 each picked up one or two as well.
+
+### A failure class this check has never been able to see
+
+`job_health` reported every job 2xx today. It was wrong, and it could not have
+been right: **`job_health` only holds rows for jobs that started.**
+
+The fit judge ran **eight** times today, not nine. The 17:12 run never reached
+the function, so it wrote no `job_health` row at all, and the only record of it
+is in `cron.job_run_details`:
+
+```
+jobid 55  17:12  failed  "job startup timeout"
+```
+
+On the first day the judge worked in eleven, that is **40 verdicts lost in
+silence**. Checking that "every job is 2xx" cannot catch a job that never
+produced a status code at all — the positive branch was unreachable, which is
+the same shape as the test case that had been passing on its subject line since
+10-01.
+
+It was not one run. Today pg_cron failed to start **37 runs across seven jobs**:
+
+| job | runs | failed |
+|---|---|---|
+| 47 `advance` (every 5 min) | 282 | 12 |
+| 80 `pg_prewarm` (every 5 min) | 282 | 12 |
+| 31 `harvest_job_results` (every 10 min) | 141 | 6 |
+| 1 (every 30 min) | 48 | 2 |
+| 59 (GitHub dispatch) | 22 | 2 |
+| 48 `stage` (hourly) | 24 | 1 |
+| 55 `fit` | 3 | **1** |
+
+And it started today. Cron-level failures over the previous eight days:
+
+| date | runs | failed |
+|---|---|---|
+| 11-25 | 858 | 0 |
+| 11-26 | 858 | 0 |
+| 11-27 | 858 | 1 |
+| 11-28 → 12-02 | ~850/day | 1/day |
+| **12-03** | 843 | **37** |
+
+0.12% for a week, **4.39% today**. The frequent jobs absorb it — `advance` runs
+288 times and losing 12 costs nothing — but a job that runs three times a day
+loses a third of itself, and a job that runs once would lose the day.
+
+`queue_bid_alerts` (jobid 77, once daily) also failed today, on a statement
+timeout rather than a startup one. I checked whether it collides with the fit
+judge's 17:12 slot, which would have echoed the 03:45 collision fixed on 11-17;
+it does not — `17 12 * * *` is 12:17, not 17:12.
+
+**The daily check now has to read `cron.job_run_details` as well as
+`outreach.job_health`.** The first says whether a job ran; the second only says
+how it went if it did. I have no fix for the startup timeouts themselves — that
+is cluster-level, it began today, and one day is not a trend — but it needs
+watching, and the jobs most exposed are the ones that run fewest times.
+
+### The rest
+
+Push: **B4 75 — cap — and B2 4**, `held_for_award_pace` 2. `opportunities`
+shard 0 took a **546** (a worker resource limit, not the 500s of the last two
+days) and its guarded retry fired and succeeded. `metrics` returned **200**;
+the budget fix is still unshipped, so that remains a coin flip.
+
+Bounce **148 / 7,899 = 1.87%**, under the gate, and the best overall figure yet.
+A1 1.05% (its first new bounce in a fortnight), A2 2.18%, A4 2.11%, A5 1.73%,
+B4 **2.02%**, B2 **1 of 119**.
+
+A1 first-touched **37** again, a second day at cap after the two-day stall, and
+now holds 1,047 of 1,064 contacted — **17 left**. Having called it finished on
+12-01 and been wrong, I will say only that: 17 uncontacted, two days at cap.
+
+Audit: **0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers** across 1,041 B4, 119 B2 and the A line. The 955 flagged are the known
+raw-caps names and A5's pair, up only because 79 leads were pushed.
+
+**No replies for a second day.** Reply desk **needs_human 10, drafted 50**,
+unchanged. Accepts behind `--apply` still **eight**, oldest 28 days.
+
+### Waiting on a person
+
+1. **Deploy `outreach-assign`** (`8606fd8b`). Now the most expensive item on
+   this list: tonight the cron wrote 14 and the hand run wrote **220**, and B2
+   only has supply at all because of the hand run.
+2. **Deploy `outreach-metrics`** (`5908b2e7`).
+3. **Apply the signals index** (`20261201233000`). No signals timeout today.
+4. **Eight accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 28 days
+   — and the judge working again means the pipeline behind them is moving too.
+5. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+The credit item is closed.
