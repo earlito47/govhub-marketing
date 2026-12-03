@@ -22,6 +22,7 @@
  * flips Open to Closed the moment the deadline passes between builds.
  */
 import BidsLayout from './BidsLayout.astro';
+import BidGate from './BidGate.astro';
 import BidList from './BidList.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
 import CTABand from '../CTABand.astro';
@@ -132,6 +133,14 @@ const gated = [
 const worthNaming = gated.some((g) => !/^(Posted date|Title as posted)$/.test(g));
 const unlockList = (worthNaming ? gated : []).slice(0, 4).map((g) => (/^[A-Z]{2}/.test(g) ? g : g.charAt(0).toLowerCase() + g.slice(1)));
 const unlocks = unlockList.length > 1 ? `${unlockList.slice(0, -1).join(', ')} and ${unlockList[unlockList.length - 1]}` : unlockList[0];
+const gateProps = {
+  gated,
+  unlocks,
+  hasDocs: docsShown.length > 0,
+  gateHref: toApp('bid_gate'),
+  formsHref: toApp('bid_forms', true),
+  demoHref: CALENDLY_URL,
+};
 ---
 
 <BidsLayout
@@ -179,6 +188,9 @@ const unlocks = unlockList.length > 1 ? `${unlockList.slice(0, -1).join(', ')} a
     This bid has closed. The open bids below are the closest matches, and a saved search in GovHub puts the next one
     like it in your GovHub inbox.
   </div>
+
+  {/* Experiment bid-trial-card, variant "test": the trial card right after the summary (BidGate.astro). */}
+  <BidGate position="early" {...gateProps} />
 
   <div class="cta-row">
     <a class="btn primary" href={toApp(bid.closed ? 'bid_top' : 'bid_proposal', true)}>
@@ -244,46 +256,7 @@ const unlocks = unlockList.length > 1 ? `${unlockList.slice(0, -1).join(', ')} a
     </section>
   )}
 
-  <section class="gate" aria-labelledby="gate-heading">
-    {gated.length > 0 && (
-      <dl class="facts gated" aria-hidden="true">
-        {gated.map((label) => (
-          <div>
-            <dt>{label}</dt>
-            <dd><span class="redacted"></span></dd>
-          </div>
-        ))}
-      </dl>
-    )}
-    <div class="gate-card">
-      <h2 id="gate-heading">
-        <span class="when-open-inline">See the full solicitation, free</span><span class="when-closed-inline">Find the next bid like this, free</span>
-      </h2>
-      <p>
-        <span class="when-open-inline">
-          {unlocks ? `Start a free GovHub trial to see the ${unlocks} for this bid. ` : 'Start a free GovHub trial to save this bid and get new bids like it in your GovHub inbox. '}
-          Then GovHub fills out its forms, builds the compliance matrix and drafts your response.
-        </span>
-        <span class="when-closed-inline">
-          Start a free GovHub trial and new bids like this one land in your GovHub inbox with a plain-English summary, every
-          detail and its documents. GovHub fills out the forms and drafts the response.
-        </span>
-      </p>
-      <p class="free-vs-trial when-open-block">
-        <strong>Free on this page:</strong> GovHub's summary, the deadline, the set-aside, the NAICS code{docsShown.length > 0 ? ' and the names of the posted files' : ''}.
-        <strong> In GovHub:</strong> the full solicitation and its documents, Analyze this RFP, the forms filled out
-        from your company profile, and a drafted, scored proposal.
-      </p>
-      <div class="gate-actions">
-        <a class="btn primary" href={toApp('bid_gate')}>
-          <span class="when-open-inline">Start free trial to see full details</span><span class="when-closed-inline">Start free trial</span>
-        </a>
-        <a class="btn secondary" href={toApp('bid_forms', true)}>Fill out this bid's forms with GovHub</a>
-        <a class="btn ghost" href={CALENDLY_URL} data-demo-cta="bid_gate">Book a demo</a>
-      </div>
-      <p class="fine">14-day free trial. No credit card.</p>
-    </div>
-  </section>
+  <BidGate position="late" {...gateProps} />
 
   {hubs.length > 0 && (
     <>
@@ -339,6 +312,56 @@ const unlocks = unlockList.length > 1 ? `${unlockList.slice(0, -1).join(', ')} a
       el.classList.add('is-closed');
       document.documentElement.classList.add('bid-closed');
     }
+  })();
+</script>
+<script is:inline>
+  /* Experiment bid-trial-card: BidGate.astro (the two card slots) and
+     Analytics.astro section 9b (the variant, decided before paint). */
+  (function () {
+    var FLAG = 'bid-trial-card';
+    var gh = window.gh || {};
+    var rendered = (gh.ab && gh.ab[FLAG]) || null; /* null: outside the test */
+    var shown = document.documentElement.getAttribute('data-ab-' + FLAG) || 'control';
+
+    /* Exposure. Reading the flag here, on the page where the card moves, is
+       what makes posthog-js send $feature_flag_called, which puts this visitor
+       in the experiment. If PostHog's own answer ever differs from what this
+       page rendered, AB_TESTS in Analytics.astro no longer matches the flag. */
+    if (gh.enabled && window.posthog && rendered) {
+      var mismatchSent = false;
+      window.posthog.onFeatureFlags(function () {
+        var v = window.posthog.getFeatureFlag(FLAG);
+        if (v !== undefined && v !== rendered && !mismatchSent) {
+          mismatchSent = true;
+          gh.track('ab_variant_mismatch', { flag: FLAG, rendered: rendered, server: String(v), page_path: location.pathname });
+        }
+      });
+    }
+
+    /* Card seen: the first time the visible card's heading is fully on
+       screen, in either variant. Until now nothing said how many visitors
+       ever reached the card. */
+    var slots = document.querySelectorAll('.gate[data-gate-slot]');
+    var card = null;
+    for (var i = 0; i < slots.length; i++) if (slots[i].offsetParent !== null) { card = slots[i]; break; }
+    var heading = card && card.querySelector('h2');
+    if (!heading || !('IntersectionObserver' in window) || typeof gh.track !== 'function') return;
+    var t0 = Date.now();
+    var io = new IntersectionObserver(function (entries) {
+      for (var j = 0; j < entries.length; j++) {
+        if (!entries[j].isIntersecting) continue;
+        io.disconnect();
+        gh.track('bid_trial_card_seen', {
+          variant: shown,
+          slot: card.getAttribute('data-gate-slot'),
+          page_path: location.pathname,
+          bid_closed: document.documentElement.classList.contains('bid-closed') || !!document.querySelector('.bid-status.is-closed'),
+          seconds_on_page: Math.round((Date.now() - t0) / 1000),
+        });
+        return;
+      }
+    }, { threshold: 1 });
+    io.observe(heading);
   })();
 </script>
 
@@ -494,54 +517,6 @@ const unlocks = unlockList.length > 1 ? `${unlockList.slice(0, -1).join(', ')} a
     margin: 0.75rem 0 0;
   }
   /* The gate: placeholder rows fade out under the trial card. */
-  .gate {
-    position: relative;
-    margin-top: 0.75rem;
-  }
-  .gated {
-    margin-top: 0;
-    filter: blur(2px);
-    user-select: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
-    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
-  }
-  .redacted {
-    display: inline-block;
-    height: 0.85rem;
-    width: 70%;
-    border-radius: 4px;
-    background: var(--border);
-  }
-  .gate-card {
-    position: relative;
-    margin: -2.5rem auto 0;
-    max-width: 40rem;
-    padding: 1.5rem 1.5rem 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--bg-elevated);
-    box-shadow: var(--shadow);
-    text-align: center;
-  }
-  .gate-card h2 {
-    margin: 0 0 0.5rem;
-  }
-  .gate-card p {
-    margin: 0 auto;
-    max-width: 34rem;
-  }
-  .gate-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    margin: 1.1rem auto 0;
-    max-width: 24rem;
-  }
-  .gate-card .fine {
-    margin-top: 0.75rem;
-    color: var(--fg-muted);
-    font-size: 0.85rem;
-  }
   .when-closed-inline {
     display: none;
   }
@@ -561,9 +536,6 @@ const unlocks = unlockList.length > 1 ? `${unlockList.slice(0, -1).join(', ')} a
     margin: 0.5rem 0 0;
     font-size: 0.9rem;
     color: var(--fg-muted);
-  }
-  .free-vs-trial {
-    font-size: 0.95rem;
   }
 </style>
 
