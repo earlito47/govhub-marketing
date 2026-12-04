@@ -52,7 +52,7 @@ Notice that C.4.2 produced two rows. In the fictional RFP it is one sentence: "T
 ## How do you build a compliance matrix step by step?
 
 1. **Collect the full package:** all sections, attachments, amendments and published Q&A.
-2. **Find the requirement words.** "Shall," "must" and "will" usually signal a requirement. The FAR's own definitions in [FAR 2.101](https://www.acquisition.gov/far/2.101) are a useful guide: "Shall denotes the imperative," "May denotes the permissive," and "should" means "an expected course of action or policy that is to be followed unless inappropriate for a particular circumstance." Track should and may statements too, in a separate list, because answering them well can earn credit.
+2. **Find the requirement words.** "Shall," "must" and "will" usually signal a requirement. The FAR's own definitions in [FAR 2.101](https://www.acquisition.gov/far/2.101) are a useful guide: "Shall denotes the imperative," "May denotes the permissive," and "should" means "an expected course of action or policy that is to be followed unless inappropriate for a particular circumstance." Track should and may statements too, in a separate list, because answering them well can earn credit in a tradeoff evaluation.
 3. **Watch who "will" applies to.** "The Contractor will" is an obligation. "The Government will evaluate" is an evaluation statement: it belongs in the matrix, tagged to its Section M factor, but you answer it by writing to the factor.
 4. **Split compound requirements.** One obligation per row. A sentence with "and" or a list of deliverables usually needs several rows, as C.4.2 did above.
 5. **Tag the source and the Section M factor** each requirement supports.
