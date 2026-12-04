@@ -10,11 +10,11 @@ coverAlt: "A small business team meeting to plan its next bid"
 draft: false
 ---
 
-SDVOSB stands for service-disabled veteran-owned small business: a small business at least 51 percent owned and controlled by one or more veterans with a service-connected disability. Once SBA certifies it, it can compete for federal contracts set aside for SDVOSBs and receive sole source awards of up to $8.5 million for manufacturing and $5 million for other work.
+SDVOSB stands for service-disabled veteran-owned small business: a small business at least 51 percent owned and controlled by one or more veterans with a service-connected disability. Once certified by SBA, an SDVOSB can compete for federal contracts set aside for SDVOSBs and receive sole source awards of up to $8.5 million for manufacturing and $5 million for other work.
 
 ## What does SDVOSB mean?
 
-SDVOSB is a federal small business category, defined in SBA's rules at [13 CFR part 128](https://www.ecfr.gov/current/title-13/part-128). Like the 8(a), HUBZone and WOSB programs, it gives agencies set-asides, sole source awards and a government-wide goal. SBA certifies SDVOSBs through its Veteran Small Business Certification Program, called VetCert. A related category, VOSB (veteran-owned small business), matters mainly at the Department of Veterans Affairs. For the other set-aside types, see the [set-asides glossary](/glossary/set-asides/).
+SDVOSB is a federal small business category, defined in SBA's rules at [13 CFR part 128](https://www.ecfr.gov/current/title-13/part-128). It gives agencies three tools: SDVOSB set-asides, SDVOSB sole source awards and a government-wide contracting goal. SBA certifies SDVOSBs through its Veteran Small Business Certification Program, called VetCert. A related category, VOSB (veteran-owned small business), matters mainly at the Department of Veterans Affairs. For the other set-aside types, see the [set-asides glossary](/glossary/set-asides/).
 
 ## Who qualifies as an SDVOSB?
 
@@ -52,7 +52,7 @@ The 2023 and 2024 deadlines come from 13 CFR 128.200(c) and [FAR 19.1403](https:
 **How the process works:**
 
 1. Apply online through SBA's certification portal, linked from the veterans page, with documents showing you are small and owned and controlled by qualifying veterans ([13 CFR 128.303](https://www.ecfr.gov/current/title-13/section-128.303)). 8(a) and WOSB participants can reuse documentation from those programs.
-2. SBA decides. The burden of proof is on you, and you must be eligible on the date SBA decides. If denied, you can appeal to SBA's Office of Hearings and Appeals or reapply after 90 days.
+2. SBA decides. The burden of proof is on you, and you must be eligible on the date SBA decides. If denied, you can generally appeal to SBA's Office of Hearings and Appeals, or reapply after 90 days.
 3. Once certified, report material changes, such as a change in ownership or control, within 30 days, and recertify every 3 years ([13 CFR 128.306](https://www.ecfr.gov/current/title-13/section-128.306)).
 
 ## VOSB vs SDVOSB: what's the difference?
@@ -84,7 +84,7 @@ The rules for agencies other than VA are in [FAR Subpart 19.14](https://www.acqu
 - The requirement is not being performed by, or accepted for, an 8(a) participant.
 - The SDVOSB is responsible and the price is fair and reasonable.
 
-SBA's own rule at 13 CFR 128.405 still prints older figures ($7 million and $4 million); the FAR section above holds the current codified thresholds. In the Revolutionary FAR Overhaul's [Part 19 deviation text](https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-19), the same SDVOSB sole source rule sits at 19.106-3 with the same figures. For how sole source awards compare across programs, see the [sole source contract guide](/blog/sole-source-contract/).
+SBA's own rule at [13 CFR 128.405](https://www.ecfr.gov/current/title-13/section-128.405) still prints older figures ($7 million and $4 million); the FAR section above holds the current codified thresholds. In the Revolutionary FAR Overhaul's [Part 19 deviation text](https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-19), the same SDVOSB sole source rule sits at 19.106-3 with the same figures. For how sole source awards compare across programs, see the [sole source contract guide](/blog/sole-source-contract/).
 
 **What's excluded.** Requirements filled through Federal Prison Industries or AbilityOne, work in the 8(a) program unless SBA releases it, and orders under indefinite-delivery contracts and Federal Supply Schedules unless the contracting officer chooses to set an order aside.
 
@@ -108,7 +108,7 @@ Yes. Under [13 CFR 128.402](https://www.ecfr.gov/current/title-13/section-128.40
 - The SDVOSB partner or partners must perform at least 40 percent of the joint venture's work, and that work must be more than administrative.
 - SBA does not certify joint ventures, but the joint venture should be designated in SAM as an SDVOSB joint venture.
 
-The joint venture agreement must contain specific provisions, so have your counsel review it before you sign.
+The agreement must contain specific provisions; have your counsel review it before you sign.
 
 ## How do you find SDVOSB set-aside opportunities?
 
@@ -134,6 +134,6 @@ Three years. You can recertify in the 90 days before your eligibility period end
 
 ### What happens if the service-disabled veteran owner dies?
 
-If a surviving spouse inherits the veteran's ownership, the business can keep qualifying for a limited time: up to 10 years if the veteran was rated 100 percent disabled or died of a service-connected disability, and up to 3 years otherwise, ending sooner if the spouse remarries or gives up the stake.
+If the surviving spouse acquires the veteran's ownership interest, the business can keep qualifying for a limited time: up to 10 years if the veteran was rated 100 percent disabled or died of a service-connected disability, and up to 3 years otherwise, ending sooner if the spouse remarries or gives up the stake.
 
 Once you find an SDVOSB set-aside worth pursuing, the guide on [how to respond to a government RFP](/blog/how-to-respond-to-a-government-rfp/) takes you from solicitation to submission.

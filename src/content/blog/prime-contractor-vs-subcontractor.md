@@ -57,7 +57,7 @@ Under [FAR 19.704](https://www.acquisition.gov/far/19.704) and the clause at [FA
 - Reporting in eSRS: an individual subcontract report twice a year and a summary report each year.
 - An assurance that subcontractors may discuss material matters of payment or utilization with the contracting officer.
 
-Failing to comply in good faith with an approved plan is a material breach and may be considered in the prime's past performance evaluations (52.219-9). That is why large primes go looking for small subcontractors. If you are an SDVOSB or HUBZone firm, note that a prime cannot rely on your self-certification for those statuses ([13 CFR 125.3](https://www.ecfr.gov/current/title-13/section-125.3)), which is one reason the [SDVOSB guide](/blog/sdvosb/) stresses SBA certification.
+Failing to comply in good faith with an approved plan is a material breach and may be considered in the prime's past performance evaluations (52.219-9). That gives large primes a real reason to look for small subcontractors. If you are an SDVOSB or HUBZone firm, note that a prime cannot rely on your self-certification for those statuses ([13 CFR 125.3](https://www.ecfr.gov/current/title-13/section-125.3)), which is one reason the [SDVOSB guide](/blog/sdvosb/) stresses SBA certification.
 
 **FAR overhaul note.** The Revolutionary FAR Overhaul's [Part 19 deviation text](https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-19) moves the plan requirement to 19.109 with the same $900,000 and $2 million thresholds.
 
@@ -87,13 +87,13 @@ Neither role is better in general. It depends on your past performance, your bac
 | Admin burden | Proposals, contract compliance, invoicing, reporting, and subcontract management | The prime's onboarding and reporting rules, plus the clauses it flows down |
 | Customer access | Direct contact with the contracting officer and program office | Usually through the prime |
 
-**Two past performance details that favor subbing.** First, if you are a first-tier small business subcontractor to a prime with a subcontracting plan, the prime must give you a past performance rating within 15 calendar days of your request, using the five-level CPARS scale. You generally request it within 30 days after the prime's contract ends (13 CFR 125.3(c)(1)(xiii)). Second, evaluators should take into account the past performance of subcontractors that will perform major or critical parts of the work, when it is relevant ([FAR 15.305](https://www.acquisition.gov/far/15.305)), so your sub work can strengthen a future team's offer.
+**Two past performance details that favor subbing.** First, if you are a first-tier small business subcontractor to a prime with a subcontracting plan, the prime must give you a past performance rating within 15 calendar days of your request, using the FAR's five-level scale from Exceptional to Unsatisfactory. You generally request it within 30 days after the prime's contract ends (13 CFR 125.3(c)(1)(xiii)). Second, evaluators should take into account the past performance of subcontractors that will perform major or critical parts of the work, when it is relevant ([FAR 15.305](https://www.acquisition.gov/far/15.305)), so your sub work can strengthen a future team's offer.
 
 **When priming makes sense:** you have relevant past performance, the work fits a set-aside you qualify for, and you can carry the proposal, compliance and cash-flow load.
 
 **When subbing makes sense:** you are new to federal work, the contract is too large for you to perform at least the required share yourself, or a prime already owns the customer relationship.
 
-Many firms do both at once: prime small set-asides while subbing on larger contracts to build past performance with new agencies.
+You can also do both at once: prime small set-asides while subbing on larger contracts to build past performance with new agencies.
 
 ## How do you find primes to subcontract with?
 
@@ -122,6 +122,6 @@ On services, no more than 50 percent of what the government pays it can go to su
 
 ### Can a small business be a prime and a subcontractor at the same time?
 
-Yes, on different contracts. Many small firms prime set-asides and sub on larger contracts in parallel.
+Yes, on different contracts. You might prime a small set-aside at one agency while subbing on a larger contract at another.
 
 Choosing when to prime, when to sub and whom to team with is a capture decision. The guide to [capture management](/blog/capture-management/) shows where those choices fit in a pursuit.

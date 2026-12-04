@@ -112,11 +112,15 @@ Being named is not the finish line: the agency still asks for a proposal and neg
 
 ## How does sole source work in state and local procurement?
 
-State, county and city buyers follow their own procurement codes, and thresholds and forms vary widely. The pattern often mirrors the federal one: a written finding that only one source can do the work, review by a procurement officer, and a public notice that lets other vendors object.
+State and local buyers follow their own procurement codes, which vary widely. The pattern often mirrors the federal one: a written finding that only one source can do the work, review by a procurement officer, and a public notice that lets other vendors object.
 
 In Oregon, for example, state agencies document market research and findings in a written determination under ORS 279B.075, post a "Request for Sole Source" notice on OregonBuys, and leave it up at least seven days for protests before signing ([Oregon DAS](https://www.oregon.gov/das/opm/pages/sole-source.aspx)). If you can do the work, respond inside that window with specific evidence. To see what state and local agencies are buying, browse [open bids by state](/bids/).
 
 ## FAQ
+
+### What is a sole source justification?
+
+It is the written justification and approval (J&A) a federal contracting officer prepares under FAR 6.303 to explain why only one source will do, approved at the level FAR 6.304 sets for the contract's value.
 
 ### What is the 8(a) sole source limit?
 
