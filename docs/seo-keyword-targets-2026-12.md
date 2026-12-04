@@ -52,3 +52,36 @@ in Search Console 4 to 6 weeks after deploy (mid-January 2027):
   back a real lookup.
 - Check each priority 2 and 3 term's SERP before writing: two of the priority 1
   terms (FPR, capability matrix) turned out to mean something else on Google.
+
+# Priority 2 (2026-12-04)
+
+34 keywords in the sheet's 15 priority 2 pages, checked the same way (Search
+Console 90 days to Dec 4, Ahrefs SERP overview and volumes, US). Ahrefs found
+bigger head terms than the sheet listed for several pages, so titles aim at
+those: "sdvosb" 1,800/mo, "sole source" 2,500, "fedbizopps" 1,400,
+"delivery order" 500, "cost reimbursement contract" 450, "satoc" 150.
+
+| Sheet page | URL | SERP read | Note |
+|---|---|---|---|
+| NTE (not to exceed) | /blog/nte-not-to-exceed/ | Mixed: acronym sites, field-service work orders, HR "notice to explain" | General meaning first, then the government uses (T&M ceiling, letter contracts, IDIQ maximum, funding limits). |
+| Time and materials | /blog/time-and-materials-contract/ | General business and construction, DR 77 to 97 | Hard. General answer first, FAR 16.601 depth after. |
+| Direct vs indirect costs | /blog/direct-vs-indirect-costs/ | General business and grants, DR 70 to 95 | Hard. GovCon depth (FAR 31.202/31.203, rates, DCAA) is the edge. |
+| Firm fixed price | /blog/firm-fixed-price-contract/ | GovCon; DR 19 and 32 pages rank | Good opening. |
+| Cost plus fixed fee | /blog/cost-plus-fixed-fee-contract/ | GovCon; Pursuit (DR 44), GovDash | Also targets "cost reimbursement contract". |
+| Wrap rate | /blog/wrap-rate/ | GovCon; DR 2 and 8 pages rank | Best opening in the group. |
+| Task order | /blog/task-order/ | GovCon; DR 26 to 49 pages rank | Covers "delivery order" too. |
+| MATOC | /blog/matoc-contract/ | GovCon; DR 15 to 29 pages rank | Covers SATOC. |
+| Contract vehicles | /glossary/contract-vehicles/ (existing) | GovCon | Already at 41 to 60 in Search Console, so strengthened instead of duplicated: GSA Schedule entry, new intro, links to the task order and MATOC guides. |
+| Sole source contract | /blog/sole-source-contract/ | Mixed: universities, state procurement, OJP, FAR 19.811-1 | The set-asides pillar keeps its short entry; links now go to the guide. |
+| Prime vs subcontractor | /blog/prime-contractor-vs-subcontractor/ | Construction plus SBA and Shipley | |
+| SDVOSB | /blog/sdvosb/ | Government sites (SBA, NAVFAC, DLA) | Accuracy on VetCert is the edge. |
+| COR | /blog/contracting-officers-representative-cor/ | GovCon (WARU, FAI, FAR 1.604) plus "change order request" | |
+| SLED | /blog/sled-contracts/ | GovCon and vendors (HigherGov, Deltek, GovSpend) | Strongest product fit: the bid inbox covers state and local. |
+| FedBizOpps | /blog/fedbizopps/ | Navigational to SAM.gov, plus explainers | Answers "it moved to SAM.gov" first. |
+| (added) Types of government contracts | /blog/types-of-government-contracts/ | 250/mo, KD 4 | Hub for the FFP, T&M and CPFF guides. |
+
+Glossary: every guide (priority 1 and 2) now has a glossary entry with
+`defersTo` the guide, so the "terms used in this post" block on every post
+links to the guide, and the hub lists them grouped by topic. `hrefForTerm`
+now prefers `defersTo` over a pillar anchor, so sole source and LPTA links
+go to their guides while the pillars keep the short entries.

@@ -34,7 +34,11 @@ const related = post.data.pillarSlug
 // up at position 73 behind our own /blog/what-is-a-compliance-matrix/ at 35
 // and /solutions/compliance-matrix-generator/ at 6.7 (GSC 2026-08). The post
 // slug is the test: "what-is-a-compliance-matrix" contains "compliance-matrix".
-const selfTerms = glossary.filter((t) => post.id.includes(t.slug)).map((t) => t.slug);
+// A term whose full guide is this post (its defersTo, e.g. "LPTA vs. best
+// value" deferring to /blog/what-is-lpta/) counts as its own subject too.
+const selfTerms = glossary
+  .filter((t) => post.id.includes(t.slug) || hrefForTerm(t.slug) === `/blog/${post.id}/`)
+  .map((t) => t.slug);
 const terms = termsMentionedIn(post.body ?? '', { exclude: selfTerms });
 ---
 
