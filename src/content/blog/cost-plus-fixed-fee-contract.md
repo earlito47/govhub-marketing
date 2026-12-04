@@ -22,7 +22,7 @@ CPFF is a cost-reimbursement contract. Cost-reimbursement types "provide for pay
 
 On top of costs, CPFF pays a fee fixed at award. FAR 16.306(a) explains the trade-off: the type "permits contracting for efforts that might otherwise present too great a risk to contractors, but it provides the contractor only a minimum incentive to control costs."
 
-Agencies use CPFF for research or preliminary exploration where the level of effort is unknown, or for development and testing where a cost-plus-incentive-fee contract is impractical. It "normally should not be used in development of major systems" once early work shows the development is achievable and the government has firm goals and schedules.
+FAR 16.306(b) gives two examples of where CPFF fits: research or preliminary exploration where the level of effort is unknown, and development and testing where a cost-plus-incentive-fee contract is not practical. It "normally should not be used in development of major systems" once early work shows the development is achievable and the government has firm goals and schedules.
 
 ## How does the fixed fee work?
 
@@ -102,7 +102,7 @@ Billing runs through the Allowable Cost and Payment clause, [FAR 52.216-7](https
 
 On cost-reimbursement contracts, agencies must run a cost realism analysis, and "The probable cost shall be used for purposes of evaluation to determine the best value" ([FAR 15.404-1(d)](https://www.acquisition.gov/far/15.404-1)). The analysis checks whether your costs are realistic, "reflect a clear understanding of the requirements," and match the methods in your technical proposal. Propose too few hours or rates you cannot sustain, and your evaluated cost can go up while your understanding of the work is called into question.
 
-So keep the cost volume and technical volume telling the same story: the same staffing, hours and labor mix. A [compliance matrix](/solutions/compliance-matrix-generator/) ties Section L's cost volume instructions to where you answer them, and GovHub's [AI proposal generator](/solutions/ai-proposal-generator/) drafts the technical and management volumes from your company profile, past performance and resumes.
+So keep the cost volume and technical volume telling the same story: the same staffing, hours and labor mix. A compliance matrix ties every Section L instruction, cost volume included, to where you answer it, and GovHub's free [compliance matrix generator](/solutions/compliance-matrix-generator/) gives you a first draft. GovHub's [AI proposal generator](/solutions/ai-proposal-generator/) then drafts the technical and management volumes from your company profile, past performance and resumes.
 
 ## FAQ
 
@@ -112,7 +112,7 @@ So keep the cost volume and technical volume telling the same story: the same st
 
 ### What is the maximum fee on a CPFF contract?
 
-Ten percent of estimated cost for most CPFF contracts, 15 percent for experimental, developmental or research work, and 6 percent of estimated construction cost for architect-engineer services for public works or utilities.
+Ten percent of estimated cost (excluding fee) for most CPFF contracts, 15 percent for experimental, developmental or research work, and 6 percent of estimated construction cost for architect-engineer services for public works or utilities.
 
 ### Can the fixed fee change?
 

@@ -1,6 +1,6 @@
 ---
 title: "Time and Materials Contract: How T&M Works in Government"
-description: "A time and materials contract pays hourly rates plus materials, up to a ceiling. How T&M contracts work, the FAR 16.601 rules, billing, and pricing your rates."
+description: "A time and materials contract pays hourly rates plus materials, up to a ceiling. How T&M works, the FAR 16.601 rules, billing, and pricing your rates."
 publishDate: 2026-12-04
 updatedDate: 2026-12-04
 author: GovHub team
