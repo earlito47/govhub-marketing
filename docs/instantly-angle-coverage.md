@@ -7041,3 +7041,126 @@ unchanged. Accepts behind `--apply` still **eight**, oldest 28 days.
 5. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
 
 The credit item is closed.
+
+## 2026-12-04 — the new cron check found an eight-day silent outage on its first full day
+
+### `queue_bid_alerts` has failed every day since 11-27
+
+Yesterday's entry added `cron.job_run_details` to this check, because
+`job_health` can only report jobs that started. Today it earned its place:
+
+```
+jobid 77  public.queue_bid_alerts()   17 12 * * *   (12:17 UTC, once a day)
+
+11-24  succeeded        11-30  failed
+11-25  succeeded        12-01  failed
+11-26  succeeded        12-02  failed
+11-27  failed           12-03  failed
+11-28  failed           12-04  failed
+11-29  failed
+```
+
+**Eight consecutive days**, every one `ERROR: canceling statement due to
+statement timeout`, inside a `with base as …` and twice naming `opp_cert_*` or
+`opp_level`. It succeeded through 11-26 and has not succeeded since.
+
+`queue_bid_alerts` is a plain SQL cron job, not an edge function, so it has
+never written a `job_health` row in its life. **No version of this check before
+yesterday could have seen it**, and nothing else reports it. Eight days of bid
+alerts have not been queued.
+
+This is the bid-alerts product feature rather than the outreach pipeline, so it
+sits just outside what this routine covers and I have not touched it. But it is
+a real eight-day outage, it is the same statement-timeout family as the signals
+reads that killed `awards` on 11-27 and `recompetes` on 12-01, and it has the
+worst exposure of any job in the system: it runs once a day, so each failure
+loses the whole day.
+
+### Yesterday's cron storm was a one-day event
+
+37 failed starts yesterday against 0–1 a day for the eight days before. Today:
+**1**, and that one is jobid 77 above. So the `job startup timeout` burst has
+cleared on its own. Yesterday I wrote that one day is not a trend and declined
+to call it anything more; that was the right call.
+
+### The judge is fully back
+
+Nine runs, **176 fit + 108 plausible from 360 judged — 79%**, which is the 80%
+the instructions quote. Yesterday's first day back was 42% on 320; two days in,
+the rate is where it should be.
+
+### B2 has gone from zero to seven days in 48 hours
+
+| | 12-02 | 12-03 | 12-04 |
+|---|---|---|---|
+| B2 ready | **0** | 114 | **357** |
+| B2 pushed that day | 11 | 4 | 33 |
+
+Tonight's hand run at `?limit=12000` wrote **279** rows, **261 of them B2**.
+The 05:00 cron wrote 16. B4 is at **620 ready**, 8.3 days.
+
+### B2 is now paced by solicitation diversity, not queue depth
+
+All three push runs reported `held_for_solicitation_pace: 96`, where it has been
+1–5 every other day. B2 pushed **33** against a cap of 50 because of it, and the
+reason is in the queue's shape:
+
+| solicitation | ready rows |
+|---|---|
+| N6247026R0022 | **36** |
+| W9127N27BA007 | 15 |
+| W911SA27QA012 | 14 |
+| 1331L524R13OS0005 | 7 |
+| …9 more | 1–6 each |
+
+That is the concentration guard doing exactly its job — 36 people were not all
+told about the same Navy solicitation on one morning. It is not a fault. What it
+means going forward is that **B2's daily rate is bounded by how many distinct
+solicitations the judge has cleared, not by how deep the queue is**, so a 357-row
+queue does not imply 7 days at cap if it stays this concentrated.
+
+### A1's pool is finished — now, not on 12-01
+
+A1 reads **1,066 contacted of 1,066 leads**. Zero uncontacted.
+
+I called this on 12-01 and was wrong by three days: it had 91 leads left then,
+stalled for two days, and ran 37, 37, 17 through them. The conclusion was right
+and the evidence for it was not, which is worth separating. It is true today.
+
+### The rest
+
+Push: **B4 75 — cap — B2 33, A1 2, A2 1, A4 1**, 112 in all, `rows_in_database`
+agreeing on every angle and the 06:50 and 07:15 runs reading the day as spent.
+`held_for_award_pace` 13. Every job 2xx in `job_health`, no edge-function
+retries fired, and `metrics` returned **200** for a third night — still the coin
+flip, since the budget fix is unshipped.
+
+Bounce **152 / 8,028 = 1.89%**, under the gate. A1 1.03%, A2 2.18%, A4 2.20%,
+A5 1.73%, B4 **2.17%**, B2 **1 of 152 (0.66%)**. Nothing near the 5% line.
+
+Audit: **0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers** across 1,116 B4, 152 B2 and the A line. The 1,025 flagged are the
+known raw-caps names and A5's pair.
+
+Read five B4 openers that went out today (166–197 characters, all under the 200
+ceiling, no links): Westat out of Rockville in 541715, Crfs out of Chantilly in
+334515, Agile4vets out of Weston in 541611, Southern Aire Contracting out of
+Jacksonville in 236220, Sphere Defense Systems out of Washington in 541512.
+Every competitor is a real firm and every NAICS matches the reader's.
+
+**No replies for a third day.** Reply desk **needs_human 10, drafted 50**,
+unchanged since 12-01. Accepts behind `--apply` still **eight**, oldest 29 days.
+
+### Waiting on a person
+
+1. **Deploy `outreach-assign`** (`8606fd8b`). Still the most expensive item: 16
+   rows from the cron tonight against **279** by hand, and B2's recovery from
+   zero is entirely hand-run.
+2. **Deploy `outreach-metrics`** (`5908b2e7`).
+3. **Apply the signals index** (`20261201233000`) — and note that
+   `queue_bid_alerts` is failing on the same class of statement timeout, so
+   whatever is slow about this database is not only the signals table.
+4. **Eight accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 29 days.
+5. **`queue_bid_alerts`**, eight days down. Outside this routine's scope, so
+   flagging rather than fixing.
+6. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
