@@ -7,7 +7,7 @@ import { ctaHref } from '../../config';
 
 const title = 'Federal contracting glossary: terms and definitions';
 const description =
-  'Plain-English definitions of federal contracting terms: NAICS, CAGE, UEI, IDIQ, GWAC, set-asides, RFP, compliance matrix, and more. One term per page.';
+  'Plain-English definitions of federal contracting terms, from NAICS and IDIQ to LPTA, task orders, T&M and SDVOSB, with full guides for the big ones.';
 
 // The hub now indexes the pillar pages rather than one URL per term, but it
 // still lists every term so someone scanning for a word still finds it: each
@@ -20,6 +20,20 @@ const grouped = pillars.map((p) => ({
 // Terms deliberately kept out of the pillars still deserve a row, pointing at
 // whatever page owns the topic. See defersTo in data/glossary.ts.
 const deferred = glossary.filter((t) => t.defersTo && !pillars.some((p) => p.termSlugs.includes(t.slug)));
+
+// Terms with a full guide of their own (defersTo), grouped so the hub reads
+// as a map of the guides: proposals, contract types, vehicles, small business
+// programs, people and markets.
+const deferredGroups: Array<{ label: string; categories: string[] }> = [
+  { label: 'Proposals and capture', categories: ['Proposal artifacts'] },
+  { label: 'Contract types and pricing', categories: ['Contract types & pricing'] },
+  { label: 'Orders and vehicles', categories: ['Contract vehicles'] },
+  { label: 'Small business programs', categories: ['Set-asides'] },
+  { label: 'Solicitations, people and markets', categories: ['Solicitations', 'Roles & markets', 'Evaluation', 'Registration & IDs'] },
+];
+const groupedDeferred = deferredGroups
+  .map((g) => ({ ...g, terms: deferred.filter((t) => g.categories.includes(t.category)).sort((a, b) => a.term.localeCompare(b.term)) }))
+  .filter((g) => g.terms.length > 0);
 ---
 
 <BaseLayout title={title} description={description}>
@@ -50,11 +64,11 @@ const deferred = glossary.filter((t) => t.defersTo && !pillars.some((p) => p.ter
       </section>
     ))}
 
-    {deferred.length > 0 && (
-      <section class="group" aria-label="Also covered">
-        <h2>Also covered</h2>
+    {groupedDeferred.map((g) => (
+      <section class="group" aria-label={g.label}>
+        <h2>{g.label}</h2>
         <ul>
-          {deferred.map((t) => (
+          {g.terms.map((t) => (
             <li>
               <a href={hrefForTerm(t.slug)}>
                 <strong>{t.term}</strong>
@@ -64,7 +78,7 @@ const deferred = glossary.filter((t) => t.defersTo && !pillars.some((p) => p.ter
           ))}
         </ul>
       </section>
-    )}
+    ))}
   </main>
 
   <CTABand

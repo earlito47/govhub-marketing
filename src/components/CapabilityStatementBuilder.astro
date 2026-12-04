@@ -1,0 +1,676 @@
+---
+/**
+ * Free capability statement builder for /templates/capability-statement/.
+ *
+ * Everything runs in the browser: the form renders a one-page, letter-size
+ * capability statement beside it, "Download PDF" opens the print dialog with
+ * only the sheet on the page (Save as PDF), and the text fields are kept in
+ * localStorage so a visitor can come back to a draft. The logo is not stored:
+ * a data URL can blow past the storage quota, and it takes a second to re-add.
+ *
+ * Text goes into the sheet with textContent only, never innerHTML, so pasted
+ * markup is shown as text.
+ */
+const certifications = ['Small business', '8(a)', 'WOSB', 'EDWOSB', 'HUBZone', 'SDVOSB', 'VOSB'];
+---
+
+<section class="csb" aria-labelledby="csb-heading">
+  <h2 id="csb-heading">Build your capability statement</h2>
+  <p class="csb-intro">
+    Fill in the form and your one-page statement updates as you type. When it looks
+    right, press <strong>Download PDF</strong> and choose “Save as PDF” in the print
+    dialog. Nothing is uploaded: it all stays in your browser.
+  </p>
+
+  <div class="csb-grid">
+    <form id="csb-form" class="csb-form" autocomplete="on">
+      <div class="csb-actions csb-actions-top">
+        <button type="button" class="btn ghost" data-action="example">Fill in an example</button>
+        <a class="btn ghost csb-jump" href="#cs-sheet">See the preview</a>
+        <button type="button" class="btn primary" data-action="print">Download PDF</button>
+      </div>
+      <fieldset>
+        <legend>Company</legend>
+        <label>Company name <input name="company" type="text" maxlength="80" /></label>
+        <label>One-line description <input name="tagline" type="text" maxlength="120" placeholder="What you do, for whom" /></label>
+        <label>Logo (optional, not saved) <input name="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" /></label>
+        <label>Accent color <input name="accent" type="color" value="#214b89" /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>What you do</legend>
+        <label>Company overview <span class="hint">Two or three sentences: who you are, what you do, for whom</span>
+          <textarea name="overview" rows="3" maxlength="500"></textarea>
+        </label>
+        <label>Core competencies <span class="hint">One per line, 3 to 6 is plenty</span>
+          <textarea name="competencies" rows="5"></textarea>
+        </label>
+        <label>Differentiators <span class="hint">One per line. Specific beats “quality” and “commitment”</span>
+          <textarea name="differentiators" rows="4"></textarea>
+        </label>
+        <label>Past performance <span class="hint">One per line, “Customer: what you delivered (year, value)”</span>
+          <textarea name="pastPerformance" rows="5"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Company data</legend>
+        <div class="two">
+          <label>UEI <input name="uei" type="text" maxlength="12" spellcheck="false" /></label>
+          <label>CAGE code <input name="cage" type="text" maxlength="5" spellcheck="false" /></label>
+        </div>
+        <label>NAICS codes <span class="hint">Comma separated, primary first</span> <input name="naics" type="text" /></label>
+        <label>PSC codes (optional) <input name="psc" type="text" /></label>
+        <div class="checks" role="group" aria-label="Socioeconomic status">
+          {certifications.map((c) => (
+            <label class="check"><input type="checkbox" name="cert" value={c} /> {c}</label>
+          ))}
+        </div>
+        <label>Other certifications (optional) <input name="otherCerts" type="text" placeholder="ISO 9001, CMMC Level 2" /></label>
+        <label>Contract vehicles (optional) <input name="vehicles" type="text" placeholder="GSA MAS, agency BPAs" /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Point of contact</legend>
+        <div class="two">
+          <label>Name <input name="contactName" type="text" /></label>
+          <label>Title <input name="contactTitle" type="text" /></label>
+        </div>
+        <div class="two">
+          <label>Phone <input name="phone" type="tel" /></label>
+          <label>Email <input name="email" type="email" /></label>
+        </div>
+        <div class="two">
+          <label>Website <input name="website" type="text" /></label>
+          <label>City, state <input name="location" type="text" /></label>
+        </div>
+      </fieldset>
+
+      <div class="csb-actions">
+        <button type="button" class="btn primary" data-action="print">Download PDF</button>
+        <button type="button" class="btn ghost" data-action="example">Fill in an example</button>
+        <button type="button" class="btn ghost" data-action="clear">Clear</button>
+      </div>
+    </form>
+
+    <div class="csb-preview-wrap">
+      <p class="csb-preview-label" aria-hidden="true">Preview (letter size)</p>
+      <div id="cs-sheet" class="cs-sheet" aria-label="Capability statement preview">
+        <header class="cs-head">
+          <img class="cs-logo" alt="" hidden />
+          <div>
+            <p class="cs-eyebrow">Capability statement</p>
+            <h3 class="cs-name" data-out="company">Your company name</h3>
+            <p class="cs-tagline" data-out="tagline">One line on what you do and for whom</p>
+          </div>
+        </header>
+        <div class="cs-body">
+          <div class="cs-main">
+            <h4>Company overview</h4>
+            <p class="cs-overview" data-out="overview">Two or three sentences on who you are, what you do and for whom.</p>
+            <h4>Core competencies</h4>
+            <ul data-list="competencies"><li>Your strongest capability, in the buyer’s words</li></ul>
+            <h4>Differentiators</h4>
+            <ul data-list="differentiators"><li>What you do that competitors can’t claim</li></ul>
+            <h4>Past performance</h4>
+            <ul data-list="pastPerformance" class="cs-pp"><li>Customer: what you delivered (year, value)</li></ul>
+          </div>
+          <aside class="cs-side">
+            <h4>Company data</h4>
+            <dl>
+              <div><dt>UEI</dt><dd data-out="uei">Not set</dd></div>
+              <div><dt>CAGE</dt><dd data-out="cage">Not set</dd></div>
+              <div><dt>NAICS</dt><dd data-out="naics">Not set</dd></div>
+              <div data-row="psc" hidden><dt>PSC</dt><dd data-out="psc"></dd></div>
+              <div data-row="certs" hidden><dt>Certifications</dt><dd data-out="certs"></dd></div>
+              <div data-row="vehicles" hidden><dt>Contract vehicles</dt><dd data-out="vehicles"></dd></div>
+            </dl>
+            <h4>Point of contact</h4>
+            <p class="cs-contact">
+              <span data-out="contactName"></span>
+              <span data-out="contactTitle"></span>
+              <span data-out="phone"></span>
+              <span data-out="email"></span>
+              <span data-out="website"></span>
+              <span data-out="location"></span>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const STORE = 'gh-capability-statement-v1';
+  const form = document.getElementById('csb-form') as HTMLFormElement | null;
+  const sheet = document.getElementById('cs-sheet') as HTMLElement | null;
+
+  const EXAMPLE: Record<string, string | string[]> = {
+    company: 'Example Federal Services LLC',
+    tagline: 'Cloud migration, help desk and cybersecurity support for civilian agencies',
+    overview:
+      'Example Federal Services is a service-disabled veteran-owned small business that moves agency systems to the cloud and keeps them running. Our 45 staff support federal, state and defense customers from offices in Virginia and Maryland.',
+    accent: '#214b89',
+    competencies: [
+      'Cloud migration to FedRAMP-authorized environments',
+      'Tier 1 to 3 IT help desk and end-user support',
+      'NIST SP 800-171 assessments and remediation',
+      'Section 508 accessibility testing',
+    ].join('\n'),
+    differentiators: [
+      'Every project lead holds PMP and Security+ certifications',
+      'Help desk run from a U.S.-based operations center, 24/7',
+      'Fixed-price assessments delivered in 30 days',
+    ].join('\n'),
+    pastPerformance: [
+      'Federal civilian agency (prime): migrated 40 applications to the cloud (2025, $1.2M)',
+      'State transportation department: 24/7 help desk for 3,000 users (2023 to present, $850K)',
+      'Defense prime (subcontract): NIST SP 800-171 gap assessment at 6 sites (2024, $310K)',
+    ].join('\n'),
+    uei: 'EXAMPLE00UEI',
+    cage: '0XMPL',
+    naics: '541512, 541513, 541519',
+    psc: 'DA01, DB10',
+    cert: ['Small business', 'SDVOSB'],
+    otherCerts: 'ISO 9001',
+    vehicles: 'GSA Multiple Award Schedule',
+    contactName: 'Jordan Lee',
+    contactTitle: 'Director of Business Development',
+    phone: '(555) 010-0123',
+    email: 'bd@example.com',
+    website: 'www.example.com',
+    location: 'Arlington, VA',
+  };
+
+  const lines = (s: string) =>
+    s
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+  function read(): Record<string, string | string[]> {
+    if (!form) return {};
+    const data: Record<string, string | string[]> = {};
+    const fd = new FormData(form);
+    for (const [k, v] of fd.entries()) {
+      if (k === 'logo') continue;
+      if (k === 'cert') {
+        data.cert = [...((data.cert as string[]) ?? []), String(v)];
+      } else {
+        data[k] = String(v);
+      }
+    }
+    return data;
+  }
+
+  function write(data: Record<string, string | string[]>) {
+    if (!form) return;
+    for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+      if (!el.name || el.type === 'file') continue;
+      if (el.type === 'checkbox') {
+        el.checked = Array.isArray(data.cert) && data.cert.includes(el.value);
+      } else if (el.name in data) {
+        el.value = String(data[el.name] ?? '');
+      } else if (el.type !== 'color') {
+        el.value = '';
+      }
+    }
+  }
+
+  function setText(key: string, value: string, fallback = '') {
+    sheet?.querySelectorAll<HTMLElement>(`[data-out="${key}"]`).forEach((el) => {
+      el.textContent = value || fallback;
+    });
+  }
+
+  function setList(key: string, value: string, fallback: string) {
+    const ul = sheet?.querySelector<HTMLUListElement>(`[data-list="${key}"]`);
+    if (!ul) return;
+    const items = lines(value);
+    ul.replaceChildren(
+      ...(items.length ? items : [fallback]).map((item) => {
+        const li = document.createElement('li');
+        // Past performance: bold the customer before the first colon.
+        const i = key === 'pastPerformance' ? item.indexOf(':') : -1;
+        if (i > 0) {
+          const b = document.createElement('strong');
+          b.textContent = item.slice(0, i + 1);
+          li.append(b, document.createTextNode(item.slice(i + 1)));
+        } else {
+          li.textContent = item;
+        }
+        return li;
+      }),
+    );
+  }
+
+  function setRow(key: string, value: string) {
+    const row = sheet?.querySelector<HTMLElement>(`[data-row="${key}"]`);
+    if (row) row.hidden = !value;
+    setText(key, value);
+  }
+
+  function render() {
+    if (!sheet) return;
+    const d = read();
+    const s = (k: string) => String(d[k] ?? '').trim();
+    setText('company', s('company'), 'Your company name');
+    setText('tagline', s('tagline'), 'One line on what you do and for whom');
+    setText('overview', s('overview'), 'Two or three sentences on who you are, what you do and for whom.');
+    setList('competencies', s('competencies'), 'Your strongest capability, in the buyer’s words');
+    setList('differentiators', s('differentiators'), 'What you do that competitors can’t claim');
+    setList('pastPerformance', s('pastPerformance'), 'Customer: what you delivered (year, value)');
+    setText('uei', s('uei').toUpperCase(), 'Not set');
+    setText('cage', s('cage').toUpperCase(), 'Not set');
+    setText('naics', s('naics'), 'Not set');
+    setRow('psc', s('psc'));
+    const certs = [...((d.cert as string[]) ?? []), s('otherCerts')].filter(Boolean).join(', ');
+    setRow('certs', certs);
+    setRow('vehicles', s('vehicles'));
+    for (const k of ['contactName', 'contactTitle', 'phone', 'email', 'website', 'location']) setText(k, s(k));
+    const accent = /^#[0-9a-f]{6}$/i.test(s('accent')) ? s('accent') : '#214b89';
+    sheet.style.setProperty('--cs-accent', accent);
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify(read()));
+    } catch {
+      /* private mode or storage blocked: the builder still works */
+    }
+  }
+
+  function track(name: string, props: Record<string, unknown> = {}) {
+    (window as unknown as { gh?: { track?: (n: string, p: object) => void } }).gh?.track?.(name, props);
+  }
+
+  form?.addEventListener('submit', (e) => e.preventDefault());
+
+  let started = false;
+  form?.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.type === 'file') return;
+    render();
+    save();
+    if (!started) {
+      started = true;
+      track('capability_statement_started');
+    }
+  });
+
+  form?.querySelector<HTMLInputElement>('input[name="logo"]')?.addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    const img = sheet?.querySelector<HTMLImageElement>('.cs-logo');
+    if (!img) return;
+    if (!file) {
+      img.hidden = true;
+      img.removeAttribute('src');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      img.src = String(reader.result);
+      img.alt = 'Company logo';
+      img.hidden = false;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  const on = (action: string, fn: () => void) =>
+    form?.querySelectorAll<HTMLButtonElement>(`[data-action="${action}"]`).forEach((b) => b.addEventListener('click', fn));
+
+  on('example', () => {
+    write(EXAMPLE);
+    render();
+    save();
+    track('capability_statement_example_loaded');
+  });
+
+  on('clear', () => {
+    write({});
+    const img = sheet?.querySelector<HTMLImageElement>('.cs-logo');
+    if (img) {
+      img.hidden = true;
+      img.removeAttribute('src');
+    }
+    const logo = form?.querySelector<HTMLInputElement>('input[name="logo"]');
+    if (logo) logo.value = '';
+    render();
+    try {
+      localStorage.removeItem(STORE);
+    } catch {
+      /* ignore */
+    }
+  });
+
+  // Print only the sheet: clone it to the top of <body> and hide everything
+  // else for the duration of the print dialog. Hiding with visibility instead
+  // would still print the rest of the page as blank pages.
+  on('print', () => {
+    if (!sheet) return;
+    const holder = document.createElement('div');
+    holder.id = 'cs-print';
+    holder.append(sheet.cloneNode(true));
+    document.body.append(holder);
+    document.documentElement.classList.add('cs-printing');
+    const done = () => {
+      document.documentElement.classList.remove('cs-printing');
+      holder.remove();
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done);
+    track('capability_statement_downloaded', {
+      has_logo: !sheet.querySelector<HTMLImageElement>('.cs-logo')?.hidden,
+      filled_fields: Object.values(read()).filter((v) => (Array.isArray(v) ? v.length : String(v).trim())).length,
+    });
+    window.print();
+    // Some browsers return from print() without firing afterprint.
+    setTimeout(done, 1000);
+  });
+
+  try {
+    const saved = localStorage.getItem(STORE);
+    if (saved) write(JSON.parse(saved));
+  } catch {
+    /* nothing saved, or storage blocked */
+  }
+  render();
+</script>
+
+<style>
+  .csb {
+    margin: 2rem 0;
+  }
+  .csb-intro {
+    max-width: 48rem;
+    color: var(--fg-muted);
+  }
+  .csb-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 1000px) {
+    .csb-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+    }
+    .csb-preview-wrap {
+      position: sticky;
+      top: 5rem;
+    }
+  }
+  .csb-form fieldset {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem 1rem 1rem;
+    margin: 0 0 1rem;
+    background: var(--bg-elevated);
+  }
+  .csb-form legend {
+    font-weight: 700;
+    padding: 0 0.35rem;
+  }
+  .csb-form label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 0.75rem;
+  }
+  .csb-form .hint {
+    display: block;
+    font-weight: 400;
+    color: var(--fg-muted);
+    font-size: 0.82rem;
+  }
+  .csb-form input[type='text'],
+  .csb-form input[type='tel'],
+  .csb-form input[type='email'],
+  .csb-form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    font-weight: 400;
+  }
+  .csb-form input[type='file'] {
+    display: block;
+    margin-top: 0.3rem;
+    font-weight: 400;
+    max-width: 100%;
+  }
+  .csb-form input[type='color'] {
+    display: block;
+    margin-top: 0.3rem;
+    width: 3rem;
+    height: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+  }
+  .csb-form .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0 0.75rem;
+  }
+  .csb-form .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.75rem;
+  }
+  .csb-form .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    font-weight: 500;
+  }
+  .csb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .csb-actions-top {
+    margin: 0 0 1rem;
+  }
+  .csb-jump {
+    text-decoration: none;
+  }
+  @media (min-width: 1000px) {
+    .csb-jump {
+      display: none;
+    }
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn.primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn.ghost {
+    background: var(--bg-elevated);
+    border-color: var(--border);
+    color: var(--fg);
+  }
+  .btn.ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .csb-preview-wrap {
+    container-type: inline-size;
+  }
+  .csb-preview-label {
+    margin: 0 0 0.4rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+  }
+</style>
+
+<style is:global>
+  /* The sheet is always light: it is a printed document, not page chrome. */
+  .cs-sheet {
+    --cs-accent: #214b89;
+    background: #fff;
+    color: #2e2b26;
+    border: 1px solid #e8dfd0;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    aspect-ratio: 8.5 / 11;
+    overflow: hidden;
+    font-family: Figtree, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    /* Same proportions as the printed page: 10.5pt type on a 7.5in-wide
+       sheet is 1.94% of the sheet's width. */
+    font-size: 0.7rem;
+    font-size: 1.94cqw;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+  }
+  .cs-sheet .cs-head {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    background: var(--cs-accent);
+    color: #fff;
+    padding: 1.6em 2em;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cs-sheet .cs-logo {
+    max-height: 4.5em;
+    max-width: 9em;
+    background: #fff;
+    border-radius: 4px;
+    padding: 0.3em;
+    object-fit: contain;
+  }
+  .cs-sheet .cs-eyebrow {
+    margin: 0;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+  }
+  .cs-sheet .cs-name {
+    margin: 0.1em 0;
+    font-size: 2em;
+    line-height: 1.15;
+    color: #fff;
+  }
+  .cs-sheet .cs-tagline {
+    margin: 0;
+    font-size: 1.05em;
+    opacity: 0.95;
+  }
+  .cs-sheet .cs-body {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 1.8em;
+    padding: 1.6em 2em;
+    flex: 1;
+  }
+  .cs-sheet h4 {
+    margin: 0 0 0.4em;
+    font-size: 0.95em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cs-accent);
+    border-bottom: 2px solid var(--cs-accent);
+    padding-bottom: 0.2em;
+  }
+  .cs-sheet h4:not(:first-child) {
+    margin-top: 1.3em;
+  }
+  .cs-sheet ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .cs-sheet .cs-overview {
+    margin: 0;
+  }
+  .cs-sheet li {
+    margin: 0.25em 0;
+  }
+  .cs-sheet .cs-side {
+    background: #faf5ec;
+    border-radius: 6px;
+    padding: 1em 1.1em;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cs-sheet dl {
+    margin: 0;
+  }
+  .cs-sheet dl div {
+    margin: 0 0 0.55em;
+  }
+  .cs-sheet dt {
+    font-size: 0.78em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6e675c;
+  }
+  .cs-sheet dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .cs-sheet .cs-contact {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15em;
+    overflow-wrap: anywhere;
+  }
+  .cs-sheet .cs-contact span:first-child {
+    font-weight: 700;
+  }
+  .cs-sheet .cs-contact span:empty {
+    display: none;
+  }
+
+  @media print {
+    html.cs-printing body > *:not(#cs-print) {
+      display: none !important;
+    }
+    html.cs-printing,
+    html.cs-printing body {
+      background: #fff !important;
+    }
+    #cs-print .cs-sheet {
+      width: 7.5in;
+      height: 10in;
+      aspect-ratio: auto;
+      font-size: 10.5pt;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    @page {
+      size: letter;
+      margin: 0.5in;
+    }
+  }
+</style>

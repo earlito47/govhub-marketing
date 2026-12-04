@@ -1,0 +1,329 @@
+---
+// Buyer page for "government contracting software" (1,000/mo US, KD 12) and
+// its variants: government contractor software, government contract software,
+// software for government contractors, govcon software (Ahrefs, 2026-12). The
+// SERP is product homepages (GovDash, CLEATUS, Deltek) plus Gartner's category
+// page and a few listicles, so this page explains the category honestly and
+// says where GovHub fits, rather than pretending GovHub is all of it.
+//
+// It also carries "crm for government contractors" (150/mo). GovHub is not a
+// CRM, and "government crm" itself means CRMs that agencies run for residents
+// (Salesforce, Granicus and OpenGov hold that SERP), so a CRM page of our own
+// would mislead. The CRM section here answers the contractor's question.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import FAQSchema from '../../components/seo/FAQSchema.astro';
+import CTABand from '../../components/CTABand.astro';
+import PageHero from '../../components/PageHero.astro';
+import Tldr from '../../components/Tldr.astro';
+import { getSolution } from '../../data/solutions';
+import { PLANS, formatUsd } from '../../data/pricing';
+
+const solution = getSolution('government-contracting-software')!;
+const lowest = formatUsd(PLANS[0].monthlyUsd);
+const highest = formatUsd(PLANS[PLANS.length - 1].monthlyUsd);
+
+const categories = [
+  {
+    name: 'Opportunity search and market intelligence',
+    does: 'Finds solicitations and forecasts, and shows who buys what, who won before and when contracts expire.',
+    examples: 'Deltek GovWin IQ, GovSpend, HigherGov, GovTribe, BidNet Direct, GovHub',
+  },
+  {
+    name: 'Capture management and CRM',
+    does: 'Tracks pursuits through pipeline stages, agency contacts, teaming partners and bid decisions.',
+    examples: 'Unanet CRM, Salesforce, HubSpot, GovDash',
+  },
+  {
+    name: 'Proposal development',
+    does: 'Turns the solicitation into a compliance matrix, drafts and reviews the response, and manages reusable content.',
+    examples: 'GovHub, GovDash, Loopio, Responsive, Privia',
+  },
+  {
+    name: 'Pricing and cost estimating',
+    does: 'Builds labor categories, rates and cost volumes that hold up to evaluation and audit.',
+    examples: 'ProPricer, spreadsheets, accounting system add-ons',
+  },
+  {
+    name: 'Contract accounting and ERP',
+    does: 'Job costing, timekeeping, indirect rates and billing set up the way DCAA audits expect.',
+    examples: 'Deltek Costpoint, Unanet ERP, QuickBooks with a GovCon setup',
+  },
+  {
+    name: 'Contract and compliance management',
+    does: 'Keeps awarded contracts, modifications, deliverable dates and clause obligations in one place.',
+    examples: 'Contract management systems, CMMC and NIST SP 800-171 tools',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What is government contracting software?',
+    answer:
+      'Software that helps a company find, win and deliver contracts with federal, state and local government. It usually splits into opportunity search, capture and CRM, proposal development, pricing, contract accounting and contract management. Most contractors use several tools, not one.',
+  },
+  {
+    question: 'Is there free government contracting software?',
+    answer:
+      'Yes, for the basics. SAM.gov is the free official source for federal opportunities and registration, USASpending.gov shows past awards, and APEX Accelerators give free counseling. GovHub’s compliance matrix generator is free with no login. Paid tools save the time it takes to search, read and write at volume.',
+  },
+  {
+    question: 'How much does government contracting software cost?',
+    answer: `It ranges widely. GovHub publishes its prices: ${lowest} to ${highest} a month, with a 14-day free trial. Enterprise intelligence and ERP systems are usually quoted per seat on annual contracts and cost far more; see our GovWin IQ pricing guide for real ranges.`,
+  },
+  {
+    question: 'Do government contractors need a CRM?',
+    answer:
+      'Once you pursue more than a handful of bids at a time, yes. A CRM keeps pursuits, agency contacts, teaming partners and bid decisions in one place. GovHub is not a CRM: it finds the bids and writes the proposals, and works alongside whichever CRM you use.',
+  },
+  {
+    question: 'Does GovHub replace Deltek?',
+    answer:
+      'No. Deltek Costpoint is contract accounting and ERP, and GovWin IQ is market intelligence. GovHub covers finding bids and producing the proposal: RFP analysis, compliance matrix, drafting, review and form autofill. Many contractors use GovHub with an accounting system such as Costpoint, Unanet or QuickBooks.',
+  },
+];
+---
+
+<BaseLayout title={solution.title} description={solution.description} ogImage="/brand/page-graphics/solutions-index-toolkit@2x.png">
+  <main class="container">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', url: '/' },
+        { name: 'Solutions', url: '/solutions/' },
+        { name: solution.name, url: `/solutions/${solution.slug}/` },
+      ]}
+    />
+
+    <PageHero art="/brand/page-graphics/solutions-index-toolkit.svg">
+      <header class="prose">
+        <h1>Government contracting software: what each kind does and how to choose</h1>
+        <p class="lede">
+          Government contracting software helps a company find, win and deliver
+          contracts with federal, state and local agencies. No single product does
+          all of it. This guide lays out the six kinds of GovCon software, which
+          ones you need at each stage, and where GovHub fits.
+        </p>
+      </header>
+    </PageHero>
+
+    <Tldr
+      what="The tools government contractors use across the contract lifecycle: opportunity search, capture and CRM, proposals, pricing, accounting and contract management."
+      who="Small and mid-sized businesses selling to federal, state and local government, and the BD and proposal teams inside larger ones."
+      answer="Start with opportunity search and proposal software, since that is where bids are won or lost. Add CRM, pricing and DCAA-ready accounting as your pipeline and contract types grow."
+    />
+
+    <article class="prose">
+      <h2>What is government contracting software?</h2>
+      <p>
+        Selling to government runs on a fixed sequence: find the opportunity, decide
+        whether to bid, write a compliant proposal, price it, win, then perform and
+        bill under the contract’s rules. Government contracting software (often
+        shortened to GovCon software) is any tool built for one or more of those
+        steps. The difference from ordinary business software is the rules it
+        follows: FAR and DFARS clauses, Section L and M proposal instructions,
+        set-aside eligibility, and the cost accounting the Defense Contract Audit
+        Agency (DCAA) expects on cost-type contracts.
+      </p>
+
+      <h2>The six kinds of government contractor software</h2>
+      <p>
+        Vendors blur these lines in their marketing, so it helps to sort tools by
+        the job they do. The examples are well-known products in each category, not
+        endorsements.
+      </p>
+    </article>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">What it does</th>
+            <th scope="col">Examples</th>
+          </tr>
+        </thead>
+        <tbody>
+          {categories.map((c) => (
+            <tr>
+              <th scope="row">{c.name}</th>
+              <td>{c.does}</td>
+              <td>{c.examples}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <article class="prose">
+      <h2>Which government contract software do you need first?</h2>
+      <p>It depends on where you are. A rough order that matches how most firms grow:</p>
+      <ol>
+        <li>
+          <strong>Registered, no awards yet.</strong> You need to find opportunities
+          you can actually win and produce compliant proposals without a proposal
+          department. Opportunity search plus proposal software covers this. SAM.gov
+          is free, but reading every notice yourself does not scale.
+        </li>
+        <li>
+          <strong>First awards, more bids in flight.</strong> Add a simple pipeline: a
+          CRM or even a shared tracker of pursuits, decisions and deadlines. Your
+          proposal tool should now reuse past performance and resumes instead of
+          starting from a blank page each time.
+        </li>
+        <li>
+          <strong>Cost-reimbursement or time-and-materials work.</strong> Now accounting
+          matters. A cost-reimbursement contract can only go to a contractor whose
+          accounting system is adequate for determining costs
+          (<a href="https://www.acquisition.gov/far/16.301-3">FAR 16.301-3</a>), and
+          hourly work brings timekeeping and billing scrutiny. That usually means a
+          GovCon-configured accounting system that separates direct and indirect
+          costs.
+        </li>
+        <li>
+          <strong>Larger teams and vehicles.</strong> Dedicated capture management,
+          market intelligence on recompetes, formal pricing tools and contract
+          management start to pay for themselves.
+        </li>
+      </ol>
+
+      <h2>Do you need a CRM for government contracting?</h2>
+      <p>
+        A CRM for government contractors tracks pursuits rather than retail leads:
+        the opportunity and its solicitation number, the agency and its contacts,
+        your bid/no-bid decision, teaming partners, probability of win and key
+        dates. Some firms use a GovCon-specific CRM such as Unanet CRM; others
+        configure Salesforce or HubSpot with custom pipeline stages.
+      </p>
+      <p>
+        One thing to know when you search: “government CRM” mostly means the
+        constituent relationship systems agencies use to manage residents and
+        service requests. That is a different product. If you are a contractor,
+        look for “CRM for government contractors” or “GovCon CRM.”
+      </p>
+      <p>
+        GovHub is not a CRM. It feeds one: the <a href="/solutions/government-contract-search/">bid
+        inbox</a> surfaces opportunities matched to your NAICS codes, states and
+        set-asides, and the proposal tools turn the ones you pursue into
+        responses. Your pipeline can live wherever your team already works.
+      </p>
+
+      <h2>What to look for in software for government contractors</h2>
+      <ul>
+        <li>
+          <strong>Coverage that matches your market.</strong> Federal only, or state
+          and local too? Many tools are strong on SAM.gov and thin on city, county and
+          school district bids.
+        </li>
+        <li>
+          <strong>Built around Sections L and M.</strong> Proposal software should
+          extract requirements into a <a href="/blog/what-is-a-compliance-matrix/">compliance
+          matrix</a> and check the draft against it, not just store answers.
+        </li>
+        <li>
+          <strong>Uses your own content.</strong> AI drafting is only as good as the
+          company profile, past performance and resumes it draws on.
+        </li>
+        <li>
+          <strong>Clear data handling.</strong> Ask where proposal content is stored,
+          who can see it and whether it trains anyone’s AI models.
+        </li>
+        <li>
+          <strong>Published pricing and a real trial.</strong> If you cannot try it on a
+          live solicitation before you sign an annual contract, that tells you
+          something.
+        </li>
+      </ul>
+
+      <h2>Where GovHub fits</h2>
+      <p>
+        GovHub covers the two jobs where bids are won or lost: finding the right
+        opportunities and producing the proposal. In one place you can:
+      </p>
+      <ul>
+        <li>get federal, state and local bids matched to your company in one <a href="/bids/">inbox</a>, each with a plain-English summary;</li>
+        <li><a href="/solutions/rfp-shredding/">shred the RFP</a> into every requirement and build the compliance matrix;</li>
+        <li>draft the response from your company profile, past performance and resumes with the <a href="/solutions/ai-proposal-generator/">AI proposal generator</a>;</li>
+        <li>run a <a href="/solutions/technical-writer-review/">compliance and clarity review</a> before your color teams;</li>
+        <li>autofill the SF330, reps and certs and agency forms with the <a href="/solutions/form-autofiller/">form autofiller</a>.</li>
+      </ul>
+      <p>
+        Plans run from {lowest} to {highest} a month (<a href="/pricing/">see pricing</a>),
+        with a 14-day free trial and no credit card. For the proposal side in more
+        depth, read about <a href="/solutions/government-proposal-management-software/">government
+        proposal management software</a>, or compare GovHub with
+        <a href="/vs/">other tools</a>.
+      </p>
+    </article>
+
+    <FAQSchema faqs={faqs} heading="Government contracting software: FAQ" />
+
+    <CTABand
+      heading="Try GovHub on a real solicitation"
+      sub="Find matching bids and draft your next proposal. 14-day free trial, no credit card."
+      secondaryHref="/solutions/compliance-matrix-generator/"
+      secondaryLabel="Try the free compliance matrix tool"
+    />
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    padding-bottom: 2rem;
+  }
+  .prose {
+    max-width: 48rem;
+    margin: 1.5rem 0;
+  }
+  .lede {
+    font-size: 1.15rem;
+    color: var(--fg-muted);
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+  ol,
+  ul {
+    padding-left: 1.25rem;
+    color: var(--fg-muted);
+  }
+  li {
+    margin: 0.5rem 0;
+  }
+  .table-wrap {
+    max-width: 60rem;
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th {
+    background: var(--bg-elevated);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+  }
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  tbody th {
+    font-weight: 600;
+    min-width: 12rem;
+  }
+  td {
+    color: var(--fg-muted);
+  }
+</style>

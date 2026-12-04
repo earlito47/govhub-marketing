@@ -390,6 +390,9 @@ const { enabled } = Astro.props;
          PostHog back too. */
       loaded: function (ph) {
         if (ph.has_opted_out_capturing && ph.has_opted_out_capturing()) ph.opt_in_capturing();
+        /* Pages that must read a flag once posthog-js is up (the bid page's
+           experiment exposure) wait for this, or check posthog.__loaded. */
+        try { window.dispatchEvent(new Event('gh:posthog-loaded')); } catch (e) { /* old browsers: pages also poll __loaded */ }
       },
     });
 
