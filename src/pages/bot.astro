@@ -52,7 +52,7 @@ const USER_DIRECTORY = 'https://user.govhub.online/.well-known/http-message-sign
       <ul>
         <li>Public listing pages and feeds of open bids: state purchasing offices, cities, counties, school and special districts, transit and port authorities, and SAM.gov.</li>
         <li>Only pages anyone can open without signing in. It never logs in, never creates accounts, and uses only the search or paging controls a listing page itself offers to the public.</li>
-        <li>For each listing it records the title, number, agency, dates, the description where the listing page gives one, and a link to the agency's page. GovHub writes a short summary of each listing and matches listings to the businesses they fit.</li>
+        <li>For each listing it records the title, number, agency, dates, the description where the listing page gives one, and a link to the agency's page.</li>
         <li>It also reads each bid's own page to find the names and links of its documents: when the bid first appears or is amended, and about once a week while it is open. A GovHub user opening a listing can prompt that check sooner, at most once a day. GovHubBot records where the documents are; it does not download them.</li>
       </ul>
       <h3>How it behaves</h3>
@@ -60,7 +60,15 @@ const USER_DIRECTORY = 'https://user.govhub.online/.well-known/http-message-sign
         <li><strong>robots.txt first.</strong> It reads robots.txt before anything else on a site and follows the group for <code>GovHubBot</code>, or the <code>*</code> group if there is none, including <code>Crawl-delay</code>.</li>
         <li><strong>Once a day.</strong> It visits each listing page about once a day, overnight, US Eastern time. Most sites see a few requests a day: robots.txt and the listing page, a few pages for a long list, and one request for each new or changed bid's own page.</li>
         <li><strong>A refusal is final.</strong> If a site answers with an error, a challenge page or a captcha, GovHubBot records that and stops. It does not retry through proxies, switch user agents, or use a browser to get past the check.</li>
-        <li><strong>Terms are read by a person.</strong> Before a site is added, someone at GovHub reviews its robots.txt and terms of use. Where a site's terms or robots.txt rule out AI processing, its listings are stored without any.</li>
+        <li><strong>Terms are read by a person.</strong> Before a site is added, someone at GovHub reviews its robots.txt and terms of use.</li>
+      </ul>
+      <h3 id="govhubbot-content-use">How GovHub uses what it reads (content use: full)</h3>
+      <p>GovHub keeps what GovHubBot reads, summarizes it and shows it again:</p>
+      <ul>
+        <li><strong>Stored.</strong> The listing details above are stored in GovHub's bid database, including the agency's description in full.</li>
+        <li><strong>Summarized by AI.</strong> GovHub uses AI to write a short summary of each listing from those details. Listings are matched to the businesses they fit.</li>
+        <li><strong>Shown to users and the public.</strong> Signed-in GovHub users see the full listing, the agency's description included, in their inbox and bid search. GovHub's public bid pages show the summary, the deadline, the set-aside, the NAICS code and the names of the posted files. Every listing links to the agency's own page.</li>
+        <li><strong>AI opt-outs are honored.</strong> Where a site's terms or robots.txt rule out AI use, its listings are stored and shown as the agency published them, with no AI summary, and cannot be analyzed.</li>
         <li><strong>No model training.</strong> GovHub does not train AI models on the pages GovHubBot reads.</li>
       </ul>
 
@@ -77,7 +85,18 @@ const USER_DIRECTORY = 'https://user.govhub.online/.well-known/http-message-sign
         <li>When a GovHub user asks to analyze one listing, GovHub-User fetches that listing's page and its documents once, on that user's behalf.</li>
         <li>When a user opens a document that a bid portal serves only during a visit, GovHub-User makes that visit and passes the file to the user.</li>
         <li>It fetches nothing on a schedule and does not follow links beyond the listing's own documents.</li>
-        <li>Documents fetched for an analysis are kept in that user's GovHub project and are processed by AI model providers to produce the analysis. They are deleted when the user's account data is deleted. They are never used to train AI models.</li>
+      </ul>
+      <h3 id="govhub-user-content-use">How GovHub uses what it fetches (content use: full)</h3>
+      <p>The documents are fetched for the user who asked, and GovHub uses them in full on that user's behalf:</p>
+      <ul>
+        <li><strong>Stored for that user.</strong> The listing's page text and documents are saved, as fetched, in that user's private GovHub project, where the user can open and download them.</li>
+        <li><strong>Read in full by AI.</strong> GovHub's analysis, run through AI model providers, reads every document in full.</li>
+        <li><strong>Summarized and reproduced for that user.</strong> The analysis gives the user a summary of the solicitation, its requirements and deadlines, a compliance matrix and a draft response. These quote the documents' own words, point back to the document each quote came from, and can fill in the agency's own forms for the user's bid.</li>
+        <li><strong>Not published.</strong> GovHub does not publish the documents or the analysis, or add them to its public pages or bid search.</li>
+        <li><strong>Passed through, not kept.</strong> A document a user opens through a bid portal is passed straight to that user. GovHub does not store it.</li>
+        <li><strong>Deleted with the account.</strong> Stored documents are deleted when the user's account data is deleted.</li>
+        <li><strong>No model training.</strong> They are never used to train AI models.</li>
+        <li><strong>AI opt-outs are honored.</strong> GovHub does not analyze listings from sites whose terms or robots.txt rule out AI use, so GovHub-User never fetches documents from those sites for an analysis.</li>
       </ul>
       <h3>How it behaves</h3>
       <ul>
