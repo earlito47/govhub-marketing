@@ -4,7 +4,7 @@
 // AggregateOffer schema.
 //
 // Lineup decided 2026-12-04: Free (14-day trial, then free for good), Alerts
-// ($49.99/mo, bid alerts and matches only), Solo 15 proposals a month, Pro and
+// ($49.99/mo, alerts and matches on 3 NAICS codes and 3 keywords), Solo 15 proposals a month, Pro and
 // Team unlimited. PLANS holds the proposal plans; FREE_PLAN and ALERTS_PLAN sit
 // beside them so "plans from $129" stays true of the proposal plans.
 
@@ -83,7 +83,7 @@ export const ALERTS_PLAN = {
   name: 'Alerts',
   monthlyUsd: 49.99,
   description:
-    'daily email alerts on your NAICS codes, keywords and states, and every matching opportunity open in the app. No proposals.',
+    'daily email alerts on up to 3 NAICS codes and 3 keywords, and every match open in the app. It covers your matches only (searching all listings comes with Solo) and includes no proposals.',
 };
 
 /** "15 proposals a month", "unlimited proposals". */
