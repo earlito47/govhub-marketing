@@ -5,7 +5,7 @@ import PricingTable from '../components/PricingTable.astro';
 import FAQSchema from '../components/seo/FAQSchema.astro';
 import CTABand from '../components/CTABand.astro';
 import PricingCalculator from '../components/PricingCalculator.astro';
-import { PLANS, PRICE_RANGE, TRIAL_DAYS, formatUsd } from '../data/pricing';
+import { ALERTS_PLAN, FREE_PLAN, PLANS, PRICE_RANGE, TRIAL_DAYS, formatUsd } from '../data/pricing';
 import { faqsForPage } from '../data/faqs';
 import PageHero from '../components/PageHero.astro';
 
@@ -15,7 +15,7 @@ const pricingFaqs = [
   ...faqsForPage('/pricing/'),
   {
     question: `Is there a free trial?`,
-    answer: `Yes. Every paid plan includes a ${TRIAL_DAYS}-day free trial with no credit card required. You can generate real proposals during the trial and keep your work if you subscribe.`,
+    answer: `Yes. Every account starts with a ${TRIAL_DAYS}-day free trial, no credit card required: ${FREE_PLAN.proposals} proposal you can edit as much as you like, ${FREE_PLAN.opportunityViewsPerDay} opportunity opens a day, and email alerts. After the trial you stay on Free with the same limits until you choose a plan. Downloading proposals comes with Solo, Pro and Team.`,
   },
   {
     question: 'Can I cancel or change plans anytime?',
@@ -25,7 +25,11 @@ const pricingFaqs = [
   {
     question: 'What counts as a proposal?',
     answer:
-      'Each plan includes a set number of AI-drafted proposals per month: 3 on Solo, 15 on Pro, and 50 on Team. Reviewing, editing, and exporting a proposal does not consume additional allowance.',
+      'A proposal is one RFP you start working on in GovHub. Solo includes 15 a month; Pro and Team are unlimited. Reviewing, editing, and exporting a proposal does not use more of your allowance.',
+  },
+  {
+    question: 'Is there a plan just for finding bids?',
+    answer: `Yes. ${ALERTS_PLAN.name} is ${formatUsd(ALERTS_PLAN.monthlyUsd)} a month: ${ALERTS_PLAN.description}`,
   },
 ];
 ---
@@ -68,7 +72,8 @@ const pricingFaqs = [
     <p class="range-note">
       GovHub runs from {formatUsd(PRICE_RANGE.low)}/month (Solo) to
       {formatUsd(PRICE_RANGE.high)}/month (Team), with a {formatUsd(PLANS[1].monthlyUsd)}/month
-      Pro plan for teams responding regularly.
+      Pro plan for teams responding regularly. Only need bid alerts? {ALERTS_PLAN.name} is
+      {formatUsd(ALERTS_PLAN.monthlyUsd)}/month for every matching opportunity, by email and in the app.
     </p>
 
     <PricingCalculator />
