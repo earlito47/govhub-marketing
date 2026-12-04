@@ -10,20 +10,13 @@ coverAlt: "Two colleagues reviewing pricing figures together"
 draft: false
 ---
 
-A **wrap rate** is the multiplier that turns a direct labor rate into a fully burdened rate. Multiply an employee's hourly wage by your wrap rate and you get what that hour really costs, or what you need to charge for it, once fringe, overhead, G&A and usually fee are added. If an analyst earns $50 an hour and your wrap rate is 1.85, you need to bill about $92.66 for each hour.
+A **wrap rate** is the multiplier that turns a direct labor rate into a fully burdened rate. Multiply an employee's hourly wage by your wrap rate and you get what that hour really costs, or what you need to charge for it, once fringe, overhead, G&A and usually fee are added. If an analyst earns $50 an hour and your wrap rate is 1.853, you need to bill about $92.66 for each hour.
 
-"Wrap rate" is an industry term, not a FAR-defined one. The Federal Acquisition Regulation does not use it. The closest it comes is [FAR 16.601](https://www.acquisition.gov/far/16.601), which says the fixed hourly rates in a time-and-materials contract "include wages, overhead, general and administrative expenses, and profit." That bundle is what a wrap rate measures.
+"Wrap rate" is an industry term, not a FAR-defined one. The Federal Acquisition Regulation does not define it. The closest it comes is [FAR 16.601](https://www.acquisition.gov/far/16.601), which says the fixed hourly rates in a time-and-materials contract "include wages, overhead, general and administrative expenses, and profit." That bundle is what a wrap rate measures.
 
 ## What is a wrap rate?
 
-A wrap rate wraps your indirect costs, and usually your profit, around each dollar of direct labor. It is built from rates you already calculate:
-
-- **Fringe:** payroll taxes, insurance, paid leave, retirement
-- **Overhead:** facilities, equipment and supervision that support the people doing contract work
-- **G&A:** running the company: executives, finance, contracts, HR, proposals
-- **Fee or profit:** what you add on top of cost
-
-For what goes into each pool and how each rate is computed, start with [direct vs indirect costs](/blog/direct-vs-indirect-costs/).
+A wrap rate wraps your indirect costs, and usually your profit, around each dollar of direct labor. It is built from rates you already calculate: **fringe** (payroll taxes, insurance, paid leave, retirement), **overhead** (facilities, equipment and supervision for the people doing contract work), **G&A** (running the company as a whole) and **fee**. For what goes into each pool and how each rate is computed, see [direct vs indirect costs](/blog/direct-vs-indirect-costs/).
 
 People use the term two ways. A **cost wrap rate** stops at G&A and tells you what an hour of labor costs you. A **price wrap rate** includes fee and tells you what to charge. When someone quotes a wrap rate, ask which one they mean.
 
@@ -38,7 +31,7 @@ The rates compound, because each one is applied to a base that already includes 
 5. **Add fee:** fee rate times total cost.
 6. **Divide** the fully burdened rate by the direct labor rate. That ratio is your wrap rate.
 
-Firms' bases differ. Some fold fringe into overhead, some apply overhead to direct labor only, and some small firms use a single indirect rate. For G&A on CAS-covered contracts, the Cost Accounting Standards allow total cost input, value-added cost input or a single element such as direct labor ([48 CFR 9904.410-50](https://www.ecfr.gov/current/title-48/section-9904.410-50)). The math only works if you apply each rate to the base you used to compute it.
+Firms' bases differ: some fold fringe into overhead, and some small firms use a single indirect rate. For G&A on CAS-covered contracts, the Cost Accounting Standards allow total cost input, value-added cost input or a single element such as direct labor ([48 CFR 9904.410-50](https://www.ecfr.gov/current/title-48/section-9904.410-50)). The math only works if you apply each rate to the base you used to compute it.
 
 ## Wrap rate example
 
@@ -80,27 +73,27 @@ To see where the market prices, GSA's [CALC+ ceiling rates tool](https://buy.gsa
 | Billing rate (commercial sense) | The hourly rate you charge a client: direct labor times wrap rate | Also called a fully burdened or loaded rate |
 | Billing rates (FAR sense) | Provisional indirect cost rates used for interim billing on cost-reimbursement contracts | Percentages, not hourly prices; adjusted once final rates are settled |
 
-The last row trips people up. Under [FAR 42.704](https://www.acquisition.gov/far/42.704), billing rates are provisional indirect rates the contracting officer or auditor sets so you can bill indirect costs during the year. They are not labor rates.
+The last row trips people up: under [FAR 42.704](https://www.acquisition.gov/far/42.704), billing rates are provisional indirect rates set so you can bill indirect costs during the year, not labor rates.
 
 ## How do wrap rates show up in T&M labor rates?
 
 On a [time-and-materials contract](/blog/time-and-materials-contract/), you propose a fixed hourly rate for each labor category, covering wages, overhead, G&A and profit. In practice, each labor category rate is a direct labor rate times your price wrap rate.
 
-- **Use realistic direct labor rates.** Base each category on what the people you will actually staff earn, not your lowest-paid employee.
+- **Use realistic direct labor rates** for the people you will actually staff.
 - **Expect rates to stay fixed.** Once awarded, you bill hours times the contract rate. If your fringe or overhead rises during performance, your margin shrinks. Build escalation into option-year rates where the solicitation allows it.
 - **Mind the ceiling.** A T&M contract must include a ceiling price that the contractor exceeds at its own risk (FAR 16.601).
 
 ## How do wrap rates affect competitive pricing?
 
-- **Price-driven awards:** under [lowest price technically acceptable](/blog/what-is-lpta/) evaluation, acceptable proposals compete on price alone, so your wrap rate can decide the award.
+- **Price-driven awards:** under [lowest price technically acceptable](/blog/what-is-lpta/) evaluation, acceptable proposals compete on price alone.
 - **Cost-reimbursement contracts:** a low rate does not automatically help. Agencies must perform cost realism analysis "to determine the probable cost of performance for each offeror," and that probable cost, which may differ from what you proposed, is what they use to evaluate best value ([FAR 15.404-1(d)(2)](https://www.acquisition.gov/far/15.404-1)). Rates that look unrealistically low can be adjusted upward.
 - **Fixed-price contracts:** cost realism is used only in limited cases, and offered prices are not adjusted as a result of it. A price below your real costs is a loss you absorb.
 
 Agencies using the Revolutionary FAR Overhaul's [Part 15 deviation text](https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-15) place cost realism at 15.404-3, with the same rule for cost-reimbursement contracts.
 
-Legitimate ways to lower a wrap rate: cut indirect costs you do not need, spread fixed costs over more billable hours, use an on-site rate where it fits, and take less fee where price decides. Changing your allocation bases or pools is an accounting practice change, not a pricing tactic: talk to your accountant first, and apply it to all your work.
+Legitimate ways to lower a wrap rate: cut indirect costs you do not need, spread fixed costs over more billable hours, use an on-site rate where it fits, and take less fee where price decides. Changing allocation bases or pools is an accounting practice change, not a pricing tactic, so talk to your accountant first.
 
-Before you build rates, confirm what the solicitation wants. GovHub's [RFP shredding](/solutions/rfp-shredding/) pulls the pricing instructions and labor category requirements out of the RFP, so your rate build matches what evaluators will check. And the [bid inbox](/solutions/government-contract-search/) matches federal, state and local bids to your NAICS codes, states and set-asides, so you spend pricing time on work you fit.
+Before you build rates, check what the solicitation asks for. GovHub's [RFP shredding](/solutions/rfp-shredding/) pulls the pricing instructions and labor category requirements out of the RFP, so your rate build matches what evaluators will check. And the [bid inbox](/solutions/government-contract-search/) matches federal, state and local bids to your NAICS codes, states and set-asides, so you spend pricing time on work you fit.
 
 ## Wrap rate formula
 
@@ -133,11 +126,11 @@ It depends on who is talking. A cost wrap rate excludes fee; a price wrap rate i
 
 ### What is a good wrap rate?
 
-One that recovers all your costs and still wins. Compare it against your own history and against where competitors' hourly prices land, rather than a number from a forum thread.
+One that recovers all your costs and still wins. Compare it against your own history and where competitors' hourly prices land.
 
 ### How often should you update your wrap rate?
 
-At least once a year when you set your budget, and whenever something big changes: a large contract starts or ends, you move offices or your benefits change.
+At least yearly with your budget, and whenever something big changes, such as a large contract ending or a new office.
 
 ---
 

@@ -12,7 +12,7 @@ draft: false
 
 **Direct costs** are costs you can trace to one specific job, such as the hours your staff charge to a contract or the materials you buy for it. **Indirect costs** are shared costs, such as rent, benefits, accounting and executive salaries, that support many jobs at once, so you spread them across your work with an indirect cost rate.
 
-That works for any business. In government contracting the split matters more: the Federal Acquisition Regulation (FAR) defines both terms, your indirect rates set your price, and on many contract types the government can audit how you separate the two.
+In government contracting the split matters more: the Federal Acquisition Regulation (FAR) defines both terms, your indirect rates set your price, and the government can audit how you separate the two.
 
 ## What is a direct cost?
 
@@ -28,7 +28,7 @@ An indirect cost is "any cost not directly identified with a single final cost o
 
 Under [FAR 31.203](https://www.acquisition.gov/far/31.203), indirect costs are what remain after you charge direct costs. You group them into logical pools and allocate each pool on a base that reflects the benefit each contract receives. Every item properly in a base carries its share of the pool, whether or not that item is allowable on a government contract.
 
-The same kind of cost can be direct at one firm and indirect at another. A project manager on one contract may be a direct cost; a manager who oversees five contracts is usually overhead. What the FAR requires is consistency: treat like costs the same way every time.
+The same cost can be direct at one firm and indirect at another: a project manager on one contract may be direct, while one who oversees five is usually overhead. What the FAR requires is consistency.
 
 | | Direct cost | Indirect cost |
 |---|---|---|
@@ -50,12 +50,11 @@ A common structure uses three pools. The FAR does not require these names; FAR 3
 | G&A (general and administrative) | Running the company as a whole: executives, finance, contracts, HR, business development, proposals | Total cost input, or value-added cost input |
 
 - **Proposal costs:** bid and proposal costs are "allowable as indirect expenses on contracts to the extent that those costs are allocable and reasonable" ([FAR 31.205-18](https://www.acquisition.gov/far/31.205-18)). They are typically carried in G&A.
-- **On-site work:** FAR 31.203 notes that separate cost groupings may be needed for costs allocable to offsite locations, so a firm with staff at client sites may carry a lower on-site overhead rate.
 - **G&A bases:** for CAS-covered contracts, the Cost Accounting Standards allow total cost input, value-added cost input (total cost input less materials and subcontracts) or a single element such as direct labor ([48 CFR 9904.410-50](https://www.ecfr.gov/current/title-48/section-9904.410-50)).
 
 ## How do you calculate an indirect cost rate?
 
-An indirect cost rate is a pool divided by its base for the same period. The FAR calls it "the percentage or dollar factor that expresses the ratio of indirect expense incurred in a given period" to direct labor or another appropriate base (FAR 2.101).
+An indirect cost rate is a pool divided by its base for the same period (FAR 2.101 defines it as a ratio of indirect expense to direct labor or another appropriate base).
 
 1. Sort a year of costs (a budget for pricing, actuals for history) into direct costs and each indirect pool.
 2. Divide each pool by its base, using the same base every year.
@@ -69,7 +68,7 @@ An indirect cost rate is a pool divided by its base for the same period. The FAR
 | Overhead | $520,000 | Direct labor plus its fringe | $2,600,000 | 20% |
 | G&A | $400,000 | Total cost input | $4,000,000 | 10% |
 
-Total cost input is everything except G&A itself: direct labor, fringe, overhead, subcontracts and materials. This firm spreads fringe over direct labor only; other firms spread it over all labor. Either works if applied consistently.
+Total cost input is every cost except G&A itself. This firm spreads fringe over direct labor only; others spread it over all labor. Either works if applied consistently.
 
 Now apply those rates to a fictional task with $100,000 of direct labor and $10,000 of materials:
 
@@ -102,7 +101,7 @@ FAR 31.205 lists selected costs. Some that are unallowable:
 | Interest on borrowed funds and similar financing costs | [FAR 31.205-20](https://www.acquisition.gov/far/31.205-20) |
 | Lobbying and political activity | [FAR 31.205-22](https://www.acquisition.gov/far/31.205-22) |
 
-Unallowable costs are still real costs; you pay them out of profit. You must identify them, along with any costs that exist only because of them, and exclude them from billings, claims and proposals ([FAR 31.201-6](https://www.acquisition.gov/far/31.201-6)). Keep them in their own accounts.
+Unallowable costs are still real costs; you pay them out of profit. You must identify them, and any costs that exist only because of them, and exclude them from billings, claims and proposals ([FAR 31.201-6](https://www.acquisition.gov/far/31.201-6)).
 
 ## Why do direct and indirect costs matter on a bid?
 
@@ -118,15 +117,9 @@ The solicitation's pricing instructions say which rates to disclose, in what for
 
 ## What does DCAA look for in your accounting system?
 
-Before using any contract type other than firm-fixed-price, the contracting officer must ensure your accounting system "will permit timely development" of the cost data the contract needs ([FAR 16.104(i)](https://www.acquisition.gov/far/16.104)). A cost-reimbursement contract may be used only when your accounting system "is adequate for determining costs applicable to the contract or order" ([FAR 16.301-3(a)(3)](https://www.acquisition.gov/far/16.301-3)). Agencies record this check on SF 1408, Preaward Survey of Prospective Contractor-Accounting System ([FAR 9.106-4](https://www.acquisition.gov/far/9.106-4)).
+Before using any contract type other than firm-fixed-price, the contracting officer must ensure your accounting system "will permit timely development" of the cost data the contract needs ([FAR 16.104(i)](https://www.acquisition.gov/far/16.104)). A cost-reimbursement contract may be used only when your accounting system "is adequate for determining costs applicable to the contract or order" ([FAR 16.301-3(a)(3)](https://www.acquisition.gov/far/16.301-3)). When an agency surveys your accounting system before award, the results go on SF 1408, Preaward Survey of Prospective Contractor-Accounting System ([FAR 9.106-4](https://www.acquisition.gov/far/9.106-4)).
 
-For most contractors, the Defense Contract Audit Agency (DCAA) is the responsible government audit agency ([FAR 42.101](https://www.acquisition.gov/far/42.101)). At DoD, the criteria for an acceptable accounting system in [DFARS 252.242-7006](https://www.acquisition.gov/dfars/252.242-7006-accounting-system-administration.) include:
-
-- Separating direct costs from indirect costs
-- Accumulating direct costs by contract
-- A logical, consistent method for allocating indirect costs
-- Timekeeping that ties labor to the right cost objective
-- Excluding unallowable costs
+For most contractors, the Defense Contract Audit Agency (DCAA) is the responsible government audit agency ([FAR 42.101](https://www.acquisition.gov/far/42.101)). At DoD, the criteria for an acceptable accounting system in [DFARS 252.242-7006](https://www.acquisition.gov/dfars/252.242-7006-accounting-system-administration.) include separating direct from indirect costs, accumulating direct costs by contract, a consistent method for allocating indirect costs, timekeeping by cost objective and excluding unallowable costs.
 
 ### What are provisional billing rates?
 
@@ -144,7 +137,7 @@ Direct, when the hours are worked on and charged to a specific contract. The sam
 
 ### Is rent a direct or indirect cost?
 
-Usually indirect, because office rent supports all your work. Space leased only for one contract and required by it can be direct, as long as you treat similar costs the same way every time.
+Usually indirect, because office rent supports all your work. Space leased only for one contract and required by it can be direct, if you treat similar costs the same way.
 
 ### What is a good indirect cost rate?
 
