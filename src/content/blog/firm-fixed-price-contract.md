@@ -81,7 +81,7 @@ You provide "a specified level of effort, over a stated period of time," and the
 
 A fictional 25-person IT firm pricing an FFP help desk might estimate 7,500 hours a year across three labor categories, apply its burdened rates, add escalation for options, then add a contingency for ticket volume above the historical figure in the solicitation. If the help desk needs fewer hours, the firm keeps the difference.
 
-Expect your price to be checked. On competitive fixed-price contracts, agencies may run a realism analysis "in exceptional cases," and the results can feed a performance risk assessment, though your price itself is not adjusted ([FAR 15.404-1(d)(3)](https://www.acquisition.gov/far/15.404-1)).
+Expect your price to be checked. On competitive fixed-price contracts, agencies may run a cost realism analysis "in exceptional cases," and the results can feed a performance risk assessment, though your price itself is not adjusted ([FAR 15.404-1(d)(3)](https://www.acquisition.gov/far/15.404-1)).
 
 ## FFP vs cost-plus vs T&M
 
@@ -100,9 +100,9 @@ More on the cost-type side: [cost-plus-fixed-fee contracts](/blog/cost-plus-fixe
 - **Pricing to a rumored number** instead of your own cost build.
 - **Forgetting escalation** across a five-year period of performance.
 - **Treating vague requirements as small ones.** Ask first.
-- **Writing exceptions into the proposal,** one of the common reasons [proposals get rejected](/blog/why-proposals-get-rejected/).
+- **Writing exceptions or conditions into the proposal** instead of asking questions. See [why proposals get rejected](/blog/why-proposals-get-rejected/).
 - **Doing extra work on informal direction.** A COR "has no authority to make any commitments or changes that affect price, quality, quantity, delivery" ([FAR 1.602-2](https://www.acquisition.gov/far/1.602-2)). Get a modification from the contracting officer. See the [COR guide](/blog/contracting-officers-representative-cor/).
-- **Missing a requirement in the response.** A [compliance matrix](/solutions/compliance-matrix-generator/) ties each one to a section of your proposal.
+- **Missing a requirement in the response.** A compliance matrix maps each requirement to where you answer it, and GovHub's free [compliance matrix generator](/solutions/compliance-matrix-generator/) gives you a first draft.
 
 ## FAQ
 

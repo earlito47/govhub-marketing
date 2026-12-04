@@ -53,13 +53,13 @@ Incentive contracts ([FAR Subpart 16.4](https://www.acquisition.gov/far/subpart-
 
 ## What are time-and-materials and labor-hour contracts?
 
-A time-and-materials (T&M) contract pays for "direct labor hours at specified fixed hourly rates that include wages, overhead, general and administrative expenses, and profit," plus the actual cost of materials ([FAR 16.601](https://www.acquisition.gov/far/16.601)). A labor-hour contract is the same without materials ([FAR 16.602](https://www.acquisition.gov/far/16.602)). Neither is fixed-price.
+A time-and-materials (T&M) contract pays for "direct labor hours at specified fixed hourly rates that include wages, overhead, general and administrative expenses, and profit," plus the actual cost of materials ([FAR 16.601](https://www.acquisition.gov/far/16.601)). A labor-hour contract is the same without materials ([FAR 16.602](https://www.acquisition.gov/far/16.602)). Neither is fixed-price. Both sit in [FAR Subpart 16.6](https://www.acquisition.gov/far/subpart-16.6), along with letter contracts.
 
 T&M is allowed only when the extent or duration of the work cannot be estimated accurately. The contracting officer must sign a determination and findings that no other type is suitable, and the contract must include "a ceiling price that the contractor exceeds at its own risk." See the [time-and-materials contract guide](/blog/time-and-materials-contract/) and how a [not-to-exceed ceiling](/blog/nte-not-to-exceed/) works.
 
 ## What are indefinite-delivery contracts (IDIQ, requirements, definite-quantity)?
 
-Indefinite-delivery contracts ([FAR 16.501-2](https://www.acquisition.gov/far/16.501-2)) are used when the timing or quantity of future deliveries is unknown at award. They "may provide for any appropriate cost or pricing arrangement under part 16," so one IDIQ can hold FFP, T&M and cost-reimbursement orders.
+Indefinite-delivery contracts ([FAR Subpart 16.5](https://www.acquisition.gov/far/subpart-16.5)) are used when the timing or quantity of future deliveries is unknown at award. Under [FAR 16.501-2](https://www.acquisition.gov/far/16.501-2), they "may provide for any appropriate cost or pricing arrangement under part 16," so one IDIQ can hold FFP, T&M and cost-reimbursement orders.
 
 | Type | What is set at award | FAR |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ The probable cost comes from the cost realism analysis [FAR 15.404-1(d)](https:/
 
 ## Is the government moving away from cost-plus contracts?
 
-Executive Order 14402, signed April 30, 2026, says "fixed-price contracts with performance-based considerations should serve as the default and preferred method of procurement" ([Federal Register text](https://www.govinfo.gov/content/pkg/FR-2026-05-05/html/2026-08900.htm)). Contracting officers must justify non-fixed-price contracts in writing, including cost-reimbursement, time-and-material and labor-hour contracts, and the agency head must approve those above $100 million at DoD, $35 million at NASA, $25 million at DHS and $10 million elsewhere. Emergencies, contingency operations and research and development are excepted. Expect more fixed-price solicitations, and price the risk in.
+Executive Order 14402, signed April 30, 2026, says "fixed-price contracts with performance-based considerations should serve as the default and preferred method of procurement" ([Federal Register text](https://www.govinfo.gov/content/pkg/FR-2026-05-05/html/2026-08900.htm)). Contracting officers must justify non-fixed-price contracts in writing, including cost-reimbursement, time-and-material and labor-hour contracts, and the agency head must approve those above $100 million at DoD, $35 million at NASA, $25 million at DHS and $10 million elsewhere. Emergency, disaster and contingency work, and research and development, are exempt from that approval. Expect more fixed-price solicitations, and price the risk in.
 
 ## How do you tell the contract type from a solicitation?
 
