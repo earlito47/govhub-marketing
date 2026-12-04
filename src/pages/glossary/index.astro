@@ -20,6 +20,20 @@ const grouped = pillars.map((p) => ({
 // Terms deliberately kept out of the pillars still deserve a row, pointing at
 // whatever page owns the topic. See defersTo in data/glossary.ts.
 const deferred = glossary.filter((t) => t.defersTo && !pillars.some((p) => p.termSlugs.includes(t.slug)));
+
+// Terms big enough for a guide of their own (GovHub_Keyword_Targets.xlsx,
+// priority 1). The pillars keep the short definitions; these carry the depth
+// the ranking pages have, and the hub is where they get found.
+const guides = [
+  { href: '/blog/what-is-proposal-management/', term: 'Proposal management', short: 'How a government proposal is run from kickoff to submission, and who does what.' },
+  { href: '/blog/capture-management/', term: 'Capture management and capability matrix', short: 'Winning the bid before the RFP: the capture process, the capture manager and the capability matrix.' },
+  { href: '/blog/teaming-agreement/', term: 'Teaming agreement', short: 'How primes and subcontractors team on a bid, what the agreement covers and the small business rules.' },
+  { href: '/blog/what-is-lpta/', term: 'LPTA (lowest price technically acceptable)', short: 'What LPTA means, when agencies may use it and how to win an LPTA bid.' },
+  { href: '/blog/statement-of-objectives-soo/', term: 'SOO (statement of objectives)', short: 'What a statement of objectives is and how it differs from a SOW and a PWS.' },
+  { href: '/blog/what-is-a-compliance-matrix/', term: 'Compliance matrix', short: 'The table that maps every requirement to your response, with an example.' },
+  { href: '/blog/color-team-reviews-pink-red-gold/', term: 'Color team reviews', short: 'Pink, red and gold team reviews: when each happens and what it checks.' },
+  { href: '/templates/capability-statement/', term: 'Capability statement', short: 'The one-page company summary buyers ask for, with a free template.' },
+];
 ---
 
 <BaseLayout title={title} description={description}>
@@ -65,6 +79,20 @@ const deferred = glossary.filter((t) => t.defersTo && !pillars.some((p) => p.ter
         </ul>
       </section>
     )}
+
+    <section class="group" aria-labelledby="glossary-guides">
+      <h2 id="glossary-guides">Proposal and capture guides</h2>
+      <ul>
+        {guides.map((g) => (
+          <li>
+            <a href={g.href}>
+              <strong>{g.term}</strong>
+              <span>{g.short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   </main>
 
   <CTABand

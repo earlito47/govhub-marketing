@@ -1,0 +1,318 @@
+---
+// "capability statement template" (700/mo US, KD 1) and its parent topic
+// "capability statement" (6,000/mo, KD 2, traffic potential 3,200), plus
+// "capability statement examples" (150) and "how to write a capability
+// statement" (Ahrefs, 2026-12). The SERP mixes how-to articles (APEX NorCal,
+// GovCon Chamber, Xtensio), the SBA 8(a) and VA PDF samples, and one
+// interactive builder (CLEATUS). This page is both: a free builder that
+// prints a one-page PDF, and the guide to what goes in it.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import FAQSchema from '../../components/seo/FAQSchema.astro';
+import CTABand from '../../components/CTABand.astro';
+import Tldr from '../../components/Tldr.astro';
+import CapabilityStatementBuilder from '../../components/CapabilityStatementBuilder.astro';
+
+const title = 'Capability Statement Template: Free Builder & Examples';
+const description =
+  'A free capability statement template for government contractors: fill in the builder, download a one-page PDF, and learn what each section should say.';
+
+const sections = [
+  {
+    name: 'Company overview',
+    what: 'Two or three sentences: who you are, what you do, for whom, and your size or status if it helps.',
+    tip: 'Skip the mission statement. Say what a buyer would put in their notes after a call with you.',
+  },
+  {
+    name: 'Core competencies',
+    what: 'The three to six things you do best, written the way the buyer describes the work.',
+    tip: 'Mirror the language in the agency’s solicitations and forecasts, not your internal service names.',
+  },
+  {
+    name: 'Differentiators',
+    what: 'Why a buyer should pick you over the other firms in your NAICS code.',
+    tip: 'Use facts a competitor cannot copy: certifications, response times, cleared staff, a niche tool or method.',
+  },
+  {
+    name: 'Past performance',
+    what: 'Three to five relevant contracts or projects: customer, what you delivered, when, and the value.',
+    tip: 'Commercial and subcontract work counts. Say what changed for the customer, with a number where you can.',
+  },
+  {
+    name: 'Company data',
+    what: 'UEI, CAGE code, NAICS codes (primary first), PSC codes, socioeconomic certifications and contract vehicles.',
+    tip: 'Contracting officers search by these. Copy them exactly from your SAM.gov registration.',
+  },
+  {
+    name: 'Point of contact',
+    what: 'One named person with a direct phone number and email, plus your website and location.',
+    tip: 'A person, not info@. Buyers call the name on the page.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What is a capability statement?',
+    answer:
+      'A one-page summary of your company written for government buyers: your core competencies, what sets you apart, relevant past performance, your company data (UEI, CAGE code, NAICS codes and certifications) and a point of contact. It works like a résumé for your business.',
+  },
+  {
+    question: 'How long should a capability statement be?',
+    answer:
+      'One page. Some firms use the back of the sheet for more past performance, but the front page has to stand on its own, because many readers will not turn it over or scroll.',
+  },
+  {
+    question: 'Do I need a capability statement if I am registered in SAM.gov?',
+    answer:
+      'Yes. SAM.gov registration makes you eligible for awards, but it is not a marketing document. Contracting officers, small business specialists and prime contractors ask for a capability statement when they are deciding whom to talk to.',
+  },
+  {
+    question: 'Is it a capability statement or a capabilities statement?',
+    answer:
+      'Both names are used for the same document. Agencies and the SBA use each, so either is fine. What matters is the content and that it fits on one page.',
+  },
+  {
+    question: 'Should I make a different capability statement for each agency?',
+    answer:
+      'Keep one general version, then tailor it for any agency or prime you are actively pursuing: reorder the competencies, pick the most relevant past performance and use their vocabulary. Tailoring takes minutes once the general version is solid.',
+  },
+  {
+    question: 'What format should I send it in?',
+    answer:
+      'A PDF, named with your company and the document, for example “Company-Name-Capability-Statement.pdf”. Keep it under a few megabytes so it gets through agency email filters.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} ogImage="/brand/page-graphics/solution-form-autofiller@2x.png">
+  <main class="container">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', url: '/' },
+        { name: 'Templates', url: '/templates/' },
+        { name: 'Capability statement template', url: '/templates/capability-statement/' },
+      ]}
+    />
+
+    <header class="prose">
+      <h1>Capability statement template and free builder</h1>
+      <p class="lede">
+        A capability statement is the one-page résumé of your business that
+        government buyers and prime contractors ask for. Use the free template
+        below to build yours, download it as a PDF, and read what each section
+        should say to get a contracting officer to call you back.
+      </p>
+    </header>
+
+    <Tldr
+      what="A free, fill-in capability statement template that prints a one-page PDF, plus a guide to writing each section."
+      who="Small businesses and contractors marketing to federal, state and local agencies and to prime contractors."
+      answer="Lead with competencies in the buyer’s words, add specific differentiators and three to five past performance examples, list your UEI, CAGE and NAICS codes, and name one contact. Keep it to one page."
+    />
+
+    <CapabilityStatementBuilder />
+
+    <article class="prose">
+      <h2>What is a capability statement?</h2>
+      <p>
+        A capability statement is a one-page document that tells a government
+        buyer what your company does, why you are different, what you have done
+        before and how to reach you. Contracting officers, agency small business
+        specialists and prime contractors use it to decide in a minute or two
+        whether to talk to you. It is not a proposal: it answers “should we know
+        this company?”, not “should we award this contract?”
+      </p>
+
+      <h2>What to include in a capability statement</h2>
+      <p>Every strong capability statement has the same six parts:</p>
+    </article>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Section</th>
+            <th scope="col">What goes in it</th>
+            <th scope="col">How to make it work</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sections.map((s) => (
+            <tr>
+              <th scope="row">{s.name}</th>
+              <td>{s.what}</td>
+              <td>{s.tip}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <article class="prose">
+      <h2>How to write a capability statement, step by step</h2>
+      <ol>
+        <li>
+          <strong>Pick the audience first.</strong> Write a general version, then
+          tailor it for each agency or prime you pursue. Look at what they have
+          bought before on <a href="https://www.usaspending.gov/">USASpending.gov</a>
+          and in their procurement forecasts, and note the words they use.
+        </li>
+        <li>
+          <strong>Write the competencies in their words.</strong> If the agency buys
+          “end-user support services,” do not call yours “IT concierge.” Three to six
+          competencies is plenty; a list of fifteen reads like a firm that does
+          everything and nothing.
+        </li>
+        <li>
+          <strong>Make the differentiators specific.</strong> “Quality,” “integrity”
+          and “customer focus” appear on every statement and tell the reader
+          nothing. Use things that can be checked: certifications held,
+          clearances, response times, a proprietary method, years in this exact
+          niche.
+        </li>
+        <li>
+          <strong>Choose relevant past performance.</strong> Three to five examples
+          that look like the work this buyer does, each with the customer, what you
+          delivered, the year and the value. New to federal work? Commercial,
+          state, local and subcontract projects all count.
+        </li>
+        <li>
+          <strong>Copy the company data from SAM.gov.</strong> Your UEI, CAGE code,
+          NAICS codes and socioeconomic status must match your registration exactly,
+          because buyers use them to search and verify. See the
+          <a href="/glossary/registration-and-ids/">registration and IDs glossary</a>
+          if any of these are new to you.
+        </li>
+        <li>
+          <strong>Name one contact.</strong> A real person with a direct number and
+          email, usually whoever owns business development.
+        </li>
+        <li>
+          <strong>Design for a 30-second read.</strong> One page, generous white space,
+          your logo, one accent color, short bullets instead of paragraphs, and a
+          PDF that opens cleanly on a phone.
+        </li>
+      </ol>
+
+      <h2>Capability statement example</h2>
+      <p>
+        Press <strong>Fill in an example</strong> in the builder above to load a
+        complete sample for a fictional IT services firm. Notice what it does:
+        an overview a buyer could repeat after one read, four competencies
+        phrased the way agencies describe the work,
+        differentiators that a competitor could not simply copy, past performance
+        that mixes prime, state and subcontract work with years and values, and
+        company data a contracting officer can verify in seconds.
+      </p>
+      <p>
+        For a formal reference, the SBA publishes an
+        <a href="https://legacy.sba.gov/document/brand-guide-8a-capabilities-statement">8(a)
+        capabilities statement guide</a>, and the VA’s small business office
+        shares a sample <a href="https://www.va.gov/osdbu/docs/Capabilities-Statement-Packet.pdf">capability
+        statement packet</a>.
+      </p>
+
+      <h2>Common capability statement mistakes</h2>
+      <ul>
+        <li><strong>Two or three pages.</strong> If it does not fit on one, it is not finished.</li>
+        <li><strong>A mission statement at the top.</strong> Buyers want what you do, not why you exist.</li>
+        <li><strong>Every NAICS code you registered.</strong> List the codes that match this buyer, primary first.</li>
+        <li><strong>Vague past performance.</strong> “Supported a federal agency” with no scope, year or value.</li>
+        <li><strong>Data that does not match SAM.gov.</strong> A wrong CAGE code or an expired certification undermines everything else on the page.</li>
+        <li><strong>No named contact.</strong> A generic inbox and a main phone line make the next step harder.</li>
+      </ul>
+
+      <h2>Where to use your capability statement</h2>
+      <ul>
+        <li>Emails to agency small business specialists and contracting officers, before a solicitation is released.</li>
+        <li>Industry days, matchmaking events and outreach sessions.</li>
+        <li>Responses to sources sought notices and RFIs, which often ask for one. See <a href="/glossary/solicitation-types/">solicitation types</a>.</li>
+        <li>Supplier registration with prime contractors looking for subcontractors and teammates.</li>
+        <li>Reviews with your local <a href="https://www.apexaccelerators.us/">APEX Accelerator</a>, which offers free counseling to businesses selling to government.</li>
+      </ul>
+
+      <h2>Your capability statement and GovHub</h2>
+      <p>
+        The same facts that go on your capability statement (competencies, past
+        performance, UEI, CAGE and NAICS codes) are what a proposal draws on. When
+        you set up GovHub, you can upload your capability statement and GovHub reads
+        it into your company profile, which then feeds every
+        <a href="/solutions/ai-proposal-generator/">proposal draft</a> and
+        <a href="/solutions/form-autofiller/">form</a>. Your NAICS codes and
+        set-asides also tune the <a href="/solutions/government-contract-search/">bid
+        inbox</a> to the opportunities you can win.
+      </p>
+    </article>
+
+    <FAQSchema faqs={faqs} heading="Capability statements: FAQ" />
+
+    <CTABand
+      heading="Turn your capability statement into proposals"
+      sub="Upload it to GovHub and get bids matched to your NAICS codes, then draft responses from your own past performance. 14-day free trial."
+      secondaryHref="/templates/"
+      secondaryLabel="See proposal templates"
+    />
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    padding-bottom: 2rem;
+  }
+  .prose {
+    max-width: 48rem;
+    margin: 1.5rem 0;
+  }
+  .lede {
+    font-size: 1.15rem;
+    color: var(--fg-muted);
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+  ol,
+  ul {
+    padding-left: 1.25rem;
+    color: var(--fg-muted);
+  }
+  li {
+    margin: 0.55rem 0;
+  }
+  .table-wrap {
+    max-width: 60rem;
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th {
+    background: var(--bg-elevated);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+  }
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  tbody th {
+    font-weight: 600;
+    min-width: 9rem;
+  }
+  td {
+    color: var(--fg-muted);
+  }
+</style>
