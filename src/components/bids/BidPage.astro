@@ -326,16 +326,42 @@ const gateProps = {
     /* Exposure. Reading the flag here, on the page where the card moves, is
        what makes posthog-js send $feature_flag_called, which puts this visitor
        in the experiment. If PostHog's own answer ever differs from what this
-       page rendered, AB_TESTS in Analytics.astro no longer matches the flag. */
+       page rendered, AB_TESTS in Analytics.astro no longer matches the flag.
+
+       The read happens once posthog-js has loaded, not in an onFeatureFlags
+       callback. Registered through the snippet's stub, that callback waits for
+       a flag response from PostHog's server, and with the variant bootstrapped
+       posthog-js usually never requests one: from launch (2026-12-03 16:07 UTC)
+       to 06:52 UTC the next day only 31 of about 270 visitors shown a variant
+       were exposed, none of them on a phone. onFeatureFlags is still
+       registered after load, so a later server answer that differs from the
+       page is reported as a mismatch. */
     if (gh.enabled && window.posthog && rendered) {
       var mismatchSent = false;
-      window.posthog.onFeatureFlags(function () {
+      var readFlag = function () {
         var v = window.posthog.getFeatureFlag(FLAG);
         if (v !== undefined && v !== rendered && !mismatchSent) {
           mismatchSent = true;
           gh.track('ab_variant_mismatch', { flag: FLAG, rendered: rendered, server: String(v), page_path: location.pathname });
         }
-      });
+      };
+      var started = false;
+      var start = function () {
+        if (started || !window.posthog || !window.posthog.__loaded) return;
+        started = true;
+        readFlag();
+        window.posthog.onFeatureFlags(readFlag);
+      };
+      if (window.posthog.__loaded) start();
+      else {
+        window.addEventListener('gh:posthog-loaded', start);
+        /* Belt and braces: catch a load the event missed. */
+        var tries = 0;
+        var poll = setInterval(function () {
+          start();
+          if (started || ++tries > 40) clearInterval(poll);
+        }, 250);
+      }
     }
 
     /* Card seen: the first time the visible card's heading is fully on
