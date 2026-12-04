@@ -160,6 +160,41 @@ export const solutions: Solution[] = [
     relatedPosts: ['how-to-write-a-government-proposal'],
     icon: 'workflow',
   },
+  {
+    // Buyer pages from GovHub_Keyword_Targets.xlsx (priority 1, 2026-12-04).
+    // "government proposal management software" is 150/mo at KD 14 and
+    // "government proposal software" 100/mo at KD 4, where the homepage sat at
+    // position 14 in Search Console (90 days to Dec 3) with nothing built for it.
+    slug: 'government-proposal-management-software',
+    name: 'Proposal management software',
+    title: 'Government Proposal Management Software | GovHub',
+    description:
+      'Proposal management software for government bids: shred the RFP, build the compliance matrix, draft from your past performance, review and submit.',
+    primaryKeyword: 'government proposal management software',
+    summary:
+      'One workspace for the whole government proposal: requirements, compliance matrix, drafting from your own content, review against Section M and the forms.',
+    wave: 1,
+    relatedSlugs: ['ai-proposal-generator', 'compliance-matrix-generator', 'technical-writer-review'],
+    relatedPosts: ['what-is-proposal-management', 'how-to-write-a-government-proposal'],
+    icon: 'hub',
+  },
+  {
+    // "government contracting software" 1,000/mo at KD 12, plus contractor,
+    // contract and govcon software variants (Ahrefs US, 2026-12). A category
+    // guide rather than a feature page: see the page's header comment.
+    slug: 'government-contracting-software',
+    name: 'Government contracting software',
+    title: "Government Contracting Software: A Buyer's Guide",
+    description:
+      'The six kinds of government contracting software (search, CRM, proposals, pricing, accounting, contract management), what you need first and where GovHub fits.',
+    primaryKeyword: 'government contracting software',
+    summary:
+      'A buyer’s guide to GovCon software: the six categories, which ones you need at each stage, and how GovHub covers finding bids and writing proposals.',
+    wave: 1,
+    relatedSlugs: ['government-contract-search', 'government-proposal-management-software'],
+    relatedPosts: ['capture-management', 'how-to-write-a-government-proposal'],
+    icon: 'map',
+  },
 ];
 
 export const getSolution = (slug: string) => solutions.find((s) => s.slug === slug);

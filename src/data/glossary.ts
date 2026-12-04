@@ -200,7 +200,10 @@ export const glossary: GlossaryTerm[] = [
       'Under a best-value tradeoff, the government can pay more for a stronger proposal, weighing factors like technical approach and past performance against price. Read Section M to learn which method applies, because it changes how you should write and price the bid.',
     ],
     related: ['rfp', 'compliance-matrix', 'past-performance'],
-    solutions: [{ label: 'Review your proposal against Section M', href: '/solutions/technical-writer-review/' }],
+    solutions: [
+      { label: 'LPTA explained in full: rules, limits and how to win', href: '/blog/what-is-lpta/' },
+      { label: 'Review your proposal against Section M', href: '/solutions/technical-writer-review/' },
+    ],
   },
   {
     slug: 'cpars',
@@ -214,6 +217,24 @@ export const glossary: GlossaryTerm[] = [
       'These records feed past-performance evaluations on your next bids, so a CPARS rating is a durable asset or liability. You can comment on a rating you disagree with before it is finalized.',
     ],
     related: ['past-performance'],
+  },
+  {
+    // "what does fpr mean" is 150/mo, but Google reads FPR as an air filter
+    // rating (Filter Performance Rating fills the whole SERP, 2026-12), so a
+    // page of its own would chase the wrong searchers. It lives here, next to
+    // the evaluation terms a proposal team meets it with.
+    slug: 'final-proposal-revision',
+    term: 'Final proposal revision (FPR)',
+    aka: ['FPR', 'final proposal revisions', 'best and final offer', 'BAFO'],
+    category: 'Evaluation',
+    short:
+      'Your last chance to revise a proposal after discussions, before the government makes its award decision.',
+    body: [
+      'When a federal agency holds discussions on a negotiated procurement, every offeror still in the competitive range gets the chance to submit a final proposal revision at the end of them (FAR 15.307(b)). The contracting officer sets one common cut-off date, the revision must be in writing, and the request says the government intends to award without asking for more changes.',
+      'Treat the FPR as a fresh submission: fix every weakness and deficiency the agency raised in discussions, update the price, and make sure the changes are consistent across volumes. Older solicitations and many state and local buyers still call this round the best and final offer, or BAFO.',
+    ],
+    related: ['lpta-vs-best-value', 'past-performance'],
+    solutions: [{ label: 'Check a revised proposal against Section M', href: '/solutions/technical-writer-review/' }],
   },
   {
     slug: 'past-performance',
@@ -398,7 +419,7 @@ export const pillars: GlossaryPillar[] = [
       'Two proposals can be equally compliant and still be scored completely differently, because the evaluation method is chosen before the solicitation goes out. Reading which one you are in is the first thing to do with a new RFP.',
       'The method decides where effort pays. Under LPTA, past the technical threshold, only price moves the outcome. Under best value tradeoff, the government can pay more for a stronger offer, which makes your record on prior work worth writing carefully about, and that record is not only what you claim: agencies read your CPARS ratings directly.',
     ],
-    termSlugs: ['lpta-vs-best-value', 'past-performance', 'cpars'],
+    termSlugs: ['lpta-vs-best-value', 'past-performance', 'cpars', 'final-proposal-revision'],
   },
 ];
 
