@@ -53,7 +53,8 @@ const planData = PLANS.map((p) => ({
 
     const manual = proposals * hours * rate;
     const plan =
-      planData.find((p) => proposals <= p.proposals) ?? planData[planData.length - 1];
+      // proposals null = unlimited (Pro and Team).
+      planData.find((p) => p.proposals == null || proposals <= p.proposals) ?? planData[planData.length - 1];
 
     $('calc-result').innerHTML =
       '<p class="line">Manual writing cost: <strong>' + fmt(manual) + '/month</strong>' +

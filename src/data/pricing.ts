@@ -2,6 +2,11 @@
 // (strata-parse/src/lib/pricing.ts), with Stripe/env wiring removed. Drives the
 // pricing page, the PricingTable component, and the SoftwareApplication
 // AggregateOffer schema.
+//
+// Lineup decided 2026-12-04: Free (14-day trial, then free for good), Alerts
+// ($49.99/mo, alerts and matches on 3 NAICS codes and 3 keywords), Solo 15 proposals a month, Pro and
+// Team unlimited. PLANS holds the proposal plans; FREE_PLAN and ALERTS_PLAN sit
+// beside them so "plans from $129" stays true of the proposal plans.
 
 export type PlanId = 'solo' | 'pro' | 'team';
 
@@ -11,7 +16,8 @@ export interface Plan {
   description: string;
   monthlyUsd: number;
   annualUsd: number; // ~2 months free vs monthly
-  proposalsPerMonth: number;
+  /** null = unlimited */
+  proposalsPerMonth: number | null;
   features: string[];
   popular?: boolean;
 }
@@ -25,9 +31,9 @@ export const PLANS: Plan[] = [
     description: 'For independent consultants getting started.',
     monthlyUsd: 129,
     annualUsd: 1290,
-    proposalsPerMonth: 3,
+    proposalsPerMonth: 15,
     features: [
-      '3 proposals per month',
+      '15 proposals per month',
       'AI Intelligence Brief on every RFP',
       'Form autofill',
       'Email support',
@@ -39,10 +45,10 @@ export const PLANS: Plan[] = [
     description: 'For teams responding to RFPs regularly.',
     monthlyUsd: 349,
     annualUsd: 3490,
-    proposalsPerMonth: 15,
+    proposalsPerMonth: null,
     popular: true,
     features: [
-      '15 proposals per month',
+      'Unlimited proposals',
       'Everything in Solo',
       'Custom templates & themes',
       'Compliance checking',
@@ -55,18 +61,38 @@ export const PLANS: Plan[] = [
     description: 'For agencies and growing BD teams.',
     monthlyUsd: 699,
     annualUsd: 6990,
-    proposalsPerMonth: 50,
+    proposalsPerMonth: null,
     features: [
-      '50 proposals per month',
+      'Unlimited proposals',
       'Everything in Pro',
-      'Team collaboration',
+      'Several users on one account',
       'Dedicated success manager',
     ],
   },
 ];
 
+/** The plan everyone starts on, and keeps after the trial without paying. */
+export const FREE_PLAN = {
+  name: 'Free',
+  opportunityViewsPerDay: 3,
+  proposals: 1,
+};
+
+/** Bid alerts and matching only: no proposals. */
+export const ALERTS_PLAN = {
+  name: 'Alerts',
+  monthlyUsd: 49.99,
+  description:
+    'daily email alerts on up to 3 NAICS codes and 3 keywords, and every match open in the app. It covers your matches only (searching all listings comes with Solo) and includes no proposals.',
+};
+
+/** "15 proposals a month", "unlimited proposals". */
+export const proposalsLabel = (p: Plan) =>
+  p.proposalsPerMonth == null ? 'unlimited proposals' : `${p.proposalsPerMonth} proposals a month`;
+
+/** $129, $49.99: cents only when a price has them. */
 export const formatUsd = (n: number) =>
-  `$${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+  `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 // For AggregateOffer schema + the "how much does it cost" FAQ.
 export const PRICE_RANGE = {
