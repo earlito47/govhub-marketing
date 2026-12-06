@@ -18,6 +18,11 @@ export interface Solution {
   relatedSlugs?: string[]; // sibling solution slugs
   relatedPosts?: string[]; // blog spoke slugs (bidirectional linking)
   icon?: string; // Gold Country brand icon (public/brand/icons/icon-<name>.svg)
+  /**
+   * When the page or this entry last changed (ISO date): the page's
+   * dateModified and sitemap <lastmod>. Change it whenever you change either.
+   */
+  reviewed: string;
 }
 
 export const solutions: Solution[] = [
@@ -27,6 +32,7 @@ export const solutions: Solution[] = [
     // "government contract search" is 210/mo at KD 44 (Semrush US, 2026-10-31);
     // "government bid search" is near zero.
     slug: 'government-contract-search',
+    reviewed: '2026-10-31',
     name: 'Government contract search',
     title: 'Government Contract Search: Find & Match Bids | GovHub',
     description:
@@ -42,6 +48,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'compliance-matrix-generator',
+    reviewed: '2026-12-04',
     name: 'Compliance matrix generator',
     title: 'Free RFP Compliance Matrix Generator',
     description:
@@ -57,6 +64,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'rfp-shredding',
+    reviewed: '2026-07-28',
     name: 'RFP shredding',
     title: 'RFP Shredding Software for Government Proposals',
     description:
@@ -72,6 +80,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'ai-proposal-generator',
+    reviewed: '2026-07-21',
     name: 'AI proposal generator',
     title: 'AI Proposal Generator for Govt Contracts',
     description:
@@ -87,6 +96,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'form-autofiller',
+    reviewed: '2026-07-21',
     name: 'Form autofiller',
     title: 'Government Form Autofiller (SF330, L-Forms)',
     description:
@@ -102,6 +112,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'sf330',
+    reviewed: '2026-09-17',
     name: 'SF330 form',
     // Title and primary keyword follow the search, not the product. "sf330",
     // "sf330 form", "sf 330", "form sf330" and "sf330 forms" are the whole
@@ -120,6 +131,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'technical-writer-review',
+    reviewed: '2026-07-21',
     name: 'Technical writer review',
     title: 'AI Technical Writer & Compliance Review',
     description:
@@ -134,6 +146,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'template-generator',
+    reviewed: '2026-07-21',
     name: 'Template generator',
     title: 'Proposal Template Design Generator',
     description:
@@ -148,6 +161,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'proposal-sections',
+    reviewed: '2026-07-21',
     name: 'Proposal section generators',
     title: 'Proposal Section Generators for Government RFPs',
     description:
@@ -166,6 +180,7 @@ export const solutions: Solution[] = [
     // "government proposal software" 100/mo at KD 4, where the homepage sat at
     // position 14 in Search Console (90 days to Dec 3) with nothing built for it.
     slug: 'government-proposal-management-software',
+    reviewed: '2026-12-04',
     name: 'Proposal management software',
     title: 'Government Proposal Management Software | GovHub',
     description:
@@ -183,6 +198,7 @@ export const solutions: Solution[] = [
     // contract and govcon software variants (Ahrefs US, 2026-12). A category
     // guide rather than a feature page: see the page's header comment.
     slug: 'government-contracting-software',
+    reviewed: '2026-12-04',
     name: 'Government contracting software',
     title: "Government Contracting Software: A Buyer's Guide",
     description:

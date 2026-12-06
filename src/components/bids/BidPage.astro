@@ -27,7 +27,7 @@ import BidList from './BidList.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
 import CTABand from '../CTABand.astro';
 import type { Bid, BidIndex } from '../../lib/bids/load';
-import { INSIGHTS_NAICS_CODES, bidLastmod, bidTitleTag, categoryName, formatDue, formatShortDate, isFresh, neighbourBids, placeName, similarBids } from '../../lib/bids/load';
+import { INSIGHTS_NAICS_CODES, appearedAt, bidLastmod, bidTitleTag, categoryName, formatDue, formatShortDate, isFresh, neighbourBids, placeName, similarBids } from '../../lib/bids/load';
 import { CALENDLY_URL, ctaHref } from '../../config';
 
 interface Props {
@@ -38,6 +38,7 @@ interface Props {
 const { bid, index } = Astro.props;
 const place = placeName(bid.segment);
 const similar = similarBids(index, bid, 8);
+const appeared = appearedAt(bid, index.builtAt.getTime());
 // The bids just before and after this one in its place's list, so every bid
 // page has links from the pages around it, not only from a hub page.
 const nearby = neighbourBids(index, bid).filter((b) => !similar.includes(b));
@@ -148,6 +149,7 @@ const gateProps = {
   description={description}
   noindex={bid.indexable ? false : 'follow'}
   lastmod={bidLastmod(bid, index.builtAt)}
+  datePublished={appeared === null ? null : new Date(appeared).toISOString()}
   fresh={isFresh(bid, index.builtAt)}
 >
   <Breadcrumbs

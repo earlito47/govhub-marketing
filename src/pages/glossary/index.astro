@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
 import CTABand from '../../components/CTABand.astro';
-import { glossary, pillars, getTerm, hrefForTerm, type GlossaryTerm } from '../../data/glossary';
+import { GLOSSARY_REVIEWED, glossary, pillars, getTerm, hrefForTerm, type GlossaryTerm } from '../../data/glossary';
 import { ctaHref } from '../../config';
 
 const title = 'Federal contracting glossary: terms and definitions';
@@ -36,7 +36,7 @@ const groupedDeferred = deferredGroups
   .filter((g) => g.terms.length > 0);
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} lastmod={GLOSSARY_REVIEWED}>
   <main class="container">
     <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Glossary', url: '/glossary/' }]} />
 

@@ -155,6 +155,15 @@ export interface BidIndex {
   categoryHubs: Map<string, Hub>;
   /** Key: `${category}/${stateSlug}`. */
   categoryStateHubs: Map<string, Hub>;
+  /**
+   * Hubs under HUB_MIN_OPEN open bids, same keys as the maps above. They still
+   * get a page, noindex,follow and linked from nowhere, so a hub that dips
+   * under the line for a day answers 200 instead of 404. Before this, hubs
+   * near the line came and went between the twice-daily builds:
+   * /bids/engineering/georgia/ and /bids/telecom/alaska/ were 404 in the
+   * Ahrefs crawl of 2026-12-06 and 200 the same evening.
+   */
+  thinHubs: { state: Map<string, Hub>; category: Map<string, Hub>; categoryState: Map<string, Hub> };
   /** Every place's bids in hub order (Hub.all), including places too small for a hub. */
   segmentAll: Map<string, Bid[]>;
   sourceCount: number;
@@ -482,9 +491,21 @@ async function build(): Promise<BidIndex> {
       `${open.filter(held).length - count(open.filter(held))} held-back open bids over the cap; ${dlaParts.length} open DLA parts buys on /bids/dla-parts/`,
   );
 
-  const keep = (m: Map<string, Hub>) => new Map([...m].filter(([, h]) => h.open.length >= HUB_MIN_OPEN));
-  const toHubs = (m: Map<string, Bid[]>, path: (k: string) => string) =>
-    keep(new Map([...m].map(([k, list]) => [k, hubFrom(path(k), list)])));
+  // Every group with a bid gets a hub; those with HUB_MIN_OPEN open bids are
+  // the ones that are indexed and linked, the rest go to thinHubs.
+  const toHubs = (m: Map<string, Bid[]>, path: (k: string) => string) => {
+    const hubs = [...m].map(([k, list]) => [k, hubFrom(path(k), list)] as const);
+    return {
+      full: new Map(hubs.filter(([, h]) => h.open.length >= HUB_MIN_OPEN)),
+      thin: new Map(hubs.filter(([, h]) => h.open.length < HUB_MIN_OPEN)),
+    };
+  };
+  const stateHubs = toHubs(group(bids, (b) => [b.segment]), (s) => `/bids/${s}/`);
+  const categoryHubs = toHubs(group(bids, (b) => b.categories), (c) => `/bids/${c}/`);
+  const categoryStateHubs = toHubs(
+    group(bids, (b) => (b.stateSlug ? b.categories.map((c) => `${c}/${b.stateSlug}`) : [])),
+    (k) => `/bids/${k}/`,
+  );
 
   const segmentAll = new Map([...group(bids, (b) => [b.segment])].map(([k, list]) => [k, hubFrom(`/bids/${k}/`, list).all]));
 
@@ -495,12 +516,10 @@ async function build(): Promise<BidIndex> {
     openTotals: { all: open.length, federal: open.filter((b) => b.federal).length },
     segmentAll,
     byPath: new Map(bids.map((b) => [b.path, b])),
-    stateHubs: toHubs(group(bids, (b) => [b.segment]), (s) => `/bids/${s}/`),
-    categoryHubs: toHubs(group(bids, (b) => b.categories), (c) => `/bids/${c}/`),
-    categoryStateHubs: toHubs(
-      group(bids, (b) => (b.stateSlug ? b.categories.map((c) => `${c}/${b.stateSlug}`) : [])),
-      (k) => `/bids/${k}/`,
-    ),
+    stateHubs: stateHubs.full,
+    categoryHubs: categoryHubs.full,
+    categoryStateHubs: categoryStateHubs.full,
+    thinHubs: { state: stateHubs.thin, category: categoryHubs.thin, categoryState: categoryStateHubs.thin },
     sourceCount: new Set(rows.map((r) => r.source_name)).size,
   };
 }
@@ -516,13 +535,18 @@ export function getBidIndex(): Promise<BidIndex> {
 /**
  * Up to `n` open bids to show next to `bid`: same primary category in the same
  * place, then the same category anywhere, then anything open in the same place.
+ * Indexable bids only: the lists are soonest deadline first, so the same few
+ * bids fill this block on every page in a category, and when those were held
+ * out of search the links went nowhere useful (one noindex bid had 1,255
+ * internal links in the Ahrefs crawl of 2026-12-06). Hubs and neighbour links
+ * still reach the held-back bids.
  */
 export function similarBids(index: BidIndex, bid: Bid, n = 6): Bid[] {
   const out: Bid[] = [];
   const add = (list: Bid[] | undefined) => {
     for (const b of list ?? []) {
       if (out.length >= n) return;
-      if (b.id !== bid.id && !out.includes(b)) out.push(b);
+      if (b.indexable && b.id !== bid.id && !out.includes(b)) out.push(b);
     }
   };
   const primary = bid.categories[0];
