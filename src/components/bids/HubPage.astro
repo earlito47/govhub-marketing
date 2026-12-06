@@ -21,9 +21,14 @@ interface Props {
   /** A state slug or "federal". */
   place?: string;
   category?: string;
+  /**
+   * Under HUB_MIN_OPEN open bids (load.ts thinHubs): built so the URL stays
+   * 200 between builds, but noindex,follow and not linked from other pages.
+   */
+  thin?: boolean;
 }
 
-const { index, hub, place, category } = Astro.props;
+const { index, hub, place, category, thin = false } = Astro.props;
 const MAX_ROWS = HUB_PAGE_SIZE;
 // A place hub (not a category or category-in-place hub) continues on
 // /bids/{place}/page/{n}/ so every bid in the place has a link from a hub.
@@ -164,19 +169,35 @@ const dlaHere = !place || place === FEDERAL_SEGMENT
   ? index.dlaParts.filter((b) => (category ? b.categories.includes(category) : true)).length
   : 0;
 
+// The wider hubs this one sits in, where they exist: a thin category-in-place
+// hub's category or place can be thin (and so unlinked) too.
+const categoryParent = category && place && index.categoryHubs.has(category) ? `/bids/${category}/` : null;
+const placeParent = category && place && index.stateHubs.has(place) ? `/bids/${place}/` : null;
+const parentLinks = [
+  categoryParent && { href: categoryParent, label: `${catLabel} bids nationwide` },
+  placeParent && { href: placeParent, label: `All government bids in ${placeLabel}` },
+  { href: '/bids/', label: 'Bids by state and category' },
+].filter((l): l is { href: string; label: string } => !!l);
+
 const crumbs = [
   { name: 'Home', url: '/' },
   { name: 'Bids', url: '/bids/' },
-  ...(category && place ? [{ name: categoryName(category), url: `/bids/${category}/` }] : []),
+  ...(categoryParent ? [{ name: categoryName(category!), url: categoryParent }] : []),
   { name: h1, url: hub.path },
 ];
 ---
 
-<BidsLayout title={title} description={description} lastmod={lastmod}>
+<BidsLayout title={title} description={description} lastmod={lastmod} noindex={thin ? 'follow' : false}>
   <Breadcrumbs items={crumbs} />
   <p class="eyebrow">Open government bids</p>
   <h1>{h1}</h1>
   <p class="lede">{lede}</p>
+  {thin && (
+    <p class="thin-note">
+      {open.length === 0 ? `No ${what} are open${where} right now.` : `Only ${n} ${open.length === 1 ? what.replace(/bids$/, 'bid is') : `${what} are`} open${where} right now.`} More open bids:{' '}
+      {parentLinks.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}
+    </p>
+  )}
   {glance.length > 0 && (
     <ul class="glance" aria-label="At a glance">
       {glance.map((g) => <li>{g}</li>)}
@@ -240,8 +261,12 @@ const crumbs = [
     </>
   )}
 
-  {category && place && (
-    <p><a href={`/bids/${place}/`}>All government bids in {placeLabel}</a> · <a href={`/bids/${category}/`}>{catLabel} bids nationwide</a></p>
+  {(placeParent || categoryParent) && (
+    <p>
+      {placeParent && <a href={placeParent}>All government bids in {placeLabel}</a>}
+      {placeParent && categoryParent && ' · '}
+      {categoryParent && <a href={categoryParent}>{catLabel} bids nationwide</a>}
+    </p>
   )}
   {place && INSIGHTS_STATE_SLUGS.has(place) && (
     <p class="muted">Looking for past awards? See <a href={`/insights/state/${place}/`}>federal contract spending in {placeLabel}</a>.</p>
@@ -286,6 +311,9 @@ const crumbs = [
     content: '•';
     margin-right: 0.4rem;
     color: var(--gh-teal-600);
+  }
+  .thin-note {
+    margin-top: 0.75rem;
   }
   .dla-note {
     border-left: 3px solid var(--border);

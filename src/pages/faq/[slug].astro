@@ -19,12 +19,13 @@ const { faq } = Astro.props;
 // FAQPage schema: the page itself is the answer to this single query.
 const title = faq.question;
 const description = faq.short.slice(0, 158);
+const reviewedLabel = new Date(`${faq.reviewed}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const glossaryLinks = (faq.glossary ?? []).map((s) => getTerm(s)).filter(Boolean);
 const relatedFaqs = (faq.related ?? []).map((s) => getFaqPage(s)).filter(Boolean) as FaqPage[];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} lastmod={faq.reviewed}>
   <main class="container">
     <Breadcrumbs
       items={[
@@ -36,6 +37,7 @@ const relatedFaqs = (faq.related ?? []).map((s) => getFaqPage(s)).filter(Boolean
 
     <article class="qa prose">
       <h1>{faq.question}</h1>
+      <p class="reviewed">Updated <time datetime={faq.reviewed}>{reviewedLabel}</time></p>
       <p class="answer">{faq.short}</p>
       {faq.body.map((p) => <p>{p}</p>)}
 
@@ -85,6 +87,11 @@ const relatedFaqs = (faq.related ?? []).map((s) => getFaqPage(s)).filter(Boolean
 <style>
   .qa {
     margin-top: 1rem;
+  }
+  .reviewed {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 0.875rem;
+    color: var(--fg-muted);
   }
   .qa h1 {
     margin: 0.25rem 0 0.75rem;

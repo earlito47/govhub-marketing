@@ -41,6 +41,7 @@ const definedTermSet = {
   name: pillar.h1,
   description: pillar.metaDescription,
   url: canonical,
+  dateModified: pillar.reviewed,
   hasDefinedTerm: terms.map((t) => ({
     '@type': 'DefinedTerm',
     name: t.term,
@@ -48,9 +49,10 @@ const definedTermSet = {
     url: `${canonical}#${t.slug}`,
   })),
 };
+const reviewedLabel = new Date(`${pillar.reviewed}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<BaseLayout title={pillar.metaTitle} description={pillar.metaDescription}>
+<BaseLayout title={pillar.metaTitle} description={pillar.metaDescription} lastmod={pillar.reviewed}>
   <main class="container">
     <Breadcrumbs
       items={[
@@ -62,6 +64,7 @@ const definedTermSet = {
 
     <article class="prose pillar">
       <h1>{pillar.h1}</h1>
+      <p class="reviewed">Updated <time datetime={pillar.reviewed}>{reviewedLabel}</time></p>
       {pillar.intro.map((p) => <p class="lede">{p}</p>)}
 
       <nav class="jump" aria-labelledby="jump-heading">
@@ -122,6 +125,11 @@ const definedTermSet = {
 <style>
   .pillar {
     margin-top: 1rem;
+  }
+  .reviewed {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 0.875rem;
+    color: var(--fg-muted);
   }
   .pillar h1 {
     margin: 0.1rem 0 1rem;
