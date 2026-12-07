@@ -16,6 +16,12 @@
     // dashboard on 2026-12-02, it was gone after one production deploy and
     // the next three preview builds failed "Pages only supports up to 20,000
     // files in a deployment".
-    "PAGES_WRANGLER_MAJOR_VERSION": "4"
+    "PAGES_WRANGLER_MAJOR_VERSION": "4",
+    // AI bot fetch logging (functions/_middleware.js) writes to the app's
+    // Supabase project at request time. The URL is public (src/config.ts has
+    // it too). The service role key is NOT here: it is the encrypted secret
+    // SUPABASE_SERVICE_ROLE_KEY in the dashboard (README, "AI bot fetch
+    // logging"), which this file does not drop.
+    "SUPABASE_URL": "https://iqekrwearenblsmhvdjn.supabase.co"
   }
 }
