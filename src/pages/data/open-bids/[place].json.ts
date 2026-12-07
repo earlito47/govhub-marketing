@@ -7,7 +7,9 @@
 //
 // Row keys are short to keep the files small: the largest, federal.json, was
 // 480 KB (100 KB compressed) on 2026-12-02.
-//   s  slug; the page is /bids/{place}/{s}/
+//   s  slug; the page is /bids/{place}/{s}/, or /bids/{g}/{s}/ when g is set
+//   g  the URL's place when it differs from this file's: a bid keeps the
+//      place it was first published under ("Frozen bid paths", load.ts)
 //   t  title as shown on the page
 //   a  agency, or the source when no agency is listed
 //   d  due date as shown on the page ("Dec 9"), or null
@@ -28,6 +30,7 @@ export const GET: APIRoute = async ({ params }) => {
     .filter((b) => !b.closed)
     .map((b) => ({
       s: b.slug,
+      ...(b.pathSegment !== params.place ? { g: b.pathSegment } : {}),
       t: b.title,
       a: b.agency ?? b.sourceName,
       d: b.dueAt ? formatShortDate(b.dueAt, b.timeZone) : null,
