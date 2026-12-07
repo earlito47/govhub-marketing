@@ -7164,3 +7164,145 @@ unchanged since 12-01. Accepts behind `--apply` still **eight**, oldest 29 days.
 5. **`queue_bid_alerts`**, eight days down. Outside this routine's scope, so
    flagging rather than fixing.
 6. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-07 — both caps hit for the first time, and 12 of 75 B4 leads named a competitor that isn't one
+
+Covers Friday evening through Monday; 12-05 and 12-06 were the weekend, when the
+push crons (`* * 1-5`) do not run.
+
+### Push hit both caps for the first time
+
+**B4 75 and B2 50 — both exactly on cap** — plus A4 1, for 126 in all.
+`rows_in_database` agreed on every angle and the 06:50 and 07:15 runs read the
+day as spent and pushed nothing. `held_for_award_pace` 38, `held_for_solicitation_pace` 4.
+
+This is the first day B2 has reached its cap since it launched on 11-17. Tonight's
+hand run wrote **273** (238 B2, 32 B4, 1 A1, 2 A2) against **11** from the 05:00
+cron; B2 is at **584 ready** and B4 at **586**.
+
+### Item 8: 12 of today's 75 B4 leads named something that is not a peer firm
+
+Reading the lines that actually went out, as the routine says to:
+
+| what was named | leads today |
+|---|---|
+| The Johns Hopkins University | 5 |
+| Andrew Kloeppel (an individual) | 3 |
+| Loma Linda University Medical Center | 1 |
+| University Of Wisconsin Hospitals And Clinics Authority | 1 |
+| University Of Pittsburgh Physicians | 1 |
+| Citibank, N.A. | 1 |
+| **total** | **12 of 75 — 16%** |
+
+The copy is "*[X] out of [city] just won $21K from [agency] in NAICS 541990.
+Most firms in your lane only hear about these after award. Want the next 3 that
+are still open?*" Addressed to a small government contractor, with Johns Hopkins
+or Citibank in the blank, the premise does not hold — and "Andrew Kloeppel just
+won $47K" reads as a person, which is precisely what `NOT_A_COMPANY` exists to
+stop. That list covers the literal bucket `/^individuals?$/` but not an actual
+person's name.
+
+Across every B4 and A4 lead ever pushed (2,287), the same shapes account for
+**71 leads over 32 distinct names**, about 3.1% — today was a bad day, not the
+norm.
+
+**I am not shipping a filter for this, and the reason is worth recording.** My
+first-pass pattern (`university|college|medical center|hospital|academy|
+foundation|research institute|…`) catches three real companies out of the 32:
+
+- **Environmental Systems Research Institute, INC.** — that is Esri, and
+  telling a reader Esri won work in their NAICS is good copy
+- **Air Academy Associates, LLC** — a real consultancy
+- **The Henry M. Jackson Foundation** and **South Texas Lighthouse For The
+  Blind Foundation** — both genuine federal contractors
+
+The file's own comment above `NOT_A_COMPANY` already anticipated this: "a
+heuristic on word shape would also throw away real firms called Miscellaneous
+Supply or National Industries. The bucket names are stable and few, so a list is
+the honest filter." Losing a real competitor costs supply and credibility;
+naming Johns Hopkins costs an email that reads oddly. **The second is the
+cheaper mistake, so a filter I am not confident in is worse than no filter.**
+How aggressive to be here is a copy judgement, with the measurement above and
+the false positives named.
+
+Award concentration itself is clean: the most any single competitor was named
+today is **5**, which is exactly `award_daily_max`.
+
+### One solicitation consumed the judge's entire day
+
+Today's fit yield was the worst since the judge came back — **6 fit + 44
+plausible from 360, 14%** — and the cause is one notice:
+
+| solicitation | NAICS | judged today | mismatch |
+|---|---|---|---|
+| **36C10B27R0003** | 541511 | **343** | **303** |
+| 127EAX27Q0017 | 212321 | 17 | 0 |
+
+343 of 360 slots went to a single VA solicitation in custom computer
+programming, and the judge rejected 303 of them. **The judge did its job** —
+that is 303 wrong-NAICS emails it stopped — but it spent 95% of a day's capacity
+doing it.
+
+`outreach-fit` selects by `valid_until desc, id asc` and takes the first `limit`
+unassigned companies. **There is no per-solicitation cap.** Push has
+`held_for_solicitation_pace`, award staging has `award_daily_max = 5`, and the
+judge has nothing — **the recurring shape (b) again: a guarantee asserted on
+some paths and not every path that reaches the same place.** The instructions
+already record the award-side version of this ("one award once matched 348
+companies"); this is the solicitation-side twin.
+
+I have not changed the selection, because the fix has a real trade-off rather
+than an obvious answer: `valid_until desc` judges the soonest-closing
+solicitations first, which is deliberate, and interleaving for diversity would
+reorder who gets emailed and could let a near-closing notice expire unjudged.
+That is a supply-ordering decision, not a bug fix.
+
+Worth noting the yield is **volatile, not declining**: 79% (12-04), 32%
+(12-05), 64% (12-06), 14% (12-07). Four points in one direction would have
+tempted me to call a trend a week ago; it swings with whatever the stager
+surfaced overnight, and B2 hit cap today on a 14% day.
+
+### `queue_bid_alerts` is now eleven days down
+
+Still failing every day on a statement timeout — 11-27 through 12-07, including
+both weekend days. Unchanged otherwise, and still outside this routine's scope,
+so still flagged rather than fixed. The `job startup timeout` burst of 12-03 has
+not returned: jobid 77 is the only cron-level failure on any of the last three
+days.
+
+### The rest
+
+Every job 2xx in `job_health`, no edge-function retries fired, and `metrics`
+returned **200** for a fourth night — the budget fix is still unshipped, so that
+remains luck rather than repair.
+
+Bounce **154 / 8,083 = 1.91%**, under the gate. A1 1.03%, A2 2.18%, **A4 2.29%**
+(its highest), A5 1.73%, B4 2.16%, B2 **2 of 202**. Nothing near the 5%
+per-campaign line. The overall has read 1.87, 1.89, 1.91 over three checks; the
+numerator moved 148 → 154 and the denominator 7,899 → 8,083, so that is drift
+rather than deterioration, and I am not calling three points a trend.
+
+A4's bounces rose 23 → 25 while its contacted count moved 1,092 → 1,094, so it
+is accruing bounces on follow-ups to people already contacted rather than on new
+addresses.
+
+Audit: **0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers** across 1,191 B4, 202 B2 and the A line. The 1,116 flagged are the known
+raw-caps names and A5's pair.
+
+**No replies since 12-02** — five days, two of them the weekend. Reply desk
+**needs_human 10, drafted 50**, unchanged since 12-01. Accepts behind `--apply`
+still **eight**, oldest 32 days.
+
+### Waiting on a person
+
+1. **Deploy `outreach-assign`** (`8606fd8b`). 11 rows from the cron tonight
+   against **273** by hand.
+2. **Deploy `outreach-metrics`** (`5908b2e7`).
+3. **Apply the signals index** (`20261201233000`).
+4. **Eight accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 32 days.
+5. **Two judgement calls, both measured above and neither mine:** whether to
+   filter institutional "competitors" out of B4/A4, and whether the fit judge
+   should cap how much of a run one solicitation can take.
+6. **`queue_bid_alerts`**, eleven days down.
+7. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
