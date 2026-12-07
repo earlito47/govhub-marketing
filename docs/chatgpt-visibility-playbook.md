@@ -21,6 +21,16 @@ The November jump lines up with the public bid pages launch.
 | Clicked demo (demo_click) | 7 |
 | Scheduled demo (demo_scheduled) | 1 |
 
+Checked on Dec 7, 2026, when the PostHog dashboard was built (Phase 1B), for Sep 8 to Dec 7. Counted by person:
+
+- 266 visitors from ChatGPT, 263 of them with a landing_view
+- 21 clicked a signup CTA
+- 16 completed signup
+- 7 clicked demo, 9 clicks in all
+- 1 demo scheduled
+
+The 22 who clicked a signup CTA in the table above are PostHog device IDs, and one person used two. The September session count of 13 includes Sep 7. signup_cta_click only started firing on Nov 16, 2026, and signup_form_started on Nov 11, 2026, so neither covers the full 90 days.
+
 Top landing pages from ChatGPT:
 
 - Category and state hubs: /bids/janitorial/florida/, /bids/janitorial/massachusetts/, /bids/janitorial/north-carolina/, /bids/staffing/, /bids/it-services/florida/, /bids/construction/, /bids/accounting/
@@ -44,8 +54,8 @@ Phase 1 records every page ChatGPT's bots fetch, which is the closest available 
 | Piece | Status | Where it lives |
 |---|---|---|
 | Brand Radar report, 30 prompts | Done Dec 7, 2026 | Ahrefs |
-| AI bot fetch logging | To build | Cloudflare Pages Function + Supabase |
-| ChatGPT traffic dashboard | To build | PostHog |
+| AI bot fetch logging | Live Dec 7, 2026 | Cloudflare Pages Function + Supabase (README, "AI bot fetch logging") |
+| ChatGPT traffic dashboard | Done Dec 7, 2026 | PostHog dashboard 2470806 |
 
 ### 1A. AI bot fetch logging
 
@@ -103,6 +113,14 @@ Done when:
 - Page response time is unchanged
 - After 48 hours in production, the table has real rows
 
+Status: live in production on Dec 7, 2026. On the preview deployment:
+
+- A ChatGPT-User request wrote one row.
+- A browser request and a static file request wrote none.
+- Response time did not change.
+
+Real rows started arriving within minutes of the production deploy. The 48-hour check is still open.
+
 ### 1B. PostHog dashboard
 
 Prompt for Claude Code (or ask Claude in chat, which has PostHog access):
@@ -118,6 +136,26 @@ Confirm each event name exists before using it.
 ```
 
 Done when: the dashboard matches the baseline numbers in this doc for the same date range.
+
+Built on Dec 7, 2026: [ChatGPT traffic](https://us.posthog.com/project/481080/dashboard/2470806). All insights exclude internal test users.
+
+| Insight | Notes |
+|---|---|
+| ChatGPT sessions per week | Last 6 months. October and November match the baseline exactly. |
+| Top ChatGPT landing pages, last 30 days | Top 50 entry pages, with sessions and unique visitors |
+| ChatGPT signup funnel | Last 90 days. signup_cta_click and signup_form_started are optional steps, because they began firing on Nov 16 and Nov 11. With every step required, the funnel showed 9 signups instead of 16. |
+| ChatGPT demo clicks and demos scheduled per week | Last 6 months, event counts |
+| Other AI assistant sessions per week | Last 6 months. Perplexity, Gemini, Claude and Copilot, by entry referring domain or entry utm_source. |
+
+Against the baseline for Sep 8 to Dec 7, the dashboard shows:
+
+- 16 signups, 7 people who clicked demo and 1 demo scheduled, the same as the baseline
+- 21 people who clicked a signup CTA, against 22 device IDs in the baseline
+
+What the dashboard does not count:
+
+- Copilot inside Bing. Bing hides the referring page, so those visits look like Bing search. The Copilot line counts only copilot.microsoft.com and utm_source=copilot, so it undercounts.
+- utm_source=openai. 9 sessions from Nov 23 to Dec 1 carry utm_source=openai with no ChatGPT referrer, and the definition above does not count them. Adding them would move the numbers away from the baseline.
 
 ### 1C. Brand Radar
 
@@ -185,15 +223,18 @@ Done when:
 
 Phase 3 starts with diagnosis, because the cause of the drop-off is not yet known. A ChatGPT visitor arrives expecting the bid ChatGPT just described and meets a trial wall. Of about 274 visitors, 22 clicked a signup CTA and 16 finished.
 
+Those two numbers do not mean that 6 people were lost after clicking. signup_cta_click only started firing on Nov 16, 2026, and 7 of the 16 signups have no recorded CTA click. Of the 21 people who clicked a CTA, 9 finished signup and 12 did not.
+
 ### Step 1: diagnose (no code)
 
 Answer these before building anything:
 
 1. On hub pages versus individual bid pages, what share of ChatGPT visitors click a signup CTA? The two page types likely behave differently.
 2. In 15 session replays of ChatGPT visitors who left without signing up, where did they stop: before scrolling, at the trial card (bid_trial_card_seen), or in the signup form?
-3. Of the 6 who clicked a CTA but did not finish signup, where did the form lose them? Events email_code_failed, signup_failed and email_code_resent each fired 3 to 4 times.
+3. Of the 12 who clicked a CTA but did not finish signup, where did the form lose them? Events email_code_failed, signup_failed and email_code_resent each fired 3 to 4 times.
 4. Is demo_scheduled tracking correctly? PostHog shows 1 in 90 days, which is lower than the demos actually booked from ChatGPT visitors. If demos book through an external calendar page, the event may not fire.
 5. Do sessions that enter on an expired or archived bid convert worse? Bids archive after 60 days, and ChatGPT may keep citing them.
+6. Which route to the signup form does not fire signup_cta_click? On Dec 3, 2026, after CTA tracking was live, a ChatGPT visitor started the form and signed up with no CTA click recorded.
 
 ### Step 2: pick one change based on the answers
 
@@ -219,11 +260,11 @@ Read docs/chatgpt-visibility-playbook.md, section "Phase 3", before doing anythi
 Task: diagnosis only. Do not change product code.
 1. In the marketing site repo, find where bid pages decide what is shown above and below the trial wall, and what happens when a bid is expired or archived. Report the current behavior with file references.
 2. Find where demo_click and demo_scheduled are fired. Report whether demo_scheduled can fire when booking happens on an external calendar page.
-3. Find the signup code flow and list every condition that fires email_code_failed or signup_failed.
+3. Find the signup code flow and list every condition that fires email_code_failed or signup_failed. List every link or button that leads to the signup form, and whether each fires signup_cta_click.
 4. Write your findings to docs/chatgpt-landing-diagnosis.md. Recommend one change from the Phase 3 table and explain why. Do not build it until I approve.
 ```
 
-Questions 1, 2 and 5 are PostHog questions. Ask Claude in chat, which can query PostHog and review replays directly.
+Questions 1, 2 and 5 are PostHog questions. Question 6 is answered by item 3 of the prompt. Ask Claude in chat, which can query PostHog and review replays directly.
 
 Done when: the diagnosis doc exists, one change is chosen, and the experiment is live with a written end date.
 
@@ -343,7 +384,7 @@ These came up in the YouTube transcripts reviewed on Dec 7, 2026. Each one is a 
 | Change "last updated" dates without changing content | Dates on GovHub pages come from the data build. Faking freshness undermines the one thing ChatGPT trusts the site for. |
 | Paid press-wire blasts | The claims behind them in the PR talk had no sources. |
 | Signup question about the ChatGPT prompt | Decided against. Bot fetch logging covers the need. |
-| Tracking more engines in Brand Radar | ChatGPT sends about 90% of AI referral sessions. Add Gemini or Perplexity only if their sessions pass 50 a month. |
+| Tracking more engines in Brand Radar | ChatGPT sends about 90% of AI referral sessions. Add Gemini or Perplexity only if their sessions pass 50 a month. The dashboard chart "Other AI assistant sessions per week" shows this. |
 
 ## Sources
 
@@ -351,5 +392,5 @@ These came up in the YouTube transcripts reviewed on Dec 7, 2026. Each one is a 
 - AirOps: The Fan-Out Effect, summary read from search results, full report not opened
 - Search Engine Journal: Google Cloud Announces the Open Knowledge Format, summary read from search results
 - govhub.online/robots.txt and govhub.online/llms.txt, fetched Dec 7, 2026
-- PostHog project 481080, queried Dec 7, 2026
+- PostHog project 481080, queried Dec 7, 2026, and its dashboard "ChatGPT traffic" (2470806), built Dec 7, 2026
 - Ahrefs project 10069251 (govhub.online), Brand Radar and Bot Analytics, queried Dec 7, 2026
