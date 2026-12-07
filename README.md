@@ -17,6 +17,46 @@ Production is **Cloudflare Pages**, serving `www.govhub.online`.
 The apex domain (`govhub.online`) and `www` are both bound to the Pages project
 so the apex → www redirect resolves.
 
+## AI bot fetch logging
+
+`functions/_middleware.js` records which pages AI assistants fetch, for the
+ChatGPT visibility playbook ([docs/chatgpt-visibility-playbook.md](docs/chatgpt-visibility-playbook.md),
+Phase 1A). After a page is served, a request whose User-Agent names
+ChatGPT-User, OAI-SearchBot, Perplexity-User or Claude-User becomes one row in
+the app database's `ai_bot_hits` table; GPTBot, ClaudeBot and PerplexityBot only
+add to a daily count in `ai_bot_daily_counts`. The page itself is never changed
+or delayed by the write, and a failed write is ignored. Tables:
+strata-parse `supabase/migrations/20261207180000_ai_bot_hits.sql`.
+
+`public/_routes.json` runs Functions on HTML pages only. Static files (`/_astro/`,
+images, fonts, `.xml`, `.json`, `.txt`, `/data/`, `/embed/`) never invoke a
+Function, so they stay free and unlimited. A hand-written `_routes.json` replaces
+the one Cloudflare would generate, so it also has to keep
+`/.well-known/http-message-signatures-directory` (GovHubBot's key directory)
+routed; `npm run ai-bots:selftest` checks that and the 100-rule limit.
+
+Environment variables (Cloudflare dashboard: Workers & Pages > govhub-marketing
+> Settings > Variables and Secrets):
+
+| Name | Where | Value |
+|---|---|---|
+| `SUPABASE_URL` | Already in `wrangler.jsonc` `vars`. Nothing to add. | `https://iqekrwearenblsmhvdjn.supabase.co` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Add as type **Secret** (encrypted), in **Production** and in **Preview**. | A server key for Supabase project GovProp (Project Settings > API Keys): a secret key (`sb_secret_...`) or the legacy `service_role` key. Either works. |
+
+Add it as a Secret, not plain text: this project's plain-text dashboard
+variables are dropped on the next deploy (see `wrangler.jsonc`), secrets are
+not. A new value reaches only deployments made after it is saved, so retry the
+latest deployment once it is set. Without the key, pages are served exactly as
+before and nothing is written.
+
+Also set **Settings > Runtime > Fail open**, so that if the Workers request
+allowance were ever used up, pages keep being served as static files instead
+of an error page.
+
+Queries for the weekly review are in the playbook, "Weekly review". Bot names
+are stored as written above (`ChatGPT-User`, not `chatgpt-user`); `host` tells
+production (`www.govhub.online`) from preview deployments and the bare apex.
+
 ## Local development
 
 ```bash
