@@ -10,6 +10,11 @@
 //   orphan              a sitemap URL that no other page links to
 //   unreachable         a sitemap URL that cannot be reached by following links
 //                       from the homepage
+//   redirect_limit      a _redirects rule Cloudflare would skip: after the first
+//                       rule with a * or :placeholder every rule counts as
+//                       "dynamic", and only 100 of those (2,000 plain ones) are
+//                       read. 113 bid redirects were skipped that way on
+//                       2026-12-07 (Cloudflare's parseRedirects in wrangler).
 //
 // Orphans are the reason this exists: on 2026-11-03, 2,099 indexable bid pages
 // had no internal link at all, because hubs listed only their first 200 bids.
@@ -80,10 +85,34 @@ if (existsSync(redirectsFile)) {
   }
 }
 
+// Cloudflare's count, as in wrangler's parseRedirects: a rule is static only
+// while no rule with a * or :placeholder has come before it. A rule whose
+// source is a full URL (https://...) is dropped before counting: Pages only
+// takes relative sources (apex to www is done at the zone, not here).
+const redirectLimitProblems = [];
+if (existsSync(redirectsFile)) {
+  let staticRules = 0;
+  let dynamicRules = 0;
+  let canBeStatic = true;
+  readFileSync(redirectsFile, 'utf8').split('\n').forEach((raw, i) => {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) return;
+    const from = line.replace(/\s+#.*$/, '').split(/\s+/)[0];
+    if (/^https?:\/\//i.test(from)) return;
+    if (canBeStatic && !/\*/.test(from) && !/:[A-Za-z]\w*/.test(from)) {
+      if (++staticRules > 2000) redirectLimitProblems.push(`line ${i + 1}: over 2,000 static rules (${from})`);
+    } else {
+      canBeStatic = false;
+      if (++dynamicRules > 100) redirectLimitProblems.push(`line ${i + 1}: over 100 dynamic rules; move plain rules above the first * or :placeholder rule (${from})`);
+    }
+  });
+}
+
 const exists = (p) => pages.has(p) || files.has(p) || files.has(`${p}index.html`) || functionRoutes.has(p);
 
 const problems = {};
 const add = (kind, key, src) => ((problems[kind] ??= new Map()).get(key)?.add(src) ?? problems[kind].set(key, new Set([src])));
+for (const msg of redirectLimitProblems) add('redirect_limit', msg, '_redirects');
 const inbound = new Map(); // target path -> Set(source path)
 const edges = new Map(); // source path -> Set(target path), followed links only
 
