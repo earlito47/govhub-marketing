@@ -172,13 +172,20 @@ Why these two changes:
 - An AirOps study of 16,851 queries found pages whose headings closely match the query were cited 41% of the time, against 29% for weak matches (source).
 - Ahrefs recommends putting first-party facts in plain text on the brand's own site, and found ChatGPT citations shifting toward original sources and away from summary sites (source).
 
+What people searching for bids type, from Google Search Console for Nov 8 to Dec 7, 2026 (non-brand queries with at least 3 impressions):
+
+- More than 60 queries follow the shape "[state] [school district, public library, fire district or town] it services request for proposal". Each has 3 to 10 impressions, mostly at positions 3 to 12. South Carolina and Michigan appear most.
+- Searchers combine a place, a buyer type and a service. Few write "in", "for" or "near".
+- The hubs do not use those words yet. On Dec 7, 2026, /bids/it-services/south-carolina/ had the H1 "IT and software bids in South Carolina", which names no buyer type and does not say RFP.
+
 Spec for each hub page (category, state, and category plus state):
 
 | Element | Requirement | Example for /bids/janitorial/florida/ |
 |---|---|---|
 | H1 | States the topic in the words a person would search | Open Janitorial Bids in Florida |
-| First H2 | The question form | What janitorial contracts are open for bid in Florida? |
+| First H2 | The question form, in the words searchers use, including "RFP" | What janitorial bids and RFPs are open in Florida? |
 | Facts summary | Plain HTML text directly under the H1, rendered at build time, not by client JavaScript | "42 open janitorial bids in Florida as of Dec 7, 2026. Next deadline: Dec 9. 6 posted in the last 7 days. Sources: 14 state and local agencies." |
+| Buyer types | Part of the facts summary: how many of the listed bids come from each type of buyer, read from each bid's agency name. Only the types that the Step 1 check shows can be read reliably. | "Buyers include 5 school districts, 4 cities and 2 counties." |
 | Soonest deadlines | A short text list of the 5 bids due next: title, agency, due date | Linked to each bid page |
 | Last updated | A real timestamp from the data build | Never a hand-edited date |
 | Title tag and meta description | Match the H1 and include the live count | |
@@ -189,7 +196,10 @@ Rules:
 - Every number comes from the same data the page already lists. No estimates.
 - If a hub has zero open bids, say so plainly and link to the parent category and neighboring states. Do not hide the page.
 - The facts summary is public. Bid documents and source URLs stay behind the trial wall.
+- Buyer types are counted from the bids the page lists, never estimated. A bid whose agency name does not show its type is left out of the count, not guessed.
+- Do not build a separate hub for each buyer type until the template has worked on the first 20 hubs.
 - Roll out to the 20 hubs with the most ChatGPT and Google entries first, check them, then apply the template to the rest.
+- Hubs that show up in Search Console but are not in the top 20 by entries, such as IT services in South Carolina and Michigan, go in the second batch. The two-week comparison needs entries, so a hub without them has no "before" number.
 
 Prompt for Claude Code:
 
@@ -200,9 +210,10 @@ Task: update the /bids/ hub page templates (category, state, category plus state
 
 Step 1, inspect and report. Do not change files yet.
 - Find the template or generator that builds hub pages and the data source it reads.
-- Show me the current H1, first H2, title tag and the first 300 characters of body text for /bids/janitorial/florida/ and /bids/it-services/.
+- Show me the current H1, first H2, title tag and the first 300 characters of body text for /bids/janitorial/florida/, /bids/it-services/ and /bids/it-services/south-carolina/.
 - Confirm whether hub content is in the initial HTML or injected by client JavaScript. Fetch the built HTML to prove it.
 - List which fields are available per bid (title, agency, due date, posted date, category, state).
+- Check whether a buyer type (school district, library, fire district, city or town, county, state agency) can be read reliably from the agency name. For the bids on /bids/it-services/south-carolina/, show each agency name with the type you would give it, and how many you would leave as unknown.
 - Tell me your plan.
 
 Step 2, after I approve, build the template changes behind the first 20 hubs listed in the weekly review query output I will paste. Open a pull request with before and after HTML for two pages.
@@ -218,6 +229,15 @@ Done when:
 - The count on the page equals the number of bids listed
 - Google's Rich Results Test accepts the ItemList markup
 - Two weeks later, ChatGPT sessions and ChatGPT-User hits on the first 20 hubs are compared against the two weeks before
+- For the same two weeks before and after, Search Console impressions and average position for queries that match the regex below are compared as a second check. These queries get almost no clicks, so clicks are not the measure.
+
+To pull the Search Console data, use Search Console itself: Performance, then the Query filter, then Custom (regex). It is free and keeps 16 months of history. The Windsor.ai trial used for the Dec 7 pull only goes back 30 days, so do not pay for a connector to get this. Click a query and open the Pages tab to see which page ranks for it.
+
+Regex for bid searches. The word boundaries keep "bidnet" and "bidprime" out:
+
+```text
+(?i)(\brfps?\b|\brfqs?\b|\bbids?\b|solicitation|request for (proposals?|quotes?|qualifications))
+```
 
 ## Phase 3: Fix the landing experience for ChatGPT visitors
 
@@ -394,3 +414,4 @@ These came up in the YouTube transcripts reviewed on Dec 7, 2026. Each one is a 
 - govhub.online/robots.txt and govhub.online/llms.txt, fetched Dec 7, 2026
 - PostHog project 481080, queried Dec 7, 2026, and its dashboard "ChatGPT traffic" (2470806), built Dec 7, 2026
 - Ahrefs project 10069251 (govhub.online), Brand Radar and Bot Analytics, queried Dec 7, 2026
+- Google Search Console for govhub.online, Nov 8 to Dec 7, 2026, non-brand queries with at least 3 impressions, pulled Dec 7, 2026 through Windsor.ai, with the query patterns applied by hand
