@@ -65,7 +65,7 @@ const description = isOpportunityIntel
     : `${shortName} ${competitor.priceHook}, quoted by sales call only. GovHub publishes tiers from ${startingPrice}. Compare both on federal compliance and AI drafting.`;
 ---
 
-<BaseLayout title={metaTitle} description={description} ogImage="/brand/page-graphics/compare-weigh-options@2x.png">
+<BaseLayout title={metaTitle} description={description} lastmod={competitor.reviewed ?? null} ogImage="/brand/page-graphics/compare-weigh-options@2x.png">
   <SchemaOrg
     type="SoftwareApplication"
     data={{

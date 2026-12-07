@@ -572,11 +572,24 @@ export interface GlossaryPillar {
   /** Framing paragraphs: how these terms relate, which the term entries cannot say alone. */
   intro: string[];
   termSlugs: string[];
+  /**
+   * When the pillar or any of its terms last changed (ISO date): the page's
+   * dateModified and sitemap <lastmod>, shown on the page. Change it whenever
+   * you change the pillar or one of its terms.
+   */
+  reviewed: string;
 }
+
+/**
+ * When any glossary entry last changed (ISO date), for /glossary/, which lists
+ * every term. Change it with any glossary edit.
+ */
+export const GLOSSARY_REVIEWED = '2026-12-04';
 
 export const pillars: GlossaryPillar[] = [
   {
     slug: 'registration-and-ids',
+    reviewed: '2026-08-17',
     h1: 'Federal contractor registration and IDs',
     metaTitle: 'Federal contractor registration: SAM, UEI, CAGE, NAICS',
     metaDescription:
@@ -589,6 +602,7 @@ export const pillars: GlossaryPillar[] = [
   },
   {
     slug: 'contract-vehicles',
+    reviewed: '2026-12-04',
     h1: 'Federal contract vehicles: IDIQ, GWAC, BPA, and GSA Schedule',
     metaTitle: 'Federal contract vehicles: IDIQ, GWAC, BPA, GSA Schedule',
     metaDescription:
@@ -602,6 +616,7 @@ export const pillars: GlossaryPillar[] = [
   },
   {
     slug: 'solicitation-types',
+    reviewed: '2026-08-17',
     h1: 'Federal solicitation types: sources sought, RFI, RFP, and RFQ',
     metaTitle: 'Solicitation types: sources sought, RFI, RFP, RFQ',
     metaDescription:
@@ -614,6 +629,7 @@ export const pillars: GlossaryPillar[] = [
   },
   {
     slug: 'set-asides',
+    reviewed: '2026-12-04',
     h1: 'Set-asides, the 8(a) program, and sole source awards',
     metaTitle: 'Federal set-asides, the 8(a) program, and sole source',
     metaDescription:
@@ -626,6 +642,7 @@ export const pillars: GlossaryPillar[] = [
   },
   {
     slug: 'evaluation-criteria',
+    reviewed: '2026-12-04',
     h1: 'How federal proposals are evaluated',
     metaTitle: 'Federal proposal evaluation: LPTA, CPARS, past performance',
     metaDescription:

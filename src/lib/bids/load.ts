@@ -62,8 +62,14 @@ export interface Bid {
   stateCode: string | null;
   stateSlug: string | null;
   stateName: string | null;
-  /** First URL segment: the state slug, or "federal" when there is no state. */
+  /** The bid's place: the state slug, or "federal" when there is no state. Hubs group by it. */
   segment: string;
+  /**
+   * The first segment of the bid's URL. Usually `segment`, but a URL never
+   * changes once published (see "Frozen bid paths"), so a bid whose state was
+   * filled in or corrected later keeps the place it was first published under.
+   */
+  pathSegment: string;
   slug: string;
   path: string;
   level: string;
@@ -155,8 +161,19 @@ export interface BidIndex {
   categoryHubs: Map<string, Hub>;
   /** Key: `${category}/${stateSlug}`. */
   categoryStateHubs: Map<string, Hub>;
+  /**
+   * Hubs under HUB_MIN_OPEN open bids, same keys as the maps above. They still
+   * get a page, noindex,follow and linked from nowhere, so a hub that dips
+   * under the line for a day answers 200 instead of 404. Before this, hubs
+   * near the line came and went between the twice-daily builds:
+   * /bids/engineering/georgia/ and /bids/telecom/alaska/ were 404 in the
+   * Ahrefs crawl of 2026-12-06 and 200 the same evening.
+   */
+  thinHubs: { state: Map<string, Hub>; category: Map<string, Hub>; categoryState: Map<string, Hub> };
   /** Every place's bids in hub order (Hub.all), including places too small for a hub. */
   segmentAll: Map<string, Bid[]>;
+  /** The bid paths this build used, for the next build: /data/bid-paths.json. */
+  publishedPaths: PublishedBidPaths;
   sourceCount: number;
 }
 
@@ -223,7 +240,7 @@ function baseSlug(row: BidRow, title: string): string {
 }
 
 // slug/path need the whole set (collisions); the index fields are set by markIndexable().
-function toBid(row: BidRow, now: number): Omit<Bid, 'slug' | 'path' | 'indexable' | 'noindexReason' | 'titleTag'> {
+function toBid(row: BidRow, now: number): Omit<Bid, 'slug' | 'pathSegment' | 'path' | 'indexable' | 'noindexReason' | 'titleTag'> {
   const place = row.state ? PLACES[row.state.toUpperCase()] : undefined;
   const federal = row.source_tier === 'federal';
   const title = noEmDash(cleanTitle(row.title));
@@ -270,6 +287,78 @@ function toBid(row: BidRow, now: number): Omit<Bid, 'slug' | 'path' | 'indexable
 const FETCH_PAGE = 500;
 /** Calls before giving up: 100,000 listings, well past today's 39,000. */
 const FETCH_MAX_PAGES = 200;
+
+// ── Frozen bid paths ─────────────────────────────────────────────────────
+// A bid's URL is made from its title, its place and its notice number, and it
+// used to be worked out afresh on every build. When an agency renamed a notice
+// ("Bid Extension: ...", "Correction: ...", "Addendum No. 2 ..."), or its state
+// was filled in later, the URL changed and the old one went to 404: 178 of the
+// 185 bid URLs Google had shown in the 30 days to 2026-12-06 that no longer
+// existed were the same bids at new addresses (2,059 impressions, 50 clicks).
+//
+// Now every build publishes the path it gave each bid (/data/bid-paths.json,
+// src/pages/data/bid-paths.json.ts) and the next build reads that file from the
+// live site and reuses each path, so a URL never changes once published. Only
+// bids new since the last deploy get a path worked out from their title.
+//
+// If the file cannot be read (any answer but 200 or 404), the build stops
+// rather than quietly hand out new URLs; the deploy before it stays live. A 404
+// means no deploy has published one yet: the build starts afresh and says so.
+// To build anyway (an outage of www itself), set BID_PATHS_BOOTSTRAP=1.
+// BID_PATHS_FILE reads a saved copy instead (local builds).
+
+/** Where the live site publishes the paths its build used. */
+const BID_PATHS_URL = process.env.BID_PATHS_URL ?? 'https://www.govhub.online/data/bid-paths.json';
+/** A bid no longer listed keeps its path reserved this long, in case it comes back. */
+const BID_PATHS_KEEP_DAYS = 45;
+/** Fewer published paths than this means a broken file, not data. */
+const MIN_PUBLISHED_PATHS = 1000;
+
+export interface PublishedBidPaths {
+  v: 1;
+  builtAt: string;
+  /** bidPathKey(id) → "{pathSegment}/{slug}", for every bid listed at build time (DLA parts buys excepted: they get no page). */
+  paths: Record<string, string>;
+  /** Bids listed before but not at build time: [path, last day listed]. Dropped after BID_PATHS_KEEP_DAYS. */
+  gone: Record<string, [string, string]>;
+}
+
+/** The first 12 hex digits of the bid id: unique among 50,000 bids, and keeps the file small. */
+export const bidPathKey = (id: string) => id.replace(/-/g, '').slice(0, 12);
+
+async function fetchPublishedPaths(): Promise<PublishedBidPaths | null> {
+  const file = process.env.BID_PATHS_FILE;
+  if (file) return JSON.parse(readFileSync(file, 'utf8')) as PublishedBidPaths;
+  if (process.env.BID_PATHS_BOOTSTRAP === '1') {
+    console.warn('[bids] BID_PATHS_BOOTSTRAP=1: published bid paths not read; bids whose title or place changed get new URLs');
+    return null;
+  }
+  let problem = '';
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(BID_PATHS_URL, { headers: { 'User-Agent': 'GovHub-build (+https://www.govhub.online/bot/)' } });
+      if (res.status === 404) {
+        console.warn(`[bids] ${BID_PATHS_URL} not found: no published bid paths yet, so every path is worked out afresh`);
+        return null;
+      }
+      if (res.ok) {
+        const data = (await res.json()) as PublishedBidPaths;
+        const n = Object.keys(data?.paths ?? {}).length;
+        if (data?.v === 1 && n >= MIN_PUBLISHED_PATHS) return data;
+        problem = `${n} paths in the file (expected at least ${MIN_PUBLISHED_PATHS})`;
+      } else {
+        problem = `HTTP ${res.status}`;
+      }
+    } catch (e) {
+      problem = (e as Error).message;
+    }
+    await new Promise((r) => setTimeout(r, attempt * 2000));
+  }
+  throw new Error(
+    `published bid paths unreadable (${BID_PATHS_URL}: ${problem}). Building without them would move every bid whose title changed to a new URL; ` +
+      'set BID_PATHS_BOOTSTRAP=1 to do that anyway.',
+  );
+}
 
 async function fetchRows(): Promise<BidRow[]> {
   const file = process.env.BIDS_SNAPSHOT;
@@ -435,14 +524,40 @@ async function build(): Promise<BidIndex> {
     if (segments.has(c.slug) || c.slug === DLA_SEGMENT) throw new Error(`bid category slug "${c.slug}" collides with a state, the federal segment or /bids/${DLA_SEGMENT}/`);
   }
 
-  const rows = (await fetchRows()).sort((a, b) => a.id.localeCompare(b.id));
+  const [fetched, published] = await Promise.all([fetchRows(), fetchPublishedPaths()]);
+  const rows = fetched.sort((a, b) => a.id.localeCompare(b.id));
+
+  // Paths: a published one first (see "Frozen bid paths"), then one worked out
+  // from the title for bids new since the last deploy. A path still held by a
+  // bid that has gone (`gone`) is not handed to a new bid.
   const taken = new Set<string>();
+  const reused = new Map<string, string>();
+  const isPath = (p: string | undefined): p is string => {
+    const [seg, slug, extra] = (p ?? '').split('/');
+    return !!slug && extra === undefined && segments.has(seg);
+  };
+  for (const row of rows) {
+    const p = published?.paths[bidPathKey(row.id)];
+    if (isPath(p) && !taken.has(p)) {
+      taken.add(p);
+      reused.set(row.id, p);
+    }
+  }
+  const listed = new Set(rows.map((r) => bidPathKey(r.id)));
+  for (const [key, [p]] of Object.entries(published?.gone ?? {})) if (!listed.has(key) && isPath(p)) taken.add(p);
+  for (const [key, p] of Object.entries(published?.paths ?? {})) if (!listed.has(key) && isPath(p)) taken.add(p);
   const all: Bid[] = rows.map((row) => {
     const b = toBid(row, now);
-    let slug = baseSlug(row, b.title);
-    if (taken.has(`${b.segment}/${slug}`)) slug = `${slug}-${row.id.slice(0, 6)}`;
-    taken.add(`${b.segment}/${slug}`);
-    return { ...b, slug, path: `/bids/${b.segment}/${slug}/`, indexable: true, noindexReason: null, titleTag: '' };
+    let key = reused.get(row.id);
+    if (!key) {
+      const base = baseSlug(row, b.title);
+      key = `${b.segment}/${base}`;
+      // The bid id breaks a tie: six characters, more in the rare case those clash too.
+      for (let n = 6; taken.has(key); n += 2) key = `${b.segment}/${base}-${row.id.replace(/-/g, '').slice(0, n)}`;
+      taken.add(key);
+    }
+    const [pathSegment, slug] = key.split('/');
+    return { ...b, pathSegment, slug, path: `/bids/${key}/`, indexable: true, noindexReason: null, titleTag: '' };
   });
   // Decided over every listing, so the page slots below can go to the bids
   // search can use first.
@@ -482,25 +597,52 @@ async function build(): Promise<BidIndex> {
       `${open.filter(held).length - count(open.filter(held))} held-back open bids over the cap; ${dlaParts.length} open DLA parts buys on /bids/dla-parts/`,
   );
 
-  const keep = (m: Map<string, Hub>) => new Map([...m].filter(([, h]) => h.open.length >= HUB_MIN_OPEN));
-  const toHubs = (m: Map<string, Bid[]>, path: (k: string) => string) =>
-    keep(new Map([...m].map(([k, list]) => [k, hubFrom(path(k), list)])));
+  // Every group with a bid gets a hub; those with HUB_MIN_OPEN open bids are
+  // the ones that are indexed and linked, the rest go to thinHubs.
+  const toHubs = (m: Map<string, Bid[]>, path: (k: string) => string) => {
+    const hubs = [...m].map(([k, list]) => [k, hubFrom(path(k), list)] as const);
+    return {
+      full: new Map(hubs.filter(([, h]) => h.open.length >= HUB_MIN_OPEN)),
+      thin: new Map(hubs.filter(([, h]) => h.open.length < HUB_MIN_OPEN)),
+    };
+  };
+  const stateHubs = toHubs(group(bids, (b) => [b.segment]), (s) => `/bids/${s}/`);
+  const categoryHubs = toHubs(group(bids, (b) => b.categories), (c) => `/bids/${c}/`);
+  const categoryStateHubs = toHubs(
+    group(bids, (b) => (b.stateSlug ? b.categories.map((c) => `${c}/${b.stateSlug}`) : [])),
+    (k) => `/bids/${k}/`,
+  );
 
   const segmentAll = new Map([...group(bids, (b) => [b.segment])].map(([k, list]) => [k, hubFrom(`/bids/${k}/`, list).all]));
+
+  // What the next build reads back. DLA parts buys get no page, so no path.
+  const today = builtAt.toISOString().slice(0, 10);
+  const keepFrom = new Date(now - BID_PATHS_KEEP_DAYS * 86_400_000).toISOString().slice(0, 10);
+  const publishedPaths: PublishedBidPaths = { v: 1, builtAt: builtAt.toISOString(), paths: {}, gone: {} };
+  for (const b of all) if (b.noindexReason !== 'dla-parts') publishedPaths.paths[bidPathKey(b.id)] = `${b.pathSegment}/${b.slug}`;
+  const lastListed = published?.builtAt?.slice(0, 10) ?? today;
+  for (const [key, p] of Object.entries(published?.paths ?? {})) if (!listed.has(key)) publishedPaths.gone[key] = [p, lastListed];
+  for (const [key, entry] of Object.entries(published?.gone ?? {})) {
+    if (!listed.has(key) && !(key in publishedPaths.gone) && entry[1] >= keepFrom) publishedPaths.gone[key] = entry;
+  }
+  console.log(
+    `[bids] paths: ${reused.size} reused from ${published ? (process.env.BID_PATHS_FILE ?? BID_PATHS_URL) : 'nothing (fresh start)'}, ` +
+      `${all.length - reused.size} worked out from titles (new bids, and DLA parts buys, which get no page); ` +
+      `${all.filter((b) => b.pathSegment !== b.segment).length} kept under an earlier place; ${Object.keys(publishedPaths.gone).length} held for bids no longer listed`,
+  );
 
   return {
     builtAt,
     bids,
     dlaParts,
+    publishedPaths,
     openTotals: { all: open.length, federal: open.filter((b) => b.federal).length },
     segmentAll,
     byPath: new Map(bids.map((b) => [b.path, b])),
-    stateHubs: toHubs(group(bids, (b) => [b.segment]), (s) => `/bids/${s}/`),
-    categoryHubs: toHubs(group(bids, (b) => b.categories), (c) => `/bids/${c}/`),
-    categoryStateHubs: toHubs(
-      group(bids, (b) => (b.stateSlug ? b.categories.map((c) => `${c}/${b.stateSlug}`) : [])),
-      (k) => `/bids/${k}/`,
-    ),
+    stateHubs: stateHubs.full,
+    categoryHubs: categoryHubs.full,
+    categoryStateHubs: categoryStateHubs.full,
+    thinHubs: { state: stateHubs.thin, category: categoryHubs.thin, categoryState: categoryStateHubs.thin },
     sourceCount: new Set(rows.map((r) => r.source_name)).size,
   };
 }
@@ -516,13 +658,18 @@ export function getBidIndex(): Promise<BidIndex> {
 /**
  * Up to `n` open bids to show next to `bid`: same primary category in the same
  * place, then the same category anywhere, then anything open in the same place.
+ * Indexable bids only: the lists are soonest deadline first, so the same few
+ * bids fill this block on every page in a category, and when those were held
+ * out of search the links went nowhere useful (one noindex bid had 1,255
+ * internal links in the Ahrefs crawl of 2026-12-06). Hubs and neighbour links
+ * still reach the held-back bids.
  */
 export function similarBids(index: BidIndex, bid: Bid, n = 6): Bid[] {
   const out: Bid[] = [];
   const add = (list: Bid[] | undefined) => {
     for (const b of list ?? []) {
       if (out.length >= n) return;
-      if (b.id !== bid.id && !out.includes(b)) out.push(b);
+      if (b.indexable && b.id !== bid.id && !out.includes(b)) out.push(b);
     }
   };
   const primary = bid.categories[0];

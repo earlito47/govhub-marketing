@@ -35,6 +35,12 @@ interface Props {
    * build time, which search engines learn to ignore.
    */
   lastmod?: string | null;
+  /**
+   * When the page was first published (ISO date or date-time), if known. With
+   * lastmod, it goes in the page's WebPage JSON-LD (below), so search engines
+   * and AI crawlers can read how current the page is.
+   */
+  datePublished?: string | null;
   /** A newly posted bid: also listed in the new-bids sitemap (astro.config.mjs). */
   fresh?: boolean;
 }
@@ -48,11 +54,32 @@ const {
   ogType = 'website',
   noindex = false,
   lastmod = null,
+  datePublished = null,
   fresh = false,
 } = Astro.props;
 
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
 const fullOgImage = new URL(ogImage, Astro.site).toString();
+
+// A page with a real date (lastmod) states it in JSON-LD as well as the
+// sitemap: Ahrefs flagged 28 pages with no machine-readable date (crawl of
+// 2026-12-06), and bid pages carried theirs only in gh:lastmod, which nothing
+// outside our sitemap reads. Pages with their own dated schema (blog posts,
+// Insights datasets, case studies) do not pass lastmod, so nothing doubles up.
+const siteOrigin = (Astro.site?.toString() ?? 'https://www.govhub.online/').replace(/\/$/, '');
+const published = datePublished && lastmod && Date.parse(datePublished) <= Date.parse(lastmod) ? datePublished : null;
+const webPageSchema = lastmod
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      ...(published ? { datePublished: published } : {}),
+      dateModified: lastmod,
+      isPartOf: { '@id': `${siteOrigin}/#website` },
+    }
+  : null;
 
 // GA4 measurement ID. Hardcoded on purpose: it is a public identifier that ships
 // in plaintext to every visitor, and app.govhub.online already carries this same
@@ -134,6 +161,7 @@ const CONTENT_GROUP = contentGroupFor(Astro.url.pathname);
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content={noindex === 'follow' ? 'noindex,follow' : 'noindex,nofollow'} />}
     {lastmod && <meta name="gh:lastmod" content={lastmod} />}
+    {webPageSchema && <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />}
     {fresh && <meta name="gh:fresh" content="1" />}
     {Astro.url.pathname.startsWith('/bids/') && (
       <link rel="alternate" type="application/rss+xml" title="New government bids | GovHub" href="/bids/new.xml" />

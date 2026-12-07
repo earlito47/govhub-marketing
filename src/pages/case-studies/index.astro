@@ -5,6 +5,8 @@ import CTABand from '../../components/CTABand.astro';
 import CaseStudyCharts from '../../components/CaseStudyCharts.astro';
 import { caseStudies } from '../../data/case-studies';
 import PageHero from '../../components/PageHero.astro';
+// The newest study's date: this page's dateModified.
+const lastPublished = caseStudies.map((c) => c.publishDate).sort().at(-1) ?? null;
 ---
 
 <!--
@@ -21,6 +23,7 @@ import PageHero from '../../components/PageHero.astro';
   this was the weakest of the four opportunities in the review.
 -->
 <BaseLayout
+  lastmod={lastPublished}
   title="Federal Contract Win Examples: STTR, SDVOSB, IDIQ"
   description="Five worked examples of small businesses winning federal contracts, from a $1.79M Air Force STTR Phase II to a ~$49M SBA IT vehicle, on public award data."
  ogImage="/brand/page-graphics/case-studies-carts-of-proof@2x.png">

@@ -1,4 +1,203 @@
 # Cloudflare Pages redirects.
+#
+# Plain one-path rules go first, above every rule with a * or a :placeholder.
+# Cloudflare counts every rule after the first such rule as "dynamic", and
+# allows only 100 of those: on 2026-12-07, 113 of the bid rules below sat past
+# the apex wildcard and were skipped. scripts/check-links.mjs checks the limit.
+
+# Bid pages that moved before bid URLs were frozen (2026-12-06). A bid's URL
+# was rebuilt from its title on every build, so when an agency renamed a notice
+# ("Bid Extension: ...", "Correction: ...", "Addendum No. 2 ...") or its state
+# was filled in later, the old URL went to 404. These are the old URLs Google
+# showed in the 30 days to 2026-12-06 (Search Console) or visitors reached
+# (PostHog bid_404_view), each matched to the same bid's current page by its
+# notice number. URLs no longer change ("Frozen bid paths" in
+# src/lib/bids/load.ts), so this list does not grow. When a target bid comes
+# down 90 days after closing, its rule lands on the 404 page's bid finder,
+# like any other gone bid.
+/bids/tennessee/queueing-and-virtual-line-management-rfp-34901-01687/                                         /bids/tennessee/queueing-and-virtual-line-management-services-rfp-34901-01687/  301
+/bids/new-york/82627b0022-bedc-nr-107-structural-improvements-to-the-north-82627b0022/                        /bids/new-york/bid-extension-82627b0022-bedc-nr-107-structural-82627b0022/  301
+/bids/federal/indefinite-delivery-indefinite-quantity-idiq-design-build-36c10f27r0003/                        /bids/district-of-columbia/indefinite-delivery-indefinite-quantity-idiq-design-build-36c10f27r0003/  301
+/bids/new-york/five-5-year-contract-for-as-needed-vehicle-2141189/                                            /bids/new-york/5-year-e-hail-car-service-2141189/  301
+/bids/west-virginia/document-content-scanner-and-remediation-oot2700000009/                                   /bids/west-virginia/addendum-no-2-document-content-scanner-and-remediation-oot2700000009/  301
+/bids/new-york/bid-extension-virtual-chief-information-security-officer-26req0374/                            /bids/new-york/correction-virtual-chief-information-security-officer-vciso-26req0374/  301
+/bids/federal/nx-eq-autotransfusion-units-va-27-36c10x27q0014/                                                /bids/federal/nx-eq-autotransfusion-36c10x27q0014/  301
+/bids/new-york/bid-extension-24202204-ncb-otxhu-main-ncb-24202204-main/                                       /bids/new-york/correction-24202204-ncb-otxhu-main-ncb-24202204-main/  301
+/bids/new-york/rfp-521197-environmental-investigations-and-abatement-521197/                                  /bids/new-york/bid-extension-rfp-521197-environmental-investigations-and-521197/  301
+/bids/maryland/nawcad-wolf-airborne-systems-integration-asi-division-n0042127r1008/                           /bids/maryland/nawcad-wolf-asi-n0042127r1008/  301
+/bids/federal/enterprise-database-vulnerability-scanning-36c10b27q0010/                                       /bids/federal/enterprise-database-vulnerability-scanning-solution-request-36c10b27q0010/  301
+/bids/federal/rfi-to-conduct-market-research-to-identify-potential-27-simacq-cd-61-0006/                      /bids/federal/rfi-to-conduct-market-research-for-corrosion-preventive-27-simacq-cd-61-0006/  301
+/bids/maryland/request-for-information-rfi-vehicle-integrated-point-viper-27-track/                           /bids/maryland/request-for-preproposals-rfpp-vehicle-integrated-point-viper-27-track/  301
+/bids/massachusetts/east-bulkhead-replacement-east-boat-basin-cape-cod-canal-w912wj27ba005/                   /bids/federal/east-bulkhead-replacement-east-boat-basin-sandwich-w912wj27ba005/  301
+/bids/illinois/36c25227b0026-remodel-ent-procedure-rooms-con-537-19-36c25227b0007/                            /bids/illinois/36c25227b0007-remodel-ent-procedure-rooms-con-537-19-36c25227b0007/  301
+/bids/georgia/ms-ifb-dot-2610-1270117-emergency-on-call-services-for-1270117/                                 /bids/georgia/ms-ifb-dot-2610-1270117-1-emergency-on-call-services-for-1270117/  301
+/bids/new-york/82627b0004-bedc-ob-144a-total-residual-chlorine-trc-82627b0004/                                /bids/new-york/bid-extension-82627b0004-bedc-ob-144a-total-residual-82627b0004/  301
+/bids/arkansas/integrated-design-build-initial-outfitting-idbio-multiple-w9127s27ra018/                       /bids/federal/fy27-dha-medical-idbio-matoc-6-w9127s27ra018/  301
+/bids/new-york/ct-scanner-suite-renovation-gc-and-misc-mep-37202341/                                          /bids/new-york/correction-ct-scanner-suite-renovation-gc-and-misc-mep-37202341/  301
+/bids/new-york/nyc-h-h-queens-dialysis-space-34202301-queens-dial/                                            /bids/new-york/correction-addendum-1-and-nyc-h-h-queens-dialysis-space-34202301-queens-dial/  301
+/bids/new-mexico/goose-bar-cow-creek-farm-flat-1172835/                                                       /bids/new-mexico/local-fencing-contractors-goose-bar-cow-creek-farm-flat-1172835/  301
+/bids/wisconsin/design-build-to-budget-fort-mccoy-indoor-multipurpose-w912qr27ra005/                          /bids/federal/design-build-to-budget-db2b-fort-mccoy-indoor-multipurpose-w912qr27ra005/  301
+/bids/federal/janitorial-floor-services-for-bedford-36c24127q0069/                                            /bids/federal/floor-care-36c24127q0069/  301
+/bids/utah/presolicitation-notice-for-environmental-remediation-w9123827ra002/                                /bids/utah/solicitation-notice-for-environmental-remediation-services-w9123827ra002/  301
+/bids/federal/irrigation-canal-lining-maintenance-and-repair-for-colorado-140a1127r0016/                      /bids/federal/irrigation-canal-lining-maintenance-and-repair-140a1127r0016/  301
+/bids/florida/pka-idiq-pest-management-services-recompete-6-fa481427q0001/                                    /bids/florida/preventative-shredder-fa481427q0001/  301
+/bids/virginia/norfolk-harbor-inner-channel-to-newport-news-maintenance-w9123627ba003/                        /bids/virginia/norfolk-harbor-inner-channel-and-channel-to-newport-news-w9123627ba003/  301
+/bids/west-virginia/addendum-no-1-document-content-scanner-and-remediation-oot2700000009/                     /bids/west-virginia/addendum-no-2-document-content-scanner-and-remediation-oot2700000009/  301
+/bids/colorado/pikes-peak-janitorial-base-plus-36c78627q0040/                                                 /bids/colorado/pikes-peak-janitorial-base-plus-4-amended-with-q-and-36c78627q0040/  301
+/bids/federal/36c78627q0039-presolicitation-notice-ft-sam-houston-36c78627q0039/                              /bids/federal/36c78627q0039-universal-waste-services-for-ft-sam-houston-36c78627q0039/  301
+/bids/georgia/ms-ifb-dwm-2610-1270120-compressor-systems-parts-services-1270120/                              /bids/georgia/ms-ifb-dwm-2610-1270120-1-compressor-systems-parts-services-1270120/  301
+/bids/california/repair-hvac-seedling-coolers-six-rivers-nf-gasquet-127eay27q0007/                            /bids/california/amendment-1-repair-hvac-seedling-coolers-six-rivers-nf-127eay27q0007/  301
+/bids/maryland/amendment-0002-army-contracting-command-aberdeen-proving-w15p7t-27-r-digif/                    /bids/maryland/amendment-0003-army-contracting-command-aberdeen-proving-w15p7t-27-r-digif/  301
+/bids/maryland/joint-base-andrews-food-inventory-and-management-fa286027qa001/                                /bids/federal/jba-deicer-fa286027qa001/  301
+/bids/nevada/design-build-nrm-654-27-130-eliminate-trip-hazards-facility-36c26127r0011/                       /bids/nevada/design-build-654-27-130-eliminate-trip-hazards-facility-36c26127r0011/  301
+/bids/new-york/correction-22202201-nyc-h-h-gotham-east-new-york-ada-22202201-eny-ada/                         /bids/new-york/02201602-jacobi-22202201-eny-ada/  301
+/bids/new-york/jacobi-building-1-roof-21202604/                                                               /bids/new-york/correction-jacobi-building-1-roof-21202604/  301
+/bids/pennsylvania/borough-of-millvale-pennsylvania-local-protection-project-w911wn27qa004/                   /bids/federal/borough-of-millvale-pennsylvania-local-protection-project-w911wn27qa004/  301
+/bids/alabama/fy27-42-sfs-under-vehicle-inspection-fy2742sfsundervehicleinspectio/                            /bids/alabama/amendment-0001-fy27-42-sfs-under-vehicle-inspection-fy2742sfsundervehicleinspectio/  301
+/bids/federal/fy27-harlingen-placement-area-pa-13-and-10-w912hy27ba011/                                       /bids/texas/fy27-harlingen-placement-area-pa-13-and-10-w912hy27ba011/  301
+/bids/federal/turn-key-chiller-equipment-purchase-and-36c25627q0087/                                          /bids/north-carolina/turn-key-chiller-equipment-purchase-and-36c25627q0087/  301
+/bids/nevada/janitorial-services-usa-parkway-fernley-nhp-65dps-s4063/                                         /bids/nevada/janitorial-services-fernley-nhp-65dps-s4063/  301
+/bids/federal/657-27-103jb-fca-replace-building-51-36c25527r0020/                                             /bids/missouri/657-27-103jb-fca-replace-building-51-36c25527r0020/  301
+/bids/federal/custom-465-stainless-steel-7-5-inches-od-x-5-5-inches-id-w911pt27qa036/                         /bids/federal/123-each-custom-465-stainless-7-5-inches-od-x-5-5-inches-id-w911pt27qa036/  301
+/bids/illinois/fy27-audio-service-for-air-show-scott-fa440727qtw04/                                           /bids/illinois/fy27-scott-afb-air-show-audio-fa440727qtw04/  301
+/bids/new-york/jacobi-patient-account-21202303/                                                               /bids/new-york/correction-jacobi-patient-account-21202303/  301
+/bids/pennsylvania/pre-solicitation-residential-reentry-center-and-home-15brrc26r00000023/                    /bids/pennsylvania/solicitation-residential-reentry-center-and-home-15brrc26r00000023/  301
+/bids/tennessee/fss-iii-fa910127rb001/                                                                        /bids/tennessee/facility-support-services-fss-iii-request-for-proposal-fa910127rb001/  301
+/bids/north-dakota/ws-fixed-wing-flight-124psa27q0041/                                                        /bids/north-dakota/ws-fixed-wing-flight-services-revised-with-questions-and-124psa27q0041/  301
+/bids/puerto-rico/major-maintenance-and-repair-uph-building-127-u-s-coast-28165244/                           /bids/puerto-rico/major-m-and-r-uph-building-127-base-san-juan-puerto-28165244/  301
+/bids/west-virginia/networking-refresh-and-associated-sto2700000001/                                          /bids/west-virginia/addendum-no-1-networking-refresh-and-associated-sto2700000001/  301
+/bids/federal/license-practical-nurse-fa301627q0020/                                                          /bids/federal/licensed-practical-nurse-fa301627q0020/  301
+/bids/federal/tree-care-management-36c25227q0054/                                                             /bids/wisconsin/tree-care-management-36c25227q0054/  301
+/bids/iowa/124psa27q0045-sources-sought-for-autoclave-and-washer-bi-124psa27q0045/                            /bids/iowa/124psa27q0045-combination-synopsis-solicitation-for-124psa27q0045/  301
+/bids/maryland/isbee-iee-rpms-ehr-onc-certified-health-it-certification-75h70427q00007/                       /bids/maryland/rpms-ehr-onc-certified-health-it-certification-75h70427q00007/  301
+/bids/new-york/construction-management-services-for-the-rehabilitation-of-82627p0005/                         /bids/new-york/correction-construction-management-services-for-the-82627p0005/  301
+/bids/new-york/rfa-1282-americorps-new-york-fy-2027-competitive-2140583/                                      /bids/new-york/rfa-1282-americorps-new-york-fy-2027-competitive-funding-2140583/  301
+/bids/north-carolina/building-sh50-replace-water-source-heat-n4008527r9004/                                   /bids/north-carolina/sh50-and-hp259-hvac-n4008527r9004/  301
+/bids/north-carolina/ford-f-250-srw-4-4-supercrew-xlt-298-ibr2130-27/                                         /bids/north-carolina/request-for-bids-for-ford-f-250-srw-4-4-supercrew-xlt-298-ibr2130-27/  301
+/bids/oregon/white-city-va-medical-center-elevator-maintenance-36c26027q0121/                                 /bids/oregon/white-city-va-medical-center-elevator-maintenance-services-36c26027q0121/  301
+/bids/puerto-rico/demolicion-v-disposicion-del-edificio-s-1331-o-81-y-exts-27j-07397/                         /bids/puerto-rico/demolicion-y-disposicion-del-edificio-s-1331-0-81-y-exts-27j-07397/  301
+/bids/us-virgin-islands/purchase-of-hotel-rooms-at-hampton-by-hilton-for-department-bd-27-390-3901-3665/      /bids/us-virgin-islands/purchase-of-hotel-rooms-for-department-of-finance-bd-27-390-3901-3665/  301
+/bids/west-virginia/addendum-no-1mainframe-computer-services-as-a-service-oot2700000001/                      /bids/west-virginia/addendum-no-2mainframe-computer-services-as-a-service-oot2700000001/  301
+/bids/california/wt24050-coming-soon-van-buskirk-park-wt24050/                                                /bids/california/wt24050-van-buskirk-park-revitalization-the-project-will-wt24050/  301
+/bids/federal/new-task-order-qualtrics-fedramp-survey-services-va-26-36c10b27q0107/                           /bids/federal/brand-name-or-equal-qualtrics-survey-services-and-brand-36c10b27q0107/  301
+/bids/puerto-rico/fy27-solid-waste-collection-36c24827q0071/                                                  /bids/federal/fy27-solid-waste-collection-36c24827q0071/  301
+/bids/virginia/janitorial-services-for-richmond-national-cemetery-and-36c78627q0023/                          /bids/virginia/amendment-0001-janitorial-services-for-richmond-national-36c78627q0023/  301
+/bids/west-virginia/addendum-no-3-datacenter-service-software-oot2700000008/                                  /bids/west-virginia/addendum-no-4-datacenter-service-software-oot2700000008/  301
+/bids/colorado/coin-laundry-machines-and-maint-services-at-denver-county-1206933/                             /bids/colorado/laundry-machines-and-maintenance-services-at-denver-county-1206933/  301
+/bids/federal/reaward-a-ethernet-pri-handoff-e-pri-in-hc101327qa019/                                          /bids/federal/amend-0001-reaward-a-ethernet-pri-handoff-e-pri-in-hc101327qa019/  301
+/bids/florida/itb-26-27-102-ss-flagler-dr-lift-station-retrofits-ls-3-and-itb-26-27-102-ss/                   /bids/florida/flagler-dr-lift-station-retrofits-ls-3-and-ls-itb-26-27-102-ss/  301
+/bids/georgia/josey-high-school-early-site-package-pre-bid-f9a12617/                                          /bids/georgia/josey-high-school-early-site-package-invitation-to-f9a12617/  301
+/bids/georgia/purchase-and-installation-of-aluminum-storefront-assemblies-iwq135824-inv/                      /bids/georgia/purchase-and-installation-of-aluminum-storefront-iwq135824-inv/  301
+/bids/maryland/strong-heart-study-shs-legacy-cohort-75n92026r00011/                                           /bids/maryland/strong-heart-study-shs-legacy-cohort-field-75n92026r00011/  301
+/bids/mississippi/janitorial-services-at-nws-in-sioux-falls-1305m327q0036/                                    /bids/south-dakota/janitorial-services-at-nws-in-sioux-falls-1305m327q0036/  301
+/bids/new-york/nrm-const-528a7-18-707-replace-boiler-stack-rome-36c24227r0008/                                /bids/federal/nrm-const-528a7-18-707-replace-boiler-stack-rome-36c24227r0008/  301
+/bids/tennessee/solicitation-notice-rrc-services-to-be-located-within-the-15brrc26r00000014/                  /bids/tennessee/solicitation-notice-new-rrc-services-to-be-located-within-15brrc26r00000014/  301
+/bids/federal/657-26-102jc-fca-replace-various-roofs-on-bldg-1-36c25527r0012/                                 /bids/federal/657-26-102jc-fca-replace-various-roofs-on-bldg-1-jc-fy27-36c25527r0012/  301
+/bids/federal/filgrastim-biosimilar-va-27-36e79727r0001/                                                      /bids/federal/rfp-filgrastim-syringes-or-36e79727r0001/  301
+/bids/federal/request-for-information-rfi-specialty-pharmacy-a-36e79727q0001/                                 /bids/federal/request-for-information-rfi-specialty-a-ppv-2028-amendment-36e79727q0001/  301
+/bids/federal/tri-annual-pm-and-testing-of-switch-gears-base-36c26227q0112/                                   /bids/federal/essential-electrical-system-ees-switch-gear-36c26227q0112/  301
+/bids/michigan/761-26157-jbb-wells-sp-beach-house-septic-sys-rfp-171-270000000161/                            /bids/michigan/751-26157-jbb-wells-sp-beach-house-septic-sys-rfp-171-270000000161/  301
+/bids/new-mexico/ambulatory-care-nursing-services-at-crownpoint-healthcare-ihs1532940/                        /bids/new-mexico/rn-services-for-ambulatory-care-clinic-at-crownpoint-ihs1532940/  301
+/bids/arizona/sources-sought-wrsu-transportation-of-human-acq-ihs-2027-u-00044/                               /bids/arizona/wrsu-transportation-of-human-remains-for-autopsy-acq-ihs-2027-u-00044/  301
+/bids/federal/annual-rec-solar-panel-36c26227q0119/                                                           /bids/federal/rec-solar-panel-36c26227q0119/  301
+/bids/georgia/557-27-1-5151-0015-building-3-dental-vacuum-pump-36c24727q0067/                                 /bids/georgia/building-3-dental-vacuum-pump-36c24727q0067/  301
+/bids/maryland/commercial-nickel-aluminum-bronze-nab-round-bar-n0016727q1007/                                 /bids/maryland/5-yr-blanket-purchase-agreement-command-for-directed-n0016727q1007/  301
+/bids/new-jersey/561a4-25-500-elevator-repair-building-6-and-36c24226r0097/                                   /bids/federal/561a4-25-500-elevator-upgrade-and-modernization-repairs-at-36c24226r0097/  301
+/bids/new-york/project620-22-110-replace-and-upgrade-fire-alarm-system-at-36c24227b0009/                      /bids/federal/project620-22-110-replace-and-upgrade-fire-alarm-system-at-36c24227b0009/  301
+/bids/virginia/carpet-n0018926ql038/                                                                          /bids/virginia/carpet-installation-led-light-installation-and-n0018926ql038/  301
+/bids/california/spear-beam-position-monitors-slac-rfp369851-at/                                              /bids/california/spear-beam-position-monitors-bpms-amendment-slac-rfp369851-at/  301
+/bids/federal/512a5-22-700-ehrm-infra-upgrades-perry-point-md-co-samantha-36c77626r0118/                      /bids/maryland/512a5-22-700-ehrm-infra-upgrades-perry-point-md-co-samantha-36c77626r0118/  301
+/bids/federal/real-estate-acquisition-support-services-reass-36c10f26r0045/                                   /bids/district-of-columbia/real-estate-acquisition-support-services-reass-36c10f26r0045/  301
+/bids/federal/rental-installation-and-maintenance-of-two-2-500-kva-19ku2027q0005/                             /bids/federal/amendment-001-enclosure-a-questions-and-answers-rfq-19ku2027q0005/  301
+/bids/illinois/blood-donor-panel-testing-for-captain-james-a-lovell-36c25227q0071/                            /bids/federal/blood-donor-panel-testing-for-captain-james-a-lovell-36c25227q0071/  301
+/bids/new-york/smd-a-and-cm-rfq-s-523158-and-523159-idiq-contract-for-joc-8e443e04/                           /bids/new-york/correction-smd-a-and-cm-rfq-s-523158-and-523159-idiq-8e443e04/  301
+/bids/pennsylvania/amphibious-cvn-engineering-and-ship-control-n6449827r3103/                                 /bids/federal/amphibious-cvn-engineering-and-ship-control-n6449827r3103/  301
+/bids/texas/con-z1da-replace-or-chillers-580-23-105-36c25626r0130/                                            /bids/texas/con-z1da-replace-or-chillers-580-23-105-amend-36c25626r0130/  301
+/bids/california/notice-of-intent-to-sole-source-lodging-w50s7527qa012/                                       /bids/california/146-fs-lodging-services-2027-w50s7527qa012/  301
+/bids/district-of-columbia/dos-inl-tpc-urgent-and-compelling-pr16359550/                                      /bids/federal/inl-dkm-alliance-bpa-pr16359550/  301
+/bids/federal/rfq-sdvosb-set-aside-chiller-tube-cleaning-36c24727q0073/                                       /bids/south-carolina/rfq-sdvosb-set-aside-chiller-tube-cleaning-36c24727q0073/  301
+/bids/florida/mission-module-engineering-and-technical-n6133127r0006/                                         /bids/florida/mission-module-n6133127r0006/  301
+/bids/kentucky/rfb11202026-lease-of-agriculture-land-carlisle-co-rfb-785-2700000208/                          /bids/kentucky/rfb11302026-lease-of-agriculture-land-carlisle-co-rfb-785-2700000208/  301
+/bids/virginia/h1-link-16-maintenance-cable-n6833527q1051/                                                    /bids/virginia/h-1-link-16-maintenance-cable-n6833527q1051/  301
+/bids/alabama/bpa-for-explosives-training-and-research-ncetr-has-a-rfqdja27aeetpr0019/                        /bids/alabama/amendment-001-bpa-for-explosives-training-and-research-rfqdja27aeetpr0019/  301
+/bids/california/removal-repair-reinstallation-of-winco-lp-standby-generator-127eay27q0006/                   /bids/california/amendment-1-removal-repair-reinstallation-of-winco-lp-127eay27q0006/  301
+/bids/california/updated-pop-dates-uscg-tracen-petaluma-monthly-boiler-61200pr270000061/                      /bids/california/update-sow-uscg-tracen-petaluma-monthly-boiler-61200pr270000061/  301
+/bids/federal/amend-0001-reaward-these-three-3-tdm-pri-s-as-an-e-pri-hc101327qa006/                           /bids/federal/amend-0002-reaward-these-three-3-tdm-pri-s-as-an-e-pri-hc101327qa006/  301
+/bids/federal/brine-maintenance-svc-base-4-oy-0-00-605-pop-01-01-2027-12-36c26227q0149/                       /bids/california/brine-maintenance-svc-base-4-oy-605-pop-01-01-2027-12-31-36c26227q0149/  301
+/bids/federal/digital-mobile-radio-dmr-system-maintenance-36c24827q0073/                                      /bids/federal/fy27-digital-mobile-radio-dmr-system-maintenance-36c24827q0073/  301
+/bids/federal/grease-trap-service-fy27-base-tomah-vamc-december-2026-36c25227q0069/                           /bids/wisconsin/grease-trap-service-fy27-base-tomah-vamc-december-2026-36c25227q0069/  301
+/bids/michigan/1305m327q0026-snow-removal-negaunee-1305m327q0026/                                             /bids/federal/snow-removal-negaunee-1305m327q0026/  301
+/bids/minnesota/medical-physicist-service-mpls-pop-03-01-2027-02-29-2028-36c26327r0004/                       /bids/minnesota/medical-physicist-service-mpls-pop-01-01-2027-12-31-36c26327r0004/  301
+/bids/tennessee/626-25-104-garage-suicide-36c24927b0002/                                                      /bids/federal/626-25-104-garage-suicide-36c24927b0002/  301
+/bids/federal/25-kva-pole-mount-transformer-and-100w-xp-linear-w911s227u0211/                                 /bids/federal/pole-mount-transformers-and-100w-xp-linear-w911s227u0211/  301
+/bids/federal/amend-0001-reaward-these-two-2-tdm-pri-s-as-an-e-pri-hc101326qa359/                             /bids/federal/amend-0002-reaward-these-two-2-tdm-pri-s-as-an-e-pri-hc101326qa359/  301
+/bids/federal/pre-solicitation-notice-for-indefinite-delivery-contract-w9123727ra003/                         /bids/federal/solicitation-notice-for-indefinite-delivery-contract-idc-w9123727ra003/  301
+/bids/federal/vanihcs-sps-water-testing-va-27-36c25027q0096/                                                  /bids/indiana/vanihcs-sps-water-testing-va-27-36c25027q0096/  301
+/bids/florida/request-for-quote-rental-copier-services-dr4673-70fbr427q00000004/                              /bids/florida/request-for-quote-rental-copier-services-dr4673-florida-70fbr427q00000004/  301
+/bids/michigan/new-lock-w911xk27ba005/                                                                        /bids/federal/new-soo-lock-w911xk27ba005/  301
+/bids/minnesota/underground-storage-tank-reparis-36c26327q0135/                                               /bids/minnesota/underground-storage-tank-36c26327q0135/  301
+/bids/new-york/correction-leveraging-ground-scanning-technology-to-build-85827y1399/                          /bids/new-york/bid-extension-leveraging-ground-scanning-technology-to-85827y1399/  301
+/bids/new-york/fy27-services-base-4-surgical-instrument-repair-services-36c24227q0136/                        /bids/federal/fy27-services-base-4-surgical-instrument-repair-services-36c24227q0136/  301
+/bids/new-york/hunter-college-north-building-roof-replacement-phase-hu-cucf-21-26/                            /bids/new-york/correction-hunter-college-north-building-roof-replacement-hu-cucf-21-26/  301
+/bids/arizona/imaging-upss-service-36c26227q0095/                                                             /bids/federal/imaging-upss-service-36c26227q0095/  301
+/bids/california/amendment-0002-y1dz-36c261-28-ap-0022-612-27-1-6009-0001-36c26127q0029/                      /bids/california/construct-modular-imaging-center-in-stockton-612a4-csi-36c26127q0029/  301
+/bids/federal/amendment-001-rfq-number-19ku2027q0002-providing-cooking-19ku2027q0002/                         /bids/federal/amendment-002-enclosure-a-questions-and-answers-rfq-number-19ku2027q0002/  301
+/bids/federal/spin-and-spin-recovery-6973gh-26-r-00243/                                                       /bids/federal/amendment-0001-spin-and-spin-recovery-6973gh-26-r-00243/  301
+/bids/illinois/pre-solicitation-residential-reentry-services-and-home-15brrc27r00000013/                      /bids/illinois/solicitation-residential-reentry-services-and-home-15brrc27r00000013/  301
+/bids/indiana/uninterruptible-power-supply-ups-for-east-indianapolis-va-36c25027q0037/                        /bids/federal/uninterruptible-power-supply-ups-for-east-indianapolis-va-36c25027q0037/  301
+/bids/new-york/smd-ps-rfp-523249-lead-abatement-program-523249/                                               /bids/new-york/bid-extension-smd-ps-rfp-523249-lead-abatement-program-523249/  301
+/bids/tennessee/ifb111026bs-school-uniform-vouchers-for-displaced-9f326706/                                   /bids/tennessee/ionwave-bid-2366mt-double-stack-steamers-x-14-9f326706/  301
+/bids/virginia/request-for-information-cardiology-equipment-preventative-12467230/                            /bids/virginia/notice-of-intent-to-sole-source-cardiology-equipment-12467230/  301
+/bids/federal/61-wiring-n0010427qna45/                                                                        /bids/federal/wiring-n0010427qna45/  301
+/bids/federal/anode-assy10-2-10-n0010426qeg12/                                                                /bids/federal/53-anode-assy-10-2-10-n0010426qeg12/  301
+/bids/federal/biological-sampling-and-analysis-pharmacy-clean-room-start-36c26127q0034/                       /bids/federal/biological-sampling-and-analysis-pharmacy-clean-room-36c26127q0034/  301
+/bids/federal/eaton-powerware-system-36c24127q0030/                                                           /bids/new-hampshire/eaton-powerware-system-36c24127q0030/  301
+/bids/federal/presolicitation-notice-for-repair-pump-and-motor-assy-n0010427rza03/                            /bids/federal/pump-and-motor-assy-in-repair-modification-n0010427rza03/  301
+/bids/federal/sources-sought-basic-ordering-agreement-n0010426rz059/                                          /bids/federal/n0010426rz059-presolicitation-basic-ordering-agreement-n0010426rz059/  301
+/bids/federal/usns-robert-f-kennedy-lifeboat-davit-and-sprinkler-pumps-n3220527q7034/                         /bids/federal/usns-robert-f-kennedy-lifeboat-davit-n3220527q7034/  301
+/bids/hawaii/midgett-2-ssdg-overhaul-70zu0227qlrep002/                                                        /bids/hawaii/midgett-2-ssdg-overhaul-fy27-amendment-70zu0227qlrep002/  301
+/bids/indiana/fire-suppression-system-maintenance-and-kitchen-exhaust-36c25027q0078/                          /bids/federal/fire-suppression-system-maintenance-36c25027q0078/  301
+/bids/louisiana/afp-for-lease-of-discovery-park-at-michoud-assembly-afp-maf-disovery-2026/                    /bids/louisiana/amended-afp-for-lease-of-discovery-park-at-michoud-assembly-afp-maf-disovery-2026/  301
+/bids/maryland/amendment-0001-rfi-sources-sought-synopsis-experimental-w911qx27ra003/                         /bids/maryland/amendment-0002-rfi-sources-sought-synopsis-experimental-w911qx27ra003/  301
+/bids/massachusetts/amendment-0001-replacement-in-kind-repair-of-existing-36c24127q0041/                      /bids/massachusetts/amendment-0002-replacement-in-kind-repair-of-existing-36c24127q0041/  301
+/bids/new-york/american-mathematical-society-s-mathscinet-database-w911sd27qa013/                             /bids/new-york/solicitation-american-mathematical-society-s-mathscinet-w911sd27qa013/  301
+/bids/california/sources-sought-for-bulk-liquid-propane-gas-lpg-supply-and-w9124b-27-r-ss01/                  /bids/california/sources-sought-technical-description-for-bulk-liquid-w9124b-27-r-ss01/  301
+/bids/federal/657-27-111jb-install-continuous-water-monitoring-36c25527r0019/                                 /bids/missouri/657-27-111jb-install-continuous-water-monitoring-36c25527r0019/  301
+/bids/federal/alcon-constellation-lxt-phacoemulsification-units-and-36c26227q0063/                            /bids/federal/alcon-constellation-lxt-and-embedded-lasers-and-alcon-36c26227q0063/  301
+/bids/federal/combined-synopsis-solicitation-amplifier-audio-n0010427rqa04/                                   /bids/federal/amplifier-audio-n0010427rqa04/  301
+/bids/federal/electrical-and-electronic-properties-measuring-and-testing-n6893627q5001/                       /bids/federal/rohde-and-schwarz-i-q-data-recorder-signal-generator-and-n6893627q5001/  301
+/bids/federal/grecc-preventive-maintenance-contract-durham-36c24627q0092/                                     /bids/north-carolina/grecc-preventive-maintenance-contract-durham-36c24627q0092/  301
+/bids/federal/medicare-part-d-subsidy-medicare-partdsubsidy-notices2/                                         /bids/federal/medicare-part-d-subsidy-notices-a-medicare-partdsubsidy-notices2/  301
+/bids/federal/msg-cook-19lg7527q0001/                                                                         /bids/federal/msg-cook-service-riga-19lg7527q0001/  301
+/bids/federal/preservation-hull-mechanical-and-electrical-electronic-n5523627r0005/                           /bids/federal/uss-green-bay-lpd-20-boats-7mrbx0502-7mrb0503-and-11mrx1401-n5523627r0005/  301
+/bids/federal/project-no-583-22-106-replace-electrical-panels-and-expand-36c25027b0002-1/                     /bids/indiana/project-no-583-22-106-replace-electrical-panels-and-expand-36c25027b0002-1/  301
+/bids/federal/rfi-for-1gb-between-uk-and-virginia-beach-hc101327rfi001/                                       /bids/federal/rfi-amendment-01-for-1gb-between-uk-and-virginia-beach-hc101327rfi001/  301
+/bids/indiana/fire-suppression-system-maintenance-36c25027q0078/                                              /bids/federal/fire-suppression-system-maintenance-36c25027q0078/  301
+/bids/massachusetts/ifb-90-oak-street-window-replacement-dcamm-general-building-bd-23-1302-nat01-cpo-135230/  /bids/massachusetts/ifb-90-oak-street-door-replacement-dcamm-general-building-bd-23-1302-nat01-cpo-135230/  301
+/bids/massachusetts/sfy27-wto-intent-to-post-rfr-bd-27-1040-1040c-1040l-135467/                               /bids/massachusetts/sfy27-shine-rfr-serving-the-health-insurance-needs-of-bd-27-1040-1040c-1040l-135467/  301
+/bids/tennessee/f3n6176218at01-advanced-medical-f3n6176218at01/                                               /bids/federal/f3n6176218at01-advanced-medical-f3n6176218at01/  301
+/bids/virginia/w9123627ba004-nasa-wallops-breakwater-project-in-wallops-w9123627ba004/                        /bids/federal/nasa-wallops-breakwater-shoreline-protection-project-w9123627ba004/  301
+/bids/arkansas/vertical-transportation-equipment-vte-maintenance-repair-fa446027q0005/                        /bids/arkansas/roof-snow-fa446027q0005/  301
+/bids/federal/amend-0001-reaward-these-four-4-tdm-pri-s-as-an-e-pri-hc101327qa005/                            /bids/federal/amend-0002-reaward-these-four-4-tdm-pri-s-as-an-e-pri-hc101327qa005/  301
+/bids/federal/amend-0001-reaward-these-three-3-tdm-pri-s-as-an-e-pri-hc101327qa004/                           /bids/federal/amend-0002-reaward-these-three-3-tdm-pri-s-as-an-e-pri-hc101327qa004/  301
+/bids/federal/establish-virtual-pre-quotation-conference-date-and-n6247027q0001/                              /bids/federal/one-1-150-metric-ton-mobile-boat-hoist-sasebo-n6247027q0001/  301
+/bids/federal/n0038327qf052-n0038327qf052/                                                                    /bids/federal/70-fms-repair-computer-n0038327qf052/  301
+/bids/federal/n0038327qf054-n0038327qf054/                                                                    /bids/federal/58-fms-repair-n0038327qf054/  301
+/bids/federal/rfq-start-a-100mb-commercial-circuit-intra-southwest-hc102127qa004/                             /bids/federal/amend-0001-requirement-to-start-a-100mb-commercial-circuit-hc102127qa004/  301
+/bids/federal/tri-annual-electrical-36c26127q0140/                                                            /bids/california/tri-annual-electrical-36c26127q0140/  301
+/bids/georgia/rfp-ps-dpr-2608-1270023-william-walker-aqua-center-1270023/                                     /bids/georgia/rfp-ps-dpr-2608-1270023-william-walker-aqua-center-design-1270023/  301
+/bids/georgia/tunnel-36c24727q0119/                                                                           /bids/georgia/vivarium-tunnel-36c24727q0119/  301
+/bids/missouri/657-24-111jc-renovate-ambassador-suite-and-main-lobby-36c25526r0167/                           /bids/missouri/657-24-111jc-fca-renovate-ambassador-suite-and-main-lobby-36c25526r0167/  301
+/bids/new-jersey/east-orange-milk-and-36c24227q0122/                                                          /bids/federal/east-orange-milk-and-36c24227q0122/  301
+/bids/new-york/60-gasoline-golf-carts-for-green-lakes-state-park-golf-2139426/                                /bids/new-york/72-gasoline-golf-carts-for-green-lakes-state-park-golf-2139426/  301
+/bids/new-york/an-spn-50-v-engineering-development-model-n00019-28-rfpreq-tpm213-0024/                        /bids/new-york/spn-50-fy27-edm-n00019-28-rfpreq-tpm213-0024/  301
+/bids/south-carolina/sources-sought-charleston-cmop-carboxymethylcellulose-na-0-36c77027q0019/                /bids/south-carolina/charleston-cmop-carboxymethylcellulose-na-0-25-oph-soln-36c77027q0019/  301
+/bids/texas/ih0020-midland-county-bridge-preventative-maintenance-6510-87-001/                                /bids/texas/ih0020-ector-county-bridge-preventative-maintenance-6510-87-001/  301
+/bids/colorado/fy-27-rfa-forensic-rfp-ihja-2022000320/                                                        /bids/colorado/fy-27-rfa-for-forensic-rfp-ihja-2022000320/  301
+/bids/illinois/niles-township-high-school-d219-e-rate-services-requested-fcc-270004367/                       /bids/illinois/niles-township-high-school-d219-e-rate-services-requested-270004367/  301
+/bids/oklahoma/turner-indep-school-district-5-e-rate-services-requested-fcc-270005846/                        /bids/oklahoma/turner-indep-school-district-5-e-rate-services-requested-270005846/  301
+/bids/oregon/rfp-gsd-owner-representation-project-management-services-bond-construction-s-10108-00018424/     /bids/oregon/rfp-gsd-owner-representation-project-management-services-s-10108-00018424/  301
+
 # Crawlers and SEO tools probe the conventional /sitemap.xml path, but
 # @astrojs/sitemap only emits /sitemap-index.xml. The absolute apex rule must
 # sit above the apex wildcard so those probes resolve in a single hop.

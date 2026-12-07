@@ -11,6 +11,12 @@ export interface FaqLink {
 
 export interface FaqPage {
   slug: string;
+  /**
+   * When the answer was last written or checked (ISO date): the page's
+   * dateModified and sitemap <lastmod>, and shown on the page. Change it
+   * whenever you change the entry.
+   */
+  reviewed: string;
   question: string; // drives H1 and <title>
   short: string; // one-sentence direct answer: the lede + meta description
   body: string[]; // supporting paragraphs
@@ -23,6 +29,7 @@ export interface FaqPage {
 export const faqPages: FaqPage[] = [
   {
     slug: 'how-do-i-register-in-sam-gov',
+    reviewed: '2026-07-21',
     question: 'How do I register in SAM.gov?',
     short:
       'Create a Login.gov account, request a Unique Entity ID, then complete the free entity registration at SAM.gov. It is free and takes a few days to activate.',
@@ -36,6 +43,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'how-long-is-a-sam-registration-valid',
+    reviewed: '2026-07-21',
     question: 'How long is a SAM registration valid?',
     short: 'A SAM.gov registration is valid for one year and must be renewed annually to stay active.',
     body: [
@@ -47,6 +55,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'how-do-i-get-a-cage-code',
+    reviewed: '2026-07-21',
     question: 'How do I get a CAGE code?',
     short:
       'You do not apply for a CAGE code separately. One is assigned automatically when you complete your SAM.gov registration.',
@@ -59,6 +68,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'do-i-still-need-a-duns-number',
+    reviewed: '2026-07-21',
     question: 'Do I still need a DUNS number?',
     short:
       'No. The DUNS number was retired in April 2022 and replaced by the Unique Entity ID (UEI) assigned in SAM.gov.',
@@ -71,6 +81,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'how-do-i-respond-to-a-sources-sought-notice',
+    reviewed: '2026-11-04',
     question: 'How do I respond to a sources sought notice?',
     short:
       'Answer the specific questions the notice asks and map your past work to the described need. It is market research, not a proposal, but a strong response can shape the eventual solicitation.',
@@ -84,6 +95,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'whats-the-difference-between-an-rfp-and-an-rfq',
+    reviewed: '2026-07-21',
     question: "What's the difference between an RFP and an RFQ?",
     short:
       'An RFP asks for full proposals when the award weighs factors beyond price; an RFQ asks for price quotes on a well-defined, usually lower-dollar buy.',
@@ -97,6 +109,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'how-do-i-find-government-contract-opportunities',
+    reviewed: '2026-11-04',
     question: 'How do I find government contract opportunities?',
     short:
       'Search SAM.gov for active solicitations in your NAICS codes, and watch sources sought notices to spot work before the formal RFP.',
@@ -112,6 +125,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'how-do-i-become-a-government-contractor',
+    reviewed: '2026-11-04',
     question: 'How do I become a government contractor?',
     short:
       'Register in SAM.gov, identify your NAICS codes and any set-aside eligibility, then find and respond to solicitations that fit.',
@@ -126,6 +140,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'how-long-does-it-take-to-win-a-federal-contract',
+    reviewed: '2026-07-21',
     question: 'How long does it take to win a federal contract?',
     short:
       'Expect months, not weeks. From registration to first award commonly takes 6 to 18 months, because the pipeline runs from market research to solicitation to evaluation.',
@@ -138,6 +153,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'how-many-past-performance-references-do-i-need',
+    reviewed: '2026-11-04',
     question: 'How many past-performance references do I need?',
     short:
       'Most solicitations ask for three to five recent, relevant references. Relevance and recency matter more than the raw number.',

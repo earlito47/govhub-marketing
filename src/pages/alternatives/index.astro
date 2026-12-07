@@ -3,9 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
 import { competitors } from '../../data/competitors';
 import PageHero from '../../components/PageHero.astro';
+// The newest fact check among the pages listed: this page's dateModified.
+const lastReviewed = competitors.map((c) => c.reviewed).filter((d): d is string => !!d).sort().at(-1) ?? null;
 ---
 
 <BaseLayout
+  lastmod={lastReviewed}
   title="Alternatives to BidNet Direct, GovSpend, PlanetBids & more"
   description="Weighing BidNet Direct, GovSpend, PlanetBids, DemandStar, BidPrime, GovWin IQ, Loopio or Responsive? See the alternatives and who each one suits."
  ogImage="/brand/page-graphics/compare-weigh-options@2x.png">

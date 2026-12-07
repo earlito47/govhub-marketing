@@ -13,7 +13,7 @@ import CTABand from '../../components/CTABand.astro';
 import PageHero from '../../components/PageHero.astro';
 import Tldr from '../../components/Tldr.astro';
 import { getSolution } from '../../data/solutions';
-import { PLANS, formatUsd } from '../../data/pricing';
+import { PLANS, formatUsd, proposalsLabel } from '../../data/pricing';
 
 const solution = getSolution('government-proposal-management-software')!;
 
@@ -85,7 +85,7 @@ const faqs = [
 ];
 ---
 
-<BaseLayout title={solution.title} description={solution.description} ogImage="/brand/page-graphics/solution-ai-generator-cart@2x.png">
+<BaseLayout lastmod={solution.reviewed} title={solution.title} description={solution.description} ogImage="/brand/page-graphics/solution-ai-generator-cart@2x.png">
   <main class="container">
     <Breadcrumbs
       items={[
@@ -236,7 +236,7 @@ const faqs = [
       <ul>
         {PLANS.map((p) => (
           <li>
-            <strong>{p.name}</strong>, {formatUsd(p.monthlyUsd)} a month: {p.proposalsPerMonth} proposals a month. {p.description}
+            <strong>{p.name}</strong>, {formatUsd(p.monthlyUsd)} a month: {proposalsLabel(p)}. {p.description}
           </li>
         ))}
       </ul>

@@ -17,7 +17,7 @@ import { CALENDLY_URL, ctaHref } from '../../../../config';
 
 export const getStaticPaths = (async () => {
   const index = await getBidIndex();
-  return [...index.stateHubs].flatMap(([segment, hub]) => {
+  return [...index.stateHubs, ...index.thinHubs.state].flatMap(([segment, hub]) => {
     const pages = hubOverflowPages(hub);
     return pages.map((bids, i) => ({
       params: { segment, n: String(i + 2) },
