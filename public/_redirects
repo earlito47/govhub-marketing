@@ -1,72 +1,9 @@
 # Cloudflare Pages redirects.
-# Crawlers and SEO tools probe the conventional /sitemap.xml path, but
-# @astrojs/sitemap only emits /sitemap-index.xml. The absolute apex rule must
-# sit above the apex wildcard so those probes resolve in a single hop.
-https://govhub.online/sitemap.xml  https://www.govhub.online/sitemap-index.xml  301
-/sitemap.xml  /sitemap-index.xml  301
-
-# Apex → www so the canonical host (www.govhub.online) and the served host agree.
-https://govhub.online/*  https://www.govhub.online/:splat  301
-
-# Legacy competitor slug → clean slug (site was never live, kept for safety).
-/vs/deltek-govwin-iq/*            /vs/govwin-iq/:splat            301
-/alternatives/deltek-govwin-iq/*  /alternatives/govwin-iq/:splat  301
-
-# Old app deep-links (from the previous combined site) → the app subdomain,
-# so bookmarks and stale links don't 404 on the marketing site. Both the bare
-# and trailing-slash forms are mapped: the app subdomain links to /signup and
-# /auth without a slash, and crawlers probe the /signup/ and /auth/ forms.
-/auth       https://app.govhub.online/auth          301
-/auth/      https://app.govhub.online/auth          301
-/signup     https://app.govhub.online/signup        301
-/signup/    https://app.govhub.online/signup        301
-/login      https://app.govhub.online/auth          301
-/login/     https://app.govhub.online/auth          301
-/v2/*       https://app.govhub.online/v2/:splat      301
-
-# Marketing slugs that changed (old Lovable site → new Astro site).
-/solutions/proposal-generator   /solutions/ai-proposal-generator/     301
-/solutions/technical-review     /solutions/technical-writer-review/   301
-
-# Glossary consolidation: 18 one-term pages became 5 pillar pages.
-# Each retired term keeps its own anchor on the pillar that absorbed it, so an
-# inbound link to a definition still lands on that definition.
-
-/glossary/sam-registration/            /glossary/registration-and-ids/#sam-registration 301
-/glossary/uei/                         /glossary/registration-and-ids/#uei           301
-/glossary/cage-code/                   /glossary/registration-and-ids/#cage-code     301
-/glossary/naics-code/                  /glossary/registration-and-ids/#naics-code    301
-/glossary/idiq/                        /glossary/contract-vehicles/#idiq             301
-/glossary/gwac/                        /glossary/contract-vehicles/#gwac             301
-/glossary/bpa/                         /glossary/contract-vehicles/#bpa              301
-/glossary/sources-sought/              /glossary/solicitation-types/#sources-sought  301
-/glossary/rfi/                         /glossary/solicitation-types/#rfi             301
-/glossary/rfp/                         /glossary/solicitation-types/#rfp             301
-/glossary/rfq/                         /glossary/solicitation-types/#rfq             301
-/glossary/set-aside/                   /glossary/set-asides/#set-aside               301
-/glossary/8a/                          /glossary/set-asides/#8a                      301
-/glossary/sole-source/                 /glossary/set-asides/#sole-source             301
-/glossary/lpta-vs-best-value/          /glossary/evaluation-criteria/#lpta-vs-best-value 301
-/glossary/past-performance/            /glossary/evaluation-criteria/#past-performance 301
-/glossary/cpars/                       /glossary/evaluation-criteria/#cpars          301
-
-# compliance-matrix had no pillar and lost to our own pages on every query it
-# shared with them, so it consolidates into the post that answers it.
-/glossary/compliance-matrix/    /blog/what-is-a-compliance-matrix/    301
-
-
-# Three of our own URLs were competing for "loopio alternatives" and Google
-# resolved it by ignoring two of them: over the 90 days to 2026-09-14 this post
-# took 0 impressions while /alternatives/loopio/ took 706 at position 17.6. Its
-# substance (the named roster of other tools) moved onto the alternatives page,
-# which is the one Google already serves, so the post consolidates into it.
-/blog/loopio-alternatives-federal-proposals/  /alternatives/loopio/  301
-
-# The weekly content pipeline picked a USAspending award identifier as a topic
-# and published a post titled after it. The article itself is sound, so it was
-# retargeted at the real question instead of deleted. See has_identifier in
-# scripts/content/pick_topic.py for the filter that stops this recurring.
-/blog/zrgfmmn3rxv8-total-awarded-amount/  /blog/find-total-awarded-amount-federal-contract/  301
+#
+# Plain one-path rules go first, above every rule with a * or a :placeholder.
+# Cloudflare counts every rule after the first such rule as "dynamic", and
+# allows only 100 of those: on 2026-12-07, 113 of the bid rules below sat past
+# the apex wildcard and were skipped. scripts/check-links.mjs checks the limit.
 
 # Bid pages that moved before bid URLs were frozen (2026-12-06). A bid's URL
 # was rebuilt from its title on every build, so when an agency renamed a notice
@@ -260,3 +197,72 @@ https://govhub.online/*  https://www.govhub.online/:splat  301
 /bids/illinois/niles-township-high-school-d219-e-rate-services-requested-fcc-270004367/                       /bids/illinois/niles-township-high-school-d219-e-rate-services-requested-270004367/  301
 /bids/oklahoma/turner-indep-school-district-5-e-rate-services-requested-fcc-270005846/                        /bids/oklahoma/turner-indep-school-district-5-e-rate-services-requested-270005846/  301
 /bids/oregon/rfp-gsd-owner-representation-project-management-services-bond-construction-s-10108-00018424/     /bids/oregon/rfp-gsd-owner-representation-project-management-services-s-10108-00018424/  301
+
+# Crawlers and SEO tools probe the conventional /sitemap.xml path, but
+# @astrojs/sitemap only emits /sitemap-index.xml. The absolute apex rule must
+# sit above the apex wildcard so those probes resolve in a single hop.
+https://govhub.online/sitemap.xml  https://www.govhub.online/sitemap-index.xml  301
+/sitemap.xml  /sitemap-index.xml  301
+
+# Apex → www so the canonical host (www.govhub.online) and the served host agree.
+https://govhub.online/*  https://www.govhub.online/:splat  301
+
+# Legacy competitor slug → clean slug (site was never live, kept for safety).
+/vs/deltek-govwin-iq/*            /vs/govwin-iq/:splat            301
+/alternatives/deltek-govwin-iq/*  /alternatives/govwin-iq/:splat  301
+
+# Old app deep-links (from the previous combined site) → the app subdomain,
+# so bookmarks and stale links don't 404 on the marketing site. Both the bare
+# and trailing-slash forms are mapped: the app subdomain links to /signup and
+# /auth without a slash, and crawlers probe the /signup/ and /auth/ forms.
+/auth       https://app.govhub.online/auth          301
+/auth/      https://app.govhub.online/auth          301
+/signup     https://app.govhub.online/signup        301
+/signup/    https://app.govhub.online/signup        301
+/login      https://app.govhub.online/auth          301
+/login/     https://app.govhub.online/auth          301
+/v2/*       https://app.govhub.online/v2/:splat      301
+
+# Marketing slugs that changed (old Lovable site → new Astro site).
+/solutions/proposal-generator   /solutions/ai-proposal-generator/     301
+/solutions/technical-review     /solutions/technical-writer-review/   301
+
+# Glossary consolidation: 18 one-term pages became 5 pillar pages.
+# Each retired term keeps its own anchor on the pillar that absorbed it, so an
+# inbound link to a definition still lands on that definition.
+
+/glossary/sam-registration/            /glossary/registration-and-ids/#sam-registration 301
+/glossary/uei/                         /glossary/registration-and-ids/#uei           301
+/glossary/cage-code/                   /glossary/registration-and-ids/#cage-code     301
+/glossary/naics-code/                  /glossary/registration-and-ids/#naics-code    301
+/glossary/idiq/                        /glossary/contract-vehicles/#idiq             301
+/glossary/gwac/                        /glossary/contract-vehicles/#gwac             301
+/glossary/bpa/                         /glossary/contract-vehicles/#bpa              301
+/glossary/sources-sought/              /glossary/solicitation-types/#sources-sought  301
+/glossary/rfi/                         /glossary/solicitation-types/#rfi             301
+/glossary/rfp/                         /glossary/solicitation-types/#rfp             301
+/glossary/rfq/                         /glossary/solicitation-types/#rfq             301
+/glossary/set-aside/                   /glossary/set-asides/#set-aside               301
+/glossary/8a/                          /glossary/set-asides/#8a                      301
+/glossary/sole-source/                 /glossary/set-asides/#sole-source             301
+/glossary/lpta-vs-best-value/          /glossary/evaluation-criteria/#lpta-vs-best-value 301
+/glossary/past-performance/            /glossary/evaluation-criteria/#past-performance 301
+/glossary/cpars/                       /glossary/evaluation-criteria/#cpars          301
+
+# compliance-matrix had no pillar and lost to our own pages on every query it
+# shared with them, so it consolidates into the post that answers it.
+/glossary/compliance-matrix/    /blog/what-is-a-compliance-matrix/    301
+
+
+# Three of our own URLs were competing for "loopio alternatives" and Google
+# resolved it by ignoring two of them: over the 90 days to 2026-09-14 this post
+# took 0 impressions while /alternatives/loopio/ took 706 at position 17.6. Its
+# substance (the named roster of other tools) moved onto the alternatives page,
+# which is the one Google already serves, so the post consolidates into it.
+/blog/loopio-alternatives-federal-proposals/  /alternatives/loopio/  301
+
+# The weekly content pipeline picked a USAspending award identifier as a topic
+# and published a post titled after it. The article itself is sound, so it was
+# retargeted at the real question instead of deleted. See has_identifier in
+# scripts/content/pick_topic.py for the filter that stops this recurring.
+/blog/zrgfmmn3rxv8-total-awarded-amount/  /blog/find-total-awarded-amount-federal-contract/  301
