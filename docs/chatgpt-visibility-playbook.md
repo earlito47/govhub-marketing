@@ -182,11 +182,11 @@ Spec for each hub page (category, state, and category plus state):
 
 | Element | Requirement | Example for /bids/janitorial/florida/ |
 |---|---|---|
-| H1 | States the topic in the words a person would search | Open Janitorial Bids in Florida |
-| First H2 | The question form, in the words searchers use, including "RFP" | What janitorial bids and RFPs are open in Florida? |
+| H1 | States the topic in the words a person would search | Open janitorial and cleaning bids in Florida |
+| First H2 | The question form, in the words searchers use, including "RFP", directly over the bid table | What janitorial and cleaning RFPs are open in Florida? |
 | Facts summary | Plain HTML text directly under the H1, rendered at build time, not by client JavaScript | "42 open janitorial bids in Florida as of Dec 7, 2026. Next deadline: Dec 9. 6 posted in the last 7 days. Sources: 14 state and local agencies." |
-| Buyer types | Part of the facts summary: how many of the listed bids come from each type of buyer, read from each bid's agency name. Only the types that the Step 1 check shows can be read reliably. | "Buyers include 5 school districts, 4 cities and 2 counties." |
-| Soonest deadlines | A short text list of the 5 bids due next: title, agency, due date | Linked to each bid page |
+| Buyer types | Part of the facts summary: how many of the open bids come from each type of buyer. The type is the jurisdiction each bid's source records, with the agency name splitting colleges and universities from state agencies and libraries from other special districts (src/lib/bids/buyers.ts). Shown only when at least half the open bids get a type. It counts bids, not buyers: one college can post several bids. | "Of the 8 open bids, 4 are from counties, 3 from state agencies, and 1 from a city or town." |
+| Soonest deadlines | The bid table under the question H2, soonest deadline first. Its first five rows are the five bids due next, with title, agency and due date, so there is no separate list. | Linked to each bid page |
 | Last updated | A real timestamp from the data build | Never a hand-edited date |
 | Title tag and meta description | Match the H1 and include the live count | |
 | Structured data | ItemList JSON-LD for the listed bids, dateModified on the page | |
@@ -196,10 +196,12 @@ Rules:
 - Every number comes from the same data the page already lists. No estimates.
 - If a hub has zero open bids, say so plainly and link to the parent category and neighboring states. Do not hide the page.
 - The facts summary is public. Bid documents and source URLs stay behind the trial wall.
-- Buyer types are counted from the bids the page lists, never estimated. A bid whose agency name does not show its type is left out of the count, not guessed.
+- Buyer types are counted from the hub's open bids, never estimated. A bid whose type the data does not settle is left out of the count, not guessed. On Dec 8, 2026 that was 26% of open state and local bids: mostly Rural Health Care requests from clinics and hospitals, Los Angeles listings, and housing and water authorities.
 - Do not build a separate hub for each buyer type until the template has worked on the first 20 hubs.
 - Roll out to the 20 hubs with the most ChatGPT and Google entries first, check them, then apply the template to the rest.
 - Hubs that show up in Search Console but are not in the top 20 by entries, such as IT services in South Carolina and Michigan, go in the second batch. The two-week comparison needs entries, so a hub without them has no "before" number.
+
+Status: Step 1 was done on Dec 7, 2026 and Step 2 was approved on Dec 8. The first 20 hubs are listed in src/data/bids/phase2-hubs.ts: the hubs with the most sessions that started on them from ChatGPT or Google, Nov 8 to Dec 7, 2026. /bids/landscaping/missouri/ is one of them with under 5 open bids, so it keeps the noindex every hub that small gets.
 
 Prompt for Claude Code:
 
@@ -227,7 +229,7 @@ Done when:
 
 - curl of a hub URL returns the H1, facts summary and deadline list in raw HTML
 - The count on the page equals the number of bids listed
-- Google's Rich Results Test accepts the ItemList markup
+- The Schema Markup Validator (validator.schema.org) reads the ItemList with no errors. Google's Rich Results Test only reports markup that can earn a rich result, and a list of bid pages cannot, so it shows nothing for it.
 - Two weeks later, ChatGPT sessions and ChatGPT-User hits on the first 20 hubs are compared against the two weeks before
 - For the same two weeks before and after, Search Console impressions and average position for queries that match the regex below are compared as a second check. These queries get almost no clicks, so clicks are not the measure.
 
