@@ -13,6 +13,8 @@ import Pager from './Pager.astro';
 import type { BidIndex, Hub } from '../../lib/bids/load';
 import { DLA_SEGMENT, FEDERAL_SEGMENT, HUB_PAGE_SIZE, INSIGHTS_STATE_SLUGS, PLACE_BY_SLUG, categoryName, categoryPhrase, formatMonthDay, formatMonthYear, formatShortDate, hubOverflowPages, listLastmod, newlyPosted, placeName } from '../../lib/bids/load';
 import { CATEGORIES } from '../../lib/bids/categories';
+import { buyerSummary } from '../../lib/bids/buyers';
+import { PHASE2_HUBS } from '../../data/bids/phase2-hubs';
 import { CALENDLY_URL, ctaHref } from '../../config';
 
 interface Props {
@@ -39,11 +41,22 @@ const catLabel = category ? categoryName(category) : null;
 const what = category ? `${categoryPhrase(category)} bids` : place === FEDERAL_SEGMENT ? 'federal bids' : 'government bids';
 const where = placeLabel && place !== FEDERAL_SEGMENT ? ` in ${placeLabel}` : '';
 
-const h1 = catLabel
-  ? `${catLabel} bids${where}`
-  : place === FEDERAL_SEGMENT
-    ? 'Federal government bids with no listed location'
-    : `Government bids in ${placeLabel}`;
+// Phase 2 of the ChatGPT visibility playbook (docs/chatgpt-visibility-playbook.md),
+// on the hubs in data/bids/phase2-hubs.ts for now: the H1 says "Open", a
+// question H2 sits over the bid table, the facts say who is buying, and the
+// listed bids go out as ItemList JSON-LD. The headings use the words people
+// search with ("RFP", "open"), and people search bids by buyer type
+// ("[state] school district it services request for proposal").
+const phase2 = PHASE2_HUBS.has(hub.path) && place !== FEDERAL_SEGMENT;
+
+const h1 = phase2
+  ? `Open ${what}${where}`
+  : catLabel
+    ? `${catLabel} bids${where}`
+    : place === FEDERAL_SEGMENT
+      ? 'Federal government bids with no listed location'
+      : `Government bids in ${placeLabel}`;
+const question = `What ${category ? categoryPhrase(category) : 'government'} RFPs are open${where || ' now'}?`;
 const open = hub.open;
 const n = open.length.toLocaleString('en-US');
 const month = formatMonthYear(index.builtAt);
@@ -179,6 +192,27 @@ const parentLinks = [
   { href: '/bids/', label: 'Bids by state and category' },
 ].filter((l): l is { href: string; label: string } => !!l);
 
+// Phase 2: who the open bids come from, counted from those bids (lib/bids/buyers.ts).
+const buyers = phase2 ? buyerSummary(open.map((b) => ({ jurisdiction: b.jurisdiction, agency: b.agency }))) : null;
+
+// Phase 2: the bids in the table, in table order, as ItemList JSON-LD. The
+// page's date is already in its WebPage JSON-LD (dateModified, BaseLayout).
+const listed = open.slice(0, MAX_ROWS);
+const itemList = phase2 && listed.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: `${h1}, soonest deadline first`,
+      numberOfItems: listed.length,
+      itemListElement: listed.map((b, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: new URL(b.path, Astro.site).toString(),
+        name: b.title,
+      })),
+    }
+  : null;
+
 const crumbs = [
   { name: 'Home', url: '/' },
   { name: 'Bids', url: '/bids/' },
@@ -192,6 +226,8 @@ const crumbs = [
   <p class="eyebrow">Open government bids</p>
   <h1>{h1}</h1>
   <p class="lede">{lede}</p>
+  {buyers && <p class="buyers">{buyers}</p>}
+  {itemList && <script is:inline type="application/ld+json" set:html={JSON.stringify(itemList).replace(/</g, '\\u003c')} />}
   {thin && (
     <p class="thin-note">
       {open.length === 0 ? `No ${what} are open${where} right now.` : `Only ${n} ${open.length === 1 ? what.replace(/bids$/, 'bid is') : `${what} are`} open${where} right now.`} More open bids:{' '}
@@ -211,8 +247,9 @@ const crumbs = [
     </p>
   )}
 
+  {phase2 && open.length > 0 && <h2 class="question">{question}</h2>}
   <BidList
-    bids={open.slice(0, MAX_ROWS)}
+    bids={listed}
     caption={open.length > MAX_ROWS ? `The ${MAX_ROWS} soonest deadlines of ${open.length.toLocaleString('en-US')} open bids` : `${open.length} open bids, soonest deadline first`}
     showPlace={!place || place === FEDERAL_SEGMENT}
   />
@@ -314,6 +351,10 @@ const crumbs = [
   }
   .thin-note {
     margin-top: 0.75rem;
+  }
+  .buyers {
+    max-width: 46rem;
+    margin: 0.5rem 0 0;
   }
   .dla-note {
     border-left: 3px solid var(--border);

@@ -73,6 +73,8 @@ export interface Bid {
   slug: string;
   path: string;
   level: string;
+  /** The source's jurisdiction_type as given (federal, state, county, municipal, school_district, special_district, tribal), or null. lib/bids/buyers.ts reads it. */
+  jurisdiction: string | null;
   federal: boolean;
   noticeType: string | null;
   externalId: string | null;
@@ -256,6 +258,7 @@ function toBid(row: BidRow, now: number): Omit<Bid, 'slug' | 'pathSegment' | 'pa
     stateName: place?.name ?? null,
     segment: place?.slug ?? FEDERAL_SEGMENT,
     level: LEVELS[row.jurisdiction_type ?? ''] ?? (federal ? 'Federal' : row.source_tier === 'state' ? 'State' : 'Local'),
+    jurisdiction: row.jurisdiction_type ?? null,
     federal,
     noticeType: noEmDash(row.notice_type),
     externalId: row.external_id,
