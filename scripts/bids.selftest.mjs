@@ -9,6 +9,9 @@ import { cleanTitle, noEmDash, slugify } from '../src/lib/bids/text.ts';
 import { CATEGORIES, categorize } from '../src/lib/bids/categories.ts';
 import { bidDocuments, classifyDocument, cleanDocumentName } from '../src/lib/bids/documents.ts';
 import { dlaOffice, nsnOf, setAsideShort } from '../src/lib/bids/dla.ts';
+import { buyerSummary, buyerType } from '../src/lib/bids/buyers.ts';
+import { PHASE2_HUBS } from '../src/data/bids/phase2-hubs.ts';
+import { STATES } from './insights/lib/slugs.mjs';
 
 let pass = 0;
 const fails = [];
@@ -83,6 +86,56 @@ eq(setAsideShort('Small Business Set Aside - Total'), 'Small business', 'total s
 eq(setAsideShort('Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)'), 'SDVOSB', 'SDVOSB before small business');
 eq(setAsideShort('May be set aside for small businesses'), '', '"may be" is not a set-aside');
 eq(setAsideShort('No Set aside used'), '', 'none');
+
+// ── Buyer types (hub facts summary, ChatGPT playbook Phase 2) ───────────
+// Agency names and jurisdiction values as they were in the data on 2026-12-08.
+eq(buyerType('school_district', 'Darlington County Schools'), 'school', 'a school district');
+eq(buyerType('school_district', 'Achievement Charter Academy'), 'school', 'charter schools are filed as school districts');
+eq(buyerType('municipal', 'Town of Hilton Head Island'), 'city', 'a town');
+eq(buyerType('county', 'Lexington County'), 'county', 'a county');
+eq(buyerType('state', 'Clemson University'), 'college', '"state" holds universities');
+eq(buyerType('state', 'Greenville Technical College'), 'college', 'and colleges');
+eq(buyerType('state', 'Department of Public Safety'), 'state-agency', 'the rest of "state" is state agencies');
+eq(buyerType('state', 'Chemung County'), null, 'a county the field calls "state" is left out, not guessed');
+eq(buyerType('state', 'Florida School for the Deaf and the Blind (FSDB)'), null, 'a school the field calls "state" is left out');
+eq(buyerType('state', null), null, 'no agency name: cannot tell a college from an agency');
+eq(buyerType('municipal', 'City and County of Denver'), null, 'a city-county is left out');
+eq(buyerType('special_district', 'Anoka County Library'), 'library', 'libraries are named');
+eq(buyerType('special_district', 'State Fiscal Accountability Authority'), null, 'other special districts are left out (this one is a state agency)');
+eq(buyerType('special_district', 'Boston Housing Authority'), null, 'housing authorities are left out');
+eq(buyerType('federal', 'Dept of Defense / Dept of the Navy'), 'federal', 'federal');
+eq(buyerType('tribal', 'Navajo Nation'), 'tribal', 'tribal');
+eq(buyerType(null, 'Los Angeles County'), null, 'no field, no type');
+
+// The 28 open bids on /bids/it-services/south-carolina/ on 2026-12-07, one row per bid.
+const sc = [
+  ...Array(2).fill(['school_district', 'Horry County Schools']), ...Array(2).fill(['school_district', 'Spartanburg School District Five']), ['school_district', 'Darlington County Schools'],
+  ['municipal', 'Town of Hilton Head Island'], ['municipal', 'City of Rock Hill'], ['county', 'Lexington County'],
+  ...Array(2).fill(['state', 'University of South Carolina']), ...Array(2).fill(['state', 'Clemson University']), ['state', 'Medical University of South Carolina'],
+  ['state', 'Winthrop University'], ['state', 'Coastal Carolina University'], ['state', 'York Technical College'], ['state', 'Greenville Technical College'],
+  ['state', 'Trident Technical College'], ['state', 'Horry Georgetown Technical College'],
+  ['state', 'Department of Health and Human Services'], ['state', 'Department of Behavioral Health and Developmental Disabilities'], ['state', 'Department of Public Safety'],
+  ['state', 'Office of the Adjutant General'], ['state', 'South Carolina Human Affairs Commission'], ['state', 'The Citadel'],
+  ...Array(3).fill(['special_district', 'State Fiscal Accountability Authority']),
+].map(([jurisdiction, agency]) => ({ jurisdiction, agency }));
+eq(sc.length, 28, 'the South Carolina fixture has the hub\'s 28 bids');
+eq(buyerSummary(sc), 'Of the 28 open bids, 11 are from colleges and universities, 6 from state agencies, 5 from schools and school districts, 2 from cities and towns, and 1 from a county.', 'the South Carolina IT hub sentence; the 3 mistyped bids are left out');
+eq(buyerSummary([{ jurisdiction: 'county', agency: 'Orange County' }, { jurisdiction: 'federal', agency: 'GSA' }]), 'Of the 2 open bids, 1 is from a federal agency and 1 from a county.', 'two kinds: no comma, singular forms, ties in a fixed order');
+eq(buyerSummary([{ jurisdiction: 'federal', agency: 'GSA' }, { jurisdiction: 'federal', agency: 'Navy' }]), 'All 2 open bids are from federal agencies.', 'one kind covering every bid');
+eq(buyerSummary([{ jurisdiction: 'county', agency: 'Orange County' }]), 'The open bid is from a county.', 'one bid');
+eq(buyerSummary([{ jurisdiction: 'county', agency: 'Orange County' }, { jurisdiction: null, agency: 'Clinic' }, { jurisdiction: null, agency: 'Clinic' }]), null, 'under half the bids typed: no sentence');
+eq(buyerSummary([]), null, 'no bids: no sentence');
+
+// ── Phase 2 hub list ─────────────────────────────────────────────────────
+eq(PHASE2_HUBS.size, 20, 'twenty hubs on the Phase 2 template');
+for (const path of PHASE2_HUBS) {
+  const [, bids, cat, state, rest] = path.split('/');
+  eq(
+    bids === 'bids' && CATEGORIES.some((c) => c.slug === cat) && (state === '' || (state in STATES && rest === '')),
+    true,
+    `${path} is a category or category-in-state hub path`,
+  );
+}
 
 if (fails.length) {
   console.error(`bids selftest: ${fails.length} failed, ${pass} passed\n  - ${fails.join('\n  - ')}`);
