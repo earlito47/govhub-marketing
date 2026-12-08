@@ -7306,3 +7306,105 @@ still **eight**, oldest 32 days.
    should cap how much of a run one solicitation can take.
 6. **`queue_bid_alerts`**, eleven days down.
 7. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-08 — B2's first accept, and a bounce number I nearly got wrong
+
+Mostly green. Push hit **B4 75 and B2 50 — both caps, second day running** —
+plus A1 1 and A2 2, `rows_in_database` agreeing on every angle and the 06:50 and
+07:15 runs reading the day as spent. Every job 2xx, no retries fired, and
+`metrics` returned 200 for a fifth night. Audit clean: **0 incomplete, 0 missing
+first name, 0 leaked `{{token}}`, 0 bad openers**. Award concentration exactly at
+the guard — 75 leads over 30 competitors, **max 5 each**.
+
+### B2's first accept
+
+> *"Sure please send it"*
+
+22:54 today, three weeks after B2 launched on 11-17 and its first positive
+reply. A bare yes is an accept by rule, and the reply desk has already filed it
+as `B2 accept needs_human`. `sync-proposal-accepts.mjs` now reports
+**insert=9**; desk `needs_human` 10 → **11**, `drafted` 50.
+
+One other reply, an out-of-office, classified correctly by the live patterns.
+
+### The bounce arithmetic I nearly reported
+
+Overall bounce is **157 / 8,196 = 1.92%**, the fourth consecutive rise (1.87,
+1.89, 1.91, 1.92). Four points in one direction is harder to wave away than
+three, so I worked out the marginal rate: +9 bounces against +297 newly
+contacted over those four days = **3.0%**, well above the 2% gate, which would
+have meant the recent cohorts were bouncing badly and the lifetime average was
+hiding it.
+
+That number is wrong, and the per-cohort read is why:
+
+| B4 cohort | leads | bounced | % |
+|---|---|---|---|
+| 11-30 | 75 | 2 | 2.67 |
+| 12-01 | 75 | 2 | 2.67 |
+| 12-02 | 75 | 2 | 2.67 |
+| 12-03 | 75 | 1 | 1.33 |
+| 12-04 | 75 | **0** | 0 |
+| 12-07 | 75 | **0** | 0 |
+| 12-08 | 75 | **0** | 0 |
+
+B4's newest cohorts are the *cleanest* it has had. B2's last two are 1 of 50
+each.
+
+**The numerator and the denominator move on different clocks.** The denominator
+counts people first-emailed today; the numerator counts bounces that arrived
+today, most of them from step 2 and step 3 going to cohorts first contacted
+days earlier. Dividing one delta by the other attributes old cohorts' bounces to
+new cohorts' contacts. The lifetime figure drifts up because the pool
+accumulates follow-up sends, not because the list is getting worse.
+
+The routine says to read bounce per cohort and this is why: the aggregate delta
+is not a rate. Per cohort nothing is deteriorating, and overall is still under
+the gate. Per campaign: A1 1.03%, A2 2.18%, A4 2.29%, A5 1.73%, B4 2.23%, B2 3
+of 252 (1.19%) — nothing near the 5% line.
+
+### The 25 `unknown` verdicts today are the judge working, not failing
+
+Yesterday's unknowns were 7 and today's are 25, which a fortnight ago meant the
+credit had run out. Read the reasons and they are nothing of the kind:
+
+> *"No past contracts; website text only says geoConvergence, too thin to judge
+> PACS imaging capability."*
+> *"Only past contract is Army dental and audiology program management; no
+> engineering or IT systems evidence, no website."*
+> *"no award history or website text"* (×3)
+
+That is the judge declining to guess — a reader that **can** say "I don't know",
+which is one of this file's own recurring shapes, working the right way round
+for once. Fit yield recovered to **59 fit + 159 plausible of 360, 61%**, after
+yesterday's 14%: the volatility holds, and yesterday's dip is still fully
+explained by the one solicitation that ate the day.
+
+### B2 is now saturated inside its close-date window
+
+Tonight's hand run wrote only **33** (16 B4, 16 B2, 1 A2) against 273 last
+night, and the reason is not thin supply: `b2_left_close_date_full: 250`. B2 has
+**534 ready** and 250 more candidates waiting for room inside the 16–30 day
+window. B4 is at **512**, 6.8 days.
+
+So the hand run writing less is the queue being full, not the pipeline being
+empty — the first night since 11-18 that assign's limit has not been the binding
+constraint on B2. The 05:00 cron still wrote **1**.
+
+### `queue_bid_alerts`, twelve days
+
+Still the only cron-level failure, still a statement timeout, 11-27 through
+12-08. Unchanged and still outside this routine's scope.
+
+### Waiting on a person
+
+1. **Deploy `outreach-assign`** (`8606fd8b`). 1 row from the cron tonight.
+2. **Deploy `outreach-metrics`** (`5908b2e7`).
+3. **Apply the signals index** (`20261201233000`).
+4. **Nine accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 33 days,
+   newest B2's first.
+5. **The two judgement calls from 12-07**, both measured there: filtering
+   institutional "competitors" out of B4/A4, and whether the fit judge should
+   cap one solicitation's share of a run.
+6. **`queue_bid_alerts`**, twelve days down.
+7. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
