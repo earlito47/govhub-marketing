@@ -7408,3 +7408,33 @@ Still the only cron-level failure, still a statement timeout, 11-27 through
    cap one solicitation's share of a run.
 6. **`queue_bid_alerts`**, twelve days down.
 7. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-09 — green
+
+Nothing worth a long entry. Recorded because two of them close open questions.
+
+**Both caps for a third day:** B4 75, B2 50, 125 in all, `rows_in_database`
+agreeing and the 06:50 and 07:15 runs reading the day as spent.
+`held_for_award_pace` 34, `held_for_solicitation_pace` 3, award concentration
+**max 5 per competitor** over 36 competitors.
+
+**The bounce rise reversed: 1.91%** (159 / 8,313), down from 1.92%. That closes
+the four-day climb I declined to call a trend on 12-07 and showed was an
+artifact of dividing deltas on 12-08. A1 1.03%, A2 2.18%, A4 2.29%, A5 1.73%,
+B4 2.19%, B2 4 of 302 (1.32%). Nothing near the 5% line.
+
+**Queues healthy and no longer assign-limited at the margin.** Tonight's hand run
+wrote **110** (61 B4, 49 B2) against **7** from the cron; B4 **520**, B2 **550**,
+with `b2_left_close_date_full: 192` — B2 is still queue-full rather than
+supply-short, a second night running.
+
+Every job 2xx. `opportunities_2` took a 546 worker-resource limit and its guarded
+retry succeeded. Fit yield **30 fit + 107 plausible of 360, 38%** — inside the
+range the last week has established (79, 32, 64, 14, 61, 38). Audit **0
+incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad openers**.
+
+**No replies today.** Desk **needs_human 11, drafted 50**, accepts **nine**,
+oldest 34 days. `queue_bid_alerts` is **thirteen days** down, still the only
+cron-level failure and still outside this routine's scope.
+
+The waiting-on-a-person list is unchanged from 12-08.
