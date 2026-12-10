@@ -7438,3 +7438,102 @@ oldest 34 days. `queue_bid_alerts` is **thirteen days** down, still the only
 cron-level failure and still outside this routine's scope.
 
 The waiting-on-a-person list is unchanged from 12-08.
+
+## 2026-12-10 — B4's constraint has flipped from assign to award supply
+
+Both caps for a fourth day (B4 75, B2 50), `rows_in_database` agreeing, every
+job 2xx with no retries, audit clean (**0 incomplete, 0 missing first name, 0
+leaked `{{token}}`, 0 bad openers**), bounce **161 / 8,433 = 1.91%** and flat.
+Two things are worth the space.
+
+### B2's second accept
+
+> *"Please send free disqualifyer list"*
+
+20:24 today, an unambiguous yes on B2's disqualifier-list playbook, two days
+after its first. The accept backlog behind `--apply` is now **ten**, oldest 35
+days. Desk **needs_human 11, drafted 51**.
+
+B2's bounce reads 1.70% (6 of 352) and its cohorts are **2%, 2%, 2%** for 12-07
+through 12-09 with today's at **4%** — but today's is 50 leads a few hours old,
+and the routine's rule is that only cohorts 48 hours or older are judgeable. It
+is worth watching tomorrow, not acting on tonight.
+
+### B4 is now supply-limited, which is the opposite of last week
+
+Through 12-01 B4's short queue was `assign` failing to reach 441 award signals
+sitting on unassigned companies. That has inverted:
+
+| | 12-01 | 12-10 |
+|---|---|---|
+| award signals available to B4 | **441** | **157** |
+| hand-run assign wrote, B4 | 304 | **10** |
+
+Tonight's hand run wrote 11 rows in total, and not because it could not find
+them — because there are only 157 left to find. The queue is draining:
+
+| night (after refill) | B4 ready |
+|---|---|
+| 12-06 | 627 |
+| 12-07 | 586 |
+| 12-08 | 528 |
+| 12-09 | 520 |
+| 12-10 | **453** |
+
+174 down over five days, about 35/day net. Push takes 75 a day and the awards
+job is returning far less than that:
+
+| day | award signals written |
+|---|---|
+| 12-05 | 24 |
+| 12-06 | 10 |
+| 12-07 | 10 |
+| 12-08 | 20 |
+| 12-09 | 79 |
+| 12-10 | 14 |
+
+Every run today reported **`pairs_still_unscanned: 0`**, and `naics_state_pairs`
+fell 31 → 1 → 0 → 0 across the four runs. The job has scanned every NAICS/state
+pair it has and is now releasing work only as its `RECHECK_DAYS` window expires.
+That is a designed throttle against hammering USASpending, not a fault.
+
+**Arithmetic, not a diagnosis:** 453 queued plus 157 available is about 610
+leads, which at 75 a day is **roughly 8 days**. After that B4 can only send at
+whatever the awards job turns up — volatile, 10 to 140 a day, averaging about 40
+over the fortnight and about 26 over the last six days. At that rate B4 would
+run at a third to a half of its cap.
+
+**A mechanism I checked and discarded.** The awards job deliberately skips
+companies an A2/B2 signal already covers, so my first guess was that B2's
+recovery had starved B4 by growing that skip set. The numbers say no:
+`skipped_a2_covered` rose 3,659 → ~9,800 between 11-28 and 12-02 and has sat
+around 9,000–9,800 since, while B4's hits were at their **highest** (140, 128)
+on 12-02 and 12-03 when the skip count peaked. The skip set is flat and the
+hits are volatile; one does not explain the other. Had I written that up it
+would have been a tidy story and the wrong one.
+
+So: no action tonight, a date to watch, and the caveat that B4's daily yield has
+swung by a factor of fourteen inside a week, so "8 days" is an order of
+magnitude rather than a forecast.
+
+### The rest
+
+`queue_bid_alerts` is **fourteen days** down, still the only cron-level failure,
+still outside this routine's scope. B2 remains queue-full rather than
+supply-short (`b2_left_close_date_full: 359`, 500 ready). Per campaign bounce:
+A1 1.03%, A2 2.18%, A4 2.29%, A5 1.73%, B4 **2.06%**, B2 1.70%. Nothing near the
+5% line.
+
+### Waiting on a person
+
+1. **Deploy `outreach-assign`** (`8606fd8b`) — worth noting its value has fallen
+   this week, because the binding constraint on B4 has moved upstream of it. It
+   is still what keeps B2 topped up.
+2. **Deploy `outreach-metrics`** (`5908b2e7`).
+3. **Apply the signals index** (`20261201233000`).
+4. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 35 days,
+   two of them B2's.
+5. **The two judgement calls from 12-07**: institutional "competitors", and a
+   per-solicitation cap on the fit judge.
+6. **`queue_bid_alerts`**, fourteen days down.
+7. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
