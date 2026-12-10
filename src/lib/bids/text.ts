@@ -55,3 +55,17 @@ export function noEmDash(text: string | null): string | null {
   if (text === null) return null;
   return text.replace(/\s*\u2014\s*/g, ', ').replace(/\s*,\s*,/g, ',').replace(/ {2,}/g, ' ');
 }
+
+/**
+ * Which /data/bid-refs/{n}.json file lists the bid pages whose slug ends in
+ * `token` (the last hyphen-separated part, from the notice number). The 404
+ * page computes the same number in the browser, so a copy of this function
+ * sits in src/pages/404.astro: change both together (bids.selftest.mjs pins
+ * the values).
+ */
+export const BID_REF_SHARDS = 128;
+export function bidRefShard(token: string): number {
+  let h = 0;
+  for (let i = 0; i < token.length; i++) h = (h * 31 + token.charCodeAt(i)) % 1000003;
+  return h % BID_REF_SHARDS;
+}
