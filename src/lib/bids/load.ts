@@ -658,28 +658,39 @@ export function getBidIndex(): Promise<BidIndex> {
   return cached;
 }
 
+/** A stable number from a bid id: where its similar-bids picks start. */
+function idHash(id: string): number {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return h;
+}
+
 /**
  * Up to `n` open bids to show next to `bid`: same primary category in the same
  * place, then the same category anywhere, then anything open in the same place.
- * Indexable bids only: the lists are soonest deadline first, so the same few
- * bids fill this block on every page in a category, and when those were held
- * out of search the links went nowhere useful (one noindex bid had 1,255
- * internal links in the Ahrefs crawl of 2026-12-06). Hubs and neighbour links
- * still reach the held-back bids.
+ * Indexable bids only (one noindex bid had 1,255 internal links in the Ahrefs
+ * crawl of 2026-12-06).
+ *
+ * Each list is read from a different point for each bid (idHash of its id),
+ * not from the top. Read from the top, the soonest-due few of every category
+ * filled this block on every page in it: 1,500 to 2,400 internal links each
+ * (build of 2026-12-06), for bids about to close, and none for the rest. Now
+ * every open indexable bid in a list gets about the same share. The block is
+ * still sorted soonest deadline first, as its caption says.
  */
 export function similarBids(index: BidIndex, bid: Bid, n = 6): Bid[] {
   const out: Bid[] = [];
+  const start = idHash(bid.id);
   const add = (list: Bid[] | undefined) => {
-    for (const b of list ?? []) {
-      if (out.length >= n) return;
-      if (b.indexable && b.id !== bid.id && !out.includes(b)) out.push(b);
-    }
+    if (out.length >= n || !list?.length) return;
+    const pool = list.filter((b) => b.indexable && b.id !== bid.id && !out.includes(b));
+    for (let i = 0; i < pool.length && out.length < n; i++) out.push(pool[(start + i) % pool.length]);
   };
   const primary = bid.categories[0];
   if (primary && bid.stateSlug) add(index.categoryStateHubs.get(`${primary}/${bid.stateSlug}`)?.open);
   if (primary) add(index.categoryHubs.get(primary)?.open);
   add(index.stateHubs.get(bid.segment)?.open);
-  return out;
+  return out.sort(byDue);
 }
 
 /**

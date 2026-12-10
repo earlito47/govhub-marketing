@@ -12,12 +12,23 @@
 // box over the rest. A list address that has gone (a hub or an overflow page
 // below its threshold) gets the same treatment without the words.
 //
+// Before any of that it tries to find the page that was meant (2026-12-09):
+//   - an address with junk on the end or capitals (an email client added
+//     "%20", a chat pasted a ")") goes to the cleaned address;
+//   - an address ending in a bid's notice number ("...-fcc-270005474/" for
+//     "...-270005474/", or an old URL from before bid URLs were frozen) goes
+//     to that bid's page, when exactly one bid matches and the shared ending
+//     is at least 6 characters with a digit, so "...-6895" alone never does.
+//     The numbers are in /data/bid-refs/{n}.json (one file of 128).
+// Both are bid_404_recovered events; what is left gets the finder above.
+//
 // A tiny inline script tags <html> before anything renders, so a bid address
 // never flashes the generic page. Without JavaScript the generic page shows.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/CTABand.astro';
 import { FEDERAL_SEGMENT, PLACE_BY_SLUG, getBidIndex, placeName } from '../lib/bids/load';
 import { CATEGORIES } from '../lib/bids/categories';
+import { BID_REF_SHARDS } from '../lib/bids/text';
 import { CALENDLY_URL, ctaHref } from '../config';
 
 const index = await getBidIndex();
@@ -36,7 +47,7 @@ const places = Object.fromEntries(
 const categories = Object.fromEntries(
   CATEGORIES.map((c) => [c.slug, { n: c.name, h: index.categoryHubs.has(c.slug) ? `/bids/${c.slug}/` : null }]),
 );
-const cfg = { places, categories };
+const cfg = { places, categories, refShards: BID_REF_SHARDS };
 ---
 
 <BaseLayout title="Page not found: GovHub" description="This page doesn't exist. Head back to the trail." noindex={true}>
@@ -110,6 +121,18 @@ const cfg = { places, categories };
       if (window.gh && typeof window.gh.track === 'function') window.gh.track(name, props);
     };
 
+    // Junk on the end of the address, or capitals: go to the clean address.
+    // A cleaned address that is also missing lands here again with nothing
+    // left to clean, so this cannot loop.
+    var rawPath = location.pathname, decoded;
+    try { decoded = decodeURIComponent(rawPath); } catch (e) { decoded = rawPath; }
+    var cleaned = decoded.toLowerCase().replace(/[\s\u00a0"'<>()\[\].,;:!*\/]+$/, '').replace(/\/{2,}/g, '/') + '/';
+    if (cleaned !== decoded && cleaned !== decoded + '/') {
+      track('bid_404_recovered', { how: 'cleaned', from: rawPath, to: cleaned });
+      location.replace(cleaned + location.search + location.hash);
+      return;
+    }
+
     // /bids/{place}/{slug}/      a bid page
     // /bids/{place}/ or /page/n/ a place list
     // /bids/{category}/{place}/  a category in a place
@@ -128,210 +151,253 @@ const cfg = { places, categories };
     var P = place ? cfg.places[place] : null;
     var C = category ? cfg.categories[category] : null;
 
-    if (kind === 'list') h1.textContent = 'This list of ' + (place === 'federal' ? 'federal' : P.n) + ' bids has moved';
-    else if (kind === 'category') h1.textContent = 'This list of ' + C.n.toLowerCase() + ' bids has moved';
-    else if (kind === 'other') h1.textContent = 'This bid page has moved';
+    var run = function () {
+      if (kind === 'list') h1.textContent = 'This list of ' + (place === 'federal' ? 'federal' : P.n) + ' bids has moved';
+      else if (kind === 'category') h1.textContent = 'This list of ' + C.n.toLowerCase() + ' bids has moved';
+      else if (kind === 'other') h1.textContent = 'This bid page has moved';
 
-    var hubHref = P ? P.h : C ? C.h : null;
-    if (hubHref) {
-      hub.href = hubHref;
-      hub.textContent = 'All open ' + (P ? (place === 'federal' ? 'federal' : P.n) : C.n.toLowerCase()) + ' bids';
-      hub.hidden = false;
-    }
-
-    if (!P) {
-      lede.textContent = 'Browse the open bids by state and category:';
-      track('bid_404_view', { kind: kind, place: null, category: category, query_words: 0, matches: null });
-      return;
-    }
-    var whereIn = place === 'federal' ? 'federal bids' : 'bids in ' + P.n;
-    // "12 open bids in Texas", "1 open federal bid"
-    var openIn = function (n) {
-      var noun = n === 1 ? 'bid' : 'bids';
-      return n.toLocaleString('en-US') + (place === 'federal' ? ' open federal ' + noun : ' open ' + noun + ' in ' + P.n);
-    };
-    if (!P.o) {
-      lede.textContent = 'There are no open ' + whereIn + ' right now. Browse the open bids by state and category:';
-      track('bid_404_view', { kind: kind, place: place, category: category, query_words: 0, matches: 0 });
-      return;
-    }
-    lede.textContent =
-      kind === 'bid' ? 'Bid pages stay up for 90 days after the deadline, then come down. Search the open ' + whereIn + ' instead.'
-      : 'These are the open ' + whereIn + ', soonest due first.';
-    label.textContent = 'Search open ' + whereIn;
-    count.textContent = 'Loading open ' + whereIn + '...';
-
-    // Words that say nothing about what is being bought.
-    var STOP = {};
-    ('and the for from with into onto per via its are was has have this that these those our your their ' +
-      'bid bids rfp rfq rfi rfb ifb itb ifq rfs rft solicitation solicitations notice amendment amended cancellation cancelled canceled ' +
-      'presolicitation synopsis combined sources sought request requests proposal proposals quote quotes quotation invitation ' +
-      'award intent contract contracts number qualifications statement interest addendum revised re-bid rebid annual term ' +
-      'procurement acquisition purchase purchasing')
-      .split(' ').forEach(function (w) { STOP[w] = 1; });
-    var wordsOf = function (s) {
-      return s.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) {
-        return w.length >= 3 && !/\d/.test(w) && !STOP[w];
-      });
-    };
-    var uniq = function (list) {
-      var seen = {};
-      return list.filter(function (w) { return seen[w] ? false : (seen[w] = 1); });
-    };
-    var fromSlug = [];
-    if (slug) {
-      var parts = slug.split('-');
-      // A slug that repeated another ends in part of the bid id (load.ts).
-      if (parts.length > 1 && /^[a-f0-9]{6}$/.test(parts[parts.length - 1])) parts.pop();
-      fromSlug = uniq(wordsOf(parts.join(' '))).slice(0, 6);
-    }
-
-    var rows = [];
-    var hits = function (w, k) {
-      for (var i = 0; i < k.length; i++) {
-        var t = k[i];
-        if (t.indexOf(w) === 0 || (t.length >= 4 && w.indexOf(t) === 0)) return true;
+      var hubHref = P ? P.h : C ? C.h : null;
+      if (hubHref) {
+        hub.href = hubHref;
+        hub.textContent = 'All open ' + (P ? (place === 'federal' ? 'federal' : P.n) : C.n.toLowerCase()) + ' bids';
+        hub.hidden = false;
       }
-      return false;
-    };
-    // Each word is worth more the rarer it is in this place's bids, so a bid
-    // sharing "janitorial" beats one sharing "services". A word in over half
-    // the bids does not count unless every word is that common. Bids with every
-    // word come first; after them, bids worth at least 30% of what all the
-    // words are worth together, the "closest". Below that a shared word is
-    // chance ("system" for a wheelchair seating system), and the soonest-due
-    // list is more use. Ties go to the category, then soonest due (file order).
-    // Titles only for words from the old address (it was made from a title),
-    // titles and agencies for words someone types.
-    var search = function (words, withAgency) {
-      var N = rows.length;
-      var hit = words.map(function (w) {
-        return rows.map(function (r) { return hits(w, r.k) || (withAgency && hits(w, r.ka)); });
-      });
-      var df = hit.map(function (h) { return h.filter(Boolean).length; });
-      var idf = df.map(function (n) { return Math.log((N + 1) / (n + 1)); });
-      var allCommon = df.every(function (n) { return n === 0 || n > N / 2; });
-      var counts = df.map(function (n) { return allCommon || n <= N / 2; });
-      var need = counts.filter(Boolean).length;
-      var total = 0;
-      idf.forEach(function (v, j) { if (counts[j]) total += v; });
-      var out = [];
-      rows.forEach(function (r, i) {
-        var m = 0, s = 0;
-        words.forEach(function (w, j) {
-          if (!counts[j] || !hit[j][i]) return;
-          m++;
-          s += idf[j];
+
+      if (!P) {
+        lede.textContent = 'Browse the open bids by state and category:';
+        track('bid_404_view', { kind: kind, place: null, category: category, query_words: 0, matches: null });
+        return;
+      }
+      var whereIn = place === 'federal' ? 'federal bids' : 'bids in ' + P.n;
+      // "12 open bids in Texas", "1 open federal bid"
+      var openIn = function (n) {
+        var noun = n === 1 ? 'bid' : 'bids';
+        return n.toLocaleString('en-US') + (place === 'federal' ? ' open federal ' + noun : ' open ' + noun + ' in ' + P.n);
+      };
+      if (!P.o) {
+        lede.textContent = 'There are no open ' + whereIn + ' right now. Browse the open bids by state and category:';
+        track('bid_404_view', { kind: kind, place: place, category: category, query_words: 0, matches: 0 });
+        return;
+      }
+      lede.textContent =
+        kind === 'bid' ? 'Bid pages stay up for 90 days after the deadline, then come down. Search the open ' + whereIn + ' instead.'
+        : 'These are the open ' + whereIn + ', soonest due first.';
+      label.textContent = 'Search open ' + whereIn;
+      count.textContent = 'Loading open ' + whereIn + '...';
+
+      // Words that say nothing about what is being bought.
+      var STOP = {};
+      ('and the for from with into onto per via its are was has have this that these those our your their ' +
+        'bid bids rfp rfq rfi rfb ifb itb ifq rfs rft solicitation solicitations notice amendment amended cancellation cancelled canceled ' +
+        'presolicitation synopsis combined sources sought request requests proposal proposals quote quotes quotation invitation ' +
+        'award intent contract contracts number qualifications statement interest addendum revised re-bid rebid annual term ' +
+        'procurement acquisition purchase purchasing')
+        .split(' ').forEach(function (w) { STOP[w] = 1; });
+      var wordsOf = function (s) {
+        return s.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) {
+          return w.length >= 3 && !/\d/.test(w) && !STOP[w];
         });
-        if (m && s >= total * 0.3) out.push({ r: r, full: m === need ? 1 : 0, s: s, i: i, c: r.inCat ? 1 : 0 });
-      });
-      out.sort(function (x, y) { return y.full - x.full || y.s - x.s || y.c - x.c || x.i - y.i; });
-      return { list: out.map(function (x) { return x.r; }), full: out.filter(function (x) { return x.full; }).length };
-    };
-    var inCat = 0;
-    var byCategory = function () {
-      return rows.filter(function (r) { return r.inCat; }).concat(rows.filter(function (r) { return !r.inCat; }));
-    };
-
-    var SHOW = 25;
-    var typed = false;
-    // Fills the table and returns { matches, close } for the event.
-    var render = function (words, quoted, withAgency) {
-      var list, line;
-      var res = { list: [], full: 0 };
-      var first = function (n) { return n > SHOW ? '. The first ' + SHOW + ':' : ':'; };
-      if (words.length) res = search(words, withAgency);
-      if (res.full) {
-        list = res.list;
-        line = openIn(res.full) + (res.full === 1 ? ' matches' : ' match') + ' “' + quoted + '”' +
-          (list.length > res.full ? ', then the closest' : '') + first(list.length);
-      } else if (res.list.length) {
-        list = res.list;
-        line = 'No open ' + whereIn + ' match all of “' + quoted + '”. The closest' + (list.length > SHOW ? ' ' + SHOW : '') + ':';
-      } else if (words.length) {
-        list = byCategory();
-        line = 'No open ' + whereIn + ' match “' + quoted + '”. These close soonest:';
-      } else if (category) {
-        list = byCategory();
-        line = inCat
-          ? inCat.toLocaleString('en-US') + ' open ' + C.n.toLowerCase() + ' ' + (inCat === 1 ? 'bid' : 'bids') + ' in ' + P.n +
-            ' first, then the rest, soonest due first' + first(list.length)
-          : 'No open ' + C.n.toLowerCase() + ' bids in ' + P.n + ' right now. The other open bids there, soonest due first' + first(list.length);
-      } else {
-        list = rows;
-        line = openIn(rows.length) + ', soonest due first' + first(rows.length);
+      };
+      var uniq = function (list) {
+        var seen = {};
+        return list.filter(function (w) { return seen[w] ? false : (seen[w] = 1); });
+      };
+      var fromSlug = [];
+      if (slug) {
+        var parts = slug.split('-');
+        // A slug that repeated another ends in part of the bid id (load.ts).
+        if (parts.length > 1 && /^[a-f0-9]{6}$/.test(parts[parts.length - 1])) parts.pop();
+        fromSlug = uniq(wordsOf(parts.join(' '))).slice(0, 6);
       }
-      count.textContent = line;
-      tbody.textContent = '';
-      list.slice(0, SHOW).forEach(function (r, i) {
-        var tr = document.createElement('tr');
-        var td1 = document.createElement('td');
-        var link = document.createElement('a');
-        link.href = '/bids/' + (r.g || place) + '/' + r.s + '/';
-        link.textContent = r.t;
-        link.setAttribute('data-rank', String(i + 1));
-        td1.appendChild(link);
-        if (r.a) {
-          var ag = document.createElement('span');
-          ag.className = 'ag';
-          ag.textContent = r.a;
-          td1.appendChild(ag);
+
+      var rows = [];
+      var hits = function (w, k) {
+        for (var i = 0; i < k.length; i++) {
+          var t = k[i];
+          if (t.indexOf(w) === 0 || (t.length >= 4 && w.indexOf(t) === 0)) return true;
         }
-        var td2 = document.createElement('td');
-        td2.className = 'due';
-        td2.textContent = r.d || 'Not listed';
-        tr.appendChild(td1);
-        tr.appendChild(td2);
-        tbody.appendChild(tr);
+        return false;
+      };
+      // Each word is worth more the rarer it is in this place's bids, so a bid
+      // sharing "janitorial" beats one sharing "services". A word in over half
+      // the bids does not count unless every word is that common. Bids with every
+      // word come first; after them, bids worth at least 30% of what all the
+      // words are worth together, the "closest". Below that a shared word is
+      // chance ("system" for a wheelchair seating system), and the soonest-due
+      // list is more use. Ties go to the category, then soonest due (file order).
+      // Titles only for words from the old address (it was made from a title),
+      // titles and agencies for words someone types.
+      var search = function (words, withAgency) {
+        var N = rows.length;
+        var hit = words.map(function (w) {
+          return rows.map(function (r) { return hits(w, r.k) || (withAgency && hits(w, r.ka)); });
+        });
+        var df = hit.map(function (h) { return h.filter(Boolean).length; });
+        var idf = df.map(function (n) { return Math.log((N + 1) / (n + 1)); });
+        var allCommon = df.every(function (n) { return n === 0 || n > N / 2; });
+        var counts = df.map(function (n) { return allCommon || n <= N / 2; });
+        var need = counts.filter(Boolean).length;
+        var total = 0;
+        idf.forEach(function (v, j) { if (counts[j]) total += v; });
+        var out = [];
+        rows.forEach(function (r, i) {
+          var m = 0, s = 0;
+          words.forEach(function (w, j) {
+            if (!counts[j] || !hit[j][i]) return;
+            m++;
+            s += idf[j];
+          });
+          if (m && s >= total * 0.3) out.push({ r: r, full: m === need ? 1 : 0, s: s, i: i, c: r.inCat ? 1 : 0 });
+        });
+        out.sort(function (x, y) { return y.full - x.full || y.s - x.s || y.c - x.c || x.i - y.i; });
+        return { list: out.map(function (x) { return x.r; }), full: out.filter(function (x) { return x.full; }).length };
+      };
+      var inCat = 0;
+      var byCategory = function () {
+        return rows.filter(function (r) { return r.inCat; }).concat(rows.filter(function (r) { return !r.inCat; }));
+      };
+
+      var SHOW = 25;
+      var typed = false;
+      // Fills the table and returns { matches, close } for the event.
+      var render = function (words, quoted, withAgency) {
+        var list, line;
+        var res = { list: [], full: 0 };
+        var first = function (n) { return n > SHOW ? '. The first ' + SHOW + ':' : ':'; };
+        if (words.length) res = search(words, withAgency);
+        if (res.full) {
+          list = res.list;
+          line = openIn(res.full) + (res.full === 1 ? ' matches' : ' match') + ' “' + quoted + '”' +
+            (list.length > res.full ? ', then the closest' : '') + first(list.length);
+        } else if (res.list.length) {
+          list = res.list;
+          line = 'No open ' + whereIn + ' match all of “' + quoted + '”. The closest' + (list.length > SHOW ? ' ' + SHOW : '') + ':';
+        } else if (words.length) {
+          list = byCategory();
+          line = 'No open ' + whereIn + ' match “' + quoted + '”. These close soonest:';
+        } else if (category) {
+          list = byCategory();
+          line = inCat
+            ? inCat.toLocaleString('en-US') + ' open ' + C.n.toLowerCase() + ' ' + (inCat === 1 ? 'bid' : 'bids') + ' in ' + P.n +
+              ' first, then the rest, soonest due first' + first(list.length)
+            : 'No open ' + C.n.toLowerCase() + ' bids in ' + P.n + ' right now. The other open bids there, soonest due first' + first(list.length);
+        } else {
+          list = rows;
+          line = openIn(rows.length) + ', soonest due first' + first(rows.length);
+        }
+        count.textContent = line;
+        tbody.textContent = '';
+        list.slice(0, SHOW).forEach(function (r, i) {
+          var tr = document.createElement('tr');
+          var td1 = document.createElement('td');
+          var link = document.createElement('a');
+          link.href = '/bids/' + (r.g || place) + '/' + r.s + '/';
+          link.textContent = r.t;
+          link.setAttribute('data-rank', String(i + 1));
+          td1.appendChild(link);
+          if (r.a) {
+            var ag = document.createElement('span');
+            ag.className = 'ag';
+            ag.textContent = r.a;
+            td1.appendChild(ag);
+          }
+          var td2 = document.createElement('td');
+          td2.className = 'due';
+          td2.textContent = r.d || 'Not listed';
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tbody.appendChild(tr);
+        });
+        table.hidden = false;
+        return { matches: res.full, close: res.list.length - res.full };
+      };
+
+      tbody.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[data-rank]') : null;
+        if (link) track('bid_404_result_click', { kind: kind, place: place, rank: Number(link.getAttribute('data-rank')), typed: typed });
       });
-      table.hidden = false;
-      return { matches: res.full, close: res.list.length - res.full };
+
+      fetch('/data/open-bids/' + place + '.json')
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          rows = data.bids.map(function (r) {
+            r.k = wordsOf(r.t);
+            r.ka = wordsOf(r.a || '');
+            r.inCat = !!category && r.c.indexOf(category) !== -1;
+            if (r.inCat) inCat++;
+            return r;
+          });
+          var start = fromSlug.join(' ');
+          q.value = start;
+          form.hidden = false;
+          var shown = render(fromSlug, start, false);
+          track('bid_404_view', {
+            kind: kind, place: place, category: category, query_words: fromSlug.length,
+            matches: shown.matches, close: shown.close,
+          });
+          var t;
+          q.addEventListener('input', function () {
+            clearTimeout(t);
+            t = setTimeout(function () {
+              if (!typed) {
+                typed = true;
+                track('bid_404_search', { kind: kind, place: place });
+              }
+              render(uniq(wordsOf(q.value)).slice(0, 8), q.value.trim(), true);
+            }, 150);
+          });
+          form.addEventListener('submit', function (e) { e.preventDefault(); });
+        })
+        .catch(function (err) {
+          console.warn('[gh] open bids failed to load', err);
+          count.textContent = 'The open ' + whereIn + ' did not load. Browse them by state and category instead:';
+          track('bid_404_view', { kind: kind, place: place, category: category, query_words: fromSlug.length, matches: null, load_failed: true });
+        });
     };
 
-    tbody.addEventListener('click', function (e) {
-      var link = e.target && e.target.closest ? e.target.closest('a[data-rank]') : null;
-      if (link) track('bid_404_result_click', { kind: kind, place: place, rank: Number(link.getAttribute('data-rank')), typed: typed });
-    });
-
-    fetch('/data/open-bids/' + place + '.json')
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
+    // An address ending in a bid's notice number: look the number up and go
+    // to that bid's page when exactly one bid matches it (see the top of this
+    // file). Keep shardOf in step with bidRefShard (src/lib/bids/text.ts).
+    var segs = cleaned.split('/').filter(Boolean);
+    var lastSeg = segs[segs.length - 1] || '';
+    var toks = lastSeg.split('-');
+    var tok = toks[toks.length - 1];
+    if (segs.length < 2 || segs[0] !== 'bids' || toks.length < 2 || !/\d/.test(tok) || tok.length < 3) return run();
+    var shardOf = function (t) {
+      var h = 0;
+      for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 1000003;
+      return h % cfg.refShards;
+    };
+    count.textContent = 'Looking for this bid...';
+    fetch('/data/bid-refs/' + shardOf(tok) + '.json')
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (refs) {
+        var cands = (refs[tok] || []).map(function (path) {
+          var ps = path.split('/').filter(Boolean);
+          var ct = ps[ps.length - 1].split('-');
+          var n = 0;
+          while (n < toks.length && n < ct.length && toks[toks.length - 1 - n] === ct[ct.length - 1 - n]) n++;
+          return { path: path, n: n, samePlace: ps[1] === segs[1] };
+        });
+        var best = 0;
+        cands.forEach(function (c) { if (c.n > best) best = c.n; });
+        var top = cands.filter(function (c) { return c.n === best; });
+        if (top.length > 1) {
+          var here = top.filter(function (c) { return c.samePlace; });
+          if (here.length === 1) top = here;
+        }
+        var shared = toks.slice(toks.length - best).join('-');
+        if (top.length === 1 && shared.length >= 6 && /\d/.test(shared) && top[0].path !== cleaned) {
+          track('bid_404_recovered', { how: 'notice_number', from: rawPath, to: top[0].path, shared: shared });
+          location.replace(top[0].path + location.search + location.hash);
+          return;
+        }
+        run();
       })
-      .then(function (data) {
-        rows = data.bids.map(function (r) {
-          r.k = wordsOf(r.t);
-          r.ka = wordsOf(r.a || '');
-          r.inCat = !!category && r.c.indexOf(category) !== -1;
-          if (r.inCat) inCat++;
-          return r;
-        });
-        var start = fromSlug.join(' ');
-        q.value = start;
-        form.hidden = false;
-        var shown = render(fromSlug, start, false);
-        track('bid_404_view', {
-          kind: kind, place: place, category: category, query_words: fromSlug.length,
-          matches: shown.matches, close: shown.close,
-        });
-        var t;
-        q.addEventListener('input', function () {
-          clearTimeout(t);
-          t = setTimeout(function () {
-            if (!typed) {
-              typed = true;
-              track('bid_404_search', { kind: kind, place: place });
-            }
-            render(uniq(wordsOf(q.value)).slice(0, 8), q.value.trim(), true);
-          }, 150);
-        });
-        form.addEventListener('submit', function (e) { e.preventDefault(); });
-      })
-      .catch(function (err) {
-        console.warn('[gh] open bids failed to load', err);
-        count.textContent = 'The open ' + whereIn + ' did not load. Browse them by state and category instead:';
-        track('bid_404_view', { kind: kind, place: place, category: category, query_words: fromSlug.length, matches: null, load_failed: true });
-      });
+      .catch(function () { run(); });
   })();
 </script>
 

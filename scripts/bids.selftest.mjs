@@ -5,7 +5,7 @@
 // Pins src/lib/bids/text.ts (titles, slugs, the em-dash rule) and
 // src/lib/bids/categories.ts (which hub a bid lands in) against cases seen in
 // the real data on 2026-10-31.
-import { cleanTitle, noEmDash, slugify } from '../src/lib/bids/text.ts';
+import { BID_REF_SHARDS, bidRefShard, cleanTitle, noEmDash, slugify } from '../src/lib/bids/text.ts';
 import { CATEGORIES, categorize } from '../src/lib/bids/categories.ts';
 import { bidDocuments, classifyDocument, cleanDocumentName } from '../src/lib/bids/documents.ts';
 import { dlaOffice, nsnOf, setAsideShort } from '../src/lib/bids/dla.ts';
@@ -136,6 +136,14 @@ for (const path of PHASE2_HUBS) {
     `${path} is a category or category-in-state hub path`,
   );
 }
+
+// ── bidRefShard ──────────────────────────────────────────────────────────
+// Pinned: src/pages/404.astro has a copy of this hash. If these change, change
+// the copy there too, or the 404 page looks in the wrong file.
+eq(BID_REF_SHARDS, 128, '128 bid-refs files');
+eq(bidRefShard('270004605'), 47, 'shard of an E-Rate form number');
+eq(bidRefShard('36c10f27r0003'), 32, 'shard of a VA solicitation number');
+eq(bidRefShard('6895'), 27, 'shard of a short number');
 
 if (fails.length) {
   console.error(`bids selftest: ${fails.length} failed, ${pass} passed\n  - ${fails.join('\n  - ')}`);
