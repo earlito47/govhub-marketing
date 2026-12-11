@@ -7537,3 +7537,104 @@ A1 1.03%, A2 2.18%, A4 2.29%, A5 1.73%, B4 **2.06%**, B2 1.70%. Nothing near the
    per-solicitation cap on the fit judge.
 6. **`queue_bid_alerts`**, fourteen days down.
 7. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-11 — B4 crosses the 5-day flag, and a pattern I wrote two weeks ago missed its own shape
+
+Fifth day at both caps (B4 75, B2 50, plus A2 1), `rows_in_database` agreeing,
+every job 2xx with no retries, audit clean, bounce **162 / 8,526 = 1.90%** and
+falling for a second day.
+
+### B4 is at the flag line the routine names
+
+**378 ready against a cap of 75 — 5.0 days.** This is the first night the
+routine's own condition is met ("flag B4 or B2 under about five days of
+fit/plausible or award supply").
+
+Yesterday's arithmetic held, and the supply side got worse rather than better:
+
+| | 12-10 | 12-11 |
+|---|---|---|
+| B4 ready | 453 | **378** |
+| award signals available to B4 | 157 | **150** |
+| award signals written that day | 14 | **2** |
+| hand-run assign wrote, B4 | 10 | **2** |
+
+Tonight's hand run wrote **three rows in total**. There is nothing left for it
+to assign — which is why the undeployed `outreach-assign` fix no longer moves
+B4's number, though it is still what keeps B2 topped up.
+
+378 queued plus 150 available is about 528 leads, **seven days at cap**. After
+that B4 sends at whatever the awards job releases as its `RECHECK_DAYS` window
+turns pairs over, which has been 2 to 140 a day and averaged about 26 over the
+last week. No action available to me here: the levers are the cap, the recheck
+window and the breadth of the NAICS/state scan, and all three are strategy.
+
+### The ninth autoresponder shape, and it was my own pattern that missed it
+
+Today's single reply, flagged `human_reply = true`, was a company-wide
+address-change notice: a welding firm announcing that it *"has updated our
+primary email addresses"* and giving a new one.
+
+On 11-26 I added a pattern for exactly this notice and wrote in this file that
+the trade was deliberate. What I did not do was write it for the shape of the
+thing rather than for the one example in hand: it anchored on the first person
+singular, **"I have updated MY email address"**, and this arrived in the third
+person, plural, with the firm as the subject — **"has updated OUR PRIMARY email
+addresses"**.
+
+A bulk notice signed by a company is *more* obviously a machine than the
+first-person form the pattern already caught. That is what makes it worth the
+entry: not that a regex was incomplete, but that I fitted it to a sample of one
+while writing a comment about having thought the trade through.
+
+Widened to `(has|have|i've|i have) (recently|just)? (updated|changed)
+(my|our|its|their) (primary)? email address(es)?`. The verb is still required,
+so a person writing *"use my new address … from now on"* while answering stays
+human, and that case is now the negative control. Swept over all 184 stored
+replies: **two rows flip and no false positives** — today's, and the National
+Fuse auto-acknowledgement already recorded as deploy-only. Reported human
+replies **103, true 101**.
+
+Neither row can be corrected by hand: both replied inside the classifier's
+3-day re-read window, so a write would be undone by tomorrow's run, as happened
+on 11-27. Committed `5f5e0bf`, 30 classifier cases, 27/27 guards. Not deployed.
+
+The notice is not a stop or a decline, so nobody is suppressed for it.
+
+**And a second mistake on top of the first.** The test case I added quoted the
+sender's real address, and the first attempt to push this entry quoted it here
+too — which the push guard refused, correctly. That is the third time in this
+log (11-13, 11-17, tonight) that I have put a real contact's address into
+something durable. The pattern under test never looks at the address, so an
+example-domain one does the same work; redacted in `b50f487`, and the address
+remains in `5f5e0bf`'s history because `--amend` is blocked here. **Standing
+rule for this file and for fixtures: quote the wording, never the address.**
+
+### B2's 4% cohort was noise
+
+12-10's cohort is 48 hours old now and still **2 of 50 (4%)** — it did not
+deteriorate — and 12-11 came in at 2%. The run reads 2, 2, 2, **4**, 2: one
+extra bounce on fifty leads. Under the 5% line, nothing to do, and the right
+call was to wait a day rather than report a spike.
+
+### The rest
+
+B2 **450 ready**, still queue-full rather than supply-short
+(`b2_left_close_date_full: 445`). Per campaign bounce: A1 1.03%, A2 2.18%, A4
+2.29%, A5 1.73%, B4 **1.99%**, B2 1.74%. `queue_bid_alerts` is **fifteen days**
+down, still the only cron-level failure. Desk **needs_human 13, drafted 51**;
+accepts behind `--apply` still **ten**, oldest 36 days.
+
+### Waiting on a person
+
+1. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`) — now
+   carrying two reply rows that only the deploy can correct, plus the 504
+   budget fix.
+2. **Deploy `outreach-assign`** (`8606fd8b`) — still what keeps B2 topped up.
+3. **Apply the signals index** (`20261201233000`).
+4. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 36 days.
+5. **B4's supply**, seven days out: cap, recheck window, or scan breadth.
+6. **The two judgement calls from 12-07**: institutional "competitors", and a
+   per-solicitation cap on the fit judge.
+7. **`queue_bid_alerts`**, fifteen days down.
+8. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
