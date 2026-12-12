@@ -91,7 +91,27 @@ const tail = dueShort ? ` ${bid.closed ? 'Closed' : 'Due'} ${dueShort}.` : '';
 // 152, not 160: check-meta counts an escaped & as five characters.
 const budget = 152 - tail.length;
 const summaryShort = bid.summary.length > budget ? `${bid.summary.slice(0, budget - 1).replace(/\s+\S*$/, '')}…` : bid.summary;
-const description = `${summaryShort}${tail}`;
+// A one-sentence summary leaves this short: Ahrefs flagged 20 indexable bid
+// pages under 110 characters (crawl of 2026-12-11), and a short snippet gives
+// a searcher less to choose by. Add the facts people filter bids on, in this
+// order, while each fits; stop once past 120. Measured as check-meta does.
+const metaLen = (s: string) => s.replace(/&/g, '&amp;').length;
+let description = `${summaryShort}${tail}`;
+if (metaLen(description) < 120) {
+  const naics = bid.naics[0];
+  const extras = [
+    bid.setAside && !/^(no set.?aside|not set aside|none)/i.test(bid.setAside) ? `Set-aside: ${bid.setAside}.` : null,
+    naics ? `NAICS ${naics.code}${naics.title ? ` (${naics.title})` : ''}.` : null,
+    bid.externalId && bid.externalId.length <= 30 && !description.includes(bid.externalId) ? `Notice ${bid.externalId}.` : null,
+    bid.agency && !description.includes(bid.agency) ? `From ${bid.agency}.` : null,
+    bid.stateName ? `${bid.level} government bid in ${bid.stateName}.` : `${bid.level} government bid.`,
+    'Summary, deadline and documents on GovHub.',
+  ];
+  for (const extra of extras) {
+    if (metaLen(description) >= 120) break;
+    if (extra && metaLen(`${description} ${extra}`) <= 152) description = `${description} ${extra}`;
+  }
+}
 
 // Public: what identifies the bid and when it is due.
 const facts: { label: string; value: string | null }[] = [

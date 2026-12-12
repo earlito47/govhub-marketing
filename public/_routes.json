@@ -1,31 +1,6 @@
 {
   "version": 1,
-  "description": "Pages Functions run on HTML pages only: functions/_middleware.js (AI bot fetch logging) and the .well-known key directory. Static files are excluded so they stay free and never invoke a Function. Exclude wins over include. Limits: 100 rules, 100 characters each (scripts/ai-bots.selftest.mjs checks).",
-  "include": ["/*"],
-  "exclude": [
-    "/_astro/*",
-    "/brand/*",
-    "/forms/*",
-    "/data/*",
-    "/embed/*",
-    "/*.xml",
-    "/*.json",
-    "/*.txt",
-    "/*.css",
-    "/*.js",
-    "/*.mjs",
-    "/*.map",
-    "/*.svg",
-    "/*.png",
-    "/*.jpg",
-    "/*.jpeg",
-    "/*.webp",
-    "/*.avif",
-    "/*.gif",
-    "/*.ico",
-    "/*.woff",
-    "/*.woff2",
-    "/*.pdf",
-    "/*.webmanifest"
-  ]
+  "description": "Pages Functions run only on GovHubBot's key directory (functions/.well-known/). Every page and file is served as a static asset. The AI bot fetch logging middleware that ran on every HTML page was removed on 2026-12-12 (it added about 70 ms per page and a slow tail under crawl); Cloudflare AI Crawl Control reports AI crawler activity instead. scripts/routes.selftest.mjs checks this file.",
+  "include": ["/.well-known/*"],
+  "exclude": []
 }
