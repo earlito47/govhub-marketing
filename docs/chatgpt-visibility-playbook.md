@@ -59,6 +59,8 @@ Phase 1 records every page ChatGPT's bots fetch, which is the closest available 
 
 ### 1A. AI bot fetch logging
 
+> **Replaced on 2026-12-12 by Cloudflare AI Crawl Control** (govhub.online zone > AI Crawl Control: requests per AI crawler, most-requested paths, status codes). The middleware below ran a Pages Function in front of every HTML page; that made pages about 70 ms slower at the median and pushed 5 to 8% of them over a second in the Ahrefs crawl of 2026-12-11. It is removed (README, "AI crawler activity"); the `ai_bot_hits` and `ai_bot_daily_counts` tables keep the rows from 2026-12-07 to 2026-12-12. The original plan is kept below for the record.
+
 What the bots are:
 
 | User agent contains | What it means | Log it |
@@ -343,10 +345,10 @@ The Monday review takes about 20 minutes and answers three questions: is ChatGPT
 | Check | Source | Decision it drives |
 |---|---|---|
 | ChatGPT sessions and signups, this week against last | PostHog "ChatGPT traffic" dashboard | Whether the last change helped |
-| Top 20 pages fetched by ChatGPT-User | Supabase ai_bot_hits | Which hubs get the Phase 2 template next |
+| Top 20 pages fetched by ChatGPT-User | Cloudflare AI Crawl Control (ChatGPT-User, most-requested paths) | Which hubs get the Phase 2 template next |
 | Pages fetched often but with few human visits | Both, joined by path | ChatGPT reads the page but does not link it or people do not click. Check the facts summary and title. |
 | Prompts where GovHub is mentioned, by tag | Ahrefs Brand Radar | Phase 4 targets |
-| New categories or states appearing in fetches | Supabase ai_bot_hits | Add matching prompts to Brand Radar |
+| New categories or states appearing in fetches | Cloudflare AI Crawl Control | Add matching prompts to Brand Radar |
 
 PostHog query: ChatGPT landing pages, last 30 days
 
@@ -364,34 +366,14 @@ ORDER BY sessions DESC
 LIMIT 50
 ```
 
-Supabase query: pages ChatGPT read live, last 7 days
+AI crawler fetches by bot and by path: Cloudflare AI Crawl Control (no query needed). The Supabase `ai_bot_hits` table only covers 2026-12-07 to 2026-12-12, when the logging middleware ran.
 
-```sql
-SELECT path, count(*) AS fetches, max(hit_at) AS last_fetch
-FROM ai_bot_hits
-WHERE bot = 'ChatGPT-User'
-  AND hit_at > now() - interval '7 days'
-GROUP BY path
-ORDER BY fetches DESC
-LIMIT 50;
-```
-
-Supabase query: fetches by bot per day, last 14 days
-
-```sql
-SELECT date_trunc('day', hit_at)::date AS day, bot, count(*) AS fetches
-FROM ai_bot_hits
-WHERE hit_at > now() - interval '14 days'
-GROUP BY 1, 2
-ORDER BY 1 DESC, 3 DESC;
-```
-
-Monthly: replace the 5 weakest Brand Radar prompts with wording drawn from the categories and states that show up most in ai_bot_hits. Keep the total at 30.
+Monthly: replace the 5 weakest Brand Radar prompts with wording drawn from the categories and states that show up most in Cloudflare AI Crawl Control's ChatGPT-User paths. Keep the total at 30.
 
 Prompt for the weekly review (Claude in chat):
 
 ```text
-Run my weekly ChatGPT visibility review from the playbook: PostHog ChatGPT sessions and signups this week against last, top 20 ChatGPT-User paths from Supabase ai_bot_hits, and Brand Radar mentions by prompt tag for report 01a25180-9971-7ba3-baea-070682a07e2f. Tell me what changed, what it means for the current phase, and one action for this week. Flag anything I am doing that is outside the current phase.
+Run my weekly ChatGPT visibility review from the playbook: PostHog ChatGPT sessions and signups this week against last, top 20 ChatGPT-User paths from Cloudflare AI Crawl Control (I will paste them), and Brand Radar mentions by prompt tag for report 01a25180-9971-7ba3-baea-070682a07e2f. Tell me what changed, what it means for the current phase, and one action for this week. Flag anything I am doing that is outside the current phase.
 ```
 
 ## Do not do
