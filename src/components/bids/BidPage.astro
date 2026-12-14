@@ -345,6 +345,35 @@ const gateProps = {
     var rendered = (gh.ab && gh.ab[FLAG]) || null; /* null: outside the test */
     var shown = document.documentElement.getAttribute('data-ab-' + FLAG) || 'control';
 
+    /* Card seen waits for the exposure. PostHog counts an experiment's metric
+       events only after the visitor's first exposure, and the exposure is
+       recorded once posthog-js has loaded, while in the test variant the card
+       is on screen the moment the page paints. Sent straight away, card seen
+       landed first: from Dec 4 to Dec 13, 744 of 1,098 test visitors who saw
+       the card sent it a few milliseconds before their exposure (control: 115
+       of 830), and the experiment's "Saw the trial card" metric dropped them.
+       So card seen is held until the flag has been read, then sent at least
+       EXPOSURE_GAP_MS later, so the two events never share a timestamp.
+       Nothing waits outside the test or with analytics off, and if posthog-js
+       has not loaded when the poll below gives up, card seen goes anyway
+       (GA4 still gets it) with after_exposure: false. */
+    var EXPOSURE_GAP_MS = 250;
+    var waitingForExposure = !!(gh.enabled && window.posthog && rendered);
+    var exposedAt = null;
+    var heldSend = null;
+    var whenExposed = function (send) {
+      if (waitingForExposure) { heldSend = send; return; }
+      var wait = exposedAt === null ? 0 : exposedAt + EXPOSURE_GAP_MS - Date.now();
+      if (wait > 0) setTimeout(send, wait);
+      else send();
+    };
+    var exposureSettled = function (flagRead) {
+      if (flagRead && exposedAt === null) exposedAt = Date.now();
+      if (!waitingForExposure) return;
+      waitingForExposure = false;
+      if (heldSend) { var send = heldSend; heldSend = null; whenExposed(send); }
+    };
+
     /* Exposure. Reading the flag here, on the page where the card moves, is
        what makes posthog-js send $feature_flag_called, which puts this visitor
        in the experiment. If PostHog's own answer ever differs from what this
@@ -372,23 +401,30 @@ const gateProps = {
         if (started || !window.posthog || !window.posthog.__loaded) return;
         started = true;
         readFlag();
+        exposureSettled(true);
         window.posthog.onFeatureFlags(readFlag);
       };
       if (window.posthog.__loaded) start();
       else {
         window.addEventListener('gh:posthog-loaded', start);
-        /* Belt and braces: catch a load the event missed. */
+        /* Belt and braces: catch a load the event missed. After 10 seconds
+           without posthog-js (blocked, or a very slow connection), stop
+           holding card seen. */
         var tries = 0;
         var poll = setInterval(function () {
           start();
-          if (started || ++tries > 40) clearInterval(poll);
+          if (started || ++tries > 40) {
+            clearInterval(poll);
+            exposureSettled(false);
+          }
         }, 250);
       }
     }
 
     /* Card seen: the first time the visible card's heading is fully on
        screen, in either variant. Until now nothing said how many visitors
-       ever reached the card. */
+       ever reached the card. Sent through whenExposed (above);
+       seconds_on_page is still when it was seen. */
     var slots = document.querySelectorAll('.gate[data-gate-slot]');
     var card = null;
     for (var i = 0; i < slots.length; i++) if (slots[i].offsetParent !== null) { card = slots[i]; break; }
@@ -399,12 +435,16 @@ const gateProps = {
       for (var j = 0; j < entries.length; j++) {
         if (!entries[j].isIntersecting) continue;
         io.disconnect();
-        gh.track('bid_trial_card_seen', {
+        var seen = {
           variant: shown,
           slot: card.getAttribute('data-gate-slot'),
           page_path: location.pathname,
           bid_closed: document.documentElement.classList.contains('bid-closed') || !!document.querySelector('.bid-status.is-closed'),
           seconds_on_page: Math.round((Date.now() - t0) / 1000),
+        };
+        whenExposed(function () {
+          seen.after_exposure = exposedAt !== null;
+          gh.track('bid_trial_card_seen', seen);
         });
         return;
       }
