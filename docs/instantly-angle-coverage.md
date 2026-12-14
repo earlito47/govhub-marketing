@@ -7638,3 +7638,113 @@ accepts behind `--apply` still **ten**, oldest 36 days.
    per-solicitation cap on the fit judge.
 7. **`queue_bid_alerts`**, fifteen days down.
 8. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-14 — a removal request honoured, and B2's cohorts kept climbing after I called them noise
+
+### Someone asked to be removed, and has been
+
+A B2 reply at 22:27 UTC:
+
+> *"I'm not sure how you got my information, But I don't appreciate the spam.
+> Lose my information."*
+
+Suppressed that person's row with the reason and the date. **The company is not
+suppressed** — Omega Marine Refrigeration stays in the universe, per the
+standing rule that a no from one contact is a no for that contact.
+
+Checked that the request is actually honoured end to end rather than just in our
+books: their Instantly lead reads status 3, finished, because a reply ends the
+sequence, so no step 2 or 3 will reach them. Suppression stops any future push.
+Nothing further outstanding.
+
+### Correcting 12-11: B2's 4% cohort was not noise
+
+On Friday I wrote that B2's 12-10 cohort at 4% was "one extra bounce on fifty
+leads… under the 5% line, nothing to do". It kept going:
+
+| B2 cohort | 12-11 | 12-14 |
+|---|---|---|
+| 12-07 | 2% | 2% |
+| 12-08 | 2% | 2% |
+| 12-09 | 2% | 2% |
+| 12-10 | 4% | **6%** (3 of 50) |
+| 12-11 | 2% | **4%** (2 of 50) |
+| 12-14 | — | 0% |
+
+Waiting a day was right; the conclusion I drew after waiting was wrong. Two
+cohorts have now moved in the wrong direction after passing 48 hours, which is
+the first time that has happened on either B angle.
+
+**No gate is breached.** B2 overall is **2.24%** (9 of 402) against the 5%
+per-campaign line, and overall bounce is **1.95%** (166 / 8,526) against the 2%
+gate. B4's last four cohorts are **0 of 75 each**. So this is a leading
+indicator to watch, not an action.
+
+### What is different about B2, measured rather than guessed
+
+The two B angles do not share mailboxes — B2 sends from A2's 21 boxes, B4 from
+A5's 12 — so the routine says to check the shared-domain partner. A2 cannot
+tell us anything: it has contacted nobody new in weeks, so its 2.18% is frozen
+history.
+
+The nine bounced B2 leads land on **nine different recipient domains**, no
+clustering, and Instantly does not expose the sending mailbox on the lead
+object, so there is no sending-side pattern to see from here. Four of the nine
+are consumer mailboxes, which pointed at a difference in who each angle reaches:
+
+| angle | pushed leads | consumer-mailbox addresses | share |
+|---|---|---|---|
+| **B2** | 452 | 164 | **36.3%** |
+| B4 | 1,566 | 350 | **22.3%** |
+
+B2 reaches consumer-mailbox contacts at **1.6× B4's rate**, which is a standing
+structural difference in what the two sourcing paths surface — B2 comes off the
+fit judge and solicitation matching, B4 off award matching.
+
+**This is a correlation, not a cause, and nine bounces cannot carry one.**
+Bounced B2 leads are 4 of 9 on consumer domains against 36% of the population,
+which is barely over-represented. The consumer share is worth recording because
+it is stable and structural; it is the hypothesis to test if B2's cohorts keep
+climbing, not tonight's explanation.
+
+### Both B campaigns first-contacted nobody today — probably lag, confirming tomorrow
+
+B4 and B2 sent 63 and 150 emails today and show `new_leads_contacted: 0`, while
+holding **357 and 50 pushed-but-uncontacted leads**. The sending window (Mon–Fri
+09:00–16:00 Detroit) closed hours before this check.
+
+I am not calling it a stall. The same metric backfills: B4's 12-07 read **4** on
+the day and **61** appeared against 12-08. Through 12-11 both angles were
+contacting at or near cap. On 12-01 I read exactly this shape on A1 as
+exhaustion and was wrong by three days, so the entry is: zero today, the number
+has backfilled before, confirm tomorrow.
+
+### The rest
+
+Push as a set: **B4 75 — cap — and B2 50**, reached across two runs (40 at 06:00
+then 10 at 06:50, the second reading the day as already part-spent, which is the
+budget rule working). `dropped_stale` 39 over the weekend. `rows_in_database`
+agreed on both. Every job 2xx, no retries.
+
+Tonight's hand run wrote **156** (152 B2, 2 B4, 2 A2): B2 **533 ready**, B4
+**307 — 4.1 days**, below the flag line and still falling, with **134** award
+signals available and the awards job writing 14, 2, 3, 2, **0** over the last
+five days. Unchanged from Friday in kind, worse in degree.
+
+Audit: **0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers**. `queue_bid_alerts` is **eighteen days** down, still the only
+cron-level failure. Desk **needs_human 13, drafted 51**; accepts behind
+`--apply` still **ten**, oldest 39 days.
+
+### Waiting on a person
+
+1. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`).
+2. **Deploy `outreach-assign`** (`8606fd8b`) — what keeps B2 topped up.
+3. **Apply the signals index** (`20261201233000`).
+4. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 39 days.
+5. **B4's supply**, now about four days of queue plus 134 signals.
+6. **B2's cohort bounce**, if 12-14's cohort follows 12-10 and 12-11 upward.
+7. **The two judgement calls from 12-07**: institutional "competitors", and a
+   per-solicitation cap on the fit judge.
+8. **`queue_bid_alerts`**, eighteen days down.
+9. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
