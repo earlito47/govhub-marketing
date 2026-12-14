@@ -130,8 +130,17 @@ export interface Bid {
  *    ("Custodial Services"), and titles are unique since titleTagFor() added
  *    the solicitation number, agency and date.
  *  - 'short-summary': GovHub's summary is under MIN_SUMMARY_WORDS words.
+ *  - 'same-summary': a different notice from the same agency with the same
+ *    summary, word for word (long numbers aside): a GSA lease notice per
+ *    city, one Army Corps dredging solicitation per reach, one rural health
+ *    care request per clinic. Google indexed one of each set and reported the
+ *    others as "Duplicate, Google chose different canonical than user"
+ *    (Search Console, 2026-12-14); the build that day had 621 indexable bid
+ *    pages in 257 such sets. One per set stays indexed: an open bid before a
+ *    closed one, then the first listed (by id). The rest keep their pages,
+ *    noindex,follow, and are still listed on the hubs.
  */
-export type NoindexReason = 'dla-parts' | 'repeat-notice' | 'short-summary';
+export type NoindexReason = 'dla-parts' | 'repeat-notice' | 'short-summary' | 'same-summary';
 export const MIN_SUMMARY_WORDS = 15;
 
 export interface Hub {
@@ -478,6 +487,25 @@ function markIndexable(bids: Bid[]): void {
           : null;
     b.indexable = b.noindexReason === null;
     b.titleTag = titleTagFor(b);
+  }
+  // Same agency, same summary, different titles ('same-summary' above). Long
+  // numbers are masked so two E-Rate forms that differ only in their form
+  // number count as one text.
+  const summaryKey = (b: Bid) => `${(b.agency ?? b.sourceName).toLowerCase()}|${titleKey(b.summary).replace(/\d{6,}/g, '#')}`;
+  const bySummary = new Map<string, Bid[]>();
+  for (const b of bids) {
+    if (b.noindexReason !== null) continue;
+    const k = summaryKey(b);
+    (bySummary.get(k) ?? bySummary.set(k, []).get(k)!).push(b);
+  }
+  for (const group of bySummary.values()) {
+    if (group.length < 2) continue;
+    const keep = group.find((b) => !b.closed) ?? group[0];
+    for (const b of group) {
+      if (b === keep) continue;
+      b.noindexReason = 'same-summary';
+      b.indexable = false;
+    }
   }
   // Same name, number and date (a notice posted twice): the bid id breaks the tie.
   const byTag = new Map<string, Bid[]>();
