@@ -17,8 +17,9 @@
 #
 # Each run: trigger the Cloudflare Pages build through its deploy hook, wait
 # until the new build is live (the /bids/new.xml feed's lastBuildDate moves
-# past the trigger time), then send the newly posted bids to IndexNow (Bing and
-# others; Google reads the sitemap's new-bids part and the feed on its own).
+# past the trigger time), then send the newly posted bids and every page that
+# changed since the last run to IndexNow (Bing and others; Google reads the
+# sitemap's <lastmod> and the feed on its own).
 #
 # Setup (one-time):
 #   Secret CF_PAGES_DEPLOY_HOOK: in Cloudflare, Workers & Pages > govhub-marketing
@@ -83,5 +84,12 @@ jobs:
             process.exit(1);
           '
 
-      - name: Send newly posted bids to IndexNow
-        run: node scripts/submit-indexnow.mjs --live https://www.govhub.online/sitemap-bids-new-0.xml
+      # New bids (the last 3 days, by posted date), plus every page whose
+      # <lastmod> moved since the previous rebuild: bids that closed, hubs whose
+      # list changed. 14 hours covers the longer gap between runs (02:41 to
+      # 15:41 UTC is 13 hours); an overlap only sends a URL twice.
+      - name: Send new and changed pages to IndexNow
+        run: >-
+          node scripts/submit-indexnow.mjs
+          --live https://www.govhub.online/sitemap-bids-new-0.xml
+          --changed https://www.govhub.online/sitemap-index.xml --since-hours 14

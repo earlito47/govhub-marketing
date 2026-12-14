@@ -17,37 +17,28 @@ Production is **Cloudflare Pages**, serving `www.govhub.online`.
 The apex domain (`govhub.online`) and `www` are both bound to the Pages project
 so the apex → www redirect resolves.
 
-## AI bot fetch logging
+## AI crawler activity
 
-`functions/_middleware.js` records which pages AI assistants fetch, for the
-ChatGPT visibility playbook ([docs/chatgpt-visibility-playbook.md](docs/chatgpt-visibility-playbook.md),
-Phase 1A). After a page is served, a request whose User-Agent names
-ChatGPT-User, OAI-SearchBot, Perplexity-User or Claude-User becomes one row in
-the app database's `ai_bot_hits` table; GPTBot, ClaudeBot and PerplexityBot only
-add to a daily count in `ai_bot_daily_counts`. The page itself is never changed
-or delayed by the write, and a failed write is ignored. Tables:
-strata-parse `supabase/migrations/20261207180000_ai_bot_hits.sql`.
+Cloudflare's dashboard reports which AI crawlers fetch the site and how often:
+**AI Crawl Control** (govhub.online zone > AI Crawl Control), with per-crawler
+requests, top paths and status codes. Nothing in this repo is involved.
 
-`public/_routes.json` runs Functions on HTML pages only. Static files (`/_astro/`,
-images, fonts, `.xml`, `.json`, `.txt`, `/data/`, `/embed/`) never invoke a
-Function, so they stay free and unlimited. A hand-written `_routes.json` replaces
-the one Cloudflare would generate, so it also has to keep
-`/.well-known/http-message-signatures-directory` (GovHubBot's key directory)
-routed; `npm run ai-bots:selftest` checks that and the 100-rule limit.
+Until 2026-12-12 a Pages Function (`functions/_middleware.js`) ran on every
+HTML page and wrote AI assistant fetches to the app database (`ai_bot_hits`,
+`ai_bot_daily_counts`; strata-parse
+`supabase/migrations/20261207180000_ai_bot_hits.sql`). It was removed because
+it put a Function in front of every page: about 70 ms slower at the median, and
+5 to 8% of pages over a second in the Ahrefs crawl of 2026-12-11, against none
+before. The tables keep the rows written from 2026-12-07 to 2026-12-12. The
+`SUPABASE_SERVICE_ROLE_KEY` secret in the Pages dashboard is no longer read and
+can be deleted.
 
-Environment variables (Cloudflare dashboard: Workers & Pages > govhub-marketing
-> Settings > Variables and Secrets):
-
-| Name | Where | Value |
-|---|---|---|
-| `SUPABASE_URL` | Already in `wrangler.jsonc` `vars`. Nothing to add. | `https://iqekrwearenblsmhvdjn.supabase.co` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Add as type **Secret** (encrypted), in **Production** and in **Preview**. | A server key for Supabase project GovProp (Project Settings > API Keys): a secret key (`sb_secret_...`) or the legacy `service_role` key. Either works. |
-
-Add it as a Secret, not plain text: this project's plain-text dashboard
-variables are dropped on the next deploy (see `wrangler.jsonc`), secrets are
-not. A new value reaches only deployments made after it is saved, so retry the
-latest deployment once it is set. Without the key, pages are served exactly as
-before and nothing is written.
+`public/_routes.json` now sends only `/.well-known/*` to a Function, for
+GovHubBot's key directory (`/.well-known/http-message-signatures-directory`).
+Every page and file is a static asset. A hand-written `_routes.json` replaces
+the one Cloudflare would generate, so it must keep that path;
+`npm run routes:selftest` checks it, the 100-rule limit, and that no page runs
+a Function.
 
 Also set **Settings > Runtime > Fail open**, so that if the Workers request
 allowance were ever used up, pages keep being served as static files instead
