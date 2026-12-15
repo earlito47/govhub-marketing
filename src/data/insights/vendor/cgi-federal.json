@@ -1,20 +1,20 @@
 {
   "pageType": "vendor",
   "slug": "cgi-federal",
-  "title": "Cgi Federal Government Contracts: $109M (FY2027)",
+  "title": "Cgi Federal Government Contracts: $193M (FY2027)",
   "h1": "Cgi Federal: Federal Contracts, Agencies & Awards",
-  "metaDescription": "Cgi Federal won $109M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
-  "updated": "2026-11-23",
+  "metaDescription": "Cgi Federal won $193M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
+  "updated": "2026-12-15",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-11-23"
+    "end": "2026-12-15"
   },
   "stats": {
-    "totalObligations": 109391301.72,
-    "awardCount": 41,
-    "yoyGrowthPct": -92.5,
-    "avgAwardSize": 2668081,
+    "totalObligations": 193118429.79,
+    "awardCount": 75,
+    "yoyGrowthPct": -86.7,
+    "avgAwardSize": 2574912,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -44,17 +44,17 @@
             ],
             [
               "FY26",
-              1453987505.81
+              1455370582.76
             ],
             [
               "FY27",
-              109391301.72
+              193118429.79
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 92.5% year over year, from $1.5B in FY2026 to $109M in FY2027 to date."
+      "takeaway": "Obligations fell 86.7% year over year, from $1.5B in FY2026 to $193M in FY2027 to date."
     },
     {
       "id": "cgi-federal-top-agencies",
@@ -66,49 +66,49 @@
           "points": [
             [
               "General Services Administration",
-              36752823.68
+              84602987.99
             ],
             [
               "Department of Health and Human Services",
-              31867628
+              54171175.24
             ],
             [
               "Department of Justice",
-              24322728.89
+              25188085.92
             ],
             [
-              "Department of Veterans Affairs",
-              7544076.43
+              "Department of the Interior",
+              8426241.23
             ],
             [
               "Department of Transportation",
               7233332
             ],
             [
+              "Department of Veterans Affairs",
+              5829496.23
+            ],
+            [
               "Department of Commerce",
-              1608441.96
+              2441660.37
+            ],
+            [
+              "Department of State",
+              1827799.44
+            ],
+            [
+              "Environmental Protection Agency",
+              1710269.86
             ],
             [
               "Government Accountability Office",
               1041662.58
-            ],
-            [
-              "Department of Homeland Security",
-              20768.64
-            ],
-            [
-              "Department of the Interior",
-              10862.47
-            ],
-            [
-              "Department of State",
-              1545
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "General Services Administration is Cgi Federal's largest federal customer, with $36.8M obligated (33.6% of the company's federal obligations)."
+      "takeaway": "General Services Administration is Cgi Federal's largest federal customer, with $84.6M obligated (43.8% of the company's federal obligations)."
     },
     {
       "id": "cgi-federal-top-naics",
@@ -120,11 +120,11 @@
           "points": [
             [
               "Computer Systems Design Services",
-              68297226.23
+              111930240.67
             ],
             [
               "Other Computer Related Services",
-              17462512.57
+              52334408.51
             ],
             [
               "Facilities Support Services",
@@ -132,7 +132,11 @@
             ],
             [
               "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
-              6177263.1
+              6613113.66
+            ],
+            [
+              "Custom Computer Programming Services",
+              4845144.68
             ],
             [
               "All Other Information Services",
@@ -144,25 +148,21 @@
             ],
             [
               "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
-              323225.45
-            ],
-            [
-              "Custom Computer Programming Services",
-              33599.37
+              768186.62
             ],
             [
               "Engineering Services",
               0
             ],
             [
-              "Computer Facilities Management Services",
+              "Administrative Management and General Management Consulting Services",
               0
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Computer Systems Design Services is Cgi Federal's largest federal market, with $68.3M in obligations."
+      "takeaway": "Computer Systems Design Services is Cgi Federal's largest federal market, with $112M in obligations."
     }
   ],
   "crossLinks": [
@@ -179,8 +179,8 @@
       "href": "/insights/agency/department-of-justice/"
     },
     {
-      "label": "Department of Veterans Affairs contracts",
-      "href": "/insights/agency/department-of-veterans-affairs/"
+      "label": "Department of the Interior contracts",
+      "href": "/insights/agency/department-of-the-interior/"
     },
     {
       "label": "NAICS 541512: Computer Systems Design Services",
@@ -195,8 +195,8 @@
       "href": "/insights/naics/561210/"
     },
     {
-      "label": "NAICS 611430: Professional and Management Development Training",
-      "href": "/insights/naics/611430/"
+      "label": "NAICS 541511: Custom Computer Programming Services",
+      "href": "/insights/naics/541511/"
     }
   ],
   "tables": [
@@ -213,15 +213,25 @@
         [
           1,
           {
+            "text": "36C10B18F0278",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B18F0278_3600_HHSN316201200011W_7529/"
+          },
+          781603576.88,
+          "Department of Veterans Affairs",
+          "2026-07-01"
+        ],
+        [
+          2,
+          {
             "text": "47QFRA20F0021",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFRA20F0021_4732_47QTCK18D0022_4732/"
           },
-          335534510.73,
+          369197190.73,
           "General Services Administration",
           "2027-09-04"
         ],
         [
-          2,
+          3,
           {
             "text": "47QFRA19F0014",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFRA19F0014_4732_GS00Q09BGD0022_4735/"
@@ -231,7 +241,7 @@
           "2024-06-19"
         ],
         [
-          3,
+          4,
           {
             "text": "HHSM500201600006U",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500201600006U_7530_HHSN316201200011W_7529/"
@@ -241,7 +251,17 @@
           "2027-11-30"
         ],
         [
-          4,
+          5,
+          {
+            "text": "80MSFC21FA009",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_80MSFC21FA009_8000_80MSFC21DA007_8000/"
+          },
+          159049821.4,
+          "National Aeronautics and Space Administration",
+          "2026-08-31"
+        ],
+        [
+          6,
           {
             "text": "47QFRA24F0007",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFRA24F0007_4732_47QTCK18D0022_4732/"
@@ -251,17 +271,17 @@
           "2027-04-30"
         ],
         [
-          5,
+          7,
           {
             "text": "47QFCA23F0030",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA23F0030_4732_47QTCK18D0022_4732/"
           },
-          136312678,
+          147887678,
           "General Services Administration",
           "2027-07-09"
         ],
         [
-          6,
+          8,
           {
             "text": "15JPSS22F00000171",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS22F00000171_1501_15JPSS22A00000026_1501/"
@@ -271,7 +291,17 @@
           "2027-09-30"
         ],
         [
-          7,
+          9,
+          {
+            "text": "70SBUR23F00000104",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70SBUR23F00000104_7003_47QTCK18D0022_4732/"
+          },
+          104223718.3,
+          "Department of Homeland Security",
+          "2027-07-14"
+        ],
+        [
+          10,
           {
             "text": "19AQMM25C0286",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM25C0286_1900_-NONE-_-NONE-/"
@@ -281,7 +311,7 @@
           "2027-09-29"
         ],
         [
-          8,
+          11,
           {
             "text": "693KA725F00017",
             "href": "https://www.usaspending.gov/award/CONT_AWD_693KA725F00017_6920_693KA725D00001_6920/"
@@ -291,7 +321,7 @@
           "2026-12-31"
         ],
         [
-          9,
+          12,
           {
             "text": "75FCMC21F0047",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC21F0047_7530_GS35F281DA_4732/"
@@ -301,7 +331,47 @@
           "2026-03-31"
         ],
         [
-          10,
+          13,
+          {
+            "text": "75FCMC24F0009",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC24F0009_7530_GS35F281DA_4732/"
+          },
+          65757119.01,
+          "Department of Health and Human Services",
+          "2027-11-30"
+        ],
+        [
+          14,
+          {
+            "text": "70RDAD23FC0000120",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70RDAD23FC0000120_7001_70RDAD21A00000005_7001/"
+          },
+          56398948.35,
+          "Department of Homeland Security",
+          "2027-02-26"
+        ],
+        [
+          15,
+          {
+            "text": "19AQMM24F7251",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F7251_1900_19AQMM24A0165_1900/"
+          },
+          55441295.69,
+          "Department of State",
+          "2027-01-31"
+        ],
+        [
+          16,
+          {
+            "text": "47QFLA23F0198",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFLA23F0198_4732_47QFLA23D0012_4732/"
+          },
+          49872897.51,
+          "General Services Administration",
+          "2027-01-13"
+        ],
+        [
+          17,
           {
             "text": "47QFEA26F0009",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFEA26F0009_4732_47QTCK18D0022_4732/"
@@ -311,7 +381,17 @@
           "2027-08-25"
         ],
         [
-          11,
+          18,
+          {
+            "text": "47QFLA22F0121",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFLA22F0121_4732_47QFLA21D0004_4732/"
+          },
+          40266174.9,
+          "General Services Administration",
+          "2027-05-30"
+        ],
+        [
+          19,
           {
             "text": "693KA920C00005",
             "href": "https://www.usaspending.gov/award/CONT_AWD_693KA920C00005_6920_-NONE-_-NONE-/"
@@ -321,7 +401,27 @@
           "2027-08-30"
         ],
         [
-          12,
+          20,
+          {
+            "text": "47QFLA23F0206",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFLA23F0206_4732_47QFLA21D0004_4732/"
+          },
+          36552043.01,
+          "General Services Administration",
+          "2027-09-28"
+        ],
+        [
+          21,
+          {
+            "text": "19AQMM24F7347",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F7347_1900_19AQMM24A0165_1900/"
+          },
+          29206277.76,
+          "Department of State",
+          "2027-02-28"
+        ],
+        [
+          22,
           {
             "text": "15JPSS21F00000521",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS21F00000521_1501_15JPSS21A00000053_1501/"
@@ -331,17 +431,17 @@
           "2027-05-31"
         ],
         [
-          13,
+          23,
           {
             "text": "19AQMM24F7235",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F7235_1900_19AQMM24A0165_1900/"
           },
-          26732386.95,
+          27277386.95,
           "Department of State",
           "2027-01-31"
         ],
         [
-          14,
+          24,
           {
             "text": "47QFLA23F0196",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFLA23F0196_4732_47QFLA21D0004_4732/"
@@ -351,114 +451,14 @@
           "2027-09-17"
         ],
         [
-          15,
-          {
-            "text": "68HERD25F0113",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_68HERD25F0113_6800_GS35F281DA_4732/"
-          },
-          16665476.23,
-          "Environmental Protection Agency",
-          "2029-06-30"
-        ],
-        [
-          16,
-          {
-            "text": "36C10B26F0001",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B26F0001_3600_GS35F281DA_4732/"
-          },
-          14705744.03,
-          "Department of Veterans Affairs",
-          "2027-09-30"
-        ],
-        [
-          17,
-          {
-            "text": "47QFLA24F0088",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFLA24F0088_4732_47QFLA23D0012_4732/"
-          },
-          13760747.07,
-          "General Services Administration",
-          "2027-01-31"
-        ],
-        [
-          18,
-          {
-            "text": "15JPSS26F00001681",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS26F00001681_1501_15JPSS20D00000453_1501/"
-          },
-          13734904.15,
-          "Department of Justice",
-          "2027-09-30"
-        ],
-        [
-          19,
-          {
-            "text": "05GA0A22C0001",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_05GA0A22C0001_0559_-NONE-_-NONE-/"
-          },
-          10721879.72,
-          "Government Accountability Office",
-          "2027-04-30"
-        ],
-        [
-          20,
-          {
-            "text": "70B02C24C00000158",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70B02C24C00000158_7014_-NONE-_-NONE-/"
-          },
-          9491573.47,
-          "Department of Homeland Security",
-          "2027-09-29"
-        ],
-        [
-          21,
-          {
-            "text": "47QFLA26F0010",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFLA26F0010_4732_47QFLA21D0004_4732/"
-          },
-          6827200.25,
-          "General Services Administration",
-          "2027-01-29"
-        ],
-        [
-          22,
-          {
-            "text": "1333BJ25F00184001",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1333BJ25F00184001_1344_1333BJ24A00180001_1344/"
-          },
-          4728719.21,
-          "Department of Commerce",
-          "2027-09-30"
-        ],
-        [
-          23,
-          {
-            "text": "19AQMM24F7018",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F7018_1900_SAQMMA10A0058_1900/"
-          },
-          4487685.26,
-          "Department of State",
-          "2027-06-17"
-        ],
-        [
-          24,
-          {
-            "text": "15JPSS21F00000296",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS21F00000296_1501_15JPSS21A00000053_1501/"
-          },
-          4027617.82,
-          "Department of Justice",
-          "2025-10-31"
-        ],
-        [
           25,
           {
-            "text": "15JPSS22F00000247",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS22F00000247_1501_15JPSS21A00000065_1501/"
+            "text": "19AQMM24F1235",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F1235_1900_19AQMM21D0003_1900/"
           },
-          3757800.87,
-          "Department of Justice",
-          "2027-02-28"
+          22274650.5,
+          "Department of State",
+          "2028-07-31"
         ]
       ]
     },
@@ -495,8 +495,17 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFRA20F0021_4732_47QTCK18D0022_4732/"
           },
           "General Services Administration",
-          335534510.73,
+          369197190.73,
           "2027-09-04"
+        ],
+        [
+          {
+            "text": "HHSM500201600006U",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500201600006U_7530_HHSN316201200011W_7529/"
+          },
+          "Department of Health and Human Services",
+          293726506.77,
+          "2027-11-30"
         ],
         [
           {
@@ -513,7 +522,7 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA23F0030_4732_47QTCK18D0022_4732/"
           },
           "General Services Administration",
-          136312678,
+          147887678,
           "2027-07-09"
         ],
         [
@@ -540,7 +549,7 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_70SBUR23F00000104_7003_47QTCK18D0022_4732/"
           },
           "Department of Homeland Security",
-          104213718.3,
+          104223718.3,
           "2027-07-14"
         ],
         [
@@ -551,15 +560,6 @@
           "Department of Veterans Affairs",
           98458893.5,
           "2027-03-03"
-        ],
-        [
-          {
-            "text": "19AQMM25C0286",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM25C0286_1900_-NONE-_-NONE-/"
-          },
-          "Department of State",
-          92022904.02,
-          "2027-09-29"
         ]
       ]
     },
@@ -584,40 +584,40 @@
         ],
         [
           "Business types",
-          "Category business; Corporate entity not tax exempt; Foreign owned; Foreign owned and us located business; Other than small business; Special designations"
+          "Category business; Corporate entity not tax exempt; Foreign owned; Other than small business; Special designations; Us owned business"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "Cgi Federal obligated $109M in federal contracts in FY2027 to date. Cgi Federal won 41 awards so far, with an average award size of $2.7M. Cgi Federal's obligations fell 92.5% year over year. Historical context shows obligations of $1.1B in FY22, $1.1B in FY23, $1.2B in FY24, $1.2B in FY25, and $1.5B in FY26. The General Services Administration is the largest buyer in FY2027 to date, obligating $36.8M, followed by the Department of Health and Human Services with $31.9M and the Department of Justice with $24.3M. Computer Systems Design Services is the largest market, accounting for $68.3M of obligations, followed by Other Computer Related Services at $17.5M and Facilities Support Services at $15M. Smaller agency relationships include the Department of Veterans Affairs at $7.5M and the Department of Transportation at $7.2M. Several NAICS categories show minimal or zero obligations, including Engineering Services and Computer Facilities Management Services at $0.",
+    "intro": "In FY2027 to date, Cgi Federal won $193M across 75 contract awards. That is down 86.7% year over year. The average award size was $2.6M.",
     "sections": [
       {
-        "heading": "How steep was the change in Cgi Federal's FY2027 obligations compared with prior years?",
-        "body": "Cgi Federal's obligations in FY2027 to date are $109M. Cgi Federal's obligations fell 92.5% year over year. Prior fiscal years show much larger totals: $1.1B in FY22, $1.1B in FY23, $1.2B in FY24, $1.2B in FY25, and $1.5B in FY26. This places FY2027 to date well below the recent annual obligation levels."
+        "heading": "Which agencies buy from Cgi Federal?",
+        "body": "General Services Administration accounted for $84.6M of Cgi Federal's federal contract obligations in FY2027 to date, or 43.8% of the company's federal work."
       },
       {
-        "heading": "Which agencies and markets drove Cgi Federal's FY2027 to date results?",
-        "body": "The General Services Administration obligated $36.8M, the Department of Health and Human Services obligated $31.9M, and the Department of Justice obligated $24.3M. Computer Systems Design Services accounted for $68.3M, Other Computer Related Services accounted for $17.5M, and Facilities Support Services accounted for $15M. Smaller contributions include the Department of Veterans Affairs at $7.5M and the Department of Transportation at $7.2M."
+        "heading": "What does Cgi Federal sell to the government?",
+        "body": "Computer Systems Design Services is Cgi Federal's largest federal market by obligations, at $112M in FY2027 to date, a 58.0% share of its federal business."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Cgi Federal make from federal contracts?",
-      "a": "Cgi Federal made $109M in federal contract obligations in FY2027 to date. Cgi Federal won 41 awards in FY2027 to date, with an average award size of $2.7M. Cgi Federal's obligations fell 92.5% year over year compared with the prior fiscal year totals."
+      "a": "Cgi Federal won $193M in federal contract obligations in FY2027 to date, across 75 awards."
     },
     {
       "q": "Which agencies buy from Cgi Federal?",
-      "a": "The General Services Administration, the Department of Health and Human Services, and the Department of Justice are the top buyers of Cgi Federal in FY2027 to date. The General Services Administration obligated $36.8M, the Department of Health and Human Services obligated $31.9M, and the Department of Justice obligated $24.3M. Other agencies with FY2027 to date obligations include the Department of Veterans Affairs at $7.5M and the Department of Transportation at $7.2M."
+      "a": "General Services Administration is Cgi Federal's largest federal customer, with $84.6M obligated in FY2027 to date."
     },
     {
       "q": "What does Cgi Federal sell to the government?",
-      "a": "Cgi Federal sells mainly IT and facilities services to the government in FY2027 to date. Computer Systems Design Services accounted for $68.3M, Other Computer Related Services accounted for $17.5M, and Facilities Support Services accounted for $15M. Additional markets with smaller totals include Computing Infrastructure Providers at $6.2M and All Other Information Services at $1M."
+      "a": "Cgi Federal's largest federal market is Computer Systems Design Services, with $112M in obligations in FY2027 to date."
     },
     {
       "q": "Which Cgi Federal contracts are expiring soon?",
-      "a": "FY2027 to date obligations do not list expiring-contract totals in the provided figures. Historical obligation tables show prior-year totals but no explicit expiring-contract entries are provided for FY2027 to date."
+      "a": "Cgi Federal's largest contract expiring in the next 12 months is a $495M award from Department of State, with a period of performance ending in March 2027."
     }
   ],
   "related": [
@@ -626,28 +626,28 @@
       "href": "/insights/expiring-federal-contracts/"
     },
     {
-      "label": "Hanford Tank Waste Operations and Closure federal contracts",
-      "href": "/insights/vendor/hanford-tank-waste-operations-and-closure/"
+      "label": "Bechtel National federal contracts",
+      "href": "/insights/vendor/bechtel-national/"
     },
     {
-      "label": "Gilbane Federal federal contracts",
-      "href": "/insights/vendor/gilbane-federal/"
+      "label": "Guidehouse federal contracts",
+      "href": "/insights/vendor/guidehouse/"
     },
     {
-      "label": "United Cleanup Oak Ridge federal contracts",
-      "href": "/insights/vendor/united-cleanup-oak-ridge/"
+      "label": "Science Applications International federal contracts",
+      "href": "/insights/vendor/science-applications-international/"
     },
     {
-      "label": "Booz Allen Hamilton federal contracts",
-      "href": "/insights/vendor/booz-allen-hamilton/"
+      "label": "Thundercat Technology federal contracts",
+      "href": "/insights/vendor/thundercat-technology/"
     },
     {
-      "label": "Peachtree Lumber federal contracts",
-      "href": "/insights/vendor/peachtree-lumber/"
+      "label": "Medline Industries federal contracts",
+      "href": "/insights/vendor/medline-industries/"
     },
     {
-      "label": "Blue Origin federal contracts",
-      "href": "/insights/vendor/blue-origin/"
+      "label": "Geo Group federal contracts",
+      "href": "/insights/vendor/geo-group/"
     }
   ],
   "sources": [

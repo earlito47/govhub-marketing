@@ -1,20 +1,20 @@
 {
   "pageType": "agency",
   "slug": "department-of-veterans-affairs",
-  "title": "VA Contract Spending: $5.9B in FY2027",
+  "title": "VA Contract Spending: $7.9B in FY2027",
   "h1": "Department of Veterans Affairs: Federal Contract Spending & Top Vendors",
-  "metaDescription": "Department of Veterans Affairs obligated $5.9B in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
-  "updated": "2026-11-23",
+  "metaDescription": "Department of Veterans Affairs obligated $7.9B in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
+  "updated": "2026-12-15",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-11-23"
+    "end": "2026-12-15"
   },
   "stats": {
-    "totalObligations": 5861030813.81,
-    "awardCount": 12835,
-    "yoyGrowthPct": -93.5,
-    "avgAwardSize": 456644,
+    "totalObligations": 7915399861.92,
+    "awardCount": 16209,
+    "yoyGrowthPct": -91.3,
+    "avgAwardSize": 488334,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,33 +28,33 @@
           "points": [
             [
               "FY22",
-              56368664528.54
+              56368666179.17
             ],
             [
               "FY23",
-              61680222601.17
+              61680268091.56
             ],
             [
               "FY24",
-              66877162866.87
+              66877605213.07
             ],
             [
               "FY25",
-              78320735135.68
+              78320987313.47
             ],
             [
               "FY26",
-              90611196127.75
+              90654383898.78
             ],
             [
               "FY27",
-              5861030813.81
+              7915399861.92
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 93.5% year over year, from $90.6B in FY2026 to $5.9B in FY2027 to date."
+      "takeaway": "Obligations fell 91.3% year over year, from $90.7B in FY2026 to $7.9B in FY2027 to date."
     },
     {
       "id": "department-of-veterans-affairs-top-naics",
@@ -65,50 +65,50 @@
           "label": "Obligations",
           "points": [
             [
-              "Direct Health and Medical Insurance Carriers",
-              1127150524.96
+              "Pharmaceutical Preparation Manufacturing",
+              1207568497.17
             ],
             [
-              "Offices of Physicians (except Mental Health Specialists)",
-              453133287.26
+              "Direct Health and Medical Insurance Carriers",
+              1127100524.96
             ],
             [
               "Commercial and Institutional Building Construction",
-              433192370.27
+              491278418.01
             ],
             [
-              "Wired Telecommunications Carriers",
-              321768534.89
+              "Offices of Physicians (except Mental Health Specialists)",
+              447229287.78
             ],
             [
               "Computer Systems Design Services",
-              285840163.46
+              370584169.02
+            ],
+            [
+              "Wired Telecommunications Carriers",
+              324334504.89
             ],
             [
               "Other Computer Related Services",
-              259948488.53
+              301141708.97
+            ],
+            [
+              "Engineering Services",
+              215556528.58
+            ],
+            [
+              "Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers",
+              205584254.02
             ],
             [
               "Analytical Laboratory Instrument Manufacturing",
-              178621490.68
-            ],
-            [
-              "Couriers and Express Delivery Services",
-              146035703.53
-            ],
-            [
-              "Temporary Help Services",
-              132226254.37
-            ],
-            [
-              "Surgical and Medical Instrument Manufacturing",
-              122962923.14
+              190752554
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Direct Health and Medical Insurance Carriers was Veterans Affairs's largest contract category, with $1.1B obligated (19.2% of contract spending)."
+      "takeaway": "Pharmaceutical Preparation Manufacturing was Veterans Affairs's largest contract category, with $1.2B obligated (15.3% of contract spending)."
     },
     {
       "id": "department-of-veterans-affairs-top-vendors",
@@ -119,6 +119,10 @@
           "label": "Obligations",
           "points": [
             [
+              "MCKESSON CORPORATION",
+              1120905294.97
+            ],
+            [
               "TRIWEST HEALTHCARE ALLIANCE CORP",
               900485186.84
             ],
@@ -127,12 +131,20 @@
               247018364.96
             ],
             [
-              "AT&T ENTERPRISES, LLC",
-              226134918
-            ],
-            [
               "SIGNATURE CHOICE III, LLC",
               226106338.16
+            ],
+            [
+              "AT&T ENTERPRISES, LLC",
+              223731662
+            ],
+            [
+              "MEDLINE INDUSTRIES, LP",
+              180504324.28
+            ],
+            [
+              "DELOITTE CONSULTING LLP",
+              168308122.32
             ],
             [
               "ACCENTURE FEDERAL SERVICES LLC",
@@ -140,32 +152,24 @@
             ],
             [
               "THUNDERCAT TECHNOLOGY, LLC",
-              149974884.49
+              150703436.48
             ],
             [
-              "DELOITTE CONSULTING LLP",
-              142272612.04
-            ],
-            [
-              "VETERANS EVALUATION SERVICES, INC",
-              97400494.61
-            ],
-            [
-              "LUMEN TECHNOLOGIES GOVERNMENT SOLUTIONS, INC.",
-              93449742.57
-            ],
-            [
-              "MEDLINE INDUSTRIES, LP",
-              89138792
+              "AMERESCO INC",
+              141119073.09
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "TRIWEST HEALTHCARE ALLIANCE CORP led all Veterans Affairs contractors with $900M, 15.4% of obligations."
+      "takeaway": "MCKESSON CORPORATION led all Veterans Affairs contractors with $1.1B, 14.2% of obligations."
     }
   ],
   "crossLinks": [
+    {
+      "label": "NAICS 325412: Pharmaceutical Preparation Manufacturing",
+      "href": "/insights/naics/325412/"
+    },
     {
       "label": "NAICS 236220: Commercial and Institutional Building Construction",
       "href": "/insights/naics/236220/"
@@ -177,10 +181,6 @@
     {
       "label": "NAICS 541519: Other Computer Related Services",
       "href": "/insights/naics/541519/"
-    },
-    {
-      "label": "NAICS 339112: Surgical and Medical Instrument Manufacturing",
-      "href": "/insights/naics/339112/"
     }
   ],
   "tables": [
@@ -195,26 +195,26 @@
         [
           1,
           {
+            "text": "MCKESSON CORPORATION",
+            "href": "https://www.usaspending.gov/recipient/b54de748-ee64-a1e6-546e-e7007b054797-C/latest/"
+          },
+          1120905294.97
+        ],
+        [
+          2,
+          {
             "text": "TRIWEST HEALTHCARE ALLIANCE CORP",
             "href": "https://www.usaspending.gov/recipient/bf1220c1-2373-042a-e8e1-33d5a29639d0-C/latest/"
           },
           900485186.84
         ],
         [
-          2,
+          3,
           {
             "text": "QTC MEDICAL SERVICES INC",
             "href": "https://www.usaspending.gov/recipient/bed6217b-c46e-3951-fe4c-dab140bb2125-C/latest/"
           },
           247018364.96
-        ],
-        [
-          3,
-          {
-            "text": "AT&T ENTERPRISES, LLC",
-            "href": "https://www.usaspending.gov/recipient/d96f3486-0fa5-045a-5da7-9cffc0b4a114-C/latest/"
-          },
-          226134918
         ],
         [
           4,
@@ -227,18 +227,18 @@
         [
           5,
           {
-            "text": "ACCENTURE FEDERAL SERVICES LLC",
-            "href": "https://www.usaspending.gov/recipient/d41a6b8a-9d6a-0d28-7e24-989e31731aad-C/latest/"
+            "text": "AT&T ENTERPRISES, LLC",
+            "href": "https://www.usaspending.gov/recipient/d96f3486-0fa5-045a-5da7-9cffc0b4a114-C/latest/"
           },
-          150807169.55
+          223731662
         ],
         [
           6,
           {
-            "text": "THUNDERCAT TECHNOLOGY, LLC",
-            "href": "https://www.usaspending.gov/recipient/dbceb126-f729-60e7-d55a-ba235f519653-C/latest/"
+            "text": "MEDLINE INDUSTRIES, LP",
+            "href": "https://www.usaspending.gov/recipient/e69126ba-ae4e-13a4-4552-7eae9f4ad09d-C/latest/"
           },
-          149974884.49
+          180504324.28
         ],
         [
           7,
@@ -246,31 +246,31 @@
             "text": "DELOITTE CONSULTING LLP",
             "href": "https://www.usaspending.gov/recipient/92663aec-4451-0476-502b-d8c6919e98e0-C/latest/"
           },
-          142272612.04
+          168308122.32
         ],
         [
           8,
           {
-            "text": "VETERANS EVALUATION SERVICES, INC",
-            "href": "https://www.usaspending.gov/recipient/3a7a135e-cda1-0c2c-9d9b-8d44ffede757-C/latest/"
+            "text": "ACCENTURE FEDERAL SERVICES LLC",
+            "href": "https://www.usaspending.gov/recipient/d41a6b8a-9d6a-0d28-7e24-989e31731aad-C/latest/"
           },
-          97400494.61
+          150807169.55
         ],
         [
           9,
           {
-            "text": "LUMEN TECHNOLOGIES GOVERNMENT SOLUTIONS, INC.",
-            "href": "https://www.usaspending.gov/recipient/dcc7220d-7604-b0b5-8961-5a07865199ea-C/latest/"
+            "text": "THUNDERCAT TECHNOLOGY, LLC",
+            "href": "https://www.usaspending.gov/recipient/dbceb126-f729-60e7-d55a-ba235f519653-C/latest/"
           },
-          93449742.57
+          150703436.48
         ],
         [
           10,
           {
-            "text": "MEDLINE INDUSTRIES, LP",
-            "href": "https://www.usaspending.gov/recipient/e69126ba-ae4e-13a4-4552-7eae9f4ad09d-C/latest/"
+            "text": "AMERESCO INC",
+            "href": "https://www.usaspending.gov/recipient/0451d0a6-e23c-a300-e312-b391f833cb4e-C/latest/"
           },
-          89138792
+          141119073.09
         ]
       ]
     },
@@ -288,7 +288,7 @@
             "text": "AT&T ENTERPRISES, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10A20F0309_3600_GS00Q17NSD3000_4732/"
           },
-          1632320470.79
+          1629917214.79
         ],
         [
           2,
@@ -309,13 +309,21 @@
         [
           4,
           {
-            "text": "DELL FEDERAL SYSTEMS L.P",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B25F0093_3600_47QTCA22D003G_4732/"
+            "text": "MCKESSON CORPORATION",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C24027K1001_3600_36W79720D0001_3600/"
           },
-          1112040193.88
+          1120588440.97
         ],
         [
           5,
+          {
+            "text": "DELL FEDERAL SYSTEMS L.P",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B25F0093_3600_47QTCA22D003G_4732/"
+          },
+          1112788641.21
+        ],
+        [
+          6,
           {
             "text": "TRIWEST HEALTHCARE ALLIANCE CORP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10G27K0004_3600_36C10G19D0038_3600/"
@@ -323,7 +331,15 @@
           900485186.84
         ],
         [
-          6,
+          7,
+          {
+            "text": "CGI FEDERAL INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B18F0278_3600_HHSN316201200011W_7529/"
+          },
+          781603576.88
+        ],
+        [
+          8,
           {
             "text": "BOOZ ALLEN HAMILTON INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B21N10150057_3600_VA11816D1015_3600/"
@@ -331,36 +347,20 @@
           757010092.85
         ],
         [
-          7,
+          9,
           {
             "text": "DELOITTE CONSULTING LLP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B24F0237_3600_47QTCK18D0029_4732/"
           },
-          491767594.71
-        ],
-        [
-          8,
-          {
-            "text": "INTERNATIONAL BUSINESS MACHINES CORPORATION",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10D23N0010_3600_36C10E19D0018_3600/"
-          },
-          489179818.63
-        ],
-        [
-          9,
-          {
-            "text": "SPREZZATURA MANAGEMENT CONSULTING, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B24F0365_3600_47QTCA24D0013_4732/"
-          },
-          401479579.64
+          517803104.99
         ],
         [
           10,
           {
-            "text": "VETERANS EZ INFO INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B22N10280026_3600_VA11816D1028_3600/"
+            "text": "INTERNATIONAL BUSINESS MACHINES CORPORATION",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10D23N0010_3600_36C10E19D0018_3600/"
           },
-          369237876.01
+          489179818.62
         ],
         [
           11,
@@ -368,10 +368,42 @@
             "text": "AMERESCO INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36E77620F0003_3600_DEAM3609GO29029_8900/"
           },
-          364707235.32
+          449421691.42
         ],
         [
           12,
+          {
+            "text": "SPREZZATURA MANAGEMENT CONSULTING, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B24F0365_3600_47QTCA24D0013_4732/"
+          },
+          401479579.64
+        ],
+        [
+          13,
+          {
+            "text": "GOVCIO, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B22N10030034_3600_VA11816D1003_3600/"
+          },
+          389669895.67
+        ],
+        [
+          14,
+          {
+            "text": "VETERANS EZ INFO INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B22N10280026_3600_VA11816D1028_3600/"
+          },
+          369237876.01
+        ],
+        [
+          15,
+          {
+            "text": "LUMEN TECHNOLOGIES GOVERNMENT SOLUTIONS, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10A20F0326_3600_GS00Q17NSD3006_4732/"
+          },
+          362483751.77
+        ],
+        [
+          16,
           {
             "text": "THUNDERCAT TECHNOLOGY, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B26F0287_3600_NNG15SD26B_8000/"
@@ -379,23 +411,15 @@
           359034041.28
         ],
         [
-          13,
-          {
-            "text": "LUMEN TECHNOLOGIES GOVERNMENT SOLUTIONS, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10A20F0326_3600_GS00Q17NSD3006_4732/"
-          },
-          357514525.77
-        ],
-        [
-          14,
+          17,
           {
             "text": "GOVCIO, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10D22N0009_3600_36C10E19D0017_3600/"
           },
-          354706125.92
+          356026125.92
         ],
         [
-          15,
+          18,
           {
             "text": "INTERNATIONAL BUSINESS MACHINES CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B23F0039_3600_GS35F110DA_4732/"
@@ -403,7 +427,7 @@
           311839978.55
         ],
         [
-          16,
+          19,
           {
             "text": "ORACLE HEALTH GOVERNMENT SERVICES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B24N0063EHRM_3600_36C10B18D5000_3600/"
@@ -411,7 +435,7 @@
           299999848.61
         ],
         [
-          17,
+          20,
           {
             "text": "ACCENTURE FEDERAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B26F0033_3600_47QTCK18D0036_4732/"
@@ -419,7 +443,7 @@
           259955070.51
         ],
         [
-          18,
+          21,
           {
             "text": "DELOITTE CONSULTING LLP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B24F0018_3600_47QRAA18D001P_4732/"
@@ -427,7 +451,15 @@
           251677317.04
         ],
         [
-          19,
+          22,
+          {
+            "text": "OPTUMSERVE HEALTH SERVICES, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10X21N0186_3600_36C10X19D0004_3600/"
+          },
+          230653565.13
+        ],
+        [
+          23,
           {
             "text": "SIGNATURE CHOICE III, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10G27N0011_3600_36C10G26D0030_3600/"
@@ -435,81 +467,49 @@
           226106338.16
         ],
         [
-          20,
+          24,
           {
             "text": "WALSH CONSTRUCTION COMPANY II, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10F23C0007_3600_-NONE-_-NONE-/"
           },
-          215862913
+          216033675
         ],
         [
-          21,
+          25,
           {
             "text": "VENDOR RESOURCE MANAGEMENT, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_VA119A17C0062_3600_-NONE-_-NONE-/"
           },
           208385361.51
-        ],
-        [
-          22,
-          {
-            "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B20N10020015_3600_VA11816D1002_3600/"
-          },
-          196941603.19
-        ],
-        [
-          23,
-          {
-            "text": "COGNOSANTE MVH LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B22N10010012_3600_VA11816D1001_3600/"
-          },
-          190004446.38
-        ],
-        [
-          24,
-          {
-            "text": "BOOZ ALLEN HAMILTON INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B26F0121_3600_47QTCK18D0004_4732/"
-          },
-          174180619.18
-        ],
-        [
-          25,
-          {
-            "text": "ORACLE HEALTH GOVERNMENT SERVICES, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B25N0064EHRM_3600_36C10B18D5000_3600/"
-          },
-          173322306.16
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "The Department of Veterans Affairs obligated $5.9B in FY2027 to date. The agency recorded 12,835 awards with an average award size of $457K. Obligations are down 93.5% year over year. Fiscal-year comparisons show a steep decline relative to prior years, which ranged from $56.4B in FY22 up to $90.6B in FY26, then $5.9B in FY27. The top spending categories in FY2027 to date are dominated by health and medical services plus construction, telecommunications, and IT. The largest individual vendor is TRIWEST HEALTHCARE ALLIANCE CORP at $900M, followed by several medical services and technology firms. This snapshot reflects partial-year totals, so FY2027 totals remain fiscal year to date and not final.",
+    "intro": "In FY2027 to date, Department of Veterans Affairs obligated $7.9B across 16,209 contract awards. That is down 91.3% year over year. The average award size was $488K.",
     "sections": [
       {
-        "heading": "How big is VA's FY2027 contract activity?",
-        "body": "The Department of Veterans Affairs obligated $5.9B in FY2027 to date. The Department of Veterans Affairs made 12,835 awards with an average award size of $457K. Obligations are down 93.5% year over year. Prior-year totals were $56.4B in FY22, $61.7B in FY23, $66.9B in FY24, $78.3B in FY25, and $90.6B in FY26."
+        "heading": "What does Veterans Affairs buy?",
+        "body": "Pharmaceutical Preparation Manufacturing was Department of Veterans Affairs's largest contract category in FY2027 to date, with $1.2B obligated, or 15.3% of its contract spending."
       },
       {
-        "heading": "Where does the money go in FY2027 to date?",
-        "body": "Direct Health and Medical Insurance Carriers received $1.1B in obligations. Offices of Physicians (except Mental Health Specialists) received $453M and Commercial and Institutional Building Construction received $433M. Wired Telecommunications Carriers, Computer Systems Design Services, and Other Computer Related Services received $322M, $286M, and $260M respectively."
+        "heading": "Who are Veterans Affairs's largest contractors?",
+        "body": "MCKESSON CORPORATION led all Department of Veterans Affairs contractors with $1.1B in obligations during FY2027 to date, a 14.2% share."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Department of Veterans Affairs spend on contracts?",
-      "a": "The Department of Veterans Affairs obligated $5.9B in FY2027 to date. The Department of Veterans Affairs recorded 12,835 awards with an average award size of $457K, and obligations are down 93.5% year over year."
+      "a": "Department of Veterans Affairs obligated $7.9B on federal contracts in FY2027 to date, across 16,209 awards."
     },
     {
       "q": "What does Veterans Affairs buy?",
-      "a": "The Department of Veterans Affairs's top NAICS categories in FY2027 to date include Direct Health and Medical Insurance Carriers ($1.1B); Offices of Physicians (except Mental Health Specialists) ($453M); Commercial and Institutional Building Construction ($433M); Wired Telecommunications Carriers ($322M); Computer Systems Design Services ($286M); Other Computer Related Services ($260M); Analytical Laboratory Instrument Manufacturing ($179M); Couriers and Express Delivery Services ($146M); Temporary Help Services ($132M); and Surgical and Medical Instrument Manufacturing ($123M)."
+      "a": "Veterans Affairs's largest contract category is Pharmaceutical Preparation Manufacturing, with $1.2B obligated in FY2027 to date."
     },
     {
       "q": "Who are Veterans Affairs's largest contractors?",
-      "a": "The Department of Veterans Affairs's top vendors in FY2027 to date are TRIWEST HEALTHCARE ALLIANCE CORP ($900M), QTC MEDICAL SERVICES INC ($247M), AT&T ENTERPRISES, LLC ($226M), SIGNATURE CHOICE III, LLC ($226M), ACCENTURE FEDERAL SERVICES LLC ($151M), THUNDERCAT TECHNOLOGY, LLC ($150M), DELOITTE CONSULTING LLP ($142M), VETERANS EVALUATION SERVICES, INC ($97.4M), LUMEN TECHNOLOGIES GOVERNMENT SOLUTIONS, INC. ($93.4M), and MEDLINE INDUSTRIES, LP ($89.1M)."
+      "a": "MCKESSON CORPORATION is Veterans Affairs's largest contractor by obligated dollars in FY2027 to date, with $1.1B."
     }
   ],
   "related": [

@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "alaska",
-  "title": "Alaska Federal Contracts: $170M in FY2027",
+  "title": "Alaska Federal Contracts: $201M in FY2027",
   "h1": "Federal Contracts in Alaska: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $170M to contractors in Alaska in FY2027 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-11-23",
+  "metaDescription": "Federal agencies obligated $201M to contractors in Alaska in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-15",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-11-23"
+    "end": "2026-12-15"
   },
   "stats": {
-    "totalObligations": 170085569.9,
-    "awardCount": 814,
-    "yoyGrowthPct": -96.4,
-    "avgAwardSize": 208950,
+    "totalObligations": 201097276.84,
+    "awardCount": 1205,
+    "yoyGrowthPct": -95.8,
+    "avgAwardSize": 166886,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,33 +28,33 @@
           "points": [
             [
               "FY22",
-              3309861119.87
+              3306063620.17
             ],
             [
               "FY23",
-              3853045112.85
+              3828726515.96
             ],
             [
               "FY24",
-              3888755133.38
+              3826549555.49
             ],
             [
               "FY25",
-              3978738621.69
+              3853458639.3
             ],
             [
               "FY26",
-              4738860939.2
+              4824688774.92
             ],
             [
               "FY27",
-              170085569.9
+              201097276.84
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 96.4% year over year, from $4.7B in FY2026 to $170M in FY2027 to date."
+      "takeaway": "Obligations fell 95.8% year over year, from $4.8B in FY2026 to $201M in FY2027 to date."
     },
     {
       "id": "alaska-top-agencies",
@@ -66,49 +66,49 @@
           "points": [
             [
               "Department of Homeland Security",
-              141251635.74
-            ],
-            [
-              "Department of Health and Human Services",
-              14837983.2
+              144680167.62
             ],
             [
               "Department of Agriculture",
-              11198285.1
+              26108515.82
+            ],
+            [
+              "Department of Health and Human Services",
+              14668842.01
+            ],
+            [
+              "Department of Labor",
+              4040512.63
             ],
             [
               "Department of Transportation",
-              2440442.76
+              3782774.19
             ],
             [
-              "Department of Justice",
-              1579165.23
+              "Department of the Interior",
+              2915854.03
             ],
             [
               "Department of Veterans Affairs",
-              1427338.48
+              1744998.62
             ],
             [
-              "National Aeronautics and Space Administration",
-              1147660
+              "Department of Justice",
+              1296878.85
+            ],
+            [
+              "Department of State",
+              1219338.87
             ],
             [
               "General Services Administration",
-              594670.51
-            ],
-            [
-              "Corporation for National and Community Service",
-              140828.55
-            ],
-            [
-              "Department of the Treasury",
-              89515.2
+              1175105.24
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Homeland Security was the top federal buyer in Alaska, obligating $141M (83.0% of the state total)."
+      "takeaway": "Department of Homeland Security was the top federal buyer in Alaska, obligating $145M (71.9% of the state total)."
     },
     {
       "id": "alaska-top-vendors",
@@ -127,8 +127,16 @@
               16075557.39
             ],
             [
+              "SILVER BAY SEAFOODS, L.L.C.",
+              13948204
+            ],
+            [
               "BERING STRAITS PROFESSIONAL SERVICES, LLC",
               12332059.72
+            ],
+            [
+              "TRI COAST-PAC TECH JV 2",
+              7230914
             ],
             [
               "JAY-BRANT GENERAL CONTRACTORS, LLC",
@@ -143,26 +151,18 @@
               5000000
             ],
             [
+              "CHUGACH TRAINING AND EDUCATIONAL SOLUTIONS, LLC",
+              4040512.63
+            ],
+            [
               "PARAGON PROFESSIONAL SERVICES LLC",
               2774405.16
-            ],
-            [
-              "RG TENNEY ELECTRIC INC",
-              1615000
-            ],
-            [
-              "UNIVERSITY OF ALASKA FAIRBANKS",
-              1100000
-            ],
-            [
-              "SOA - DOLWD",
-              1072032
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "GILBANE FEDERAL led all contractors in Alaska with $114M, 66.9% of the state total."
+      "takeaway": "GILBANE FEDERAL led all contractors in Alaska with $114M, 56.6% of the state total."
     },
     {
       "id": "alaska-top-naics",
@@ -174,11 +174,15 @@
           "points": [
             [
               "Commercial and Institutional Building Construction",
-              119991389.07
+              127276053.77
             ],
             [
               "Security Guards and Patrol Services",
-              32065256.8
+              34495027.77
+            ],
+            [
+              "Seafood Product Preparation and Packaging",
+              14201644
             ],
             [
               "All Other Telecommunications",
@@ -186,11 +190,19 @@
             ],
             [
               "Custom Computer Programming Services",
-              4770409.12
+              4456866.19
+            ],
+            [
+              "Other Technical and Trade Schools",
+              4040512.63
+            ],
+            [
+              "Engineering Services",
+              2648147.67
             ],
             [
               "Food Service Contractors",
-              1852032
+              2254135.5
             ],
             [
               "Roofing Contractors",
@@ -198,25 +210,13 @@
             ],
             [
               "Ship Building and Repairing",
-              1478851.83
-            ],
-            [
-              "Other Scientific and Technical Consulting Services",
-              1134035.33
-            ],
-            [
-              "Facilities Support Services",
-              995617.53
-            ],
-            [
-              "Engineering Services",
-              775615.67
+              1608896.82
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Commercial and Institutional Building Construction was the largest industry in Alaska, with $120M obligated."
+      "takeaway": "Commercial and Institutional Building Construction was the largest industry in Alaska, with $127M obligated."
     }
   ],
   "crossLinks": [
@@ -225,12 +225,12 @@
       "href": "/insights/agency/department-of-homeland-security/"
     },
     {
-      "label": "Department of Health and Human Services contracts",
-      "href": "/insights/agency/department-of-health-and-human-services/"
-    },
-    {
       "label": "Department of Agriculture contracts",
       "href": "/insights/agency/department-of-agriculture/"
+    },
+    {
+      "label": "Department of Health and Human Services contracts",
+      "href": "/insights/agency/department-of-health-and-human-services/"
     },
     {
       "label": "Department of Transportation contracts",
@@ -249,8 +249,8 @@
       "href": "/insights/naics/541511/"
     },
     {
-      "label": "NAICS 336611: Ship Building and Repairing",
-      "href": "/insights/naics/336611/"
+      "label": "NAICS 541330: Engineering Services",
+      "href": "/insights/naics/541330/"
     }
   ],
   "tables": [
@@ -281,13 +281,29 @@
         [
           3,
           {
+            "text": "SILVER BAY SEAFOODS, L.L.C.",
+            "href": "https://www.usaspending.gov/recipient/0b909ff8-cfdc-716a-7a9d-0b6e8f8c9c8f-C/latest/"
+          },
+          13948204
+        ],
+        [
+          4,
+          {
             "text": "BERING STRAITS PROFESSIONAL SERVICES, LLC",
             "href": "https://www.usaspending.gov/recipient/8668bb72-3879-dbd8-7126-1288a2e04a0d-C/latest/"
           },
           12332059.72
         ],
         [
-          4,
+          5,
+          {
+            "text": "TRI COAST-PAC TECH JV 2",
+            "href": "https://www.usaspending.gov/recipient/63e6256c-a49e-3f16-2a9a-1f8f783edc29-C/latest/"
+          },
+          7230914
+        ],
+        [
+          6,
           {
             "text": "JAY-BRANT GENERAL CONTRACTORS, LLC",
             "href": "https://www.usaspending.gov/recipient/17fc1a3c-05b4-cf59-7eed-4ec2ee73039d-C/latest/"
@@ -295,7 +311,7 @@
           5799715
         ],
         [
-          5,
+          7,
           {
             "text": "KONIAG TECHNOLOGY SOLUTIONS INC",
             "href": "https://www.usaspending.gov/recipient/cd425520-a3f2-0228-da14-3463cd7537a2-C/latest/"
@@ -303,7 +319,7 @@
           5201641.56
         ],
         [
-          6,
+          8,
           {
             "text": "KONIAG IT SYSTEMS, LLC",
             "href": "https://www.usaspending.gov/recipient/08abaed1-38bb-5494-9669-2f3336a6ac74-C/latest/"
@@ -311,36 +327,20 @@
           5000000
         ],
         [
-          7,
+          9,
+          {
+            "text": "CHUGACH TRAINING AND EDUCATIONAL SOLUTIONS, LLC",
+            "href": "https://www.usaspending.gov/recipient/dd9f2b7d-03fc-f58a-f4d0-1eb1c3a65470-C/latest/"
+          },
+          4040512.63
+        ],
+        [
+          10,
           {
             "text": "PARAGON PROFESSIONAL SERVICES LLC",
             "href": "https://www.usaspending.gov/recipient/a2a0931c-b3fd-8737-f260-ffb2cba740b1-C/latest/"
           },
           2774405.16
-        ],
-        [
-          8,
-          {
-            "text": "RG TENNEY ELECTRIC INC",
-            "href": "https://www.usaspending.gov/recipient/5ccbacb7-7f6e-e1fc-15d3-87d6fd4c9e02-C/latest/"
-          },
-          1615000
-        ],
-        [
-          9,
-          {
-            "text": "UNIVERSITY OF ALASKA FAIRBANKS",
-            "href": "https://www.usaspending.gov/recipient/78a7dce1-3fdc-da4e-50dd-9aa65a0c2314-C/latest/"
-          },
-          1100000
-        ],
-        [
-          10,
-          {
-            "text": "SOA - DOLWD",
-            "href": "https://www.usaspending.gov/recipient/74d9f944-0947-8834-c735-b4d48c318ab5-C/latest/"
-          },
-          1072032
         ]
       ]
     },
@@ -392,6 +392,15 @@
         [
           5,
           {
+            "text": "UNIVERSITY OF ALASKA FAIRBANKS",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_80GSFC23CA046_8000_-NONE-_-NONE-/"
+          },
+          51187355.45,
+          "National Aeronautics and Space Administration"
+        ],
+        [
+          6,
+          {
             "text": "BERING STRAITS PROFESSIONAL SERVICES, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75D30125C00123_7523_-NONE-_-NONE-/"
           },
@@ -399,16 +408,34 @@
           "Department of Health and Human Services"
         ],
         [
-          6,
+          7,
           {
             "text": "CHUGACH TRAINING AND EDUCATIONAL SOLUTIONS, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1605JW24C0001_1605_-NONE-_-NONE-/"
           },
-          28266117.54,
+          32306900.32,
           "Department of Labor"
         ],
         [
-          7,
+          8,
+          {
+            "text": "KONIAG DATA SOLUTIONS LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_12314425C0016_1205_-NONE-_-NONE-/"
+          },
+          31453504.31,
+          "Department of Agriculture"
+        ],
+        [
+          9,
+          {
+            "text": "TYONEK AIRCRAFT OVERHAUL, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70B02C23F00000686_7014_70B02C22D00000015_7014/"
+          },
+          28290292.71,
+          "Department of Homeland Security"
+        ],
+        [
+          10,
           {
             "text": "ARCTIC INFORMATION TECHNOLOGY, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140P2123C0043_1443_-NONE-_-NONE-/"
@@ -417,7 +444,7 @@
           "Department of the Interior"
         ],
         [
-          8,
+          11,
           {
             "text": "TYONEK AIRCRAFT OVERHAUL, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B02C26F00000175_7014_70B02C22D00000015_7014/"
@@ -426,7 +453,7 @@
           "Department of Homeland Security"
         ],
         [
-          9,
+          12,
           {
             "text": "AHTNA INFRASTRUCTURE & TECHNOLOGIES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1305M421CNAAJ0005_1330_-NONE-_-NONE-/"
@@ -435,7 +462,7 @@
           "Department of Commerce"
         ],
         [
-          10,
+          13,
           {
             "text": "TRAILBOSS ENTERPRISES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B03C26F00000869_7014_47QRAA24D002B_4732/"
@@ -444,7 +471,7 @@
           "Department of Homeland Security"
         ],
         [
-          11,
+          14,
           {
             "text": "KONIAG TECHNOLOGY SOLUTIONS INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314426F0159_1205_GS35F0461Y_4732/"
@@ -453,7 +480,7 @@
           "Department of Agriculture"
         ],
         [
-          12,
+          15,
           {
             "text": "GLACIER CONSTRUCTION INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_69056725C000012_6925_-NONE-_-NONE-/"
@@ -462,7 +489,16 @@
           "Department of Transportation"
         ],
         [
-          13,
+          16,
+          {
+            "text": "KATMAI RESOURCE MANAGEMENT, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75D30119C05742_7523_-NONE-_-NONE-/"
+          },
+          22329302.37,
+          "Department of Health and Human Services"
+        ],
+        [
+          17,
           {
             "text": "TRAILBOSS ENTERPRISES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B03C26F00000296_7014_47QRAA24D002B_4732/"
@@ -471,7 +507,7 @@
           "Department of Homeland Security"
         ],
         [
-          14,
+          18,
           {
             "text": "KONIAG IT SYSTEMS, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314424C0045_1205_-NONE-_-NONE-/"
@@ -480,7 +516,7 @@
           "Department of Agriculture"
         ],
         [
-          15,
+          19,
           {
             "text": "TYONEK AIRCRAFT OVERHAUL, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B02C24F00000205_7014_70B02C24D00000011_7014/"
@@ -489,7 +525,7 @@
           "Department of Homeland Security"
         ],
         [
-          16,
+          20,
           {
             "text": "ASRC CONSULTING & ENVIRONMENTAL SERVICES, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89243326CFE000107_8900_-NONE-_-NONE-/"
@@ -498,7 +534,16 @@
           "Department of Energy"
         ],
         [
-          17,
+          21,
+          {
+            "text": "TATITLEK FEDERAL SERVICES LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70Z04425FCMPL0002_7008_70Z04424DBOD60007_7008/"
+          },
+          18228468,
+          "Department of Homeland Security"
+        ],
+        [
+          22,
           {
             "text": "UNIVERSITY OF ALASKA FAIRBANKS",
             "href": "https://www.usaspending.gov/award/CONT_AWD_80GSFC20C0023_8000_-NONE-_-NONE-/"
@@ -507,7 +552,16 @@
           "National Aeronautics and Space Administration"
         ],
         [
-          18,
+          23,
+          {
+            "text": "OLH TECHNICAL SERVICES, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15F06724F0001111_1549_15F06723D0002316_1549/"
+          },
+          15585675.39,
+          "Department of Justice"
+        ],
+        [
+          24,
           {
             "text": "CHUGACH TECHNICAL SOLUTIONS LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70Z03823FE0000051_7008_47QRAD20D8153_4732/"
@@ -516,96 +570,42 @@
           "Department of Homeland Security"
         ],
         [
-          19,
-          {
-            "text": "MCG CONSTRUCTORS, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1240BJ24C0005_12C2_-NONE-_-NONE-/"
-          },
-          13098363.32,
-          "Department of Agriculture"
-        ],
-        [
-          20,
-          {
-            "text": "GUARDIAN CONSTRUCTION, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140P2026C0015_1443_-NONE-_-NONE-/"
-          },
-          11880213.12,
-          "Department of the Interior"
-        ],
-        [
-          21,
-          {
-            "text": "QAYAQ CONSTRUCTION, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_69056722C000022_6925_-NONE-_-NONE-/"
-          },
-          11556025.56,
-          "Department of Transportation"
-        ],
-        [
-          22,
-          {
-            "text": "WELDIN CONSTRUCTION LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70Z08723FKODI0007_7008_70Z08718DPJT24500_7008/"
-          },
-          9899147.41,
-          "Department of Homeland Security"
-        ],
-        [
-          23,
-          {
-            "text": "FREQUENTIS USA, INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_693KA826C00008_6920_-NONE-_-NONE-/"
-          },
-          9627239.93,
-          "Department of Transportation"
-        ],
-        [
-          24,
-          {
-            "text": "JAG ALASKA INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70Z08526FLREP0078_7008_70Z08526DLREP0011_7008/"
-          },
-          9568127,
-          "Department of Homeland Security"
-        ],
-        [
           25,
           {
-            "text": "TANAQ TECHNICAL SERVICES LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_86615425C00022_8600_-NONE-_-NONE-/"
+            "text": "SILVER BAY SEAFOODS, L.L.C.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_123J1427C0276_12K2_-NONE-_-NONE-/"
           },
-          8763805.14,
-          "Department of Housing and Urban Development"
+          13948204,
+          "Department of Agriculture"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "Alaska has $170M in federal contract obligations in FY2027 to date. Obligations fell 96.4% year over year. Contracting activity so far includes 814 awards with an average award size of $209K. Federal buying in Alaska is much lower this fiscal year compared with recent history: FY26 obligations were $4.7B, FY25 were $4B, FY24 were $3.9B, FY23 were $3.9B, and FY22 were $3.3B. The Department of Homeland Security is the largest buying agency in FY2027 to date with $141M in obligations, followed by the Department of Health and Human Services with $14.8M and the Department of Agriculture with $11.2M. GILBANE FEDERAL is the largest contractor in FY2027 to date with $114M in obligations. Commercial and Institutional Building Construction is the largest industry by obligations in FY2027 to date with $120M, followed by Security Guards and Patrol Services with $32.1M. The current-year totals are partial. All figures are contract obligations.",
+    "intro": "In FY2027 to date, federal agencies obligated $201M across 1,205 contract awards. That is down 95.8% year over year. The average award size was $167K.",
     "sections": [
       {
-        "heading": "How concentrated is federal spending in Alaska right now?",
-        "body": "The FY2027 to date total is $170M, concentrated heavily in a few buyers and industries. The Department of Homeland Security accounts for $141M of that total. Commercial and Institutional Building Construction accounts for $120M of obligations, showing strong concentration by industry."
+        "heading": "Which agencies award the most contracts in Alaska?",
+        "body": "Department of Homeland Security was the largest federal buyer in Alaska, obligating $145M in FY2027 to date, or 71.9% of the state total."
       },
       {
-        "heading": "Which sectors and vendors dominate FY2027 to date?",
-        "body": "Commercial and Institutional Building Construction and Security Guards and Patrol Services are the top sectors with $120M and $32.1M respectively. GILBANE FEDERAL leads vendors with $114M, followed by TRAILBOSS ENTERPRISES, INC. with $16.1M and BERING STRAITS PROFESSIONAL SERVICES, LLC with $12.3M."
+        "heading": "Who are the top federal contractors in Alaska?",
+        "body": "GILBANE FEDERAL led all contractors performing work in Alaska with $114M in obligations during FY2027 to date."
       }
     ]
   },
   "faq": [
     {
       "q": "How much federal contract money goes to Alaska?",
-      "a": "Alaska received $170M in federal contract obligations in FY2027 to date. The state recorded 814 awards with an average award size of $209K. FY26 obligations were $4.7B and prior fiscal years ranged from $3.3B to $4B."
+      "a": "Federal agencies obligated $201M to contractors performing work in Alaska in FY2027 to date, across 1,205 awards."
     },
     {
       "q": "Which agencies award the most contracts in Alaska?",
-      "a": "The Department of Homeland Security is the top buying agency with $141M in obligations in FY2027 to date. The Department of Health and Human Services follows with $14.8M and the Department of Agriculture with $11.2M."
+      "a": "Department of Homeland Security is the largest federal buyer in Alaska, with $145M obligated in FY2027 to date."
     },
     {
       "q": "Who are the largest federal contractors in Alaska?",
-      "a": "GILBANE FEDERAL is the largest federal contractor in Alaska with $114M in FY2027 to date. TRAILBOSS ENTERPRISES, INC. is second with $16.1M and BERING STRAITS PROFESSIONAL SERVICES, LLC is third with $12.3M."
+      "a": "GILBANE FEDERAL is the largest federal contractor performing work in Alaska by obligated dollars in FY2027 to date, with $114M."
     }
   ],
   "related": [

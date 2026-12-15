@@ -1,20 +1,20 @@
 {
   "pageType": "vendor",
   "slug": "guidehouse",
-  "title": "Who Buys From Guidehouse: $172M in FY2027",
+  "title": "Who Buys From Guidehouse: $197M in FY2027",
   "h1": "Guidehouse: Federal Contracts, Agencies & Awards",
-  "metaDescription": "Guidehouse won $172M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
-  "updated": "2026-11-23",
+  "metaDescription": "Guidehouse won $197M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
+  "updated": "2026-12-15",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-11-23"
+    "end": "2026-12-15"
   },
   "stats": {
-    "totalObligations": 172363368.26,
-    "awardCount": 36,
-    "yoyGrowthPct": -79.9,
-    "avgAwardSize": 4787871,
+    "totalObligations": 197041625.19,
+    "awardCount": 60,
+    "yoyGrowthPct": -77.6,
+    "avgAwardSize": 3284027,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -40,21 +40,21 @@
             ],
             [
               "FY25",
-              542571272.47
+              540682584.63
             ],
             [
               "FY26",
-              857931989.85
+              878999828.39
             ],
             [
               "FY27",
-              172363368.26
+              197041625.19
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 79.9% year over year, from $858M in FY2026 to $172M in FY2027 to date."
+      "takeaway": "Obligations fell 77.6% year over year, from $879M in FY2026 to $197M in FY2027 to date."
     },
     {
       "id": "guidehouse-top-agencies",
@@ -69,46 +69,46 @@
               150732645
             ],
             [
+              "Department of Veterans Affairs",
+              11017083.17
+            ],
+            [
               "Department of Health and Human Services",
               10756612.85
+            ],
+            [
+              "Department of Justice",
+              7153408.15
+            ],
+            [
+              "Department of the Treasury",
+              4087961.96
             ],
             [
               "Department of Agriculture",
               4023682.88
             ],
             [
-              "Department of the Treasury",
-              3935646.96
+              "Department of Housing and Urban Development",
+              3451375.7
             ],
             [
-              "Department of Veterans Affairs",
-              1133947.54
+              "Department of Education",
+              2328989.73
+            ],
+            [
+              "Department of Homeland Security",
+              1798214.88
             ],
             [
               "General Services Administration",
               965364.95
-            ],
-            [
-              "Department of Commerce",
-              272693.34
-            ],
-            [
-              "Department of Education",
-              244438.18
-            ],
-            [
-              "Department of Transportation",
-              161907.04
-            ],
-            [
-              "Department of Justice",
-              149321.32
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of the Interior is Guidehouse's largest federal customer, with $151M obligated (87.5% of the company's federal obligations)."
+      "takeaway": "Department of the Interior is Guidehouse's largest federal customer, with $151M obligated (76.5% of the company's federal obligations)."
     },
     {
       "id": "guidehouse-top-naics",
@@ -124,39 +124,39 @@
             ],
             [
               "Administrative Management and General Management Consulting Services",
-              20415466.59
+              36126215.01
+            ],
+            [
+              "Custom Computer Programming Services",
+              7004086.83
+            ],
+            [
+              "Other Computer Related Services",
+              1529561.81
             ],
             [
               "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
               1133947.54
             ],
             [
-              "Engineering Services",
-              98593.62
-            ],
-            [
               "Other Accounting Services",
-              0
+              271599.59
             ],
             [
               "Landscape Architectural Services",
-              0
+              152315
+            ],
+            [
+              "Engineering Services",
+              98593.62
             ],
             [
               "All Other Professional, Scientific, and Technical Services",
               -41.77
             ],
             [
-              "Custom Computer Programming Services",
-              -50.07
-            ],
-            [
               "Human Resources Consulting Services",
               -7297.45
-            ],
-            [
-              "Other Computer Related Services",
-              -9895.2
             ]
           ]
         }
@@ -171,16 +171,16 @@
       "href": "/insights/agency/department-of-the-interior/"
     },
     {
+      "label": "Department of Veterans Affairs contracts",
+      "href": "/insights/agency/department-of-veterans-affairs/"
+    },
+    {
       "label": "Department of Health and Human Services contracts",
       "href": "/insights/agency/department-of-health-and-human-services/"
     },
     {
-      "label": "Department of Agriculture contracts",
-      "href": "/insights/agency/department-of-agriculture/"
-    },
-    {
-      "label": "Department of the Treasury contracts",
-      "href": "/insights/agency/department-of-the-treasury/"
+      "label": "Department of Justice contracts",
+      "href": "/insights/agency/department-of-justice/"
     },
     {
       "label": "NAICS 541512: Computer Systems Design Services",
@@ -191,12 +191,12 @@
       "href": "/insights/naics/541611/"
     },
     {
-      "label": "NAICS 541715: Research and Development in the Physical, Engineering, and Life Sciences",
-      "href": "/insights/naics/541715/"
+      "label": "NAICS 541511: Custom Computer Programming Services",
+      "href": "/insights/naics/541511/"
     },
     {
-      "label": "NAICS 541330: Engineering Services",
-      "href": "/insights/naics/541330/"
+      "label": "NAICS 541519: Other Computer Related Services",
+      "href": "/insights/naics/541519/"
     }
   ],
   "tables": [
@@ -223,6 +223,46 @@
         [
           2,
           {
+            "text": "15JPSS22F00000649",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS22F00000649_1501_15JPSS18APZM00009_1501/"
+          },
+          138682862.25,
+          "Department of Justice",
+          "2027-09-07"
+        ],
+        [
+          3,
+          {
+            "text": "7571MN26F80170",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_7571MN26F80170_7571_GS00F045DA_4732/"
+          },
+          69900000,
+          "Department of Health and Human Services",
+          "2028-09-29"
+        ],
+        [
+          4,
+          {
+            "text": "15F06722F0001132",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15F06722F0001132_1549_15F06722D0000423_1549/"
+          },
+          56136966.84,
+          "Department of Justice",
+          "2027-08-31"
+        ],
+        [
+          5,
+          {
+            "text": "36C10G26F0008",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10G26F0008_3600_GS00F045DA_4732/"
+          },
+          41047010,
+          "Department of Veterans Affairs",
+          "2027-07-25"
+        ],
+        [
+          6,
+          {
             "text": "12C0BZ26F0008",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12C0BZ26F0008_12E3_12C0BZ26A0001_12E3/"
           },
@@ -231,7 +271,7 @@
           "2027-09-26"
         ],
         [
-          3,
+          7,
           {
             "text": "15F06722F0001858",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15F06722F0001858_1549_15F06722A0000176_1549/"
@@ -241,7 +281,17 @@
           "2027-09-29"
         ],
         [
-          4,
+          8,
+          {
+            "text": "15F06724F0002119",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15F06724F0002119_1549_GS00F045DA_4732/"
+          },
+          22565545.62,
+          "Department of Justice",
+          "2027-09-29"
+        ],
+        [
+          9,
           {
             "text": "15DDHQ24F00000827",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15DDHQ24F00000827_1524_15DDHQ22A00000011_1524/"
@@ -251,7 +301,7 @@
           "2029-09-11"
         ],
         [
-          5,
+          10,
           {
             "text": "15F06723F0001401",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15F06723F0001401_1549_15F06722A0000176_1549/"
@@ -261,7 +311,7 @@
           "2027-08-21"
         ],
         [
-          6,
+          11,
           {
             "text": "15F06723F0001350",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15F06723F0001350_1549_15F06722A0000176_1549/"
@@ -271,7 +321,7 @@
           "2028-08-11"
         ],
         [
-          7,
+          12,
           {
             "text": "75F40126F19005",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75F40126F19005_7524_75F40121A00005_7524/"
@@ -281,7 +331,17 @@
           "2027-09-21"
         ],
         [
-          8,
+          13,
+          {
+            "text": "15F06722F0001123",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15F06722F0001123_1549_15F06722D0000423_1549/"
+          },
+          11045519.53,
+          "Department of Justice",
+          "2027-08-31"
+        ],
+        [
+          14,
           {
             "text": "15JPSS21F00000945",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS21F00000945_1501_15JPSS21A00000070_1501/"
@@ -291,7 +351,17 @@
           "2026-12-31"
         ],
         [
-          9,
+          15,
+          {
+            "text": "89303023FOE000037",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_89303023FOE000037_8900_89303023ACF000013_8900/"
+          },
+          7033628.54,
+          "Department of Energy",
+          "2027-09-26"
+        ],
+        [
+          16,
           {
             "text": "36C10G25N0038",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10G25N0038_3600_36C10X22D0020_3600/"
@@ -301,7 +371,7 @@
           "2027-04-30"
         ],
         [
-          10,
+          17,
           {
             "text": "47QFDA23F0006",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFDA23F0006_4732_GS00F045DA_4732/"
@@ -311,7 +381,7 @@
           "2027-10-30"
         ],
         [
-          11,
+          18,
           {
             "text": "693JF721F000078",
             "href": "https://www.usaspending.gov/award/CONT_AWD_693JF721F000078_6938_47QRAA19D0085_4732/"
@@ -321,7 +391,7 @@
           "2026-11-28"
         ],
         [
-          12,
+          19,
           {
             "text": "12314427F0005",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314427F0005_1205_GS00F045DA_4732/"
@@ -331,7 +401,7 @@
           "2027-10-12"
         ],
         [
-          13,
+          20,
           {
             "text": "70B01C25F00001109",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C25F00001109_7014_70B01C24A00000028_7014/"
@@ -341,7 +411,7 @@
           "2026-09-28"
         ],
         [
-          14,
+          21,
           {
             "text": "12C0BZ26F0009",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12C0BZ26F0009_12E3_12C0BZ26A0001_12E3/"
@@ -351,7 +421,7 @@
           "2036-09-26"
         ],
         [
-          15,
+          22,
           {
             "text": "75FCMC26F0038",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC26F0038_7530_GS00F045DA_4732/"
@@ -361,7 +431,17 @@
           "2027-11-15"
         ],
         [
-          16,
+          23,
+          {
+            "text": "70FB7026F00000058",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70FB7026F00000058_7022_70FB7025D00000001_7022/"
+          },
+          3803681.61,
+          "Department of Homeland Security",
+          "2027-03-18"
+        ],
+        [
+          24,
           {
             "text": "2031JW27F00006",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2031JW27F00006_2046_GS00F045DA_4732/"
@@ -371,94 +451,14 @@
           "2027-10-05"
         ],
         [
-          17,
-          {
-            "text": "75D30120F08685",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_75D30120F08685_7523_GS02Q16DCR0064_4732/"
-          },
-          3226672.27,
-          "Department of Health and Human Services",
-          "2022-09-16"
-        ],
-        [
-          18,
-          {
-            "text": "15M10422FA4700011",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_15M10422FA4700011_1544_GS00Q14OADU142_4732/"
-          },
-          3182794.92,
-          "Department of Justice",
-          "2027-11-29"
-        ],
-        [
-          19,
-          {
-            "text": "91990022F0322",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_91990022F0322_9100_91003120A0011_9100/"
-          },
-          2561609.71,
-          "Department of Education",
-          "2027-11-11"
-        ],
-        [
-          20,
-          {
-            "text": "75D30124F18416",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_75D30124F18416_7523_GS00F045DA_4732/"
-          },
-          2444210.22,
-          "Department of Health and Human Services",
-          "2027-12-16"
-        ],
-        [
-          21,
-          {
-            "text": "70B01C22F00000777",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C22F00000777_7014_70B03C20A00000017_7014/"
-          },
-          2414644.3,
-          "Department of Homeland Security",
-          "2023-09-15"
-        ],
-        [
-          22,
-          {
-            "text": "70CMSD26FR0000108",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70CMSD26FR0000108_7012_70CMSD23D00000002_7012/"
-          },
-          2344113.2,
-          "Department of Homeland Security",
-          "2027-09-09"
-        ],
-        [
-          23,
-          {
-            "text": "2099CF26F00019",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_2099CF26F00019_2099_2032H322A00008_2001/"
-          },
-          1709578,
-          "Department of the Treasury",
-          "2027-08-31"
-        ],
-        [
-          24,
-          {
-            "text": "70T05026F5300N002",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70T05026F5300N002_7013_47QRCA25DU150_4732/"
-          },
-          1428470,
-          "Department of Homeland Security",
-          "2027-08-24"
-        ],
-        [
           25,
           {
-            "text": "1333BJ24F00144002",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1333BJ24F00144002_1344_1333BJ23A00180002_1344/"
+            "text": "15DDHQ25F00000010",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15DDHQ25F00000010_1524_15JPSS18APZM00009_1501/"
           },
-          1064357.01,
-          "Department of Commerce",
-          "2027-10-24"
+          3241329.08,
+          "Department of Justice",
+          "2027-03-02"
         ]
       ]
     },
@@ -477,8 +477,17 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS22F00000649_1501_15JPSS18APZM00009_1501/"
           },
           "Department of Justice",
-          131936999.1,
+          138682862.25,
           "2027-09-07"
+        ],
+        [
+          {
+            "text": "89243422FEE400262",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_89243422FEE400262_8900_GS00F045DA_4732/"
+          },
+          "Department of Energy",
+          105363691.87,
+          "2027-11-30"
         ],
         [
           {
@@ -509,6 +518,15 @@
         ],
         [
           {
+            "text": "36C10G26F0008",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10G26F0008_3600_GS00F045DA_4732/"
+          },
+          "Department of Veterans Affairs",
+          41047010,
+          "2027-07-25"
+        ],
+        [
+          {
             "text": "15F06722F0001110",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15F06722F0001110_1549_15F06722D0000423_1549/"
           },
@@ -527,12 +545,12 @@
         ],
         [
           {
-            "text": "36C10G26F0008",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10G26F0008_3600_GS00F045DA_4732/"
+            "text": "HR001122F0066",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_HR001122F0066_9700_HR001118D0001_9700/"
           },
-          "Department of Veterans Affairs",
-          31163874.37,
-          "2027-01-25"
+          "Department of Defense",
+          27446352.07,
+          "2027-08-31"
         ],
         [
           {
@@ -542,24 +560,6 @@
           "Department of Homeland Security",
           26758669.11,
           "2027-02-28"
-        ],
-        [
-          {
-            "text": "12C0BZ26F0008",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_12C0BZ26F0008_12E3_12C0BZ26A0001_12E3/"
-          },
-          "Department of Agriculture",
-          25706592.55,
-          "2027-09-26"
-        ],
-        [
-          {
-            "text": "15F06722F0001858",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_15F06722F0001858_1549_15F06722A0000176_1549/"
-          },
-          "Department of Justice",
-          24146023.59,
-          "2027-09-29"
         ]
       ]
     },
@@ -580,7 +580,7 @@
         ],
         [
           "Parent company",
-          "VERITAS CAPITAL FUND MANAGEMENT, L.L.C."
+          "VERITAS MANAGER HOLDINGS, L.P"
         ],
         [
           "Business types",
@@ -590,22 +590,22 @@
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, Guidehouse won $172M across 36 contract awards. That is down 79.9% year over year. The average award size was $4.8M.",
+    "intro": "In FY2027 to date, Guidehouse won $197M across 60 contract awards. That is down 77.6% year over year. The average award size was $3.3M.",
     "sections": [
       {
         "heading": "Which agencies buy from Guidehouse?",
-        "body": "Department of the Interior accounted for $151M of Guidehouse's federal contract obligations in FY2027 to date, or 87.5% of the company's federal work."
+        "body": "Department of the Interior accounted for $151M of Guidehouse's federal contract obligations in FY2027 to date, or 76.5% of the company's federal work."
       },
       {
         "heading": "What does Guidehouse sell to the government?",
-        "body": "Computer Systems Design Services is Guidehouse's largest federal market by obligations, at $151M in FY2027 to date, a 87.5% share of its federal business."
+        "body": "Computer Systems Design Services is Guidehouse's largest federal market by obligations, at $151M in FY2027 to date, a 76.5% share of its federal business."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Guidehouse make from federal contracts?",
-      "a": "Guidehouse won $172M in federal contract obligations in FY2027 to date, across 36 awards."
+      "a": "Guidehouse won $197M in federal contract obligations in FY2027 to date, across 60 awards."
     },
     {
       "q": "Which agencies buy from Guidehouse?",
@@ -617,7 +617,7 @@
     },
     {
       "q": "Which Guidehouse contracts are expiring soon?",
-      "a": "Guidehouse's largest contract expiring in the next 12 months is a $132M award from Department of Justice, with a period of performance ending in September 2027."
+      "a": "Guidehouse's largest contract expiring in the next 12 months is a $139M award from Department of Justice, with a period of performance ending in September 2027."
     }
   ],
   "related": [
@@ -626,28 +626,28 @@
       "href": "/insights/expiring-federal-contracts/"
     },
     {
-      "label": "California Institute of Technology federal contracts",
-      "href": "/insights/vendor/california-institute-of-technology/"
+      "label": "Fluor Marine Propulsion federal contracts",
+      "href": "/insights/vendor/fluor-marine-propulsion/"
     },
     {
-      "label": "Deloitte Consulting federal contracts",
-      "href": "/insights/vendor/deloitte-consulting/"
+      "label": "Accenture Federal Services federal contracts",
+      "href": "/insights/vendor/accenture-federal-services/"
     },
     {
-      "label": "Fermi Forward Discovery Group federal contracts",
-      "href": "/insights/vendor/fermi-forward-discovery-group/"
+      "label": "Bechtel National federal contracts",
+      "href": "/insights/vendor/bechtel-national/"
+    },
+    {
+      "label": "Science Applications International federal contracts",
+      "href": "/insights/vendor/science-applications-international/"
+    },
+    {
+      "label": "Cgi Federal federal contracts",
+      "href": "/insights/vendor/cgi-federal/"
     },
     {
       "label": "Thundercat Technology federal contracts",
       "href": "/insights/vendor/thundercat-technology/"
-    },
-    {
-      "label": "Regents of the University of California federal contracts",
-      "href": "/insights/vendor/regents-of-the-university-of-california/"
-    },
-    {
-      "label": "Brookhaven Science Associates federal contracts",
-      "href": "/insights/vendor/brookhaven-science-associates/"
     }
   ],
   "sources": [
