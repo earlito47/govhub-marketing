@@ -7748,3 +7748,116 @@ cron-level failure. Desk **needs_human 13, drafted 51**; accepts behind
    per-solicitation cap on the fit judge.
 8. **`queue_bid_alerts`**, eighteen days down.
 9. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-15 — 21 of 52 mailboxes are dead, and B4 has first-emailed nobody for three days
+
+### Nine of B4's twelve mailboxes are status -1
+
+Yesterday both B campaigns showed zero first-contacts and I declined to call it,
+on the grounds that the metric had backfilled before. **It did not backfill.**
+12-14 still reads 0 for B4 today, and 12-15 reads 0 as well:
+
+| B4 | sent | first-contacted |
+|---|---|---|
+| 12-08 | 138 | 61 |
+| 12-09 | 75 | 67 |
+| 12-10 | 69 | 69 |
+| 12-11 | 72 | 42 |
+| 12-14 | 63 | **0** |
+| 12-15 | 63 | **0** |
+
+The cause is in the mailboxes. B4's twelve accounts:
+
+| domain | boxes | status |
+|---|---|---|
+| govhubhq.com | 3 | **1 — live** |
+| govhubnow.com | 3 | **-1** |
+| govhubsubmittals.com | 3 | **-1** |
+| govhubrfp.com | 3 | **-1** |
+
+Three live boxes at 25/day is **75/day of capacity**, and B4 is spending 63 of it
+on follow-ups — 84% — which leaves nothing for a first email. Its `daily_limit`
+is 225, so the campaign is not the constraint; the boxes are.
+
+Across the whole workspace, **21 of 52 accounts are status -1, and they are seven
+entire domains** with every box on each one down: buildwithgovhub, govhubbids,
+govhubcapture, govhubnow, govhubrfp, govhubsubmittals, trygovhub. That is **40%
+of sending capacity**. Nothing is scattered or partial, which is what says
+domain rather than account.
+
+Two caveats, because I could not establish either way:
+
+- **I cannot date it from the API.** Every account carries
+  `timestamp_updated: 2026-10-16`, the live ones included, so that field is a
+  bulk artifact. What dates it is the send volume: B4 ran 138 / 75 / 69 / 72 on
+  12-08 to 12-11 and a flat **63 on both 12-14 and 12-15**. 138 is more than three
+  boxes can send, so the capacity was there on 12-08 and gone by 12-14 — over
+  the weekend.
+- **The routine's own note is out of date in the other direction.** It records
+  "the 3 usegovhub.com boxes (half of A1's) are disconnected"; usegovhub reads
+  **0 down** today. So the disconnected set has turned over since 11-10.
+
+**The consequence compounds daily.** B4 has 1,641 leads pushed and 1,209
+contacted: **432 sitting in Instantly that nobody has emailed**, growing by 75 a
+day while push keeps filling at cap and our own queue drains to 232 ready — 3.1
+days. The pipeline is converting queue into backlog.
+
+I have not touched it. Reconnecting a mailbox needs Instantly-side credentials,
+and moving B4's volume onto the healthy domains is a deliverability decision on
+boxes shared with other campaigns — both belong to whoever runs the B line. The
+list above is what they need.
+
+B2 is the control that makes the diagnosis: it showed zero on 12-14 too, but for
+a different and benign reason — it sent **150 against a `daily_limit` of 150**,
+so follow-ups exhausted the budget. Today it sent 124 and first-contacted **50**,
+back at cap. B2's 21 boxes are all live.
+
+### Two declines honoured, and a gap that turned out to be small
+
+A B2 reply overnight: *"I appreciate your text but I'm not interested in any
+contract that isn't in … Bloomington and Bedford Indiana."* The desk classified
+it `not_interested` and marked it suppressed.
+
+Checking whether that propagates: of the desk's **85** suppressed lead
+addresses, 83 match a company row and **81 were already suppressed** in
+`outreach.companies`. Two were not — today's, and one other. I expected a
+systemic split and it is a two-row tail; both are now suppressed with the reason
+and the date, **that person's row only** in each case.
+
+Worth stating plainly because I was a paragraph away from writing up a broken
+consent path. 81 of 83 is a working path with a lag, not a hole.
+
+### `queue_bid_alerts` is back
+
+**No cron-level failures at all today** — the first clean day since 11-26.
+`queue_bid_alerts` succeeded after nineteen consecutive statement timeouts
+(11-27 through 12-14). Nobody told me it was fixed; the check that found it is
+the one that now says it works.
+
+### The rest
+
+Push hit both caps across two runs each (B4 70+5, B2 48+2, A2 2), with
+`rows_in_database` agreeing on every angle. Every job 2xx, no retries.
+
+Bounce **168 / 8,578 = 1.96%**, under the gate but the highest reading yet.
+**B2 is 2.43%** (11 of 452) and climbing — 1.74%, 2.24%, 2.43% over three checks
+— against the 5% per-campaign line. A1 1.03%, A2 2.17%, A4 2.29%, A5 1.73%, B4
+2.15%. Nothing requires a pause, and B2 stays the one to watch; its consumer
+mailbox share of 36.3% against B4's 22.3% is recorded from yesterday as the
+hypothesis, still not the established cause.
+
+Audit: **0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers**. Desk **needs_human 13, drafted 51**; accepts behind `--apply` still
+**ten**, oldest 40 days.
+
+### Waiting on a person
+
+1. **21 dead mailboxes across seven domains**, nine of them B4's — the new top
+   item, and the reason B4 has emailed nobody new since 12-11.
+2. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`).
+3. **Deploy `outreach-assign`** (`8606fd8b`).
+4. **Apply the signals index** (`20261201233000`).
+5. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 40 days.
+6. **B2's cohort bounce**, third rise in a row.
+7. **The two judgement calls from 12-07.**
+8. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
