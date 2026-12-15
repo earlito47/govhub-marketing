@@ -1,0 +1,207 @@
+{
+  "pageType": "report",
+  "slug": "most-active-naics",
+  "week": "2026-w51",
+  "publishedDate": "2026-12-15",
+  "title": "Most Active Federal Markets This Week, Dec 9–15, 2026",
+  "h1": "Most active federal contract markets, week of Dec 9–15, 2026",
+  "metaDescription": "The most active federal contract industries (by newly reported obligations) the week of Dec 9–15, 2026, led by Facilities Support Services.",
+  "updated": "2026-12-15",
+  "fyWindow": {
+    "label": "Week of Dec 9–15, 2026",
+    "start": "2026-12-09",
+    "end": "2026-12-15"
+  },
+  "stats": {
+    "totalObligations": 2410526627.87,
+    "awardCount": null,
+    "yoyGrowthPct": null,
+    "avgAwardSize": null,
+    "smallBusinessSharePct": null
+  },
+  "charts": [
+    {
+      "id": "2026-w51-most-active-naics",
+      "type": "bar",
+      "title": "Most active industries (NAICS) by obligations, week of Dec 9–15, 2026",
+      "series": [
+        {
+          "label": "Obligations",
+          "points": [
+            [
+              "Facilities Support Services",
+              655641507.06
+            ],
+            [
+              "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
+              366194502.64
+            ],
+            [
+              "Guided Missile and Space Vehicle Manufacturing",
+              296184624.82
+            ],
+            [
+              "Unknown",
+              268637120.92
+            ],
+            [
+              "Computer Systems Design Services",
+              188983426.63
+            ],
+            [
+              "Research and Development in the Physical, Engineering, and Life Sciences",
+              168496894.12
+            ],
+            [
+              "Engineering Services",
+              146625664.09
+            ],
+            [
+              "All Other Professional, Scientific, and Technical Services",
+              120129043.75
+            ],
+            [
+              "Other Computer Related Services",
+              100725927.61
+            ],
+            [
+              "Hazardous Waste Treatment and Disposal",
+              98907916.23
+            ]
+          ]
+        }
+      ],
+      "unit": "usd",
+      "takeaway": "Facilities Support Services was the most active market, with $656M in newly reported obligations."
+    }
+  ],
+  "tables": [
+    {
+      "title": "Most active industries, week of Dec 9–15, 2026",
+      "columns": [
+        "Rank",
+        "Industry (NAICS)",
+        "Obligations"
+      ],
+      "rows": [
+        [
+          1,
+          {
+            "text": "Facilities Support Services (561210)",
+            "href": "/insights/naics/561210/"
+          },
+          655641507.06
+        ],
+        [
+          2,
+          {
+            "text": "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology) (541715)",
+            "href": "/insights/naics/541715/"
+          },
+          366194502.64
+        ],
+        [
+          3,
+          {
+            "text": "Guided Missile and Space Vehicle Manufacturing (336414)",
+            "href": null
+          },
+          296184624.82
+        ],
+        [
+          4,
+          {
+            "text": "Unknown",
+            "href": null
+          },
+          268637120.92
+        ],
+        [
+          5,
+          {
+            "text": "Computer Systems Design Services (541512)",
+            "href": "/insights/naics/541512/"
+          },
+          188983426.63
+        ],
+        [
+          6,
+          {
+            "text": "Research and Development in the Physical, Engineering, and Life Sciences (541710)",
+            "href": null
+          },
+          168496894.12
+        ],
+        [
+          7,
+          {
+            "text": "Engineering Services (541330)",
+            "href": "/insights/naics/541330/"
+          },
+          146625664.09
+        ],
+        [
+          8,
+          {
+            "text": "All Other Professional, Scientific, and Technical Services (541990)",
+            "href": "/insights/naics/541990/"
+          },
+          120129043.75
+        ],
+        [
+          9,
+          {
+            "text": "Other Computer Related Services (541519)",
+            "href": "/insights/naics/541519/"
+          },
+          100725927.61
+        ],
+        [
+          10,
+          {
+            "text": "Hazardous Waste Treatment and Disposal (562211)",
+            "href": null
+          },
+          98907916.23
+        ]
+      ]
+    }
+  ],
+  "narrative": {
+    "intro": "Facilities Support Services was the most active federal contract market the week of Dec 9–15, 2026, with $656M in newly reported obligations. The ten most active industries obligated $2.4B combined.",
+    "sections": []
+  },
+  "faq": [],
+  "related": [
+    {
+      "label": "NAICS 561210: Facilities Support Services",
+      "href": "/insights/naics/561210/"
+    },
+    {
+      "label": "NAICS 541715: Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
+      "href": "/insights/naics/541715/"
+    },
+    {
+      "label": "NAICS 541512: Computer Systems Design Services",
+      "href": "/insights/naics/541512/"
+    },
+    {
+      "label": "NAICS 541330: Engineering Services",
+      "href": "/insights/naics/541330/"
+    },
+    {
+      "label": "NAICS 541990: All Other Professional, Scientific, and Technical Services",
+      "href": "/insights/naics/541990/"
+    },
+    {
+      "label": "NAICS 541519: Other Computer Related Services",
+      "href": "/insights/naics/541519/"
+    }
+  ],
+  "sources": [
+    {
+      "label": "USAspending.gov award data",
+      "href": "https://www.usaspending.gov"
+    }
+  ]
+}

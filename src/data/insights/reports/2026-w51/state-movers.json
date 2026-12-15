@@ -1,0 +1,212 @@
+{
+  "pageType": "report",
+  "slug": "state-movers",
+  "week": "2026-w51",
+  "publishedDate": "2026-12-15",
+  "title": "Top States This Week, Dec 9–15, 2026",
+  "h1": "Top states by newly reported federal obligations, week of Dec 9–15, 2026",
+  "metaDescription": "The states with the most newly reported federal contract obligations the week of Dec 9–15, 2026, led by Washington.",
+  "updated": "2026-12-15",
+  "fyWindow": {
+    "label": "Week of Dec 9–15, 2026",
+    "start": "2026-12-09",
+    "end": "2026-12-15"
+  },
+  "stats": {
+    "totalObligations": 2868869556.97,
+    "awardCount": null,
+    "yoyGrowthPct": null,
+    "avgAwardSize": null,
+    "smallBusinessSharePct": null
+  },
+  "charts": [
+    {
+      "id": "2026-w51-state-movers",
+      "type": "bar",
+      "title": "Top states by newly reported obligations, week of Dec 9–15, 2026",
+      "series": [
+        {
+          "label": "Obligations",
+          "points": [
+            [
+              "Washington",
+              418211785.38
+            ],
+            [
+              "Florida",
+              357201473.85
+            ],
+            [
+              "Virginia",
+              352422171.17
+            ],
+            [
+              "New Mexico",
+              322217191.66
+            ],
+            [
+              "District Of Columbia",
+              317585095.5
+            ],
+            [
+              "California",
+              308424889.03
+            ],
+            [
+              "Alabama",
+              248882457.14
+            ],
+            [
+              "Maryland",
+              206929560.22
+            ],
+            [
+              "Tennessee",
+              181617072.87
+            ],
+            [
+              "Missouri",
+              155377860.15
+            ]
+          ]
+        }
+      ],
+      "unit": "usd",
+      "takeaway": "Washington saw the most newly reported federal contract activity, with $418M obligated."
+    }
+  ],
+  "tables": [
+    {
+      "title": "Top states, week of Dec 9–15, 2026",
+      "columns": [
+        "Rank",
+        "State",
+        "Obligations"
+      ],
+      "rows": [
+        [
+          1,
+          {
+            "text": "Washington",
+            "href": "/insights/state/washington/"
+          },
+          418211785.38
+        ],
+        [
+          2,
+          {
+            "text": "Florida",
+            "href": "/insights/state/florida/"
+          },
+          357201473.85
+        ],
+        [
+          3,
+          {
+            "text": "Virginia",
+            "href": "/insights/state/virginia/"
+          },
+          352422171.17
+        ],
+        [
+          4,
+          {
+            "text": "New Mexico",
+            "href": "/insights/state/new-mexico/"
+          },
+          322217191.66
+        ],
+        [
+          5,
+          {
+            "text": "District Of Columbia",
+            "href": "/insights/state/district-of-columbia/"
+          },
+          317585095.5
+        ],
+        [
+          6,
+          {
+            "text": "California",
+            "href": "/insights/state/california/"
+          },
+          308424889.03
+        ],
+        [
+          7,
+          {
+            "text": "Alabama",
+            "href": "/insights/state/alabama/"
+          },
+          248882457.14
+        ],
+        [
+          8,
+          {
+            "text": "Maryland",
+            "href": "/insights/state/maryland/"
+          },
+          206929560.22
+        ],
+        [
+          9,
+          {
+            "text": "Tennessee",
+            "href": "/insights/state/tennessee/"
+          },
+          181617072.87
+        ],
+        [
+          10,
+          {
+            "text": "Missouri",
+            "href": "/insights/state/missouri/"
+          },
+          155377860.15
+        ]
+      ]
+    }
+  ],
+  "narrative": {
+    "intro": "Contractors performing work in Washington saw the most newly reported federal obligations the week of Dec 9–15, 2026, $418M. The top ten states accounted for $2.9B combined.",
+    "sections": []
+  },
+  "faq": [
+    {
+      "q": "Which state saw the most federal contract activity the week of Dec 9–15, 2026?",
+      "a": "Washington, with $418M in newly reported obligations."
+    }
+  ],
+  "related": [
+    {
+      "label": "Washington federal contracts",
+      "href": "/insights/state/washington/"
+    },
+    {
+      "label": "Florida federal contracts",
+      "href": "/insights/state/florida/"
+    },
+    {
+      "label": "Virginia federal contracts",
+      "href": "/insights/state/virginia/"
+    },
+    {
+      "label": "New Mexico federal contracts",
+      "href": "/insights/state/new-mexico/"
+    },
+    {
+      "label": "District Of Columbia federal contracts",
+      "href": "/insights/state/district-of-columbia/"
+    },
+    {
+      "label": "California federal contracts",
+      "href": "/insights/state/california/"
+    }
+  ],
+  "sources": [
+    {
+      "label": "USAspending.gov award data",
+      "href": "https://www.usaspending.gov"
+    }
+  ]
+}

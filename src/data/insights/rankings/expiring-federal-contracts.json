@@ -4,14 +4,14 @@
   "title": "Expiring Federal Contracts: The Next 12 Months of Recompetes",
   "h1": "Federal contracts expiring in the next 12 months: recompete watch",
   "metaDescription": "The largest federal contracts ending in the next 12 months, from USAspending.gov data. Track upcoming recompetes by incumbent, agency, and market.",
-  "updated": "2026-11-23",
+  "updated": "2026-12-15",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-11-23"
+    "end": "2026-12-15"
   },
   "stats": {
-    "totalObligations": 287725187111.1499,
+    "totalObligations": 272196191057.45996,
     "awardCount": null,
     "yoyGrowthPct": null,
     "avgAwardSize": null,
@@ -21,56 +21,56 @@
     {
       "id": "expiring-federal-contracts-largest-bar",
       "type": "bar",
-      "title": "Largest contracts expiring by November 2027",
+      "title": "Largest contracts expiring by December 2027",
       "series": [
         {
           "label": "Award value",
           "points": [
             [
               "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC",
-              44093914875.26
+              44431535000.68
             ],
             [
               "CONSOLIDATED NUCLEAR SECURITY, LLC",
-              35151184369.83
-            ],
-            [
-              "THE BOEING COMPANY",
-              31972918249.03
+              35110839165.4
             ],
             [
               "SAVANNAH RIVER NUCLEAR SOLUTIONS LLC",
-              27995864149.1
+              28106486555.93
             ],
             [
               "LOCKHEED MARTIN SERVICES, LLC",
               20646113720.09
             ],
             [
+              "ELECTRIC BOAT CORPORATION",
+              20401312894
+            ],
+            [
               "THE BOEING COMPANY",
-              18111838529.78
+              18111511069.78
             ],
             [
-              "BELL BOEING JOINT PROJECT OFFICE",
-              7039922460.87
-            ],
-            [
-              "CHEMONICS INTERNATIONAL, INC.",
-              6723916684.79
+              "MISSION SUPPORT & TEST SERVICES LLC",
+              7971263190.74
             ],
             [
               "NORTHROP GRUMMAN SYSTEMS CORPORATION",
-              5375141527.12
+              5377141527.12
             ],
             [
               "BATH IRON WORKS CORPORATION",
-              5025968516.81
+              5027366873.81
+            ],
+            [
+              "LOCKHEED MARTIN CORPORATION",
+              4977092374.15
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC holds the largest federal contract coming up for recompete, a $44.1B Department of Energy award with a period of performance ending in April 2027."
+      "takeaway": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC holds the largest federal contract coming up for recompete, a $44.4B Department of Energy award with a period of performance ending in April 2027."
     },
     {
       "id": "expiring-federal-contracts-by-quarter-bar",
@@ -82,29 +82,29 @@
           "points": [
             [
               "Oct-Dec 2026",
-              36297493987.18
+              28108801398.390003
             ],
             [
               "Jan-Mar 2027",
-              45540601721.49
+              40312354954.799995
             ],
             [
               "Apr-Jun 2027",
-              83140945540.65001
+              76490573830.62
             ],
             [
               "Jul-Sep 2027",
-              119712833410.38
+              108254684874.52
             ],
             [
               "Oct-Dec 2027",
-              3033312451.45
+              19029775999.13
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Jul-Sep 2027 is the heaviest stretch, with $120B in contract value reaching its end date."
+      "takeaway": "Jul-Sep 2027 is the heaviest stretch, with $108B in contract value reaching its end date."
     }
   ],
   "tables": [
@@ -135,7 +135,7 @@
             "text": "Facilities Support Services (561210)",
             "href": "/insights/naics/561210/"
           },
-          44093914875.26,
+          44431535000.68,
           "2027-04-30"
         ],
         [
@@ -171,47 +171,11 @@
             "text": "Aircraft Manufacturing (336411)",
             "href": "/insights/naics/336411/"
           },
-          18111838529.78,
+          18111511069.78,
           "2027-04-30"
         ],
         [
           4,
-          {
-            "text": "N0001917C0015",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001917C0015_9700_-NONE-_-NONE-/"
-          },
-          {
-            "text": "BELL BOEING JOINT PROJECT OFFICE",
-            "href": "https://www.usaspending.gov/recipient/846d3ff4-b2cb-3924-018c-2dee1e0259b7-C/latest/"
-          },
-          "Department of Defense",
-          {
-            "text": "Aircraft Manufacturing (336411)",
-            "href": "/insights/naics/336411/"
-          },
-          7039922460.87,
-          "2027-04-30"
-        ],
-        [
-          5,
-          {
-            "text": "AIDOAATO1500007",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_AIDOAATO1500007_7200_AIDOAAI1500004_7200/"
-          },
-          {
-            "text": "CHEMONICS INTERNATIONAL, INC.",
-            "href": "https://www.usaspending.gov/recipient/71710641-1c0a-d4c7-a593-1c039ee88fa2-C/latest/"
-          },
-          "Agency for International Development",
-          {
-            "text": "Administrative Management and General Management Consulting Services (541611)",
-            "href": "/insights/naics/541611/"
-          },
-          6723916684.79,
-          "2026-11-28"
-        ],
-        [
-          6,
           {
             "text": "N0001913C9999",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0001913C9999_9700_-NONE-_-NONE-/"
@@ -225,11 +189,11 @@
             "text": "Aircraft Manufacturing (336411)",
             "href": "/insights/naics/336411/"
           },
-          5375141527.12,
+          5377141527.12,
           "2026-12-31"
         ],
         [
-          7,
+          5,
           {
             "text": "N0002413C2305",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0002413C2305_9700_-NONE-_-NONE-/"
@@ -243,11 +207,11 @@
             "text": "Ship Building and Repairing (336611)",
             "href": "/insights/naics/336611/"
           },
-          5025968516.81,
-          "2027-01-31"
+          5027366873.81,
+          "2027-02-03"
         ],
         [
-          8,
+          6,
           {
             "text": "N0002411C2300",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0002411C2300_9700_-NONE-_-NONE-/"
@@ -265,7 +229,7 @@
           "2026-12-31"
         ],
         [
-          9,
+          7,
           {
             "text": "N0001919C0010",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0001919C0010_9700_-NONE-_-NONE-/"
@@ -283,7 +247,7 @@
           "2027-04-01"
         ],
         [
-          10,
+          8,
           {
             "text": "N0002416C2427",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0002416C2427_9700_-NONE-_-NONE-/"
@@ -301,25 +265,7 @@
           "2026-12-31"
         ],
         [
-          11,
-          {
-            "text": "N0002413C2307",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0002413C2307_9700_-NONE-_-NONE-/"
-          },
-          {
-            "text": "HUNTINGTON INGALLS INCORPORATED",
-            "href": "https://www.usaspending.gov/recipient/1eb5d9d6-aabf-3228-e6ab-79cf9729c9d7-C/latest/"
-          },
-          "Department of Defense",
-          {
-            "text": "Ship Building and Repairing (336611)",
-            "href": "/insights/naics/336611/"
-          },
-          3345822881,
-          "2027-03-31"
-        ],
-        [
-          12,
+          9,
           {
             "text": "N0001914C0050",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0001914C0050_9700_-NONE-_-NONE-/"
@@ -337,7 +283,7 @@
           "2026-12-31"
         ],
         [
-          13,
+          10,
           {
             "text": "FA861512C6016",
             "href": "https://www.usaspending.gov/award/CONT_AWD_FA861512C6016_9700_-NONE-_-NONE-/"
@@ -355,7 +301,7 @@
           "2026-12-31"
         ],
         [
-          14,
+          11,
           {
             "text": "N0001916C0048",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0001916C0048_9700_-NONE-_-NONE-/"
@@ -369,11 +315,11 @@
             "text": "Aircraft Manufacturing (336411)",
             "href": "/insights/naics/336411/"
           },
-          2659262025.79,
+          2655094891.79,
           "2027-01-31"
         ],
         [
-          15,
+          12,
           {
             "text": "FA821413C0001",
             "href": "https://www.usaspending.gov/award/CONT_AWD_FA821413C0001_9700_-NONE-_-NONE-/"
@@ -391,7 +337,7 @@
           "2027-01-31"
         ],
         [
-          16,
+          13,
           {
             "text": "W52P1J19F0394",
             "href": "https://www.usaspending.gov/award/CONT_AWD_W52P1J19F0394_9700_W52P1J19D0044_9700/"
@@ -409,7 +355,7 @@
           "2027-03-29"
         ],
         [
-          17,
+          14,
           {
             "text": "DAAA0998E0006",
             "href": "https://www.usaspending.gov/award/CONT_AWD_DAAA0998E0006_9700_-NONE-_-NONE-/"
@@ -423,11 +369,11 @@
             "text": "Facilities Support Services (561210)",
             "href": "/insights/naics/561210/"
           },
-          2318321852.92,
+          2319333311,
           "2027-03-31"
         ],
         [
-          18,
+          15,
           {
             "text": "W52P1J19F0400",
             "href": "https://www.usaspending.gov/award/CONT_AWD_W52P1J19F0400_9700_W52P1J19D0045_9700/"
@@ -445,7 +391,7 @@
           "2026-12-31"
         ],
         [
-          19,
+          16,
           {
             "text": "36C10B22N0051EHRM",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B22N0051EHRM_3600_36C10B18D5000_3600/"
@@ -463,7 +409,25 @@
           "2027-03-31"
         ],
         [
-          20,
+          17,
+          {
+            "text": "80MSFC18C0011",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_80MSFC18C0011_8000_-NONE-_-NONE-/"
+          },
+          {
+            "text": "AMENTUM TECHNOLOGY, INC.",
+            "href": "https://www.usaspending.gov/recipient/435aa33d-8ca5-7631-ec18-85dbb07c6fa1-C/latest/"
+          },
+          "National Aeronautics and Space Administration",
+          {
+            "text": "Research and Development in the Physical, Engineering, and Life Sciences (541715)",
+            "href": "/insights/naics/541715/"
+          },
+          2050289460.8,
+          "2027-05-31"
+        ],
+        [
+          18,
           {
             "text": "W58RGZ19C0027",
             "href": "https://www.usaspending.gov/award/CONT_AWD_W58RGZ19C0027_9700_-NONE-_-NONE-/"
@@ -481,25 +445,7 @@
           "2027-04-23"
         ],
         [
-          21,
-          {
-            "text": "N0001922C0041",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001922C0041_9700_-NONE-_-NONE-/"
-          },
-          {
-            "text": "LOCKHEED MARTIN CORPORATION",
-            "href": "https://www.usaspending.gov/recipient/6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C/latest/"
-          },
-          "Department of Defense",
-          {
-            "text": "Research and Development in the Physical, Engineering, and Life Sciences (541715)",
-            "href": "/insights/naics/541715/"
-          },
-          1881132733.77,
-          "2027-03-31"
-        ],
-        [
-          22,
+          19,
           {
             "text": "FA862522F3027",
             "href": "https://www.usaspending.gov/award/CONT_AWD_FA862522F3027_9700_FA862520D3000_9700/"
@@ -517,25 +463,25 @@
           "2027-04-30"
         ],
         [
-          23,
+          20,
           {
             "text": "70B01C26F00000345",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000345_7014_70B01C26D00000007_7014/"
           },
           {
             "text": "SOUTHWEST VALLEY CONSTRUCTORS CO",
-            "href": "/insights/vendor/southwest-valley-constructors/"
+            "href": "https://www.usaspending.gov/recipient/50730e17-bc78-a2a6-9220-91b71f88258c-C/latest/"
           },
           "Department of Homeland Security",
           {
             "text": "Commercial and Institutional Building Construction (236220)",
             "href": "/insights/naics/236220/"
           },
-          1720040000,
+          1727186603.48,
           "2027-05-11"
         ],
         [
-          24,
+          21,
           {
             "text": "N0002414C5315",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0002414C5315_9700_-NONE-_-NONE-/"
@@ -553,7 +499,7 @@
           "2026-12-31"
         ],
         [
-          25,
+          22,
           {
             "text": "N0001915C0114",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0001915C0114_9700_-NONE-_-NONE-/"
@@ -571,7 +517,7 @@
           "2026-12-31"
         ],
         [
-          26,
+          23,
           {
             "text": "N0002415C4301",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0002415C4301_9700_-NONE-_-NONE-/"
@@ -585,11 +531,11 @@
             "text": "Ship Building and Repairing (336611)",
             "href": "/insights/naics/336611/"
           },
-          1560123865,
+          1567441936,
           "2027-04-01"
         ],
         [
-          27,
+          24,
           {
             "text": "W52P1J19F0402",
             "href": "https://www.usaspending.gov/award/CONT_AWD_W52P1J19F0402_9700_W52P1J19D0045_9700/"
@@ -607,25 +553,7 @@
           "2026-12-21"
         ],
         [
-          28,
-          {
-            "text": "N0002416C2111",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0002416C2111_9700_-NONE-_-NONE-/"
-          },
-          {
-            "text": "ELECTRIC BOAT CORPORATION",
-            "href": "https://www.usaspending.gov/recipient/d5ab5f51-db3a-a26f-96a1-1b24c3e2802c-C/latest/"
-          },
-          "Department of Defense",
-          {
-            "text": "Engineering Services (541330)",
-            "href": "/insights/naics/541330/"
-          },
-          1469859369,
-          "2026-11-30"
-        ],
-        [
-          29,
+          25,
           {
             "text": "FA863416C2653",
             "href": "https://www.usaspending.gov/award/CONT_AWD_FA863416C2653_9700_-NONE-_-NONE-/"
@@ -643,7 +571,7 @@
           "2027-01-31"
         ],
         [
-          30,
+          26,
           {
             "text": "FA873918C5030",
             "href": "https://www.usaspending.gov/award/CONT_AWD_FA873918C5030_9700_-NONE-_-NONE-/"
@@ -657,11 +585,11 @@
             "text": "Aircraft Manufacturing (336411)",
             "href": "/insights/naics/336411/"
           },
-          1395616644.04,
-          "2026-12-14"
+          1398700109.04,
+          "2026-12-31"
         ],
         [
-          31,
+          27,
           {
             "text": "HQ014716C0011",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HQ014716C0011_9700_-NONE-_-NONE-/"
@@ -675,7 +603,7 @@
             "text": "Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing (334511)",
             "href": "/insights/naics/334511/"
           },
-          1383662717.35,
+          1384128884.35,
           "2027-03-31"
         ]
       ]
@@ -707,29 +635,11 @@
             "text": "Facilities Support Services (561210)",
             "href": "/insights/naics/561210/"
           },
-          35151184369.83,
+          35110839165.4,
           "2027-09-30"
         ],
         [
           2,
-          {
-            "text": "FA862511C6600",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_FA862511C6600_9700_-NONE-_-NONE-/"
-          },
-          {
-            "text": "THE BOEING COMPANY",
-            "href": "https://www.usaspending.gov/recipient/22d282c6-4508-7d30-97f1-7401ea73b12a-C/latest/"
-          },
-          "Department of Defense",
-          {
-            "text": "Aircraft Manufacturing (336411)",
-            "href": "/insights/naics/336411/"
-          },
-          31972918249.03,
-          "2027-07-31"
-        ],
-        [
-          3,
           {
             "text": "DEAC0908SR22470",
             "href": "https://www.usaspending.gov/award/CONT_AWD_DEAC0908SR22470_8900_-NONE-_-NONE-/"
@@ -743,11 +653,47 @@
             "text": "Facilities Support Services (561210)",
             "href": "/insights/naics/561210/"
           },
-          27995864149.1,
+          28106486555.93,
           "2027-09-30"
         ],
         [
+          3,
+          {
+            "text": "N0002412C2115",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_N0002412C2115_9700_-NONE-_-NONE-/"
+          },
+          {
+            "text": "ELECTRIC BOAT CORPORATION",
+            "href": "https://www.usaspending.gov/recipient/d5ab5f51-db3a-a26f-96a1-1b24c3e2802c-C/latest/"
+          },
+          "Department of Defense",
+          {
+            "text": "Ship Building and Repairing (336611)",
+            "href": "/insights/naics/336611/"
+          },
+          20401312894,
+          "2027-08-01"
+        ],
+        [
           4,
+          {
+            "text": "DENA0003624",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_DENA0003624_8900_-NONE-_-NONE-/"
+          },
+          {
+            "text": "MISSION SUPPORT & TEST SERVICES LLC",
+            "href": "https://www.usaspending.gov/recipient/f624bb0c-c85e-d8e7-ce74-b8080a10bce6-C/latest/"
+          },
+          "Department of Energy",
+          {
+            "text": "Facilities Support Services (561210)",
+            "href": "/insights/naics/561210/"
+          },
+          7971263190.74,
+          "2027-11-30"
+        ],
+        [
+          5,
           {
             "text": "NSFDACS1219442",
             "href": "https://www.usaspending.gov/award/CONT_AWD_NSFDACS1219442_4900_-NONE-_-NONE-/"
@@ -765,7 +711,7 @@
           "2027-09-30"
         ],
         [
-          5,
+          6,
           {
             "text": "DESC0014664",
             "href": "https://www.usaspending.gov/award/CONT_AWD_DESC0014664_8900_-NONE-_-NONE-/"
@@ -779,11 +725,29 @@
             "text": "All Other Professional, Scientific, and Technical Services (541990)",
             "href": "/insights/naics/541990/"
           },
-          3251068889.53,
+          3274367258.09,
           "2027-09-30"
         ],
         [
-          6,
+          7,
+          {
+            "text": "AIDOAATO1500009",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_AIDOAATO1500009_7200_AIDOAAI1500004_7200/"
+          },
+          {
+            "text": "CHEMONICS INTERNATIONAL, INC.",
+            "href": "https://www.usaspending.gov/recipient/71710641-1c0a-d4c7-a593-1c039ee88fa2-C/latest/"
+          },
+          "Agency for International Development",
+          {
+            "text": "Administrative Management and General Management Consulting Services (541611)",
+            "href": "/insights/naics/541611/"
+          },
+          2990215080.32,
+          "2027-11-28"
+        ],
+        [
+          8,
           {
             "text": "70B01C26F00000405",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000405_7014_70B01C26D00000012_7014/"
@@ -801,7 +765,7 @@
           "2027-07-27"
         ],
         [
-          7,
+          9,
           {
             "text": "N0001920C0047",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0001920C0047_9700_-NONE-_-NONE-/"
@@ -819,7 +783,7 @@
           "2027-08-31"
         ],
         [
-          8,
+          10,
           {
             "text": "HSCG2316CAFR625",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HSCG2316CAFR625_7008_-NONE-_-NONE-/"
@@ -833,29 +797,29 @@
             "text": "Ship Building and Repairing (336611)",
             "href": "/insights/naics/336611/"
           },
-          2099442660.08,
+          2115797977.08,
           "2027-09-24"
         ],
         [
-          9,
+          11,
           {
-            "text": "80MSFC18C0011",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_80MSFC18C0011_8000_-NONE-_-NONE-/"
+            "text": "N0001918C1048",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001918C1048_9700_-NONE-_-NONE-/"
           },
           {
-            "text": "AMENTUM TECHNOLOGY, INC.",
-            "href": "https://www.usaspending.gov/recipient/435aa33d-8ca5-7631-ec18-85dbb07c6fa1-C/latest/"
+            "text": "LOCKHEED MARTIN CORPORATION",
+            "href": "https://www.usaspending.gov/recipient/6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C/latest/"
           },
-          "National Aeronautics and Space Administration",
+          "Department of Defense",
           {
-            "text": "Research and Development in the Physical, Engineering, and Life Sciences (541715)",
-            "href": "/insights/naics/541715/"
+            "text": "Aircraft Manufacturing (336411)",
+            "href": "/insights/naics/336411/"
           },
-          2012496049.86,
-          "2027-05-31"
+          2086867347.58,
+          "2027-11-30"
         ],
         [
-          10,
+          12,
           {
             "text": "N0002419C2235",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0002419C2235_9700_-NONE-_-NONE-/"
@@ -869,11 +833,11 @@
             "text": "Ship Building and Repairing (336611)",
             "href": "/insights/naics/336611/"
           },
-          1897345725.07,
+          1899826795.07,
           "2027-08-23"
         ],
         [
-          11,
+          13,
           {
             "text": "N0002418C2300",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0002418C2300_9700_-NONE-_-NONE-/"
@@ -887,11 +851,29 @@
             "text": "Ship Building and Repairing (336611)",
             "href": "/insights/naics/336611/"
           },
-          1640054125.45,
+          1639873337.45,
           "2027-10-31"
         ],
         [
-          12,
+          14,
+          {
+            "text": "70CDCR26C00000016",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70CDCR26C00000016_7012_-NONE-_-NONE-/"
+          },
+          {
+            "text": "AMENTUM SERVICES, INC.",
+            "href": "/insights/vendor/amentum-services/"
+          },
+          "Department of Homeland Security",
+          {
+            "text": "Security Guards and Patrol Services (561612)",
+            "href": "/insights/naics/561612/"
+          },
+          1567740203.04,
+          "2027-11-30"
+        ],
+        [
+          15,
           {
             "text": "36C10B18N0003",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B18N0003_3600_36C10B18D5000_3600/"
@@ -909,7 +891,7 @@
           "2027-08-16"
         ],
         [
-          13,
+          16,
           {
             "text": "N0002420C4312",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0002420C4312_9700_-NONE-_-NONE-/"
@@ -927,7 +909,25 @@
           "2027-11-01"
         ],
         [
-          14,
+          17,
+          {
+            "text": "N0002424C2135",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_N0002424C2135_9700_-NONE-_-NONE-/"
+          },
+          {
+            "text": "BLUEFORGE ALLIANCE",
+            "href": "https://www.usaspending.gov/recipient/1eb0939d-ac40-1bb9-cbec-f7cfb2cecb81-C/latest/"
+          },
+          "Department of Defense",
+          {
+            "text": "Ship Building and Repairing (336611)",
+            "href": "/insights/naics/336611/"
+          },
+          1380558514,
+          "2027-11-30"
+        ],
+        [
+          18,
           {
             "text": "70B01C26F00000385",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000385_7014_70B01C26D00000003_7014/"
@@ -945,7 +945,7 @@
           "2027-09-14"
         ],
         [
-          15,
+          19,
           {
             "text": "28321322FDS030130",
             "href": "https://www.usaspending.gov/award/CONT_AWD_28321322FDS030130_2800_SS001760016_2800/"
@@ -963,25 +963,25 @@
           "2027-09-28"
         ],
         [
-          16,
+          20,
           {
             "text": "47QFCA22F0047",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA22F0047_4732_GS00Q14OADU108_4732/"
           },
           {
             "text": "BOOZ ALLEN HAMILTON INC",
-            "href": "/insights/vendor/booz-allen-hamilton/"
+            "href": "https://www.usaspending.gov/recipient/ffca72e5-fba2-798a-6969-2a6c45e9f985-C/latest/"
           },
           "General Services Administration",
           {
             "text": "Engineering Services (541330)",
             "href": "/insights/naics/541330/"
           },
-          1304406546.32,
+          1305451407.53,
           "2027-09-05"
         ],
         [
-          17,
+          21,
           {
             "text": "HHSO100201700019C",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSO100201700019C_7505_-NONE-_-NONE-/"
@@ -999,7 +999,7 @@
           "2027-09-26"
         ],
         [
-          18,
+          22,
           {
             "text": "N0002407C2100",
             "href": "https://www.usaspending.gov/award/CONT_AWD_N0002407C2100_9700_-NONE-_-NONE-/"
@@ -1017,7 +1017,7 @@
           "2027-09-30"
         ],
         [
-          19,
+          23,
           {
             "text": "70B01C26F00000169",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000169_7014_70B01C26D00000012_7014/"
@@ -1038,30 +1038,30 @@
     }
   ],
   "narrative": {
-    "intro": "The federal government faces $288B in contract value with periods of performance ending within the next 12 months. The largest single expiring contract is NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC, $44.1B. Other major expirations include CONSOLIDATED NUCLEAR SECURITY, LLC, $35.2B and THE BOEING COMPANY, $32B. Contracts ending within the window cover a mix of national lab management, defense platforms, and major services agreements. Expiring values cluster unevenly across quarters, with Apr-Jun 2027 showing $83.1B and Jul-Sep 2027 showing $120B. The dataset reports award values as total contract values for contracts whose period of performance ends within the next 12 months. End dates can be extended by options and modifications, so listed values reflect total award amounts, not single-year obligations. Companies with multiple sizable expirations include THE BOEING COMPANY, with entries at $32B and $18.1B, and major defense and nuclear site managers such as SAVANNAH RIVER NUCLEAR SOLUTIONS LLC, $28B, and LOCKHEED MARTIN SERVICES, LLC, $20.6B. Review upcoming procurements in the Apr-Jun 2027 and Jul-Sep 2027 windows for the largest recompete activity.",
+    "intro": "Federal contracts worth $272B combined reach the end of their current period of performance within the next 12 months, which puts each one on the recompete radar. NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC holds the largest, a $44.4B contract awarded by Department of Energy that runs through April 2027. The list below ranks the 50 largest expiring contracts across the 25 industry markets GovHub tracks, split into a six-month and a twelve-month horizon.",
     "sections": [
       {
-        "heading": "Which contracts are the largest expirations by November 2027?",
-        "body": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC is the single largest expiring contract at $44.1B. CONSOLIDATED NUCLEAR SECURITY, LLC and THE BOEING COMPANY follow at $35.2B and $32B respectively. The list also includes SAVANNAH RIVER NUCLEAR SOLUTIONS LLC, $28B, and LOCKHEED MARTIN SERVICES, LLC, $20.6B."
+        "heading": "What is a contract recompete?",
+        "body": "When a federal contract reaches the end of its period of performance, the agency must decide whether to exercise remaining options, extend the work, or compete the requirement again. That fresh competition is the recompete, and the incumbent has to defend the work. Expiring contracts are the clearest early signal of upcoming bid opportunities: the requirement is proven, funded, and has a track record a challenger can study."
       },
       {
-        "heading": "When do most of these contract expirations fall within the next 12 months?",
-        "body": "Expiring contract value is concentrated in Apr-Jun 2027 and Jul-Sep 2027, with $83.1B and $120B respectively. Earlier quarters show smaller totals, including Oct-Dec 2026 at $36.3B and Jan-Mar 2027 at $45.5B, and Oct-Dec 2027 at $3B."
+        "heading": "How this list is built",
+        "body": "The list ranks definitive federal contracts (award types A through D) by total award value where the currently reported period-of-performance end date falls within the next 12 months, drawn from the 25 industry markets GovHub tracks. End dates move: agencies exercise options and issue modifications that extend performance, and the Department of Defense reports awards on a delay of roughly 90 days. Treat an end date as the signal to start positioning, not as a guaranteed solicitation date."
       }
     ]
   },
   "faq": [
     {
       "q": "Which large federal contracts are expiring soon?",
-      "a": "Large federal contracts expiring soon include NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC, $44.1B; CONSOLIDATED NUCLEAR SECURITY, LLC, $35.2B; THE BOEING COMPANY, $32B and $18.1B; SAVANNAH RIVER NUCLEAR SOLUTIONS LLC, $28B; LOCKHEED MARTIN SERVICES, LLC, $20.6B; and others listed such as BELL BOEING JOINT PROJECT OFFICE, $7B and CHEMONICS INTERNATIONAL, INC., $6.7B. These contracts represent the largest total contract values with periods of performance ending within the next 12 months."
+      "a": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC's $44.4B contract with Department of Energy is the largest tracked federal contract ending in the next 12 months, with a period of performance that runs through April 2027."
     },
     {
       "q": "What is a contract recompete?",
-      "a": "A contract recompete is the process the government uses to re-solicit work when a contract’s period of performance ends and the agency seeks to award the work again through competition or a new award. Recompetes can follow the current contractor’s performance period and can include option years or modifications."
+      "a": "A recompete is the new competition that happens when an existing federal contract reaches the end of its period of performance and the agency competes the requirement again. Incumbents must re-win the work, which makes expiring contracts a strong early signal of upcoming opportunities."
     },
     {
       "q": "How current is this recompete data?",
-      "a": "This recompete data covers FY2027 to date. The note clarifies that award value figures are total contract values for contracts whose period of performance ends within the next 12 months and that end dates can be extended by options and modifications."
+      "a": "The list refreshes weekly from USAspending.gov award data and reflects currently reported period-of-performance end dates. End dates change when agencies exercise options or extend contracts, and Department of Defense awards are reported on a delay of roughly 90 days."
     }
   ],
   "related": [
@@ -1108,12 +1108,8 @@
       "href": "/insights/vendor/savannah-river-nuclear-solutions/"
     },
     {
-      "label": "Southwest Valley Constructors federal contracts",
-      "href": "/insights/vendor/southwest-valley-constructors/"
-    },
-    {
-      "label": "Booz Allen Hamilton federal contracts",
-      "href": "/insights/vendor/booz-allen-hamilton/"
+      "label": "Amentum Services federal contracts",
+      "href": "/insights/vendor/amentum-services/"
     }
   ],
   "crossLinksHeading": "Incumbent vendor profiles",

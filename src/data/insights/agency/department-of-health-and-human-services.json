@@ -1,20 +1,20 @@
 {
   "pageType": "agency",
   "slug": "department-of-health-and-human-services",
-  "title": "What HHS Buys: $1.2B in Contracts, FY2027",
+  "title": "What HHS Buys: $2.2B in Contracts, FY2027",
   "h1": "Department of Health and Human Services: Federal Contract Spending & Top Vendors",
-  "metaDescription": "Department of Health and Human Services obligated $1.2B in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
-  "updated": "2026-11-23",
+  "metaDescription": "Department of Health and Human Services obligated $2.2B in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
+  "updated": "2026-12-15",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-11-23"
+    "end": "2026-12-15"
   },
   "stats": {
-    "totalObligations": 1234249786.83,
-    "awardCount": 2712,
-    "yoyGrowthPct": -95,
-    "avgAwardSize": 455107,
+    "totalObligations": 2203680453.74,
+    "awardCount": 4391,
+    "yoyGrowthPct": -91.1,
+    "avgAwardSize": 501863,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,7 +28,7 @@
           "points": [
             [
               "FY22",
-              33389506244.02
+              33389685203.12
             ],
             [
               "FY23",
@@ -36,25 +36,25 @@
             ],
             [
               "FY24",
-              29868512243
+              29896361100.98
             ],
             [
               "FY25",
-              21290123256.88
+              21289626467.65
             ],
             [
               "FY26",
-              24859604564.72
+              24855472830.03
             ],
             [
               "FY27",
-              1234249786.83
+              2203680453.74
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 95.0% year over year, from $24.9B in FY2026 to $1.2B in FY2027 to date."
+      "takeaway": "Obligations fell 91.1% year over year, from $24.9B in FY2026 to $2.2B in FY2027 to date."
     },
     {
       "id": "department-of-health-and-human-services-top-naics",
@@ -66,49 +66,49 @@
           "points": [
             [
               "Computer Systems Design Services",
-              241710356.58
-            ],
-            [
-              "Direct Health and Medical Insurance Carriers",
-              102189380.24
-            ],
-            [
-              "Custom Computer Programming Services",
-              92505995.27
+              409625114.97
             ],
             [
               "Other Computer Related Services",
-              84559735.99
+              249352781.24
             ],
             [
-              "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
-              82061610.43
+              "Direct Health and Medical Insurance Carriers",
+              192593039.24
+            ],
+            [
+              "Custom Computer Programming Services",
+              170104817.81
             ],
             [
               "All Other Professional, Scientific, and Technical Services",
-              73278689.24
-            ],
-            [
-              "Facilities Support Services",
-              69511316.12
+              128844066.26
             ],
             [
               "Administrative Management and General Management Consulting Services",
-              53083416.36
+              122895603.77
+            ],
+            [
+              "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
+              117742432.14
+            ],
+            [
+              "Facilities Support Services",
+              81501974.8
             ],
             [
               "Marketing Research and Public Opinion Polling",
-              42227095.7
+              52086029.39
             ],
             [
-              "Research and Development in Biotechnology (except Nanobiotechnology)",
-              40881859.79
+              "Other Scientific and Technical Consulting Services",
+              51118044.39
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Computer Systems Design Services was Health and Human Services's largest contract category, with $242M obligated (19.6% of contract spending)."
+      "takeaway": "Computer Systems Design Services was Health and Human Services's largest contract category, with $410M obligated (18.6% of contract spending)."
     },
     {
       "id": "department-of-health-and-human-services-top-vendors",
@@ -119,12 +119,20 @@
           "label": "Obligations",
           "points": [
             [
-              "ACCENTURE FEDERAL SERVICES LLC",
-              69549107
+              "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
+              103622588.88
             ],
             [
-              "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
-              62855348.54
+              "HEALTHEDGE SOFTWARE, INC.",
+              90575403.24
+            ],
+            [
+              "NOVITAS SOLUTIONS, INC.",
+              73306938
+            ],
+            [
+              "ACCENTURE FEDERAL SERVICES LLC",
+              69549107
             ],
             [
               "WELLPOINT FEDERAL SOLUTIONS, INC.",
@@ -135,34 +143,26 @@
               61968099.85
             ],
             [
+              "CGI FEDERAL INC.",
+              54171175.24
+            ],
+            [
               "FOUR SEASONS ENVIRONMENTAL INC",
               51892030
             ],
             [
-              "NATIONAL OPINION RESEARCH CENTER",
-              46672893
-            ],
-            [
-              "WISCONSIN PHYSICIANS SERVICE INSURANCE CORP.",
-              41836062
-            ],
-            [
-              "C&T TECHNOLOGIES LLC",
-              38648020.9
-            ],
-            [
-              "SAFEGUARD SERVICES LLC",
-              35425268.07
-            ],
-            [
               "WESTAT, INC.",
-              33226840.6
+              51691768.86
+            ],
+            [
+              "NATIONAL OPINION RESEARCH CENTER",
+              47948474.99
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "ACCENTURE FEDERAL SERVICES LLC led all Health and Human Services contractors with $69.5M, 5.6% of obligations."
+      "takeaway": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC. led all Health and Human Services contractors with $104M, 4.7% of obligations."
     }
   ],
   "crossLinks": [
@@ -171,16 +171,16 @@
       "href": "/insights/naics/541512/"
     },
     {
-      "label": "NAICS 541511: Custom Computer Programming Services",
-      "href": "/insights/naics/541511/"
-    },
-    {
       "label": "NAICS 541519: Other Computer Related Services",
       "href": "/insights/naics/541519/"
     },
     {
-      "label": "NAICS 541715: Research and Development in the Physical, Engineering, and Life Sciences",
-      "href": "/insights/naics/541715/"
+      "label": "NAICS 541511: Custom Computer Programming Services",
+      "href": "/insights/naics/541511/"
+    },
+    {
+      "label": "NAICS 541990: All Other Professional, Scientific, and Technical Services",
+      "href": "/insights/naics/541990/"
     }
   ],
   "tables": [
@@ -195,21 +195,37 @@
         [
           1,
           {
+            "text": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
+            "href": "https://www.usaspending.gov/recipient/455555be-773d-eab1-1e6b-7b94400b757e-C/latest/"
+          },
+          103622588.88
+        ],
+        [
+          2,
+          {
+            "text": "HEALTHEDGE SOFTWARE, INC.",
+            "href": "https://www.usaspending.gov/recipient/d88c053d-a4ea-5095-af3e-25eca01fd653-C/latest/"
+          },
+          90575403.24
+        ],
+        [
+          3,
+          {
+            "text": "NOVITAS SOLUTIONS, INC.",
+            "href": "https://www.usaspending.gov/recipient/07344146-ebdc-c97f-7f90-948c2627417f-C/latest/"
+          },
+          73306938
+        ],
+        [
+          4,
+          {
             "text": "ACCENTURE FEDERAL SERVICES LLC",
             "href": "https://www.usaspending.gov/recipient/d41a6b8a-9d6a-0d28-7e24-989e31731aad-C/latest/"
           },
           69549107
         ],
         [
-          2,
-          {
-            "text": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
-            "href": "https://www.usaspending.gov/recipient/455555be-773d-eab1-1e6b-7b94400b757e-C/latest/"
-          },
-          62855348.54
-        ],
-        [
-          3,
+          5,
           {
             "text": "WELLPOINT FEDERAL SOLUTIONS, INC.",
             "href": "https://www.usaspending.gov/recipient/9668679c-e45b-76b9-c5c8-62cd7c157d08-C/latest/"
@@ -217,7 +233,7 @@
           62589645.66
         ],
         [
-          4,
+          6,
           {
             "text": "SOFTRAMS LLC",
             "href": "https://www.usaspending.gov/recipient/032a0d60-c2bc-9e9b-abe5-d6e488d48084-C/latest/"
@@ -225,7 +241,15 @@
           61968099.85
         ],
         [
-          5,
+          7,
+          {
+            "text": "CGI FEDERAL INC.",
+            "href": "https://www.usaspending.gov/recipient/d86df7af-f6c1-a07a-ccc4-ec74331bafc5-C/latest/"
+          },
+          54171175.24
+        ],
+        [
+          8,
           {
             "text": "FOUR SEASONS ENVIRONMENTAL INC",
             "href": "https://www.usaspending.gov/recipient/7936145a-09f2-03b7-78c4-0aaaefa2fe6b-C/latest/"
@@ -233,44 +257,20 @@
           51892030
         ],
         [
-          6,
-          {
-            "text": "NATIONAL OPINION RESEARCH CENTER",
-            "href": "https://www.usaspending.gov/recipient/5e7406f6-85c5-7077-5ebb-789745b75e2d-C/latest/"
-          },
-          46672893
-        ],
-        [
-          7,
-          {
-            "text": "WISCONSIN PHYSICIANS SERVICE INSURANCE CORP.",
-            "href": "https://www.usaspending.gov/recipient/54204e8f-2291-76fb-a803-7f5a2ca609f2-C/latest/"
-          },
-          41836062
-        ],
-        [
-          8,
-          {
-            "text": "C&T TECHNOLOGIES LLC",
-            "href": "https://www.usaspending.gov/recipient/01db7aa1-8f24-0243-454a-78e33f7ab54b-C/latest/"
-          },
-          38648020.9
-        ],
-        [
           9,
-          {
-            "text": "SAFEGUARD SERVICES LLC",
-            "href": "https://www.usaspending.gov/recipient/27790fe4-47c7-0d3f-5ff9-316d14d4319d-C/latest/"
-          },
-          35425268.07
-        ],
-        [
-          10,
           {
             "text": "WESTAT, INC.",
             "href": "https://www.usaspending.gov/recipient/1a05eb77-da74-5790-7cc1-11f261fd252e-C/latest/"
           },
-          33226840.6
+          51691768.86
+        ],
+        [
+          10,
+          {
+            "text": "NATIONAL OPINION RESEARCH CENTER",
+            "href": "https://www.usaspending.gov/recipient/5e7406f6-85c5-7077-5ebb-789745b75e2d-C/latest/"
+          },
+          47948474.99
         ]
       ]
     },
@@ -301,13 +301,21 @@
         [
           3,
           {
+            "text": "LEIDOS BIOMEDICAL RESEARCH INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75N91025F00016_7529_75N91019D00024_7529/"
+          },
+          825985690.65
+        ],
+        [
+          4,
+          {
             "text": "PALMETTO GBA, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC22C0037_7530_-NONE-_-NONE-/"
           },
           817981700
         ],
         [
-          4,
+          5,
           {
             "text": "ACCENTURE FEDERAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC21F0002_7530_HHSM500201600003I_7530/"
@@ -315,7 +323,7 @@
           796233862.71
         ],
         [
-          5,
+          6,
           {
             "text": "HENSEL PHELPS CONSTRUCTION CO",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75N99022F00003_7529_75N99019D00016_7529/"
@@ -323,7 +331,7 @@
           768984552
         ],
         [
-          6,
+          7,
           {
             "text": "WELLPOINT FEDERAL SOLUTIONS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC20C0026_7530_-NONE-_-NONE-/"
@@ -331,7 +339,7 @@
           631537193.07
         ],
         [
-          7,
+          8,
           {
             "text": "SIGA TECHNOLOGIES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75A50118C00019_7505_-NONE-_-NONE-/"
@@ -339,7 +347,7 @@
           626506870
         ],
         [
-          8,
+          9,
           {
             "text": "NORIDIAN HEALTHCARE SOLUTIONS, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC21C0003_7530_-NONE-_-NONE-/"
@@ -347,7 +355,7 @@
           602103601
         ],
         [
-          9,
+          10,
           {
             "text": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC25FJ022_7530_47QTCK18D0003_4732/"
@@ -355,7 +363,7 @@
           593446059
         ],
         [
-          10,
+          11,
           {
             "text": "NOVITAS SOLUTIONS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC21C0019_7530_-NONE-_-NONE-/"
@@ -363,7 +371,7 @@
           545192327.49
         ],
         [
-          11,
+          12,
           {
             "text": "WELLPOINT FEDERAL SOLUTIONS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500201700002C_7530_-NONE-_-NONE-/"
@@ -371,7 +379,7 @@
           505264738
         ],
         [
-          12,
+          13,
           {
             "text": "VERIZON BUSINESS NETWORK SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75P00120F80177_7570_GS00Q17NSD3009_4732/"
@@ -379,7 +387,7 @@
           497614042.34
         ],
         [
-          13,
+          14,
           {
             "text": "WELLPOINT FEDERAL SOLUTIONS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC22C0003_7530_-NONE-_-NONE-/"
@@ -387,7 +395,7 @@
           483699367.85
         ],
         [
-          14,
+          15,
           {
             "text": "WISCONSIN PHYSICIANS SERVICE INSURANCE CORP.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC19C0043_7530_-NONE-_-NONE-/"
@@ -395,7 +403,7 @@
           429071137
         ],
         [
-          15,
+          16,
           {
             "text": "LEIDOS BIOMEDICAL RESEARCH INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75N91024F00011_7529_75N91019D00024_7529/"
@@ -403,7 +411,7 @@
           398925092.88
         ],
         [
-          16,
+          17,
           {
             "text": "WISCONSIN PHYSICIANS SERVICE INSURANCE CORP.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC19C0002_7530_-NONE-_-NONE-/"
@@ -411,7 +419,15 @@
           381215520.37
         ],
         [
-          17,
+          18,
+          {
+            "text": "PLOWSHARE GROUP, INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75D30120F09371_7523_GS23F0158L_4730/"
+          },
+          373880937.69
+        ],
+        [
+          19,
           {
             "text": "ICON GOVERNMENT AND PUBLIC HEALTH SOLUTIONS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75A50123F33006_7505_75A50120D00017_7505/"
@@ -419,7 +435,15 @@
           330226484
         ],
         [
-          18,
+          20,
+          {
+            "text": "FIRST COAST SERVICE OPTIONS, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC22C0018_7530_-NONE-_-NONE-/"
+          },
+          319833361
+        ],
+        [
+          21,
           {
             "text": "PERATON ENTERPRISE SOLUTIONS LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHS0001_7524_HHSF223200850014I_7524/"
@@ -427,7 +451,7 @@
           317457831.44
         ],
         [
-          19,
+          22,
           {
             "text": "CGI FEDERAL INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500201600006U_7530_HHSN316201200011W_7529/"
@@ -435,15 +459,15 @@
           293726506.77
         ],
         [
-          20,
+          23,
           {
             "text": "CGS ADMINISTRATORS, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC20C0025_7530_-NONE-_-NONE-/"
           },
-          263798373
+          265871352
         ],
         [
-          21,
+          24,
           {
             "text": "COGNOSANTE MVH LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC22F0005_7530_47QTCA19D00AJ_4732/"
@@ -451,65 +475,41 @@
           262486572.64
         ],
         [
-          22,
+          25,
           {
             "text": "SAFEGUARD SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500T0001_7530_HHSM500201600083I_7530/"
           },
           254504920.5
-        ],
-        [
-          23,
-          {
-            "text": "PALMETTO GBA, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC24C0023_7530_-NONE-_-NONE-/"
-          },
-          230300187.99
-        ],
-        [
-          24,
-          {
-            "text": "MAPP BIOPHARMACEUTICAL, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_75A50122C00061_7505_-NONE-_-NONE-/"
-          },
-          223292318.58
-        ],
-        [
-          25,
-          {
-            "text": "RESEARCH TRIANGLE INSTITUTE",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_75S20322C00001_7522_-NONE-_-NONE-/"
-          },
-          220989089
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "The Department of Health and Human Services obligated $1.2B in contracts in FY2027 to date, across 2,712 awards with an average award size of $455K. Obligations fell 95.0% year over year, after several prior years with much larger totals: FY22 and FY23 were each $33.4B, FY24 was $29.9B, FY25 was $21.3B, and FY26 was $24.9B. Spending so far in FY2027 concentrates in technology and health services categories, led by Computer Systems Design Services at $242M and Direct Health and Medical Insurance Carriers at $102M. The Department of Health and Human Services also obligated funds in Custom Computer Programming Services ($92.5M), Other Computer Related Services ($84.6M), and several research, consulting, and facilities categories. The vendor list for FY2027 to date shows a mix of large systems integrators and specialty firms, led by ACCENTURE FEDERAL SERVICES LLC at $69.5M, GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC. at $62.9M, and WELLPOINT FEDERAL SOLUTIONS, INC. at $62.6M. These figures reflect fiscal year to date obligations; current-year totals are partial.",
+    "intro": "In FY2027 to date, Department of Health and Human Services obligated $2.2B across 4,391 contract awards. That is down 91.1% year over year. The average award size was $502K.",
     "sections": [
       {
-        "heading": "How big is HHS contracting this fiscal year?",
-        "body": "The Department of Health and Human Services obligated $1.2B in FY2027 to date across 2,712 awards. Obligations fell 95.0% year over year compared with the prior fiscal period. Average award size was $455K, indicating many mid-sized awards rather than a few very large contracts. Prior fiscal years show much larger totals, with FY26 at $24.9B and FY25 at $21.3B."
+        "heading": "What does Health and Human Services buy?",
+        "body": "Computer Systems Design Services was Department of Health and Human Services's largest contract category in FY2027 to date, with $410M obligated, or 18.6% of its contract spending."
       },
       {
-        "heading": "Where are the dollars going within HHS?",
-        "body": "Computer Systems Design Services is the largest category at $242M, followed by Direct Health and Medical Insurance Carriers at $102M and Custom Computer Programming Services at $92.5M. The Department of Health and Human Services also obligated funds to Other Computer Related Services ($84.6M), research categories including $82.1M for physical, engineering, and life sciences R&D, and $40.9M for biotechnology R&D. Professional services, facilities support, and market research categories round out the top ten."
+        "heading": "Who are Health and Human Services's largest contractors?",
+        "body": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC. led all Department of Health and Human Services contractors with $104M in obligations during FY2027 to date, a 4.7% share."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Department of Health and Human Services spend on contracts?",
-      "a": "The Department of Health and Human Services obligated $1.2B in contracts in FY2027 to date. The agency placed 2,712 awards with an average award size of $455K, and obligations fell 95.0% year over year; prior fiscal years were much larger, including FY26 at $24.9B and FY25 at $21.3B."
+      "a": "Department of Health and Human Services obligated $2.2B on federal contracts in FY2027 to date, across 4,391 awards."
     },
     {
       "q": "What does Health and Human Services buy?",
-      "a": "Health and Human Services buys technology, insurance, research, and professional services. Top categories in FY2027 to date include Computer Systems Design Services ($242M), Direct Health and Medical Insurance Carriers ($102M), Custom Computer Programming Services ($92.5M), Other Computer Related Services ($84.6M), and Research and Development in the Physical, Engineering, and Life Sciences ($82.1M)."
+      "a": "Health and Human Services's largest contract category is Computer Systems Design Services, with $410M obligated in FY2027 to date."
     },
     {
       "q": "Who are Health and Human Services's largest contractors?",
-      "a": "The Department of Health and Human Services's largest contractors in FY2027 to date are ACCENTURE FEDERAL SERVICES LLC ($69.5M), GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC. ($62.9M), and WELLPOINT FEDERAL SOLUTIONS, INC. ($62.6M). Other top vendors include SOFTRAMS LLC ($62M), FOUR SEASONS ENVIRONMENTAL INC ($51.9M), and NATIONAL OPINION RESEARCH CENTER ($46.7M)."
+      "a": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC. is Health and Human Services's largest contractor by obligated dollars in FY2027 to date, with $104M."
     }
   ],
   "related": [

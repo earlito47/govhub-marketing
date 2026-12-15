@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "new-hampshire",
-  "title": "New Hampshire Federal Contracts: $1.9B in FY2026",
+  "title": "New Hampshire Federal Contracts: $50.9M in FY2027",
   "h1": "Federal Contracts in New Hampshire: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $1.9B to contractors in New Hampshire in FY2026 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-09-28",
+  "metaDescription": "Federal agencies obligated $50.9M to contractors in New Hampshire in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-15",
   "fyWindow": {
-    "label": "FY2026 to date",
-    "start": "2025-10-01",
-    "end": "2026-09-28"
+    "label": "FY2027 to date",
+    "start": "2026-10-01",
+    "end": "2026-12-15"
   },
   "stats": {
-    "totalObligations": 1855421518.38,
-    "awardCount": 4091,
-    "yoyGrowthPct": -36.3,
-    "avgAwardSize": 453537,
+    "totalObligations": 50882464.12,
+    "awardCount": 293,
+    "yoyGrowthPct": -98,
+    "avgAwardSize": 173660,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -26,10 +26,6 @@
         {
           "label": "Obligations",
           "points": [
-            [
-              "FY21",
-              1753350195.07
-            ],
             [
               "FY22",
               1729973969.56
@@ -44,209 +40,213 @@
             ],
             [
               "FY25",
-              2914447921.56
+              2914449271.17
             ],
             [
               "FY26",
-              1855421518.38
+              2592924112.85
+            ],
+            [
+              "FY27",
+              50882464.12
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 36.3% year over year, from $2.9B in FY2025 to $1.9B in FY2026 to date."
+      "takeaway": "Obligations fell 98.0% year over year, from $2.6B in FY2026 to $50.9M in FY2027 to date."
     },
     {
       "id": "new-hampshire-top-agencies",
       "type": "bar",
-      "title": "Top 10 buying agencies, FY2026 to date",
+      "title": "Top 10 buying agencies, FY2027 to date",
       "series": [
         {
           "label": "Obligations",
           "points": [
             [
-              "Department of Defense",
-              1535368108.76
-            ],
-            [
               "Department of Transportation",
-              63118100.97
-            ],
-            [
-              "Department of the Treasury",
-              56065237.76
+              14006558.76
             ],
             [
               "Department of Veterans Affairs",
-              38796360.32
-            ],
-            [
-              "Department of Justice",
-              38719214.5
-            ],
-            [
-              "Department of Health and Human Services",
-              28590075.67
-            ],
-            [
-              "National Aeronautics and Space Administration",
-              25059383.59
-            ],
-            [
-              "Department of Homeland Security",
-              13569223.69
-            ],
-            [
-              "Department of Commerce",
-              12529201.2
+              13687233.5
             ],
             [
               "Department of Labor",
-              11301437.48
+              7881540.65
+            ],
+            [
+              "National Aeronautics and Space Administration",
+              5235461.66
+            ],
+            [
+              "Department of State",
+              3326115.69
+            ],
+            [
+              "Department of Justice",
+              2194158.8
+            ],
+            [
+              "General Services Administration",
+              2193685.11
+            ],
+            [
+              "Department of the Interior",
+              1980910.24
+            ],
+            [
+              "Securities and Exchange Commission",
+              182991.82
+            ],
+            [
+              "Department of Agriculture",
+              120246.57
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Defense was the top federal buyer in New Hampshire, obligating $1.5B (82.8% of the state total)."
+      "takeaway": "Department of Transportation was the top federal buyer in New Hampshire, obligating $14M (27.5% of the state total)."
     },
     {
       "id": "new-hampshire-top-vendors",
       "type": "bar",
-      "title": "Top 10 vendors, FY2026 to date",
+      "title": "Top 10 vendors, FY2027 to date",
       "series": [
         {
           "label": "Obligations",
           "points": [
             [
-              "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-              756198853.22
-            ],
-            [
-              "SIG SAUER INC.",
-              315418188.21
-            ],
-            [
-              "ENVISION TECHNOLOGY, LLC",
-              69052448
-            ],
-            [
-              "IRON MOUNTAIN INFORMATION MANAGEMENT LLC",
-              60788922.23
-            ],
-            [
-              "BAE SYSTEMS INFORMATION & ELECTRONIC SYSTEMS INTEGRATION INC",
-              54176484.98
-            ],
-            [
               "RUSS BASSETT CORP",
-              45401780.58
+              9420282
             ],
             [
-              "L3 TECHNOLOGIES, INC.",
-              43794462.51
+              "ADAMS AND ASSOCIATES INC",
+              6598540.65
             ],
             [
-              "AVON PROTECTION CERADYNE LLC",
-              43484990.5
+              "VETERANS DEVELOPMENT CORPORATION, INC.",
+              4044542.52
             ],
             [
-              "PORT CITY AIR",
-              36642500.26
+              "CREARE LLC",
+              3857559
             ],
             [
-              "TELEDYNE INSTRUMENTS INC",
-              32221591.47
+              "CHOISYS TECHNOLOGY INC.",
+              3331595.75
+            ],
+            [
+              "JACOBS ENGINEERING GROUP INC.",
+              2653555
+            ],
+            [
+              "DAE SUNG LLC",
+              2523169.83
+            ],
+            [
+              "CORNERSTONE CONSTRUCTION SERVICES, LLC",
+              2390000
+            ],
+            [
+              "NOVOCURE INC",
+              1907070.65
+            ],
+            [
+              "RES-CARE, INC",
+              1399045
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC. led all contractors in New Hampshire with $756M, 40.8% of the state total."
+      "takeaway": "RUSS BASSETT CORP led all contractors in New Hampshire with $9.4M, 18.5% of the state total."
     },
     {
       "id": "new-hampshire-top-naics",
       "type": "bar",
-      "title": "Top 10 industries (NAICS), FY2026 to date",
+      "title": "Top 10 industries (NAICS), FY2027 to date",
       "series": [
         {
           "label": "Obligations",
           "points": [
             [
-              "Other Aircraft Parts and Auxiliary Equipment Manufacturing",
-              333149965.49
+              "Office Furniture (except Wood) Manufacturing",
+              9423720.44
             ],
             [
-              "Small Arms, Ordnance, and Ordnance Accessories Manufacturing",
-              306501001.35
+              "Commercial and Institutional Building Construction",
+              7458591.88
             ],
             [
-              "Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing",
-              169810675.77
-            ],
-            [
-              "Other Electronic Component Manufacturing",
-              152166179.07
+              "Other Technical and Trade Schools",
+              6598540.65
             ],
             [
               "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
-              107845436.63
+              5975350.66
             ],
             [
-              "Commercial and Service Industry Machinery Manufacturing",
-              82687237.85
-            ],
-            [
-              "General Warehousing and Storage",
-              62103964.88
-            ],
-            [
-              "Aircraft Manufacturing",
-              55678332.78
+              "Office Administrative Services",
+              3331595.75
             ],
             [
               "Engineering Services",
-              55606360.44
+              3173180.63
             ],
             [
-              "Office Furniture (except Wood) Manufacturing",
-              46973871.67
+              "Facilities Support Services",
+              2524292.49
+            ],
+            [
+              "Electromedical and Electrotherapeutic Apparatus Manufacturing",
+              1857321.92
+            ],
+            [
+              "Nursing Care Facilities (Skilled Nursing Facilities)",
+              1462251.15
+            ],
+            [
+              "Siding Contractors",
+              1283000
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Other Aircraft Parts and Auxiliary Equipment Manufacturing was the largest industry in New Hampshire, with $333M obligated."
+      "takeaway": "Office Furniture (except Wood) Manufacturing was the largest industry in New Hampshire, with $9.4M obligated."
     }
   ],
   "crossLinks": [
     {
-      "label": "Department of Defense contracts",
-      "href": "/insights/agency/department-of-defense/"
-    },
-    {
       "label": "Department of Transportation contracts",
       "href": "/insights/agency/department-of-transportation/"
-    },
-    {
-      "label": "Department of the Treasury contracts",
-      "href": "/insights/agency/department-of-the-treasury/"
     },
     {
       "label": "Department of Veterans Affairs contracts",
       "href": "/insights/agency/department-of-veterans-affairs/"
     },
     {
-      "label": "NAICS 334511: Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing",
-      "href": "/insights/naics/334511/"
+      "label": "National Aeronautics and Space Administration contracts",
+      "href": "/insights/agency/national-aeronautics-and-space-administration/"
+    },
+    {
+      "label": "Department of State contracts",
+      "href": "/insights/agency/department-of-state/"
+    },
+    {
+      "label": "NAICS 236220: Commercial and Institutional Building Construction",
+      "href": "/insights/naics/236220/"
     },
     {
       "label": "NAICS 541715: Research and Development in the Physical, Engineering, and Life Sciences",
       "href": "/insights/naics/541715/"
     },
     {
-      "label": "NAICS 336411: Aircraft Manufacturing",
-      "href": "/insights/naics/336411/"
+      "label": "NAICS 561110: Office Administrative Services",
+      "href": "/insights/naics/561110/"
     },
     {
       "label": "NAICS 541330: Engineering Services",
@@ -265,87 +265,87 @@
         [
           1,
           {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/recipient/cdc6b956-a9c8-8548-7902-4512c9ccb343-C/latest/"
+            "text": "RUSS BASSETT CORP",
+            "href": "https://www.usaspending.gov/recipient/a1a28ffc-13c6-298d-5cf8-9c1803e9981f-C/latest/"
           },
-          756198853.22
+          9420282
         ],
         [
           2,
           {
-            "text": "SIG SAUER INC.",
-            "href": "https://www.usaspending.gov/recipient/0171220c-321a-4609-5065-af7e04637e51-C/latest/"
+            "text": "ADAMS AND ASSOCIATES INC",
+            "href": "https://www.usaspending.gov/recipient/ffae81b7-8d4e-c9dc-555a-f0aa0d9adf7e-C/latest/"
           },
-          315418188.21
+          6598540.65
         ],
         [
           3,
           {
-            "text": "ENVISION TECHNOLOGY, LLC",
-            "href": "https://www.usaspending.gov/recipient/c002ebdb-9bb0-a4f2-a55b-0ba974525e23-C/latest/"
+            "text": "VETERANS DEVELOPMENT CORPORATION, INC.",
+            "href": "https://www.usaspending.gov/recipient/87798ff6-9a29-9efd-f1b2-b3e3bbf326a4-C/latest/"
           },
-          69052448
+          4044542.52
         ],
         [
           4,
           {
-            "text": "IRON MOUNTAIN INFORMATION MANAGEMENT LLC",
-            "href": "https://www.usaspending.gov/recipient/c26fd0ee-9777-5d09-8189-a9b89ea1ece5-C/latest/"
+            "text": "CREARE LLC",
+            "href": "https://www.usaspending.gov/recipient/4491538c-a280-803a-dc2f-2156613e47d8-C/latest/"
           },
-          60788922.23
+          3857559
         ],
         [
           5,
           {
-            "text": "BAE SYSTEMS INFORMATION & ELECTRONIC SYSTEMS INTEGRATION INC",
-            "href": "https://www.usaspending.gov/recipient/41b06c1a-0f89-0295-73fe-b02fc8e8f02e-C/latest/"
+            "text": "CHOISYS TECHNOLOGY INC.",
+            "href": "https://www.usaspending.gov/recipient/e7d3e9f1-1717-9a94-caa4-d2b398336d66-C/latest/"
           },
-          54176484.98
+          3331595.75
         ],
         [
           6,
           {
-            "text": "RUSS BASSETT CORP",
-            "href": "https://www.usaspending.gov/recipient/a1a28ffc-13c6-298d-5cf8-9c1803e9981f-C/latest/"
+            "text": "JACOBS ENGINEERING GROUP INC.",
+            "href": "https://www.usaspending.gov/recipient/7eef1309-dbd8-4f2e-ef41-466e2954300d-C/latest/"
           },
-          45401780.58
+          2653555
         ],
         [
           7,
           {
-            "text": "L3 TECHNOLOGIES, INC.",
-            "href": "https://www.usaspending.gov/recipient/99445697-56a1-e0c2-2dae-1cf1845f27a1-C/latest/"
+            "text": "DAE SUNG LLC",
+            "href": "https://www.usaspending.gov/recipient/30ad4c9f-f284-81a7-19ad-fdbaa105e280-C/latest/"
           },
-          43794462.51
+          2523169.83
         ],
         [
           8,
           {
-            "text": "AVON PROTECTION CERADYNE LLC",
-            "href": "https://www.usaspending.gov/recipient/3bd692bd-e33f-d5e6-2103-c85c47718a10-C/latest/"
+            "text": "CORNERSTONE CONSTRUCTION SERVICES, LLC",
+            "href": "https://www.usaspending.gov/recipient/a7740da1-d354-092a-8562-76e602adfdbc-C/latest/"
           },
-          43484990.5
+          2390000
         ],
         [
           9,
           {
-            "text": "PORT CITY AIR",
-            "href": "https://www.usaspending.gov/recipient/1464c2b6-f183-64f7-7232-824838834fb4-C/latest/"
+            "text": "NOVOCURE INC",
+            "href": "https://www.usaspending.gov/recipient/d6c4edfb-8204-8882-3dd9-80250825f7eb-C/latest/"
           },
-          36642500.26
+          1907070.65
         ],
         [
           10,
           {
-            "text": "TELEDYNE INSTRUMENTS INC",
-            "href": "https://www.usaspending.gov/recipient/a774a0ec-cb08-8204-cf49-a774bba7b2c5-C/latest/"
+            "text": "RES-CARE, INC",
+            "href": "https://www.usaspending.gov/recipient/c06681d2-86bd-4ff7-0e69-58bcd5a207d1-C/latest/"
           },
-          32221591.47
+          1399045
         ]
       ]
     },
     {
-      "title": "Largest awards, FY2026 to date",
+      "title": "Largest awards, FY2027 to date",
       "columns": [
         "Rank",
         "Recipient",
@@ -356,256 +356,256 @@
         [
           1,
           {
-            "text": "BAE SYSTEMS INFORMATION & ELECTRONIC SYSTEMS INTEGRATION INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001924F0116_9700_N0001919D0026_9700/"
-          },
-          430355383.86,
-          "Department of Defense"
-        ],
-        [
-          2,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001919C0001_9700_-NONE-_-NONE-/"
-          },
-          379643050.7,
-          "Department of Defense"
-        ],
-        [
-          3,
-          {
-            "text": "BAE SYSTEMS INFORMATION & ELECTRONIC SYSTEMS INTEGRATION INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001925F0311_9700_N0001925D0018_9700/"
-          },
-          322465000,
-          "Department of Defense"
-        ],
-        [
-          4,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0003916C0087_9700_-NONE-_-NONE-/"
-          },
-          302524358.77,
-          "Department of Defense"
-        ],
-        [
-          5,
-          {
-            "text": "L3 TECHNOLOGIES, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W91CRB25F0072_9700_W91CRB24D0002_9700/"
-          },
-          262939031.29,
-          "Department of Defense"
-        ],
-        [
-          6,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001924C0003_9700_-NONE-_-NONE-/"
-          },
-          249583677.96,
-          "Department of Defense"
-        ],
-        [
-          7,
-          {
-            "text": "BAE SYSTEMS INFORMATION & ELECTRONIC SYSTEMS INTEGRATION INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001920F0426_9700_N0001919D0026_9700/"
-          },
-          243337066.83,
-          "Department of Defense"
-        ],
-        [
-          8,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_FA862021F4703_9700_FA862016G3028_9700/"
-          },
-          231480446,
-          "Department of Defense"
-        ],
-        [
-          9,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_FA862024F4706_9700_FA862021G4028_9700/"
-          },
-          192183363,
-          "Department of Defense"
-        ],
-        [
-          10,
-          {
-            "text": "BAE SYSTEMS INFORMATION & ELECTRONIC SYSTEMS INTEGRATION INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001923F0360_9700_N0001919D0026_9700/"
-          },
-          161993839,
-          "Department of Defense"
-        ],
-        [
-          11,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_FA862021F4706_9700_FA862016G3028_9700/"
-          },
-          141644877,
-          "Department of Defense"
-        ],
-        [
-          12,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_FA862024F4704_9700_FA862021G4028_9700/"
-          },
-          128721478,
-          "Department of Defense"
-        ],
-        [
-          13,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001923C0029_9700_-NONE-_-NONE-/"
-          },
-          128459311.28,
-          "Department of Defense"
-        ],
-        [
-          14,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001924F0095_9700_N0001922G0009_9700/"
-          },
-          122090648,
-          "Department of Defense"
-        ],
-        [
-          15,
-          {
-            "text": "SOLID STATE SCIENTIFIC CORPORATION",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_FA873023CB015_9700_-NONE-_-NONE-/"
-          },
-          115560311.32,
-          "Department of Defense"
-        ],
-        [
-          16,
-          {
-            "text": "BAE SYSTEMS INFORMATION & ELECTRONIC SYSTEMS INTEGRATION INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001922F2426_9700_N0001919D0026_9700/"
-          },
-          108642525,
-          "Department of Defense"
-        ],
-        [
-          17,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N0001924C0010_9700_-NONE-_-NONE-/"
-          },
-          103178536,
-          "Department of Defense"
-        ],
-        [
-          18,
-          {
-            "text": "SIG SAUER INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W15QKN26F0164_9700_W15QKN22D0008_9700/"
-          },
-          102990776,
-          "Department of Defense"
-        ],
-        [
-          19,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_FA862025FB041_9700_FA862021G4028_9700/"
-          },
-          98614224,
-          "Department of Defense"
-        ],
-        [
-          20,
-          {
-            "text": "SIG SAUER INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W15QKN26F0052_9700_W15QKN22D0008_9700/"
-          },
-          95875620,
-          "Department of Defense"
-        ],
-        [
-          21,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W58RGZ26F0040_9700_W58RGZ21D0010_9700/"
-          },
-          95448514,
-          "Department of Defense"
-        ],
-        [
-          22,
-          {
-            "text": "SIG SAUER INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W15QKN25C0021_9700_-NONE-_-NONE-/"
-          },
-          95245083.75,
-          "Department of Defense"
-        ],
-        [
-          23,
-          {
-            "text": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_FA862026FB054_9700_FA862021G4028_9700/"
-          },
-          91537326,
-          "Department of Defense"
-        ],
-        [
-          24,
-          {
-            "text": "BAE SYSTEMS INFORMATION & ELECTRONIC SYSTEMS INTEGRATION INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_N6523623C8008_9700_-NONE-_-NONE-/"
-          },
-          90908065,
-          "Department of Defense"
-        ],
-        [
-          25,
-          {
             "text": "IRON MOUNTAIN INFORMATION MANAGEMENT LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2023H225F00139_2050_GS03F049GA_4732/"
           },
           84010741.3,
           "Department of the Treasury"
+        ],
+        [
+          2,
+          {
+            "text": "ADAMS AND ASSOCIATES INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_1605JE20C0004_1605_-NONE-_-NONE-/"
+          },
+          62458900.86,
+          "Department of Labor"
+        ],
+        [
+          3,
+          {
+            "text": "RUSS BASSETT CORP",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_697DCK26F00057_6920_697DCK26D00001_6920/"
+          },
+          53818679.98,
+          "Department of Transportation"
+        ],
+        [
+          4,
+          {
+            "text": "CHOISYS TECHNOLOGY INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21C0178_1900_-NONE-_-NONE-/"
+          },
+          49940465.79,
+          "Department of State"
+        ],
+        [
+          5,
+          {
+            "text": "UNIVERSITY SYSTEM OF NEW HAMPSHIRE",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_80ARC025CA001_8000_-NONE-_-NONE-/"
+          },
+          19189068.75,
+          "National Aeronautics and Space Administration"
+        ],
+        [
+          6,
+          {
+            "text": "UNIVERSITY SYSTEM OF NEW HAMPSHIRE",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_NNG11PA03C_8000_-NONE-_-NONE-/"
+          },
+          17106476,
+          "National Aeronautics and Space Administration"
+        ],
+        [
+          7,
+          {
+            "text": "JACOBS ENGINEERING GROUP INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_697DCK22F00729_6920_697DCK19D00002_6920/"
+          },
+          16408868.05,
+          "Department of Transportation"
+        ],
+        [
+          8,
+          {
+            "text": "MERCHANTS AUTOMOTIVE GROUP, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15M10326FA4700015_1544_15M10320AA4100059_1544/"
+          },
+          14164344,
+          "Department of Justice"
+        ],
+        [
+          9,
+          {
+            "text": "AMERITECH CONTRACTING LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77625C0115_3600_-NONE-_-NONE-/"
+          },
+          13705520.42,
+          "Department of Veterans Affairs"
+        ],
+        [
+          10,
+          {
+            "text": "ADAMS AND ASSOCIATES INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_1605JE26F00004_1605_1605JE22D0011_1605/"
+          },
+          13033157.3,
+          "Department of Labor"
+        ],
+        [
+          11,
+          {
+            "text": "UNIVERSITY SYSTEM OF NEW HAMPSHIRE",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_80GSFC25CA018_8000_-NONE-_-NONE-/"
+          },
+          11914000,
+          "National Aeronautics and Space Administration"
+        ],
+        [
+          12,
+          {
+            "text": "CREARE LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_80GSFC22CA001_8000_-NONE-_-NONE-/"
+          },
+          9646044.49,
+          "National Aeronautics and Space Administration"
+        ],
+        [
+          13,
+          {
+            "text": "ADVANCED REGENERATIVE MANUFACTURING INSTITUTE INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75N99226C00001_7529_-NONE-_-NONE-/"
+          },
+          9616793.13,
+          "Department of Health and Human Services"
+        ],
+        [
+          14,
+          {
+            "text": "CARRIGG COMMERCIAL BUILDERS LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77623C0143_3600_-NONE-_-NONE-/"
+          },
+          8928140.24,
+          "Department of Veterans Affairs"
+        ],
+        [
+          15,
+          {
+            "text": "BRYANT HEALTHCARE CONSULTANTS, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75H70426F24004_7527_75H70426D00001_7527/"
+          },
+          7500000,
+          "Department of Health and Human Services"
+        ],
+        [
+          16,
+          {
+            "text": "HADRON INDUSTRIES, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_1305M225C0022_1330_-NONE-_-NONE-/"
+          },
+          6550815.09,
+          "Department of Commerce"
+        ],
+        [
+          17,
+          {
+            "text": "AMERITECH CONTRACTING LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C24125C0017_3600_-NONE-_-NONE-/"
+          },
+          6132525.97,
+          "Department of Veterans Affairs"
+        ],
+        [
+          18,
+          {
+            "text": "PRENAX INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140G0122F0316_1434_47QREA20D001E_4732/"
+          },
+          5970252.44,
+          "Department of the Interior"
+        ],
+        [
+          19,
+          {
+            "text": "CCSI-3LINKS, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFNA23F0138_4732_47QTCB22D0289_4732/"
+          },
+          4994135.8,
+          "General Services Administration"
+        ],
+        [
+          20,
+          {
+            "text": "DAE SUNG LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47PF5226F0001_4740_47PB0022A0007_4740/"
+          },
+          4936644,
+          "General Services Administration"
+        ],
+        [
+          21,
+          {
+            "text": "AMERITECH CONTRACTING LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C24124C0035_3600_-NONE-_-NONE-/"
+          },
+          4874719.35,
+          "Department of Veterans Affairs"
+        ],
+        [
+          22,
+          {
+            "text": "VETERANS DEVELOPMENT CORPORATION, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C24127N0082_3600_36C24124D0114_3600/"
+          },
+          4044542.52,
+          "Department of Veterans Affairs"
+        ],
+        [
+          23,
+          {
+            "text": "SKILLSOFT (US) LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_28321322FDX030267_2800_47QTCA19D002B_4732/"
+          },
+          4032002.26,
+          "Social Security Administration"
+        ],
+        [
+          24,
+          {
+            "text": "RED RIVER TECHNOLOGY LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75D30124F18707_7523_NNG15SC46B_8000/"
+          },
+          3155866.43,
+          "Department of Health and Human Services"
+        ],
+        [
+          25,
+          {
+            "text": "CREARE LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25CA011_8000_-NONE-_-NONE-/"
+          },
+          2981593,
+          "National Aeronautics and Space Administration"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "New Hampshire received $1.9B in federal contract obligations in FY2026 to date. The Department of Defense obligated $1.5B, making defense the dominant buyer in the state. Award activity included 4,091 awards with an average award size of $454K. Obligations fell 36.3% year over year, and current-year totals are partial because the fiscal year is still in progress. Fiscal-year trends show earlier peaks at $2.9B in FY24 and $2.9B in FY25, with FY26 returning to $1.9B, roughly the same level as FY23. Contractor concentration is high: BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC. received $756M, and SIG SAUER INC. received $315M. Industry concentration skews toward aerospace and weapons manufacturing: Other Aircraft Parts and Auxiliary Equipment Manufacturing received $333M, and Small Arms, Ordnance, and Ordnance Accessories Manufacturing received $307M. These figures describe the state of federal contracting in New Hampshire through the fiscal year to date and reflect obligations only.",
+    "intro": "In FY2027 to date, federal agencies obligated $50.9M across 293 contract awards. That is down 98.0% year over year. The average award size was $174K.",
     "sections": [
       {
-        "heading": "Who are the top buyers in New Hampshire this fiscal year?",
-        "body": "The Department of Defense is the top buyer, obligating $1.5B. The Department of Transportation obligated $63.1M, and the Department of the Treasury obligated $56.1M. Several other agencies, including the Department of Veterans Affairs ($38.8M) and the Department of Justice ($38.7M), also appear in the top ten."
+        "heading": "Which agencies award the most contracts in New Hampshire?",
+        "body": "Department of Transportation was the largest federal buyer in New Hampshire, obligating $14M in FY2027 to date, or 27.5% of the state total."
       },
       {
-        "heading": "Which industries and vendors dominate federal spending in New Hampshire?",
-        "body": "Other Aircraft Parts and Auxiliary Equipment Manufacturing leads industries with $333M, followed by Small Arms, Ordnance, and Ordnance Accessories Manufacturing at $307M. BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC. is the largest vendor at $756M, and SIG SAUER INC. is the second largest at $315M. The top ten vendors and industries together show concentration in aerospace, weapons, and related manufacturing."
+        "heading": "Who are the top federal contractors in New Hampshire?",
+        "body": "RUSS BASSETT CORP led all contractors performing work in New Hampshire with $9.4M in obligations during FY2027 to date."
       }
     ]
   },
   "faq": [
     {
       "q": "How much federal contract money goes to New Hampshire?",
-      "a": "Total federal contract obligations to New Hampshire are $1.9B in FY2026 to date. The state recorded 4,091 awards with an average award size of $454K. Obligations fell 36.3% year over year, and fiscal-year totals are partial because the year is still in progress."
+      "a": "Federal agencies obligated $50.9M to contractors performing work in New Hampshire in FY2027 to date, across 293 awards."
     },
     {
       "q": "Which agencies award the most contracts in New Hampshire?",
-      "a": "The Department of Defense awards the most contracts in New Hampshire, obligating $1.5B. Other top buying agencies include the Department of Transportation ($63.1M), the Department of the Treasury ($56.1M), the Department of Veterans Affairs ($38.8M), and the Department of Justice ($38.7M)."
+      "a": "Department of Transportation is the largest federal buyer in New Hampshire, with $14M obligated in FY2027 to date."
     },
     {
       "q": "Who are the largest federal contractors in New Hampshire?",
-      "a": "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC. and SIG SAUER INC. are the largest federal contractors in New Hampshire, receiving $756M and $315M respectively. Other major contractors include ENVISION TECHNOLOGY, LLC ($69.1M) and IRON MOUNTAIN INFORMATION MANAGEMENT LLC ($60.8M)."
+      "a": "RUSS BASSETT CORP is the largest federal contractor performing work in New Hampshire by obligated dollars in FY2027 to date, with $9.4M."
     }
   ],
   "related": [
@@ -639,5 +639,6 @@
       "label": "USAspending.gov award data",
       "href": "https://www.usaspending.gov"
     }
-  ]
+  ],
+  "noindex": true
 }
