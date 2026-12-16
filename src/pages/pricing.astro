@@ -5,7 +5,7 @@ import PricingTable from '../components/PricingTable.astro';
 import FAQSchema from '../components/seo/FAQSchema.astro';
 import CTABand from '../components/CTABand.astro';
 import PricingCalculator from '../components/PricingCalculator.astro';
-import { ALERTS_PLAN, FREE_PLAN, PLANS, PRICE_RANGE, TRIAL_DAYS, formatUsd } from '../data/pricing';
+import { ALERTS_PLAN, FREE_PLAN, PLANS, PRICE_RANGE, TRIAL_DAYS, formatUsd, opportunitiesADay } from '../data/pricing';
 import { faqsForPage } from '../data/faqs';
 import PageHero from '../components/PageHero.astro';
 
@@ -15,7 +15,7 @@ const pricingFaqs = [
   ...faqsForPage('/pricing/'),
   {
     question: `Is there a free trial?`,
-    answer: `Yes. Every account starts with a ${TRIAL_DAYS}-day free trial, no credit card required: ${FREE_PLAN.proposals} proposal you can edit as much as you like, ${FREE_PLAN.opportunityViewsPerDay} opportunity opens a day, and email alerts. After the trial you stay on Free with the same limits until you choose a plan. Downloading proposals comes with Solo, Pro and Team.`,
+    answer: `Yes. Every account starts with a ${TRIAL_DAYS}-day free trial, no credit card required: ${FREE_PLAN.proposals} proposal you can edit as much as you like, ${opportunitiesADay(FREE_PLAN.opportunityViewsPerDay)} to open, and email alerts. After the trial you stay on Free with the same limits until you choose a plan. Downloading proposals comes with Solo, Pro and Team.`,
   },
   {
     question: 'Can I cancel or change plans anytime?',

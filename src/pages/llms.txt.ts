@@ -16,7 +16,7 @@ import { audiences } from '../data/audiences';
 import { caseStudies } from '../data/case-studies';
 import { faqPages } from '../data/faqPages';
 import { pillars } from '../data/glossary';
-import { ALERTS_PLAN, FREE_PLAN, PLANS, TRIAL_DAYS, formatUsd, proposalsLabel } from '../data/pricing';
+import { ALERTS_PLAN, FREE_PLAN, PLANS, TRIAL_DAYS, formatUsd, opportunitiesADay, proposalsLabel } from '../data/pricing';
 import { COMPANY } from '../data/legal';
 import { CATEGORIES } from '../lib/bids/categories';
 import { DLA_SEGMENT, FEDERAL_SEGMENT, getBidIndex, placeName } from '../lib/bids/load';
@@ -72,7 +72,7 @@ export const GET: APIRoute = async () => {
     link(
       'Pricing',
       '/pricing/',
-      `Every account starts with a ${TRIAL_DAYS}-day trial, then stays on the ${FREE_PLAN.name} plan (${FREE_PLAN.opportunityViewsPerDay} opportunity views a day, ${FREE_PLAN.proposals} proposal) unless it upgrades. ${ALERTS_PLAN.name} is ${formatUsd(ALERTS_PLAN.monthlyUsd)}/month: ${ALERTS_PLAN.description} Proposal plans: ${proposalPlans}.`,
+      `Every account starts with a ${TRIAL_DAYS}-day trial, then stays on the ${FREE_PLAN.name} plan (${opportunitiesADay(FREE_PLAN.opportunityViewsPerDay)} to open, ${FREE_PLAN.proposals} proposal) unless it upgrades. ${ALERTS_PLAN.name} is ${formatUsd(ALERTS_PLAN.monthlyUsd)}/month: ${ALERTS_PLAN.description} Proposal plans: ${proposalPlans}.`,
     ),
     '',
     '## Who it is for',
