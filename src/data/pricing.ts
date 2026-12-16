@@ -74,9 +74,14 @@ export const PLANS: Plan[] = [
 /** The plan everyone starts on, and keeps after the trial without paying. */
 export const FREE_PLAN = {
   name: 'Free',
-  opportunityViewsPerDay: 3,
+  // 1 since 2026-12-16 (3 before). The app's database setting
+  // billing_gate_settings.free_daily_opens is the live value; keep in step.
+  opportunityViewsPerDay: 1,
   proposals: 1,
 };
+
+/** "1 opportunity a day", "3 opportunities a day": for "open ___". */
+export const opportunitiesADay = (n: number) => `${n} ${n === 1 ? 'opportunity' : 'opportunities'} a day`;
 
 /** Bid alerts and matching only: no proposals. */
 export const ALERTS_PLAN = {
