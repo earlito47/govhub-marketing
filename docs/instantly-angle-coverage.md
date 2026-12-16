@@ -7861,3 +7861,92 @@ openers**. Desk **needs_human 13, drafted 51**; accepts behind `--apply` still
 6. **B2's cohort bounce**, third rise in a row.
 7. **The two judgement calls from 12-07.**
 8. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-16 — day three of the mailbox outage, and B2's cohort step is now five readings old
+
+### Nothing has been reconnected
+
+**21 of 52 accounts still status -1, the same seven domains, every box on each.**
+Unchanged from yesterday. B4 sent a flat **63 again** and first-contacted
+**nobody for a third straight day**.
+
+The cost, measured rather than projected:
+
+| | 12-14 | 12-15 | 12-16 |
+|---|---|---|---|
+| B4 pushed (cumulative) | 1,491 | 1,641 | **1,716** |
+| B4 contacted | 1,209 | 1,209 | **1,209** |
+| **uncontacted, sitting in Instantly** | 282 | 432 | **507** |
+| B4 ready in our queue | 307 | 232 | **157 — 2.1 days** |
+
+Push is doing its job and the job has become harmful: it converts 75 queued
+assignments a day into an Instantly backlog that three mailboxes cannot send.
+Our queue empties in two days; the backlog does not empty at all.
+
+**But the signals are not burning, which is the part I checked rather than
+assumed.** Of the 225 leads pushed on 12-14, 12-15 and 12-16 — all certainly
+uncontacted — **none have an expired award signal** and only 13 expire within
+seven days (earliest 12-18). B4's award windows are long. So the damage is
+delay and an emptying queue, not destroyed supply. I was ready to write "we are
+burning signals" and the numbers do not support it.
+
+B2 remains the control and remains healthy: 50 first-contacts today and
+yesterday, all 21 of its boxes live, its 12-14 zero explained by its own
+150/day limit.
+
+### B2's cohort bounce is a step, not noise — five cohorts now
+
+| B2 cohort | bounce |
+|---|---|
+| 12-07 | 2% |
+| 12-08 | 2% |
+| 12-09 | 2% |
+| 12-10 | **6%** |
+| 12-11 | **4%** |
+| 12-14 | **4%** |
+| 12-15 | **4%** |
+| 12-16 | 0% (hours old) |
+
+On 12-11 I called the first 4% noise and was wrong. It is now four consecutive
+cohorts at 4% or above, all 50 leads each, against three at 2% before 12-10 —
+the same cohort size, so not a volume artifact. Something changed around 12-10.
+
+**No gate is breached and I am not pausing anything.** B2 overall is **2.59%**
+(13 of 502) against the 5% per-campaign line, and overall bounce is **1.97%**
+(170 / 8,628) against the 2% gate — the closest it has come. If a B2 cohort
+crosses 5%, or overall crosses 2%, that is the trigger the routine names and I
+will act on it without asking.
+
+I am not naming a cause. The consumer-mailbox share recorded on 12-14 (B2
+36.3% against B4 22.3%) is still the only candidate and still only a
+correlation; nothing in B2's sourcing visibly changed on 12-10, and I have
+guessed at mechanisms twice this month and been wrong both times.
+
+### The rest
+
+Push hit both caps across two runs each (B4 44+31, B2 30+20). **Every one of
+335 job rows 2xx and no cron-level failures for a second day** — the
+`queue_bid_alerts` recovery is holding after its nineteen-day outage.
+
+Per campaign bounce: A1 1.03%, A2 2.17%, A4 2.29%, A5 1.73%, B4 2.15%, B2
+2.59%. Audit: **0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers**.
+
+One reply, to A4: a firm inviting GovHub to bid on their own project, with a
+PDF attached. A human reply, correctly flagged, and neither an accept nor a
+stop — the desk has it. Desk **needs_human 14, drafted 51**; accepts behind
+`--apply` still **ten**, oldest 41 days.
+
+### Waiting on a person
+
+1. **21 dead mailboxes across seven domains**, nine of them B4's. Third day. B4
+   has 507 people queued who cannot be emailed and 2.1 days of queue left.
+   Worth deciding alongside it: whether to hold B4's cap until capacity returns,
+   since pushing at 75/day now only grows the backlog.
+2. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`).
+3. **Deploy `outreach-assign`** (`8606fd8b`).
+4. **Apply the signals index** (`20261201233000`).
+5. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 41 days.
+6. **B2's cohort step**, four cohorts at 4-6%.
+7. **The two judgement calls from 12-07.**
+8. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
