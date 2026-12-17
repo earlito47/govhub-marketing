@@ -20,7 +20,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../../config';
 import { STATES } from '../../../scripts/insights/lib/slugs.mjs';
 import NAICS_TITLES from '../../data/bids/naics-2022.json';
 import { CATEGORIES, CATEGORY_BY_SLUG, categorize } from './categories';
-import { cleanTitle, noEmDash, slugify } from './text';
+import { cleanTitle, nearDuplicate, noEmDash, slugify, textPrint, type TextPrint } from './text';
 import { bidDocuments, type BidDocument } from './documents';
 
 /** One row of public_bid_listings(). */
@@ -139,6 +139,15 @@ export interface Bid {
  *    pages in 257 such sets. One per set stays indexed: an open bid before a
  *    closed one, then the first listed (by id). The rest keep their pages,
  *    noindex,follow, and are still listed on the hubs.
+ *  - 'similar-summary': an open bid from the same agency whose page reads
+ *    like one already indexed, in other words (since 2026-12-17): the same
+ *    notice summarized again, or one notice per site, reach or district.
+ *    'same-summary' needs the summary word for word, so these got through:
+ *    266 open bid pages on 2026-12-17, most of them Rural Health Care and
+ *    E-Rate requests reposted per form, Army Corps dredging reaches and
+ *    Chicago lead-line districts. The rule is nearDuplicate() in text.ts.
+ *    The first open one (by id) stays indexed; closed bids are left to
+ *    'closed'.
  *  - 'closed': the deadline has passed (since 2026-12-17). On 2026-12-16 Google
  *    stopped showing the site almost entirely, within one hour and with no
  *    manual action, while its pages stayed indexed; 22 of 40 sampled bid URLs
@@ -149,7 +158,7 @@ export interface Bid {
  *    closed bid that passes the other rules still gets its page before one
  *    that does not.
  */
-export type NoindexReason = 'dla-parts' | 'repeat-notice' | 'short-summary' | 'same-summary' | 'closed';
+export type NoindexReason = 'dla-parts' | 'repeat-notice' | 'short-summary' | 'same-summary' | 'similar-summary' | 'closed';
 export const MIN_SUMMARY_WORDS = 15;
 
 export interface Hub {
@@ -514,6 +523,21 @@ function markIndexable(bids: Bid[]): void {
       if (b === keep) continue;
       b.noindexReason = 'same-summary';
       b.indexable = false;
+    }
+  }
+  // Same agency, same page in other words ('similar-summary' above). Open bids
+  // only: closed ones all leave search anyway.
+  const keptPrints = new Map<string, TextPrint[]>();
+  for (const b of bids) {
+    if (b.noindexReason !== null || b.closed) continue;
+    const k = (b.agency ?? b.sourceName).toLowerCase();
+    const print = textPrint(b.title, b.summary);
+    const kept = keptPrints.get(k) ?? keptPrints.set(k, []).get(k)!;
+    if (kept.some((p) => nearDuplicate(print, p))) {
+      b.noindexReason = 'similar-summary';
+      b.indexable = false;
+    } else {
+      kept.push(print);
     }
   }
   // Same name, number and date (a notice posted twice): the bid id breaks the tie.

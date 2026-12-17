@@ -69,3 +69,54 @@ export function bidRefShard(token: string): number {
   for (let i = 0; i < token.length; i++) h = (h * 31 + token.charCodeAt(i)) % 1000003;
   return h % BID_REF_SHARDS;
 }
+
+// ── Near-duplicate bid text ('similar-summary' in src/lib/bids/load.ts) ──
+// Numbers are masked: a form number, a district or a building number alone
+// does not make two pages different to a search engine.
+const maskedWords = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\d+/g, '#')
+    .trim()
+    .split(' ')
+    .filter(Boolean);
+
+/** What two bid pages are compared by: the summary's four-word phrases and the title's words. */
+export interface TextPrint {
+  phrases: Set<string>;
+  titleWords: Set<string>;
+}
+
+export function textPrint(title: string, summary: string): TextPrint {
+  const w = maskedWords(summary);
+  const phrases = new Set<string>();
+  for (let i = 0; i + 4 <= w.length; i++) phrases.add(w.slice(i, i + 4).join(' '));
+  if (!phrases.size && w.length) phrases.add(w.join(' '));
+  return { phrases, titleWords: new Set(maskedWords(title)) };
+}
+
+/** Share of the two sets they have in common (Jaccard), 0 to 1. */
+export function overlap(a: Set<string>, b: Set<string>): number {
+  let both = 0;
+  for (const x of a) if (b.has(x)) both++;
+  const either = a.size + b.size - both;
+  return either ? both / either : 0;
+}
+
+/**
+ * Whether two bids from one agency read as the same page: the same title
+ * (numbers aside) and at least half the summary's phrases shared, or three
+ * quarters of the phrases shared and a close title. Tuned on the live data of
+ * 2026-12-17: it catches one hospital's Rural Health Care request summarized
+ * again in other words, a dredging solicitation per reach, a lead-line
+ * contract per Chicago district; it leaves apart Palm Beach County's plumbing
+ * and HVAC prequalifications (phrases 0.56, titles 0.67) and two Navy repairs
+ * of different parts (phrases 0.65, titles 0.40).
+ */
+export function nearDuplicate(a: TextPrint, b: TextPrint): boolean {
+  const phrases = overlap(a.phrases, b.phrases);
+  if (phrases < 0.5) return false;
+  const title = overlap(a.titleWords, b.titleWords);
+  return title === 1 || (phrases >= 0.75 && title >= 0.5);
+}

@@ -51,6 +51,7 @@ targets many templated pages with little original text. The rule lives in
 | `dla-parts` | Defense Logistics Agency parts buys: thousands of near-identical small purchases nobody searches for by name | 3,331 |
 | `shared-title` | Another bid has the same title, so the pages compete | 913 |
 | `short-summary` | GovHub's summary is under 15 words | 1,312 |
+| `similar-summary` (since 2026-12-17) | Another open bid from the same agency reads the same in other words: the same title (numbers aside) with half the summary's phrases shared, or three quarters shared with a close title (`nearDuplicate` in `src/lib/bids/text.ts`). Catches what `same-summary` (word for word) missed | about 266 |
 | `closed` (since 2026-12-17) | The deadline has passed. Added after Google stopped showing the site on 2026-12-16 (no manual action, pages still indexed) while about half the bid pages in the sitemap were closed bids | about 18,000 |
 
 That leaves 8,444 indexable bid pages plus the hubs. Every bid `<title>` is
