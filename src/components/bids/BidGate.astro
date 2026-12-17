@@ -1,26 +1,27 @@
 ---
 /**
  * The locked part of a bid page and its free-trial card ("See the full
- * solicitation, free"). BidPage renders it twice, in two slots:
+ * solicitation, free"). BidPage renders it once, after Bid details and
+ * Documents posted, where it has always been: what control, bots, previews and
+ * visitors without JavaScript get.
  *
- *   early  right after the summary. Shown only to the "test" variant of the
- *          PostHog experiment bid-trial-card (backlog line 0081).
- *   late   after Bid details and Documents posted, where it has always been.
- *          Shown to everyone else: control, bots, previews.
+ * For the "test" variant of the PostHog experiment bid-trial-card (backlog line
+ * 0081), an inline script in BidPage moves this one card up under the summary
+ * as the page is parsed, and sets data-gate-slot="early". Until 2026-12-17 the
+ * card was in the HTML twice, one copy per slot with CSS showing one, so every
+ * bid page carried its text twice.
  *
  * Analytics.astro sets <html data-ab-bid-trial-card> in the head before the
- * page paints, so the card never jumps. Why test it: the card's button
- * converts best on the page (9 of 17 clickers started a trial, against 8 of 41
- * for the top button, 90 days to Nov 16), but it sat about 2,100px down on a
- * phone and only about half of phone visitors scrolled that far.
+ * page paints. Why test it: the card's button converts best on the page (9 of
+ * 17 clickers started a trial, against 8 of 41 for the top button, 90 days to
+ * Nov 16), but it sat about 2,100px down on a phone and only about half of
+ * phone visitors scrolled that far.
  *
- * Both copies carry the same links and placements (gh_cta=bid_gate,
- * bid_forms), so reports stay comparable; the variant rides on every event as
+ * Its links and placements (gh_cta=bid_gate, bid_forms) are the same wherever
+ * it sits, so reports stay comparable; the variant rides on every event as
  * $feature/bid-trial-card.
  */
 interface Props {
-  /** Not `slot`: Astro reserves that attribute for named slots. */
-  position: 'early' | 'late';
   gated: string[];
   unlocks: string | undefined;
   hasDocs: boolean;
@@ -29,11 +30,11 @@ interface Props {
   demoHref: string;
 }
 
-const { position, gated, unlocks, hasDocs, gateHref, formsHref, demoHref } = Astro.props;
-const headingId = `gate-heading-${position}`;
+const { gated, unlocks, hasDocs, gateHref, formsHref, demoHref } = Astro.props;
+const headingId = 'gate-heading';
 ---
 
-<section class="gate" data-gate-slot={position} aria-labelledby={headingId}>
+<section class="gate" data-gate-slot="late" aria-labelledby={headingId}>
   {gated.length > 0 && (
     <dl class="facts gated" aria-hidden="true">
       {gated.map((label) => (
@@ -79,16 +80,9 @@ const headingId = `gate-heading-${position}`;
     position: relative;
     margin-top: 0.75rem;
   }
-  /* The slots. Control (and anyone outside the test) sees the late card only. */
+  /* Moved up under the summary for the test variant (BidPage.astro). */
   .gate[data-gate-slot='early'] {
-    display: none;
-  }
-  :global(html[data-ab-bid-trial-card='test']) .gate[data-gate-slot='early'] {
-    display: block;
     margin: 1.25rem 0 1.5rem;
-  }
-  :global(html[data-ab-bid-trial-card='test']) .gate[data-gate-slot='late'] {
-    display: none;
   }
   /* .facts and .btn as on BidPage (scoped styles do not cross components). */
   .facts {
