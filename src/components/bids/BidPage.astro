@@ -25,10 +25,9 @@ import BidsLayout from './BidsLayout.astro';
 import BidGate from './BidGate.astro';
 import BidList from './BidList.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
-import CTABand from '../CTABand.astro';
 import type { Bid, BidIndex } from '../../lib/bids/load';
 import { INSIGHTS_NAICS_CODES, appearedAt, bidLastmod, bidTitleTag, categoryName, formatDue, formatShortDate, isFresh, neighbourBids, placeName, similarBids } from '../../lib/bids/load';
-import { CALENDLY_URL, ctaHref } from '../../config';
+import { ctaHref } from '../../config';
 
 interface Props {
   bid: Bid;
@@ -86,32 +85,17 @@ const formCount = bid.documents.filter((d) => d.form).length;
 const title = bidTitleTag(bid);
 const shortTitle = bid.title.length > 48 ? `${bid.title.slice(0, 47).replace(/\s+\S*$/, '')}…` : bid.title;
 
-// Meta description: the summary, then the date that matters.
+// Meta description: the summary, then the date that matters. Nothing added
+// when that is short: until 2026-12-17 a short one was padded with set-aside,
+// NAICS, notice number, agency, level and "Summary, deadline and documents on
+// GovHub.", the same stock words on thousands of pages (Ahrefs had flagged 20
+// bid pages under 110 characters, crawl of 2026-12-11). A short description
+// that is all about this bid beats a long one that reads like every other.
 const tail = dueShort ? ` ${bid.closed ? 'Closed' : 'Due'} ${dueShort}.` : '';
 // 152, not 160: check-meta counts an escaped & as five characters.
 const budget = 152 - tail.length;
 const summaryShort = bid.summary.length > budget ? `${bid.summary.slice(0, budget - 1).replace(/\s+\S*$/, '')}…` : bid.summary;
-// A one-sentence summary leaves this short: Ahrefs flagged 20 indexable bid
-// pages under 110 characters (crawl of 2026-12-11), and a short snippet gives
-// a searcher less to choose by. Add the facts people filter bids on, in this
-// order, while each fits; stop once past 120. Measured as check-meta does.
-const metaLen = (s: string) => s.replace(/&/g, '&amp;').length;
-let description = `${summaryShort}${tail}`;
-if (metaLen(description) < 120) {
-  const naics = bid.naics[0];
-  const extras = [
-    bid.setAside && !/^(no set.?aside|not set aside|none)/i.test(bid.setAside) ? `Set-aside: ${bid.setAside}.` : null,
-    naics ? `NAICS ${naics.code}${naics.title ? ` (${naics.title})` : ''}.` : null,
-    bid.externalId && bid.externalId.length <= 30 && !description.includes(bid.externalId) ? `Notice ${bid.externalId}.` : null,
-    bid.agency && !description.includes(bid.agency) ? `From ${bid.agency}.` : null,
-    bid.stateName ? `${bid.level} government bid in ${bid.stateName}.` : `${bid.level} government bid.`,
-    'Summary, deadline and documents on GovHub.',
-  ];
-  for (const extra of extras) {
-    if (metaLen(description) >= 120) break;
-    if (extra && metaLen(`${description} ${extra}`) <= 152) description = `${description} ${extra}`;
-  }
-}
+const description = `${summaryShort}${tail}`;
 
 // Public: what identifies the bid and when it is due.
 const facts: { label: string; value: string | null }[] = [
@@ -135,33 +119,37 @@ const facts: { label: string; value: string | null }[] = [
 const naicsShown = bid.federal ? bid.naics : bid.naics.slice(0, 1);
 const naicsLabel = bid.federal ? (naicsShown.length > 1 ? 'NAICS codes' : 'NAICS code') : "NAICS code (GovHub's match)";
 
-// Gated: only the rows this bid really has, so the gate never promises
-// something the app will not show.
+// Gated: drawn as placeholder rows behind the signup card, only the rows this
+// bid really has, so the page never promises something the app will not show.
+// The documents get a row only when their names are unknown (the list below
+// shows them otherwise).
 const titleChanged = bid.rawTitle.toLowerCase().replace(/\W+/g, '') !== bid.title.toLowerCase().replace(/\W+/g, '');
 const docs = bid.attachmentCount;
 const gated = [
   bid.hasDescription && 'Full description from the agency',
-  docs > 0 && `${docs} ${docs === 1 ? 'document' : 'documents'}`,
+  docs > 0 && docsShown.length === 0 && `${docs} ${docs === 1 ? 'document' : 'documents'}`,
   bid.estimatedValue && 'Estimated value',
   bid.postedAt && 'Posted date',
   titleChanged && 'Title as posted',
 ].filter((x): x is string => !!x);
-// Lower-case the label for mid-sentence use, except an acronym ("NAICS codes").
-// Name what the trial unlocks only when something worth a signup is behind
-// the gate (the agency's description, the documents, the estimated value).
-// "Sign up to see the posted date" sells nothing; those bids get the
-// save-and-track pitch instead.
-const worthNaming = gated.some((g) => !/^(Posted date|Title as posted)$/.test(g));
-const unlockList = (worthNaming ? gated : []).slice(0, 4).map((g) => (/^[A-Z]{2}/.test(g) ? g : g.charAt(0).toLowerCase() + g.slice(1)));
-const unlocks = unlockList.length > 1 ? `${unlockList.slice(0, -1).join(', ')} and ${unlockList[unlockList.length - 1]}` : unlockList[0];
-const gateProps = {
-  gated,
-  unlocks,
-  hasDocs: docsShown.length > 0,
-  gateHref: toApp('bid_gate'),
-  formsHref: toApp('bid_forms', true),
-  demoHref: CALENDLY_URL,
-};
+
+// What the card says the trial opens, one line each, only what this bid has.
+const andList = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0] ?? '');
+const detailNames = [
+  dueLong && 'due date',
+  bid.setAside && 'set-aside',
+  naicsShown.length > 0 && 'NAICS code',
+  bid.estimatedValue && 'estimated value',
+  bid.postedAt && 'posted date',
+].filter((x): x is string => !!x);
+const includes = [
+  bid.hasDescription && 'The full description from the agency',
+  docTotal > 0 &&
+    `${docTotal === 1 ? 'The document' : `All ${docTotal} documents`} the agency posted` +
+      (formCount > 0 ? `, with ${formCount === 1 ? 'the form' : `${formCount} forms`} GovHub fills out from your profile` : ''),
+  detailNames.length > 1 && `Every detail: ${andList(detailNames)}`,
+  'A compliance matrix and a drafted response, ready to edit',
+].filter((x): x is string => !!x);
 ---
 
 <BidsLayout
@@ -171,6 +159,8 @@ const gateProps = {
   lastmod={bidLastmod(bid, index.builtAt)}
   datePublished={appeared === null ? null : new Date(appeared).toISOString()}
   fresh={isFresh(bid, index.builtAt)}
+  locked=".bid-locked-content"
+  demoBadge={false}
 >
   <Breadcrumbs
     items={[
@@ -211,74 +201,59 @@ const gateProps = {
     like it in your GovHub inbox.
   </div>
 
-  {/* Experiment bid-trial-card, variant "test": the trial card right after the summary (BidGate.astro). */}
-  <BidGate position="early" {...gateProps} />
-
-  <div class="cta-row">
-    <a class="btn primary" href={toApp(bid.closed ? 'bid_top' : 'bid_proposal', true)}>
-      <span class="when-open-inline">Start a proposal for this bid</span><span class="when-closed-inline">Start free trial to see open bids like this</span>
-    </a>
-    <a class="btn ghost" href={CALENDLY_URL} data-demo-cta="bid_top">Book a demo</a>
-  </div>
-  <p class="cta-fine when-open-block">
-    14 days free, no card. After signup this bid opens in GovHub and GovHub starts analyzing it.
-  </p>
-
-  <h2>Bid details</h2>
-  <dl class="facts">
-    {facts.filter((f) => f.value).map((f) => (
-      <div>
-        <dt>{f.label}</dt>
-        <dd>{f.value}</dd>
-      </div>
-    ))}
+  {/* The signup card over the details it unlocks (BidGate.astro). The details
+      stay in the HTML for search engines and are blurred for visitors. */}
+  <BidGate includes={includes} gated={gated} gateHref={toApp('bid_gate')} appPath={appPath}>
+    <h2>Bid details</h2>
+    <dl class="facts">
+      {facts.filter((f) => f.value).map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+      {naicsShown.length > 0 && (
+        <div>
+          <dt>{naicsLabel}</dt>
+          <dd>
+            {naicsShown.map((n) => (
+              <span class="naics">
+                {INSIGHTS_NAICS_CODES.has(n.code) ? <a href={`/insights/naics/${n.code}/`}>{n.code}</a> : n.code}
+                {n.title && ` ${n.title}`}
+              </span>
+            ))}
+          </dd>
+        </div>
+      )}
+    </dl>
     {naicsShown.length > 0 && (
-      <div>
-        <dt>{naicsLabel}</dt>
-        <dd>
-          {naicsShown.map((n) => (
-            <span class="naics">
-              {INSIGHTS_NAICS_CODES.has(n.code) ? <a href={`/insights/naics/${n.code}/`}>{n.code}</a> : n.code}
-              {n.title && ` ${n.title}`}
-            </span>
-          ))}
-        </dd>
-      </div>
+      <p class="facts-note">
+        {bid.federal
+          ? 'NAICS codes are the ones the agency lists on the notice; when it lists none, GovHub matches one from the notice text.'
+          : 'State and local notices rarely list a NAICS code, so this is GovHub\'s match from the notice text. Check the solicitation before you rely on it.'}
+      </p>
     )}
-  </dl>
-  {naicsShown.length > 0 && (
-    <p class="facts-note">
-      {bid.federal
-        ? 'NAICS codes are the ones the agency lists on the notice; when it lists none, GovHub matches one from the notice text.'
-        : 'State and local notices rarely list a NAICS code, so this is GovHub\'s match from the notice text. Check the solicitation before you rely on it.'}
-    </p>
-  )}
 
-  {docsShown.length > 0 && (
-    <section class="docs" aria-labelledby="docs-heading">
-      <h2 id="docs-heading">Documents posted</h2>
-      <p class="docs-lede">
-        {docTotal === 1 ? 'The agency posted 1 file' : `The agency posted ${docTotal} files`} with this solicitation.
-        {formCount > 0 && (formCount === 1 ? ' GovHub fills out the form marked below from your company profile.' : ` GovHub fills out the ${formCount} forms marked below from your company profile.`)}
-        {' '}The files open in GovHub.
-      </p>
-      <ul class="doc-list">
-        {docsShown.map((d) => (
-          <li>
-            <span class="doc-name">{d.name}</span>
-            {d.tag && <span class:list={['doc-tag', { 'is-form': d.form }]}>{d.form ? `Form: ${d.tag}` : d.tag}</span>}
-          </li>
-        ))}
-      </ul>
-      {docsMore > 0 && <p class="docs-more">And {docsMore} more {docsMore === 1 ? 'file' : 'files'}.</p>}
-      <p class="docs-cta when-open-block">
-        <a href={toApp('bid_documents', true)}>Open these documents in GovHub</a>. GovHub reads them when it analyzes
-        the bid, then fills out the forms and drafts the response.
-      </p>
-    </section>
-  )}
-
-  <BidGate position="late" {...gateProps} />
+    {docsShown.length > 0 && (
+      <section class="docs" aria-labelledby="docs-heading">
+        <h2 id="docs-heading">Documents posted</h2>
+        <p class="docs-lede">
+          {docTotal === 1 ? 'The agency posted 1 file' : `The agency posted ${docTotal} files`} with this solicitation.
+          {formCount > 0 && (formCount === 1 ? ' GovHub fills out the form marked below from your company profile.' : ` GovHub fills out the ${formCount} forms marked below from your company profile.`)}
+          {' '}The files open in GovHub.
+        </p>
+        <ul class="doc-list">
+          {docsShown.map((d) => (
+            <li>
+              <span class="doc-name">{d.name}</span>
+              {d.tag && <span class:list={['doc-tag', { 'is-form': d.form }]}>{d.form ? `Form: ${d.tag}` : d.tag}</span>}
+            </li>
+          ))}
+        </ul>
+        {docsMore > 0 && <p class="docs-more">And {docsMore} more {docsMore === 1 ? 'file' : 'files'}.</p>}
+      </section>
+    )}
+  </BidGate>
 
   {hubs.length > 0 && (
     <>
@@ -306,13 +281,6 @@ const gateProps = {
     </>
   )}
 
-  <CTABand
-    heading="Respond to bids like this with GovHub"
-    sub="GovHub reads the solicitation, fills out the forms, builds the compliance matrix and drafts the proposal. Save a search and new matching bids land in your GovHub inbox."
-    primaryHref={toApp('bid_band')}
-    secondaryHref={CALENDLY_URL}
-    secondaryLabel="Book a demo"
-  />
 
   <p class="updated-line">
     Listing checked {formatShortDate(index.builtAt.toISOString())}. The summary is written by GovHub from the notice; confirm every
@@ -337,114 +305,24 @@ const gateProps = {
   })();
 </script>
 <script is:inline>
-  /* Experiment bid-trial-card: BidGate.astro (the two card slots) and
-     Analytics.astro section 9b (the variant, decided before paint). */
+  /* Card seen: the first time the signup card's heading is fully on screen
+     (BidGate.astro). It used to report the bid-trial-card experiment's
+     variant and slot; since 2026-12-17 there is one card in one place, so it
+     reports design "overlay" instead. */
   (function () {
-    var FLAG = 'bid-trial-card';
     var gh = window.gh || {};
-    var rendered = (gh.ab && gh.ab[FLAG]) || null; /* null: outside the test */
-    var shown = document.documentElement.getAttribute('data-ab-' + FLAG) || 'control';
-
-    /* Card seen waits for the exposure. PostHog counts an experiment's metric
-       events only after the visitor's first exposure, and the exposure is
-       recorded once posthog-js has loaded, while in the test variant the card
-       is on screen the moment the page paints. Sent straight away, card seen
-       landed first: from Dec 4 to Dec 13, 744 of 1,098 test visitors who saw
-       the card sent it a few milliseconds before their exposure (control: 115
-       of 830), and the experiment's "Saw the trial card" metric dropped them.
-       So card seen is held until the flag has been read, then sent at least
-       EXPOSURE_GAP_MS later, so the two events never share a timestamp.
-       Nothing waits outside the test or with analytics off, and if posthog-js
-       has not loaded when the poll below gives up, card seen goes anyway
-       (GA4 still gets it) with after_exposure: false. */
-    var EXPOSURE_GAP_MS = 250;
-    var waitingForExposure = !!(gh.enabled && window.posthog && rendered);
-    var exposedAt = null;
-    var heldSend = null;
-    var whenExposed = function (send) {
-      if (waitingForExposure) { heldSend = send; return; }
-      var wait = exposedAt === null ? 0 : exposedAt + EXPOSURE_GAP_MS - Date.now();
-      if (wait > 0) setTimeout(send, wait);
-      else send();
-    };
-    var exposureSettled = function (flagRead) {
-      if (flagRead && exposedAt === null) exposedAt = Date.now();
-      if (!waitingForExposure) return;
-      waitingForExposure = false;
-      if (heldSend) { var send = heldSend; heldSend = null; whenExposed(send); }
-    };
-
-    /* Exposure. Reading the flag here, on the page where the card moves, is
-       what makes posthog-js send $feature_flag_called, which puts this visitor
-       in the experiment. If PostHog's own answer ever differs from what this
-       page rendered, AB_TESTS in Analytics.astro no longer matches the flag.
-
-       The read happens once posthog-js has loaded, not in an onFeatureFlags
-       callback. Registered through the snippet's stub, that callback waits for
-       a flag response from PostHog's server, and with the variant bootstrapped
-       posthog-js usually never requests one: from launch (2026-12-03 16:07 UTC)
-       to 06:52 UTC the next day only 31 of about 270 visitors shown a variant
-       were exposed, none of them on a phone. onFeatureFlags is still
-       registered after load, so a later server answer that differs from the
-       page is reported as a mismatch. */
-    if (gh.enabled && window.posthog && rendered) {
-      var mismatchSent = false;
-      var readFlag = function () {
-        var v = window.posthog.getFeatureFlag(FLAG);
-        if (v !== undefined && v !== rendered && !mismatchSent) {
-          mismatchSent = true;
-          gh.track('ab_variant_mismatch', { flag: FLAG, rendered: rendered, server: String(v), page_path: location.pathname });
-        }
-      };
-      var started = false;
-      var start = function () {
-        if (started || !window.posthog || !window.posthog.__loaded) return;
-        started = true;
-        readFlag();
-        exposureSettled(true);
-        window.posthog.onFeatureFlags(readFlag);
-      };
-      if (window.posthog.__loaded) start();
-      else {
-        window.addEventListener('gh:posthog-loaded', start);
-        /* Belt and braces: catch a load the event missed. After 10 seconds
-           without posthog-js (blocked, or a very slow connection), stop
-           holding card seen. */
-        var tries = 0;
-        var poll = setInterval(function () {
-          start();
-          if (started || ++tries > 40) {
-            clearInterval(poll);
-            exposureSettled(false);
-          }
-        }, 250);
-      }
-    }
-
-    /* Card seen: the first time the visible card's heading is fully on
-       screen, in either variant. Until now nothing said how many visitors
-       ever reached the card. Sent through whenExposed (above);
-       seconds_on_page is still when it was seen. */
-    var slots = document.querySelectorAll('.gate[data-gate-slot]');
-    var card = null;
-    for (var i = 0; i < slots.length; i++) if (slots[i].offsetParent !== null) { card = slots[i]; break; }
-    var heading = card && card.querySelector('h2');
+    var heading = document.getElementById('gate-heading');
     if (!heading || !('IntersectionObserver' in window) || typeof gh.track !== 'function') return;
     var t0 = Date.now();
     var io = new IntersectionObserver(function (entries) {
       for (var j = 0; j < entries.length; j++) {
         if (!entries[j].isIntersecting) continue;
         io.disconnect();
-        var seen = {
-          variant: shown,
-          slot: card.getAttribute('data-gate-slot'),
+        gh.track('bid_trial_card_seen', {
+          design: 'overlay',
           page_path: location.pathname,
           bid_closed: document.documentElement.classList.contains('bid-closed') || !!document.querySelector('.bid-status.is-closed'),
           seconds_on_page: Math.round((Date.now() - t0) / 1000),
-        };
-        whenExposed(function () {
-          seen.after_exposure = exposedAt !== null;
-          gh.track('bid_trial_card_seen', seen);
         });
         return;
       }
@@ -489,43 +367,6 @@ const gateProps = {
     background: var(--accent-soft);
     max-width: 46rem;
     margin: 1rem 0;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.65rem 1.15rem;
-    border-radius: 999px;
-    font-weight: 600;
-    text-decoration: none;
-    text-align: center;
-    border: 1px solid transparent;
-  }
-  .btn.primary {
-    background: var(--accent);
-    color: #fff;
-  }
-  .btn.primary:hover {
-    background: var(--accent-hover);
-  }
-  .btn.secondary {
-    background: var(--fg);
-    color: var(--bg);
-  }
-  .btn.ghost {
-    border-color: var(--border);
-    color: var(--fg);
-    background: var(--bg-elevated);
-  }
-  .btn.ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: 1.25rem 0 0.5rem;
   }
   .facts {
     display: grid;
@@ -601,9 +442,6 @@ const gateProps = {
     color: var(--fg-muted);
     font-size: 0.9rem;
   }
-  .docs-cta {
-    margin: 0.75rem 0 0;
-  }
   /* The gate: placeholder rows fade out under the trial card. */
   .when-closed-inline {
     display: none;
@@ -619,11 +457,6 @@ const gateProps = {
   .ids strong {
     color: var(--fg);
     font-weight: 600;
-  }
-  .cta-fine {
-    margin: 0.5rem 0 0;
-    font-size: 0.9rem;
-    color: var(--fg-muted);
   }
 </style>
 

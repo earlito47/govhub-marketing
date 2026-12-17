@@ -13,8 +13,12 @@
 name: daily-vendor-publish
 
 on:
-  schedule:
-    - cron: "30 13 * * 0,2-6" # daily 13:30 UTC, except Mondays (weekly run covers them)
+  # PAUSED since 2026-12-17 with NEW_VENDOR_PAGES_PAUSED in
+  # scripts/insights/lib/vendor-roster.mjs: no new programmatic pages while
+  # Google reassesses the site after its drop of 2026-12-16. To resume, set
+  # that flag to false and restore this schedule:
+  #   schedule:
+  #     - cron: "30 13 * * 0,2-6" # daily 13:30 UTC, except Mondays (weekly run covers them)
   workflow_dispatch: {}
 
 permissions:

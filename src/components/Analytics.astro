@@ -275,9 +275,10 @@ const { enabled } = Astro.props;
      * previews (SEND false) always get control; on a preview, ?ab=test or
      * ?ab=control picks a variant to look at.
      * ---------------------------------------------------------------- */
-    var AB_TESTS = {
-      'bid-trial-card': { rollout: 100, variants: [['control', 50], ['test', 50]] },
-    };
+    /* None running. bid-trial-card (Dec 3 to Dec 17, 2026: the bid page
+       trial card under the summary or after the details) ended when the
+       card under the summary became the page for everyone. */
+    var AB_TESTS = {};
     function rol(x, n) { return (x << n) | (x >>> (32 - n)); }
     /* SHA-1, hex. Synchronous because the variant is needed before paint
        (crypto.subtle is async). Checked against Node's sha1 on 6,000 strings. */

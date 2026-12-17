@@ -5,7 +5,7 @@
 // Pins src/lib/bids/text.ts (titles, slugs, the em-dash rule) and
 // src/lib/bids/categories.ts (which hub a bid lands in) against cases seen in
 // the real data on 2026-10-31.
-import { BID_REF_SHARDS, bidRefShard, cleanTitle, noEmDash, slugify } from '../src/lib/bids/text.ts';
+import { BID_REF_SHARDS, bidRefShard, cleanTitle, nearDuplicate, noEmDash, overlap, slugify, textPrint } from '../src/lib/bids/text.ts';
 import { CATEGORIES, categorize } from '../src/lib/bids/categories.ts';
 import { bidDocuments, classifyDocument, cleanDocumentName } from '../src/lib/bids/documents.ts';
 import { dlaOffice, nsnOf, setAsideShort } from '../src/lib/bids/dla.ts';
@@ -144,6 +144,55 @@ eq(BID_REF_SHARDS, 128, '128 bid-refs files');
 eq(bidRefShard('270004605'), 47, 'shard of an E-Rate form number');
 eq(bidRefShard('36c10f27r0003'), 32, 'shard of a VA solicitation number');
 eq(bidRefShard('6895'), 27, 'shard of a short number');
+
+// ── nearDuplicate ('similar-summary') ───────────────────────────────────
+// Pairs from one agency in the live data of 2026-12-17. Titles go through
+// cleanTitle as on the pages.
+const print = (title, summary) => textPrint(cleanTitle(title), summary);
+const dup = (a, b) => nearDuplicate(print(...a), print(...b));
+eq(
+  dup(
+    ['BJC Health Care: Rural Health Care services requested (RHC46100025971)', 'BJC Health Care seeks rural health care services in Saint Louis, Missouri, through the Healthcare Connect Fund, for a requested contract period of up to three years.'],
+    ['BJC Health Care: Rural Health Care services requested (RHC46100025960)', 'BJC Health Care seeks rural health care services in Saint Louis, Missouri, under the Healthcare Connect Fund, for a requested contract period of up to three years.'],
+  ),
+  true,
+  'a Rural Health Care request per form, reworded: one page',
+);
+eq(
+  dup(
+    ['Term Agreement for Individual Lead Service Line Replacement: District 7', 'The City of Chicago seeks a term agreement for individual lead service line replacement in District 7, Chicago.'],
+    ['Term Agreement for Individual Lead Service Line Replacement: District 1', 'The City of Chicago seeks a term agreement for individual lead service line replacement in District 1, Chicago.'],
+  ),
+  true,
+  'one contract per district: one page',
+);
+eq(
+  dup(
+    ['Prequalification - Annual Contract HVAC Services', 'Palm Beach County Facilities Development & Operations seeks prequalification for annual HVAC services in Palm Beach County, Florida.'],
+    ['Prequalification Annual Contract Plumbing Services', 'Palm Beach County Facilities Development & Operations seeks prequalification for annual plumbing services in Palm Beach County, Florida.'],
+  ),
+  false,
+  'HVAC and plumbing prequalifications stay apart',
+);
+eq(
+  dup(
+    ['16--FUEL CELL,AIRCRAFT,, IN REPAIR/MODIFICATION OF', 'The Department of the Navy seeks repair or modification of 55 aircraft fuel cells, delivered FOB origin. The flight-critical item requires prior Government source approval, and only previously approved sources have been solicited.'],
+    ['61--MOTOR-TACHOMETER GE, IN REPAIR/MODIFICATION OF', 'The Department of the Navy seeks repair or modification of nine GE motor-tachometers, delivered FOB origin. The flight-critical item requires prior government source approval, and only previously approved sources have been solicited.'],
+  ),
+  false,
+  'Navy repairs of different parts stay apart despite the shared boilerplate',
+);
+eq(
+  dup(
+    ['Equipment Maintenance and Repair (EMARS) - Mammography (RFR)', 'Los Angeles County Health Services seeks maintenance and repair services for mammography equipment in Los Angeles County, California.'],
+    ['Equipment Maintenance and Repair (EMARS) - Dialysis Equipment (RFR)', 'Los Angeles County Health Services seeks maintenance and repair services for dialysis equipment in Los Angeles County, California.'],
+  ),
+  false,
+  'mammography and dialysis equipment repair stay apart',
+);
+eq(overlap(new Set(['a', 'b']), new Set(['b', 'c'])), 1 / 3, 'overlap is shared over either');
+eq(overlap(new Set(), new Set()), 0, 'two empty sets do not match');
+eq([...textPrint('X', 'Too short here').phrases], ['too short here'], 'a summary under four words is one phrase');
 
 if (fails.length) {
   console.error(`bids selftest: ${fails.length} failed, ${pass} passed\n  - ${fails.join('\n  - ')}`);
