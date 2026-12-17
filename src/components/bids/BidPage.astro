@@ -211,8 +211,8 @@ const gateProps = {
     like it in your GovHub inbox.
   </div>
 
-  {/* Experiment bid-trial-card, variant "test": the trial card right after the summary (BidGate.astro). */}
-  <BidGate position="early" {...gateProps} />
+  {/* Experiment bid-trial-card, variant "test": the trial card moves here (script after BidGate below). */}
+  <div id="gate-early" class="gate-anchor" hidden></div>
 
   <div class="cta-row">
     <a class="btn primary" href={toApp(bid.closed ? 'bid_top' : 'bid_proposal', true)}>
@@ -278,7 +278,30 @@ const gateProps = {
     </section>
   )}
 
-  <BidGate position="late" {...gateProps} />
+  <BidGate {...gateProps} />
+  <script is:inline>
+    /* Experiment bid-trial-card, variant "test": the one trial card moves up
+       under the summary (#gate-early) as soon as it is parsed. Until it has,
+       everything after the summary is kept invisible (.gate-placed, style
+       below), so the move never shows as a jump. Control, bots and anyone
+       without JavaScript keep it here. */
+    (function () {
+      var root = document.documentElement;
+      try {
+        if (root.getAttribute('data-ab-bid-trial-card') === 'test') {
+          var anchor = document.getElementById('gate-early');
+          var cards = document.querySelectorAll('.gate[data-gate-slot]');
+          var card = cards[cards.length - 1];
+          if (anchor && card) {
+            anchor.parentNode.insertBefore(card, anchor);
+            card.setAttribute('data-gate-slot', 'early');
+          }
+        }
+      } finally {
+        root.classList.add('gate-placed');
+      }
+    })();
+  </script>
 
   {hubs.length > 0 && (
     <>
@@ -337,8 +360,9 @@ const gateProps = {
   })();
 </script>
 <script is:inline>
-  /* Experiment bid-trial-card: BidGate.astro (the two card slots) and
-     Analytics.astro section 9b (the variant, decided before paint). */
+  /* Experiment bid-trial-card: BidGate.astro (the card, moved for the test
+     variant by the script after it) and Analytics.astro section 9b (the
+     variant, decided before paint). */
   (function () {
     var FLAG = 'bid-trial-card';
     var gh = window.gh || {};
@@ -454,6 +478,11 @@ const gateProps = {
 </script>
 
 <style>
+  /* Experiment bid-trial-card: hidden only until the script after BidGate has
+     placed the card, a moment during parsing. */
+  :global(html[data-ab-bid-trial-card='test']:not(.gate-placed) .gate-anchor ~ *) {
+    visibility: hidden;
+  }
   .bid-status {
     display: flex;
     flex-wrap: wrap;
