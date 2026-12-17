@@ -36,8 +36,17 @@ const VENDOR_PAGE_DIR = path.join(REPO_ROOT, 'src/data/insights/vendor');
 // ---- Knobs ----------------------------------------------------------------
 // Launch roster size (top N contractors by FY-to-date obligations).
 export const VENDOR_TOP_N = Number(process.env.INSIGHTS_VENDOR_TOP_N ?? 50);
+// New vendor profile pages are PAUSED since 2026-12-17. On 2026-12-16 Google
+// stopped showing the site almost entirely (no manual action, pages still
+// indexed); the likely cause is a site-wide judgement on templated pages, so
+// no new programmatic pages go out while Google reassesses the site. While
+// paused: the roster does not grow, the weekly run publishes no new vendor
+// pages (it still refreshes the ones already published), and the daily job
+// does nothing (its schedule is off in daily-vendor-publish.yml). To resume,
+// set this to false and turn that schedule back on.
+export const NEW_VENDOR_PAGES_PAUSED = true;
 // How many new vendors each WEEKLY run appends (walking down the rankings).
-export const VENDOR_WEEKLY_ADDS = Number(process.env.INSIGHTS_VENDOR_WEEKLY_ADDS ?? 50);
+export const VENDOR_WEEKLY_ADDS = NEW_VENDOR_PAGES_PAUSED ? 0 : Number(process.env.INSIGHTS_VENDOR_WEEKLY_ADDS ?? 50);
 // Refresh cadence: ranks <= this refresh every weekly run; deeper vendors
 // rotate so each is refreshed at least every VENDOR_ROTATION_WEEKS weeks.
 export const VENDOR_REFRESH_TOP = Number(process.env.INSIGHTS_VENDOR_REFRESH_TOP ?? 100);

@@ -25,7 +25,7 @@ import { writeFile } from 'node:fs/promises';
 import { UsaSpendingClient } from './lib/usaspending.mjs';
 import { publishVendor, countExistingEntities, newSummary, reportSummary, assertBatchViable } from './run-entities.mjs';
 import { makeBudget } from './lib/guardrails.mjs';
-import { loadRoster, saveRoster, rosterEntries, vendorPageExists } from './lib/vendor-roster.mjs';
+import { NEW_VENDOR_PAGES_PAUSED, loadRoster, saveRoster, rosterEntries, vendorPageExists } from './lib/vendor-roster.mjs';
 import { enrichAll } from './generate-narratives.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -56,6 +56,10 @@ async function updateMetaCounts() {
 }
 
 async function main() {
+  if (NEW_VENDOR_PAGES_PAUSED) {
+    console.log('[run-vendor-daily] new vendor pages are paused (NEW_VENDOR_PAGES_PAUSED in lib/vendor-roster.mjs) — nothing to publish.');
+    return;
+  }
   const asOfDate =
     process.argv[2] && /^\d{4}-\d{2}-\d{2}$/.test(process.argv[2]) ? process.argv[2] : new Date().toISOString().slice(0, 10);
   const roster = loadRoster();
