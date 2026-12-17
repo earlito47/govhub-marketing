@@ -40,7 +40,7 @@ You can cancel at any time in your account billing settings or by emailing suppo
 
 Our refund policy is simple:
 
-- **30-day money-back guarantee.** If GovHub is not right for you, email support@govhub.online within 30 days of your first payment and we will refund that payment in full, whether you chose monthly or annual billing. This applies once per customer.
+- **7-day money-back guarantee.** If GovHub is not right for you, email support@govhub.online within 7 days of your first payment and we will refund that payment in full, whether you chose monthly or annual billing. This applies once per customer. A first payment made before December 17, 2026 keeps the 30 days that applied when it was made.
 - **Forgot to cancel an annual plan?** Email us within 14 days of an annual renewal charge and we will refund it in full and cancel the plan.
 - **Everything else.** Other payments are not refundable, including for partial billing periods or unused proposals. Cancelling stops future charges.
 
