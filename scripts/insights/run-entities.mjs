@@ -18,7 +18,7 @@ import { fetchAgencyRaw, fetchStateRaw, fetchSetasideRaw, fetchVendorRaw, fetchT
 import { computeAgencyPage, computeStatePage, computeSetasidePage, computeVendorPage } from './compute-stats.mjs';
 import { formatUsdCompact } from './lib/format.mjs';
 import { classifyEntity, makeBudget } from './lib/guardrails.mjs';
-import { ensureRoster, loadRoster, rosterExists, saveRoster, vendorDueForRefresh, vendorPageExists } from './lib/vendor-roster.mjs';
+import { NEW_VENDOR_PAGES_PAUSED, ensureRoster, loadRoster, rosterExists, saveRoster, vendorDueForRefresh, vendorPageExists } from './lib/vendor-roster.mjs';
 import {
   AGENCY_SLUGS,
   agencyName,
@@ -206,6 +206,11 @@ export async function generateEntities({ client, asOfDate, only = null, budget =
     for (const [slug, vendor] of bySlugRank) {
       if (!wanted(only, 'vendor', slug)) continue;
       if (!vendorDueForRefresh({ slug, vendor, asOfDate })) continue;
+      // New vendor pages are paused (NEW_VENDOR_PAGES_PAUSED); refreshes go on.
+      if (NEW_VENDOR_PAGES_PAUSED && !vendorPageExists(slug)) {
+        summary.deferred.push(`vendor/${slug} — new vendor pages paused`);
+        continue;
+      }
       // Once the new-page budget is spent, a not-yet-published vendor would be
       // deferred anyway — record the defer WITHOUT spending ~7 API calls on it.
       // The daily publisher drains these through the week.
