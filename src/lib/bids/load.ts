@@ -157,8 +157,25 @@ export interface Bid {
  *    the hubs. Applied after the page slots are given out (getBidIndex), so a
  *    closed bid that passes the other rules still gets its page before one
  *    that does not.
+ *  - 'unknown-level': no jurisdiction type and not a federal or state source
+ *    (level "Local" in toBid). In Search Console's 30 days to 2026-12-06 these
+ *    pages drew 1.9 clicks per 100 pages, against 13.6 for all bid pages, and
+ *    2 of 218 bid-page trials since 2026-11-01.
+ *  - 'federal-goods': a federal buy of manufactured goods, GovHub's first NAICS
+ *    match in sectors 31-33 (parts, equipment, supplies; the DLA's are already
+ *    'dla-parts'). 5.6 clicks per 100 pages and 4 of 218 trials over the same
+ *    windows. Since 2026-12-17, with 'unknown-level': about 3,000 open pages
+ *    out of search, 15% of bid-page clicks before, after Google's drop.
  */
-export type NoindexReason = 'dla-parts' | 'repeat-notice' | 'short-summary' | 'same-summary' | 'similar-summary' | 'closed';
+export type NoindexReason =
+  | 'dla-parts'
+  | 'repeat-notice'
+  | 'short-summary'
+  | 'same-summary'
+  | 'similar-summary'
+  | 'closed'
+  | 'unknown-level'
+  | 'federal-goods';
 export const MIN_SUMMARY_WORDS = 15;
 
 export interface Hub {
@@ -482,6 +499,10 @@ export function bidTitleTag(b: Bid): string {
 
 /** Sets indexable, noindexReason and titleTag on the pages being built. */
 export const isDlaParts = (b: Pick<Bid, 'agency'>) => /defense logistics agency/i.test(b.agency ?? '');
+/** Level "Local": no jurisdiction type, and not a federal or state source ('unknown-level'). */
+const isUnknownLevel = (b: Pick<Bid, 'level'>) => b.level === 'Local';
+/** A federal buy whose first NAICS match is in manufacturing, sectors 31-33 ('federal-goods'). */
+const isFederalGoods = (b: Pick<Bid, 'level' | 'naics'>) => b.level === 'Federal' && /^3[1-3]/.test(b.naics[0]?.code ?? '');
 
 function markIndexable(bids: Bid[]): void {
   // A repeat is a later listing (by id) of the same notice: same title, and the
@@ -502,7 +523,11 @@ function markIndexable(bids: Bid[]): void {
         ? 'repeat-notice'
         : words(b.summary) < MIN_SUMMARY_WORDS
           ? 'short-summary'
-          : null;
+          : isUnknownLevel(b)
+            ? 'unknown-level'
+            : isFederalGoods(b)
+              ? 'federal-goods'
+              : null;
     b.indexable = b.noindexReason === null;
     b.titleTag = titleTagFor(b);
   }
