@@ -7950,3 +7950,88 @@ stop — the desk has it. Desk **needs_human 14, drafted 51**; accepts behind
 6. **B2's cohort step**, four cohorts at 4-6%.
 7. **The two judgement calls from 12-07.**
 8. **Whether to pause the campaigns on `no_push_dates`.** Next: 2026-12-24.
+
+## 2026-12-17 — B4 first-emailed 14 people, and its queue is down to a day
+
+Fourth day with **21 of 52 accounts at status -1**, the same seven domains,
+nothing reconnected.
+
+### B4 is sending first emails again, at a fifth of cap
+
+| B4 | sent | first-contacted |
+|---|---|---|
+| 12-14 | 63 | 0 |
+| 12-15 | 63 | 0 |
+| 12-16 | 63 | 0 |
+| 12-17 | 66 | **14** |
+
+Three live boxes give about 75 emails a day. Follow-ups took 63 of that for
+three days and nothing was left; today they took 52 and **14 first emails got
+through**. So the throttle is working exactly as the arithmetic said: first
+touches get whatever the follow-up load leaves, and that figure will keep
+creeping up as in-flight sequences finish — but at 14 a day against a 75 a day
+push, the backlog still grows by about 60.
+
+**568 people are now pushed and uncontacted**, up from 507.
+
+### The cap question is resolving itself, downward
+
+**B4's queue is 82 ready after push, 95 after tonight's hand run — 1.3 days.**
+Behind it sit 105 available award signals and an awards job that wrote **2**
+today. That is roughly 200 leads, under three days at cap, and then push has
+nothing to push.
+
+So the question I raised yesterday — whether to hold B4's cap to stop feeding a
+backlog — is being answered by supply rather than by a decision. It is still
+worth making deliberately if the mailboxes come back before the queue empties,
+because then cap and capacity both matter again; if they do not, the queue
+empties first and the point is moot.
+
+I have changed nothing. No answer came back on the cap, and a cap is an outward
+sending decision.
+
+### B2 is steady and its bounce eased
+
+50 first-contacts for a third straight day, all 21 boxes live, and bounce
+**2.36%** (13 of 552) — down from 2.59%, because the numerator held at 13 while
+50 more people were contacted. Its newest cohort contributed nothing. Four
+cohorts at 4-6% remain on the record from 12-10 to 12-15; this is the first
+reading that does not extend the step.
+
+Overall bounce **170 / 8,692 = 1.96%**, under the gate. A1 1.03%, A2 2.17%, A4
+2.29%, A5 1.73%, B4 2.13%, B2 2.36%.
+
+### First appearance of a counter: two B2 leads past their close date
+
+The audit reports **`queued to state a passed date 0 (of 2 already past
+close)`** for B2 — every previous day read `(of 0)`. Two leads now exist whose
+solicitation close date has passed, and the guard did its job: **zero** of them
+are queued to a state page with a passed date, so no email went out naming a
+closed solicitation.
+
+This is what a 382-row B2 queue against a 16-30 day close window eventually
+produces — leads age out while they wait. The guard catches it, so it is worth
+recording rather than fixing, but if that second number grows it means the queue
+is holding leads longer than their solicitations last.
+
+### The rest
+
+Push hit both caps (B4 75, B2 43+7), `rows_in_database` agreeing. **All 335 job
+rows 2xx and no cron-level failures for a third day.** Audit otherwise clean: 0
+incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad openers.
+
+**No replies today.** Desk **needs_human 14, drafted 51**; accepts behind
+`--apply` still **ten**, oldest 42 days.
+
+### Waiting on a person
+
+1. **21 dead mailboxes across seven domains.** Fourth day. B4 is at a fifth of
+   cap with 568 people queued and unemailed.
+2. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`).
+3. **Deploy `outreach-assign`** (`8606fd8b`).
+4. **Apply the signals index** (`20261201233000`).
+5. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 42 days.
+6. **B4's award supply**: 95 queued plus 105 available, 2 written today.
+7. **The two judgement calls from 12-07.**
+8. **Whether to pause the campaigns on `no_push_dates`.** Next: **2026-12-24,
+   one week away.**
