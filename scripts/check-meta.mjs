@@ -50,6 +50,12 @@ for (const file of htmlFiles) {
   else if (title.length > TITLE_FAIL) problems.push(['FAIL', `title ${title.length} chars (max ${TITLE_FAIL}): ${title}`]);
   else if (title.length > TITLE_WARN && !BID_PAGE.test(html)) problems.push(['warn', `title ${title.length} chars (ideal ≤${TITLE_WARN}): ${title}`]);
 
+  // A bid that had closed when the page was built stays out of search
+  // ('closed' in src/lib/bids/load.ts NoindexReason, since 2026-12-17).
+  if (/class="bid-status is-closed/.test(html) && !/<meta name="robots" content="noindex/.test(html)) {
+    problems.push(['FAIL', 'closed bid page without noindex']);
+  }
+
   if (!desc) problems.push(['FAIL', 'missing meta description']);
   else if (desc.length > DESC_FAIL) problems.push(['FAIL', `description ${desc.length} chars (max ${DESC_FAIL})`]);
   else if (desc.length > DESC_WARN) problems.push(['warn', `description ${desc.length} chars (ideal ≤${DESC_WARN})`]);
