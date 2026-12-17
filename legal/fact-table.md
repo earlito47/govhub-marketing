@@ -91,7 +91,7 @@ Status on 2026-11-13, after the owner's answers. Everything not listed here is r
 - Entity: Linkshub Ltd., Georgia corporation, control number 25162414 (formation documents).
 - Contacts: support@govhub.online for support, legal notices, privacy and security; contact@govhub.online for general contact.
 - Effective date: November 16, 2026 (version 2026-11-16 in both repositories).
-- Refund policy: 30-day money-back on the first payment; annual renewals refundable within 14 days; email-based request from billing.
+- Refund policy: 7-day money-back on the first payment since December 17, 2026 (30 days for first payments made before then); annual renewals refundable within 14 days; email-based request from billing.
 - AI providers: Anthropic and OpenAI API terms checked against their own pages (no training by default; 30-day retention; files kept until deleted).
 - Account purge: built (admin console), with a 30-day grace period and a 45-day deadline.
 - Export: expanded and redacted per CCPA 7024(d).
