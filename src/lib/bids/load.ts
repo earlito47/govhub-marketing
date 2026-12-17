@@ -139,8 +139,17 @@ export interface Bid {
  *    pages in 257 such sets. One per set stays indexed: an open bid before a
  *    closed one, then the first listed (by id). The rest keep their pages,
  *    noindex,follow, and are still listed on the hubs.
+ *  - 'closed': the deadline has passed (since 2026-12-17). On 2026-12-16 Google
+ *    stopped showing the site almost entirely, within one hour and with no
+ *    manual action, while its pages stayed indexed; 22 of 40 sampled bid URLs
+ *    in the sitemap were closed bids, about 18,000 pages for opportunities
+ *    nobody can bid on any more. They keep their pages for visitors and links
+ *    (the closed note points to open bids like it); search sees open bids and
+ *    the hubs. Applied after the page slots are given out (getBidIndex), so a
+ *    closed bid that passes the other rules still gets its page before one
+ *    that does not.
  */
-export type NoindexReason = 'dla-parts' | 'repeat-notice' | 'short-summary' | 'same-summary';
+export type NoindexReason = 'dla-parts' | 'repeat-notice' | 'short-summary' | 'same-summary' | 'closed';
 export const MIN_SUMMARY_WORDS = 15;
 
 export interface Hub {
@@ -615,6 +624,13 @@ async function build(): Promise<BidIndex> {
     ...closed.filter((b) => b.indexable),
     ...closed.filter(held),
   ].slice(0, MAX_BID_PAGES);
+  // Closed bids keep their pages but leave search ('closed' in NoindexReason).
+  for (const b of bids) {
+    if (b.closed && b.indexable) {
+      b.indexable = false;
+      b.noindexReason = 'closed';
+    }
+  }
   const dlaParts = open.filter((b) => b.noindexReason === 'dla-parts');
   const byReason = new Map<string, number>();
   for (const h of bids.filter((b) => !b.indexable)) byReason.set(h.noindexReason!, (byReason.get(h.noindexReason!) ?? 0) + 1);

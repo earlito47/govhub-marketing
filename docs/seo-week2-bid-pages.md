@@ -51,6 +51,7 @@ targets many templated pages with little original text. The rule lives in
 | `dla-parts` | Defense Logistics Agency parts buys: thousands of near-identical small purchases nobody searches for by name | 3,331 |
 | `shared-title` | Another bid has the same title, so the pages compete | 913 |
 | `short-summary` | GovHub's summary is under 15 words | 1,312 |
+| `closed` (since 2026-12-17) | The deadline has passed. Added after Google stopped showing the site on 2026-12-16 (no manual action, pages still indexed) while about half the bid pages in the sitemap were closed bids | about 18,000 |
 
 That leaves 8,444 indexable bid pages plus the hubs. Every bid `<title>` is
 unique: when two would match, the tag adds the agency and solicitation number
