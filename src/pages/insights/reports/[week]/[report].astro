@@ -1,4 +1,8 @@
 ---
+// noindex,follow since 2026-12-17: the dated weekly reports drew no Google
+// visits in the 30 days to 2026-12-15 (PostHog), and repeat the Insights
+// dashboards week after week. Visitors and RSS readers still get them; search
+// sees the dashboards. Out of the sitemap with every noindex page.
 // Dated weekly report page (Template D). One page per file in
 // src/data/insights/reports/<week>/. Immutable once published.
 import type { GetStaticPaths } from 'astro';
@@ -31,7 +35,7 @@ const SHORT: Record<string, string> = {
 const shortLabel = SHORT[page.slug] ?? page.slug;
 ---
 
-<InsightsLayout title={page.title} description={page.metaDescription} ogType="article">
+<InsightsLayout title={page.title} description={page.metaDescription} ogType="article" noindex="follow">
   <WeeklyReport
     page={page}
     breadcrumbs={[

@@ -21,7 +21,8 @@ interface Props {
   description?: string;
   canonical?: string;
   ogType?: 'website' | 'article';
-  noindex?: boolean;
+  /** See BaseLayout: true is noindex,nofollow; 'follow' keeps the page out of search but its links followed. */
+  noindex?: boolean | 'follow';
   dataset?: DatasetMeta;
   /** See BaseLayout: for pages with no dataset, when the page last changed. */
   lastmod?: string | null;

@@ -1,5 +1,9 @@
 ---
 // Weekly report archive — reverse-chronological, accumulates every week.
+// noindex,follow since 2026-12-17: the dated weekly reports drew no Google
+// visits in the 30 days to 2026-12-15 (PostHog), and repeat the Insights
+// dashboards week after week. Visitors and RSS readers still get them; search
+// sees the dashboards. Out of the sitemap with every noindex page.
 import type { InsightsPage } from '../../../lib/insightsTypes';
 import { ctaHref } from '../../../config';
 import InsightsLayout from '../../../components/insights/InsightsLayout.astro';
@@ -38,6 +42,7 @@ for (const g of weeks) g.reports.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.in
 ---
 
 <InsightsLayout
+  noindex="follow"
   title="Weekly Federal Contracting Reports | GovHub Insights"
   description="Dated weekly snapshots of federal contract activity, top agencies, largest awards, most active markets, and top states, from USAspending.gov data."
 >
