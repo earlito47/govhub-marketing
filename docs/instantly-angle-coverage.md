@@ -8035,3 +8035,92 @@ incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad openers.
 7. **The two judgement calls from 12-07.**
 8. **Whether to pause the campaigns on `no_push_dates`.** Next: **2026-12-24,
    one week away.**
+
+## 2026-12-18 — B4's first touches are recovering on their own; its queue is empty
+
+Fifth day with **21 of 52 accounts at status -1**, same seven domains, nothing
+reconnected.
+
+### First touches are coming back as the sequence backlog drains
+
+| B4 | sent | first-contacted |
+|---|---|---|
+| 12-14 | 63 | 0 |
+| 12-15 | 63 | 0 |
+| 12-16 | 63 | 0 |
+| 12-17 | 66 | 14 |
+| 12-18 | 63 | **46** |
+
+Exactly the mechanism the arithmetic predicted, now visible three days running:
+three live boxes give about 75 emails a day, follow-ups take what they take, and
+first touches get the remainder. As the cohorts first-emailed in early December
+finish their three steps, the follow-up load falls and the remainder grows —
+0, 14, 46 without anything being fixed.
+
+The uncontacted backlog has nearly stopped growing as a result: **581** today
+against 568 yesterday, because B4 pushed 59 and contacted 46. A week ago it was
+adding 75 a day.
+
+### B4's queue is empty, so push missed cap for the first time
+
+**B4 pushed 59 against a cap of 75** — the first time it has come in under cap
+since launch — because the queue only held 95. It is now **35 ready, 37 after
+tonight's hand run which wrote 2**, with **88** available award signals and the
+awards job writing **2** today.
+
+So the cap question has answered itself: B4 cannot push 75 a day any more
+regardless of what the cap says, and the backlog it was feeding has stopped
+growing. Nothing to decide and nothing I have changed.
+
+B2 is unaffected: 50 pushed, 652 leads, 332 ready. Its first contacts dipped to
+**28** today for the benign reason — it sent **150**, its full daily limit, so
+follow-ups took 122 and 28 slots were left. Same throttle, different cause.
+
+### B2's past-close count doubled
+
+The audit's B2 line now reads **`queued to state a passed date 0 (of 4 already
+past close)`**, against 2 yesterday and 0 before that. **Zero are queued to a
+passed date**, so the guard is holding and no email has named a closed
+solicitation. But the second number has doubled in a day, which is the thing I
+said to watch: a 332-row queue against a 16-30 day close window ages leads out
+faster than it drains them.
+
+Not yet a fault and not yet actionable — the guard is the point and it works —
+but if it keeps doubling it means B2's queue depth has outrun its window, and
+the fix would be a shallower queue rather than a better guard.
+
+### The rest
+
+Bounce **171 / 8,768 = 1.95%**, under the gate. A1 1.03%, A2 2.17%, A4 2.29%,
+A5 1.73%, **B4 2.05%** (its lowest since launch), B2 2.41%. All 335 job rows
+2xx, **no cron-level failures for a fourth day**. Audit otherwise clean: 0
+incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad openers.
+
+One reply: the same company-wide address-change autoresponder from 12-11, fired
+again by a later step of the sequence and flagged `human_reply = true` again.
+This is the row recorded on 12-11 as fixable only by deploying
+`outreach-metrics` — its `replied_at` keeps advancing, so it never leaves the
+classifier's three-day re-read window and a hand correction cannot stick. Seven
+days on, it is still mis-flagged for that reason.
+
+The reply desk shows a new status value, **`failed: 1`**, which has not appeared
+before. The desk is another session's; recorded, not touched.
+
+Desk **needs_human 14, drafted 51**; accepts behind `--apply` still **ten**,
+oldest 43 days.
+
+### Waiting on a person
+
+1. **21 dead mailboxes across seven domains**, fifth day. Less urgent than it
+   was — B4 is recovering first touches on its own — but it is still 40% of
+   sending capacity and B4 is at three boxes.
+2. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`) — the
+   mis-flagged reply above is now a week old and nothing else can fix it.
+3. **Deploy `outreach-assign`** (`8606fd8b`).
+4. **Apply the signals index** (`20261201233000`).
+5. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 43 days.
+6. **B4's award supply**: 37 queued, 88 available, 2 a day arriving.
+7. **The two judgement calls from 12-07.**
+8. **Whether to pause the campaigns on `no_push_dates`** — **2026-12-24 is next
+   Thursday**, and on 11-26 and 11-27 this cost 224 cold first-touches on
+   federal holidays.
