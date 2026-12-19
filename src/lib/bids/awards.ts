@@ -38,6 +38,8 @@ export interface PastAwardsView {
   stateName: string | null;
   /** The nationwide entry, when the state's is shown. */
   national: AwardsEntry | null;
+  /** Nationwide shown: how many of those were in the bid's state (1 or 2; fewer than MIN_STATE_AWARDS). */
+  inState: { n: number; name: string } | null;
   since: string;
   asOf: string;
 }
@@ -58,6 +60,7 @@ export function pastAwardsFor(bid: Bid): PastAwardsView | null {
     naicsTitle: bid.naics.find((n) => n.code === naics)?.title ?? null,
     stateName: useState ? bid.stateName : null,
     national: useState ? national : null,
+    inState: !useState && state && state.n > 0 && bid.stateName ? { n: state.n, name: bid.stateName } : null,
     since: file.since,
     asOf: entry.at,
   };

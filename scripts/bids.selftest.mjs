@@ -205,6 +205,11 @@ eq(descriptionParagraphs('See attached.').description, null, 'a one-line descrip
 eq(descriptionParagraphs('https://sam.gov/opp/0123456789abcdef0123456789abcdef/view?keywords=a-long-enough-link-to-pass-eighty-chars').description, null, 'a description that is only a link is left out');
 eq(descriptionParagraphs('x'.repeat(7995)).descriptionCut, true, 'a description at the source cap is marked as cut');
 eq(descriptionParagraphs('The work \u2014 roofing and gutters \u2014 runs ninety days from notice to proceed, with a site visit before bids are due.').description?.[0].includes('\u2014'), false, 'no em dash in a description');
+eq(
+  descriptionParagraphs('Offers are due 12/21/2026 for solicitation 36C26127Q0197. Contact person is A. Officer, a.officer@va.gov, 650-622-7345 or (509) 527-7230 ext. 12.').description,
+  ['Offers are due 12/21/2026 for solicitation 36C26127Q0197. Contact person is A. Officer, (email on the official notice), (phone on the official notice) or (phone on the official notice).'],
+  'emails and phone numbers in a description point to the official notice; dates and notice numbers stay',
+);
 eq(agencyKey('DEPT OF DEFENSE / DEPT OF THE ARMY / US ARMY ENGINEER DISTRICT WALLA WAL'), 'dept of defense / dept of the army', 'the awards key keeps the department and sub-agency');
 eq(awardsKey('VETERANS AFFAIRS, DEPARTMENT OF / VETERANS AFFAIRS, DEPARTMENT OF / 248-NETWORK CONTRACT OFFICE 8', '238160'), 'veterans affairs department of / veterans affairs department of|238160', 'the awards key adds a six-digit NAICS code');
 eq(awardsKey('DEPT OF DEFENSE / DEPT OF THE ARMY', '2381'), null, 'no awards key without a six-digit NAICS code');

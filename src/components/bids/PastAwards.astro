@@ -8,6 +8,7 @@
  * data has an entry for the bid; see pastAwardsFor() in lib/bids/awards.ts.
  */
 import type { PastAwardsView } from '../../lib/bids/awards';
+import { cleanTitle } from '../../lib/bids/text';
 
 interface Props {
   view: PastAwardsView;
@@ -15,7 +16,19 @@ interface Props {
 }
 
 const { view, naicsInsights } = Astro.props;
-const { entry, agency, naics, naicsTitle, stateName, national, since, asOf } = view;
+const { entry, agency, naics, naicsTitle, stateName, national, inState, since, asOf } = view;
+// USAspending writes names and descriptions in capitals; cleanTitle reads them as a title would.
+const name = (s: string) =>
+  cleanTitle(s)
+    .replace(/\bPllc\b/g, 'PLLC')
+    .replace(/\bLlp\b/g, 'LLP')
+    .replace(/\bDba\b/g, 'DBA')
+    .replace(/\bL\.l\.c\b\.?/gi, 'L.L.C.');
+const scope = stateName && national && national.n > entry.n
+  ? `, and ${national.n.toLocaleString('en-US')} nationwide`
+  : inState
+    ? `, ${inState.n} of them in ${inState.name}`
+    : '';
 const money = (n: number) =>
   n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n).toLocaleString('en-US')}`;
 const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -34,8 +47,7 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString
   ) : (
     <>
       <p class="awards-lede">
-        The {agency} has signed <strong>{plural(entry.n, 'contract')}</strong> under {code}{where} since {day(since)}
-        {stateName && national && national.n > entry.n && <>, and {national.n.toLocaleString('en-US')} nationwide</>}.
+        The {agency} has signed <strong>{plural(entry.n, 'contract')}</strong> under {code}{where} since {day(since)}{scope}.
         {entry.median !== null &&
           (entry.sampled < entry.n
             ? ` The latest ${entry.sampled} had a median value of ${money(entry.median)}.`
@@ -46,7 +58,7 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString
           Won most often{entry.sampled < entry.n ? ` among the latest ${entry.sampled}` : ''}:{' '}
           {entry.top.filter((t) => t.n > 1).map((t, i, all) => (
             <>
-              <strong>{t.name}</strong> ({plural(t.n, 'award')}, {money(t.amount)}){i < all.length - 1 ? '; ' : '.'}
+              <strong>{name(t.name)}</strong> ({plural(t.n, 'award')}, {money(t.amount)}){i < all.length - 1 ? '; ' : '.'}
             </>
           ))}
         </p>
@@ -61,8 +73,8 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString
             {entry.recent.map((a) => (
               <tr>
                 <td>
-                  <a href={`https://www.usaspending.gov/award/${encodeURIComponent(a.ref)}/`} target="_blank" rel="nofollow noopener">{a.recipient}</a>
-                  {a.what && <span class="what">{a.what}{!stateName && a.state ? ` (${a.state})` : ''}</span>}
+                  <a href={`https://www.usaspending.gov/award/${encodeURIComponent(a.ref)}/`} target="_blank" rel="nofollow noopener">{name(a.recipient)}</a>
+                  {a.what && <span class="what">{name(a.what)}{!stateName && a.state ? ` (${a.state})` : ''}</span>}
                 </td>
                 <td class="num">{money(a.amount)}</td>
                 <td class="date">{a.date ? day(a.date) : ''}</td>

@@ -50,7 +50,7 @@ const lines = [
   <ul class="cta-lines">
     {lines.map((l) => <li>{l}</li>)}
   </ul>
-  <a class="btn primary" href={href}>{forms ? (formCount > 0 ? 'Fill out the forms free' : 'Get the documents free') : 'Get bids like this free'}</a>
+  <a class="btn primary" href={href}>{forms ? (formCount > 1 ? 'Fill out the forms free' : formCount === 1 ? 'Fill out the form free' : 'Get the documents free') : 'Get bids like this free'}</a>
 </section>
 
 <style>
