@@ -4,8 +4,11 @@
 // (strata-parse supabase/migrations/20261031120000_public_bid_listings.sql),
 // which returns only what a public page may show: federal bids and state or
 // local portal bids that have GovHub's own summary, open or closed within the
-// last 90 days, never the source's description text, never CivicPlus city
-// sites. This module turns them into pages, hubs and "similar bids" lists.
+// last 90 days, never CivicPlus city sites. The agency's own description comes
+// from public_bid_descriptions() (same rows; since 2026-12-18, owner's call:
+// it is public notice text, and hiding it behind the trial sent searchers back
+// to Google). The documents and their links stay in the app. This module turns
+// them into pages, hubs and "similar bids" lists.
 //
 // FAILS THE BUILD rather than shipping a thin /bids/: a fetch error, or far
 // fewer rows than the site normally carries, throws. Cloudflare Pages then
@@ -22,6 +25,7 @@ import NAICS_TITLES from '../../data/bids/naics-2022.json';
 import { CATEGORIES, CATEGORY_BY_SLUG, categorize } from './categories';
 import { cleanTitle, nearDuplicate, noEmDash, slugify, textPrint, type TextPrint } from './text';
 import { bidDocuments, type BidDocument } from './documents';
+import { awardsKey } from '../../../scripts/bids/awards-key.mjs';
 
 /** One row of public_bid_listings(). */
 export interface BidRow {
@@ -44,8 +48,10 @@ export interface BidRow {
   naics: string[] | null;
   status: string;
   closed_at: string | null;
-  /** Whether a full description exists; the text itself never leaves the app. */
+  /** Whether a description exists (its text comes from public_bid_descriptions()). */
   has_description: boolean;
+  /** The agency's description, from public_bid_descriptions(); snapshots may carry it inline. */
+  description?: string | null;
   attachment_count: number;
   /** The posted files' names, percent-encoded as stored; never their links. Older snapshots lack it. */
   attachment_names?: string[] | null;
@@ -93,8 +99,15 @@ export interface Bid {
   naics: { code: string; title: string | null }[];
   categories: string[];
   closed: boolean;
-  /** What the free-trial gate can truthfully say the app has for this bid. */
   hasDescription: boolean;
+  /** The agency's own description, in paragraphs, when it says more than a line (descriptionParagraphs). */
+  description: string[] | null;
+  /** The description was cut off at the source's limit; the rest is on the official notice. */
+  descriptionCut: boolean;
+  /** The contracting office: the last part of a federal agency path of three or more ("US Army Engineer District Walla Wal"). */
+  office: string | null;
+  /** Key into src/data/bids/past-awards.json (federal bids with a NAICS code). */
+  awardsKey: string | null;
   attachmentCount: number;
   /** The posted files by name, tagged when the name says what they are (lib/bids/documents.ts). */
   documents: BidDocument[];
@@ -285,6 +298,26 @@ function baseSlug(row: BidRow, title: string): string {
   return `${words}-${ref || row.id.slice(0, 8)}`;
 }
 
+// The source caps a description at 8,000 characters (opportunities.description).
+const DESCRIPTION_CAP = 7990;
+
+/**
+ * The agency's description as paragraphs. SAM.gov amendment logs separate
+ * entries with long runs of underscores; those become paragraph breaks. A
+ * description under 80 characters ("See attached") or only a link says
+ * nothing the page does not, and is left out.
+ */
+export function descriptionParagraphs(text: string | null | undefined): { description: string[] | null; descriptionCut: boolean } {
+  const raw = (text ?? '').trim();
+  if (raw.length < 80 || /^https?:\/\/\S+$/.test(raw)) return { description: null, descriptionCut: false };
+  const paras = noEmDash(raw)
+    .replace(/[_=*~-]{4,}/g, '\n\n')
+    .split(/\n\s*\n|\r?\n(?=\s*(?:\d+[.)]|[A-Z][A-Z ]{3,}:|\d{1,2}\/\d{1,2}\/\d{2,4}:))/)
+    .map((p) => p.replace(/\s+/g, ' ').trim())
+    .filter((p) => p.length > 1);
+  return paras.length ? { description: paras, descriptionCut: raw.length >= DESCRIPTION_CAP } : { description: null, descriptionCut: false };
+}
+
 // slug/path need the whole set (collisions); the index fields are set by markIndexable().
 function toBid(row: BidRow, now: number): Omit<Bid, 'slug' | 'pathSegment' | 'path' | 'indexable' | 'noindexReason' | 'titleTag'> {
   const place = row.state ? PLACES[row.state.toUpperCase()] : undefined;
@@ -292,6 +325,7 @@ function toBid(row: BidRow, now: number): Omit<Bid, 'slug' | 'pathSegment' | 'pa
   const title = noEmDash(cleanTitle(row.title));
   const naics = (row.naics ?? []).map((code) => ({ code, title: (NAICS_TITLES as Record<string, string>)[code] ?? null }));
   const due = row.due_at ? Date.parse(row.due_at) : NaN;
+  const agencyParts = row.agency ? noEmDash(cleanTitle(row.agency)).split(/\s*\/\s*/).filter(Boolean) : [];
   return {
     id: row.id,
     title,
@@ -319,6 +353,9 @@ function toBid(row: BidRow, now: number): Omit<Bid, 'slug' | 'pathSegment' | 'pa
     naics,
     categories: categorize(title, row.naics ?? []),
     hasDescription: !!row.has_description,
+    ...descriptionParagraphs(row.description),
+    office: federal && agencyParts.length >= 3 ? agencyParts[agencyParts.length - 1] : null,
+    awardsKey: federal ? awardsKey(row.agency, row.naics?.[0]) : null,
     attachmentCount: row.attachment_count ?? 0,
     documents: bidDocuments(row.attachment_names),
     closed: row.status !== 'open' || (Number.isFinite(due) && due < now),
@@ -441,10 +478,51 @@ async function fetchRows(): Promise<BidRow[]> {
   if (rows.length < MIN_LIVE_ROWS) {
     throw new Error(`public_bid_listings returned ${rows.length} rows (expected ${MIN_LIVE_ROWS}+); refusing to build a near-empty /bids/`);
   }
+  const descriptions = await fetchDescriptions();
+  for (const row of rows) row.description = descriptions.get(row.id) ?? null;
   return rows;
 }
 
-const titleKey = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/**
+ * The agency's descriptions, by bid id, from public_bid_descriptions()
+ * (strata-parse migration public_bid_descriptions, 2026-12-18): the same rows
+ * as public_bid_listings(), only those with a description. About 62 MB for
+ * 57,000 listings on 2026-12-18; 500 rows a call took 0.6 s at most. Fails
+ * the build like fetchRows: a page that loses its description between builds
+ * would change for no reason.
+ */
+async function fetchDescriptions(): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  let after: string | null = null;
+  for (let page = 0; page < FETCH_MAX_PAGES; page++) {
+    let res: Response | null = null;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/public_bid_descriptions`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ p_after: after, p_limit: FETCH_PAGE }),
+        });
+        if (res.ok) break;
+      } catch (e) {
+        if (attempt === 3) throw new Error(`public_bid_descriptions unreachable: ${(e as Error).message}`);
+      }
+      await new Promise((r) => setTimeout(r, attempt * 2000));
+    }
+    if (!res || !res.ok) throw new Error(`public_bid_descriptions HTTP ${res?.status}: ${(await res?.text())?.slice(0, 300)}`);
+    const batch = (await res.json()) as { id: string; description: string }[];
+    for (const r of batch) out.set(r.id, r.description);
+    if (batch.length < FETCH_PAGE) break;
+    after = batch[batch.length - 1].id;
+  }
+  return out;
+}
+
+export const titleKey = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
 
 /** "Dept of Defense / Dept of the Navy / Navsup ..." -> "Navy". */
@@ -770,14 +848,25 @@ function idHash(id: string): number {
  * (build of 2026-12-06), for bids about to close, and none for the rest. Now
  * every open indexable bid in a list gets about the same share. The block is
  * still sorted soonest deadline first, as its caption says.
+ *
+ * One bid per title, and none with this bid's title: a presolicitation and
+ * its solicitation, or one notice per site, read as the same bid listed twice
+ * (the Miami VA roof bid sat twice in one list, preview of 2026-12-18).
  */
 export function similarBids(index: BidIndex, bid: Bid, n = 6): Bid[] {
   const out: Bid[] = [];
+  const titles = new Set([titleKey(bid.title)]);
   const start = idHash(bid.id);
   const add = (list: Bid[] | undefined) => {
     if (out.length >= n || !list?.length) return;
     const pool = list.filter((b) => b.indexable && b.id !== bid.id && !out.includes(b));
-    for (let i = 0; i < pool.length && out.length < n; i++) out.push(pool[(start + i) % pool.length]);
+    for (let i = 0; i < pool.length && out.length < n; i++) {
+      const b = pool[(start + i) % pool.length];
+      const t = titleKey(b.title);
+      if (titles.has(t)) continue;
+      titles.add(t);
+      out.push(b);
+    }
   };
   const primary = bid.categories[0];
   if (primary && bid.stateSlug) add(index.categoryStateHubs.get(`${primary}/${bid.stateSlug}`)?.open);
