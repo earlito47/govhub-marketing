@@ -1,0 +1,124 @@
+---
+/**
+ * The one call to action on a bid page (since 2026-12-18). It offers what
+ * only GovHub does with this bid: download the posted files in one place and
+ * have GovHub fill out the forms, or, for a bid without files or one that has
+ * closed, send the next bids like it.
+ *
+ * It replaced the free-trial gate (BidGate.astro), which laid a signup card
+ * over blurred placeholder rows ("Full description from the agency", "Posted
+ * date") and repeated "Start free trial" and "Sign in" in the page: Google
+ * visitors left bid pages within 10 seconds 37% of the time, against 20% on
+ * hubs (Nov 15 to Dec 15). The agency's description, the posted date, the
+ * office and the official notice are public, so the page now shows them, and
+ * the trial is pitched on the work. Signing in stays in the site header.
+ *
+ * gh_cta=bid_forms when the card offers forms, bid_alerts otherwise; the
+ * card-seen event in BidPage reads #gate-heading.
+ */
+interface Props {
+  href: string;
+  closed: boolean;
+  /** Files the agency posted (names may be unknown), and how many of them are forms GovHub fills out. */
+  docTotal: number;
+  formCount: number;
+  /** "roofing bids in Idaho": what "bids like this" means for this one. */
+  likeThis: string;
+}
+
+const { href, closed, docTotal, formCount, likeThis } = Astro.props;
+const forms = !closed && docTotal > 0;
+const files = docTotal === 1 ? 'the file' : `all ${docTotal} files`;
+const heading = forms
+  ? formCount > 0
+    ? `Let GovHub fill out ${formCount === 1 ? 'the form' : `the ${formCount} forms`} for this bid`
+    : 'Download the solicitation and start your response'
+  : closed
+    ? 'Get the next bid like this one'
+    : 'Get more bids like this one';
+const lines = [
+  forms && `Download ${files} the agency posted, in one place`,
+  forms && formCount > 0 && `GovHub fills out ${formCount === 1 ? 'the form' : 'the forms'} from your company profile`,
+  forms && 'A compliance matrix and a drafted response, ready to edit',
+  `New ${likeThis} in your inbox the day they post`,
+].filter((x): x is string => !!x);
+---
+
+<section class="bid-cta" aria-labelledby="gate-heading">
+  <p class="cta-kicker">14-day free trial · No credit card</p>
+  <h2 id="gate-heading">{heading}</h2>
+  <ul class="cta-lines">
+    {lines.map((l) => <li>{l}</li>)}
+  </ul>
+  <a class="btn primary" href={href}>{forms ? (formCount > 0 ? 'Fill out the forms free' : 'Get the documents free') : 'Get bids like this free'}</a>
+</section>
+
+<style>
+  .bid-cta {
+    box-sizing: border-box;
+    max-width: 40rem;
+    margin: 1.75rem 0 2rem;
+    padding: 1.5rem 1.5rem 1.35rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow);
+  }
+  .cta-kicker {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gh-gold-600, var(--fg-muted));
+  }
+  .bid-cta h2 {
+    margin: 0 0 0.75rem;
+  }
+  .cta-lines {
+    margin: 0 0 1.15rem;
+    padding: 0;
+    list-style: none;
+  }
+  .cta-lines li {
+    position: relative;
+    margin: 0.45rem 0 0;
+    padding-left: 1.6rem;
+    line-height: 1.45;
+  }
+  .cta-lines li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.35rem;
+    width: 0.45rem;
+    height: 0.8rem;
+    border: solid var(--accent);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn.primary:hover {
+    background: var(--accent-hover);
+  }
+  @media (max-width: 30rem) {
+    .btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -23,7 +23,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../../config';
 import { STATES } from '../../../scripts/insights/lib/slugs.mjs';
 import NAICS_TITLES from '../../data/bids/naics-2022.json';
 import { CATEGORIES, CATEGORY_BY_SLUG, categorize } from './categories';
-import { cleanTitle, nearDuplicate, noEmDash, slugify, textPrint, type TextPrint } from './text';
+import { cleanTitle, descriptionParagraphs, nearDuplicate, noEmDash, slugify, textPrint, type TextPrint } from './text';
 import { bidDocuments, type BidDocument } from './documents';
 import { awardsKey } from '../../../scripts/bids/awards-key.mjs';
 
@@ -296,26 +296,6 @@ function baseSlug(row: BidRow, title: string): string {
   const words = slugify(title).slice(0, 60).replace(/-[^-]*$/, '') || slugify(title).slice(0, 60) || 'bid';
   const ref = slugify(row.external_id ?? '').slice(0, 30);
   return `${words}-${ref || row.id.slice(0, 8)}`;
-}
-
-// The source caps a description at 8,000 characters (opportunities.description).
-const DESCRIPTION_CAP = 7990;
-
-/**
- * The agency's description as paragraphs. SAM.gov amendment logs separate
- * entries with long runs of underscores; those become paragraph breaks. A
- * description under 80 characters ("See attached") or only a link says
- * nothing the page does not, and is left out.
- */
-export function descriptionParagraphs(text: string | null | undefined): { description: string[] | null; descriptionCut: boolean } {
-  const raw = (text ?? '').trim();
-  if (raw.length < 80 || /^https?:\/\/\S+$/.test(raw)) return { description: null, descriptionCut: false };
-  const paras = noEmDash(raw)
-    .replace(/[_=*~-]{4,}/g, '\n\n')
-    .split(/\n\s*\n|\r?\n(?=\s*(?:\d+[.)]|[A-Z][A-Z ]{3,}:|\d{1,2}\/\d{1,2}\/\d{2,4}:))/)
-    .map((p) => p.replace(/\s+/g, ' ').trim())
-    .filter((p) => p.length > 1);
-  return paras.length ? { description: paras, descriptionCut: raw.length >= DESCRIPTION_CAP } : { description: null, descriptionCut: false };
 }
 
 // slug/path need the whole set (collisions); the index fields are set by markIndexable().

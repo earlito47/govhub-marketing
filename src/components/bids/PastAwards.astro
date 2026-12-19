@@ -1,0 +1,138 @@
+---
+/**
+ * "Past awards like this one" on a federal bid page: the contracts the bid's
+ * agency has signed under its NAICS code since the start of the fiscal year
+ * three years back, in the bid's state when there are enough there, else
+ * nationwide. From USAspending, via scripts/bids/past-awards.mjs
+ * (src/data/bids/past-awards.json, refreshed daily). Rendered only when the
+ * data has an entry for the bid; see pastAwardsFor() in lib/bids/awards.ts.
+ */
+import type { PastAwardsView } from '../../lib/bids/awards';
+
+interface Props {
+  view: PastAwardsView;
+  naicsInsights: string | null;
+}
+
+const { view, naicsInsights } = Astro.props;
+const { entry, agency, naics, naicsTitle, stateName, national, since, asOf } = view;
+const money = (n: number) =>
+  n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n).toLocaleString('en-US')}`;
+const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const where = stateName ? ` in ${stateName}` : '';
+const code = `NAICS ${naics}${naicsTitle ? ` (${naicsTitle})` : ''}`;
+const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+---
+
+<section class="past-awards" aria-labelledby="awards-heading">
+  <h2 id="awards-heading">Past awards like this one</h2>
+  {entry.n === 0 ? (
+    <p>
+      The {agency} has signed no contracts under {code} since {day(since)}, according to USAspending. With no recent
+      award, there may be no incumbent.
+    </p>
+  ) : (
+    <>
+      <p class="awards-lede">
+        The {agency} has signed <strong>{plural(entry.n, 'contract')}</strong> under {code}{where} since {day(since)}
+        {stateName && national && national.n > entry.n && <>, and {national.n.toLocaleString('en-US')} nationwide</>}.
+        {entry.median !== null &&
+          (entry.sampled < entry.n
+            ? ` The latest ${entry.sampled} had a median value of ${money(entry.median)}.`
+            : ` The median award was ${money(entry.median)}.`)}
+      </p>
+      {entry.top.length > 0 && entry.top[0].n > 1 && (
+        <p>
+          Won most often{entry.sampled < entry.n ? ` among the latest ${entry.sampled}` : ''}:{' '}
+          {entry.top.filter((t) => t.n > 1).map((t, i, all) => (
+            <>
+              <strong>{t.name}</strong> ({plural(t.n, 'award')}, {money(t.amount)}){i < all.length - 1 ? '; ' : '.'}
+            </>
+          ))}
+        </p>
+      )}
+      <div class="table-wrap">
+        <table class="awards">
+          <caption>The most recent {entry.recent.length === 1 ? 'award' : `${entry.recent.length} awards`}{where}</caption>
+          <thead>
+            <tr><th scope="col">Awarded to</th><th scope="col">Value</th><th scope="col">Start</th></tr>
+          </thead>
+          <tbody>
+            {entry.recent.map((a) => (
+              <tr>
+                <td>
+                  <a href={`https://www.usaspending.gov/award/${encodeURIComponent(a.ref)}/`} target="_blank" rel="nofollow noopener">{a.recipient}</a>
+                  {a.what && <span class="what">{a.what}{!stateName && a.state ? ` (${a.state})` : ''}</span>}
+                </td>
+                <td class="num">{money(a.amount)}</td>
+                <td class="date">{a.date ? day(a.date) : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+  <p class="awards-source">
+    Source: USAspending.gov, definitive contracts signed since {day(since)}, as of {day(asOf)}.
+    {naicsInsights && (
+      <>
+        {' '}<a href={naicsInsights}>Who wins {naics} contracts across the government</a>.
+      </>
+    )}
+  </p>
+</section>
+
+<style>
+  .past-awards {
+    margin: 2rem 0;
+    max-width: 52rem;
+  }
+  .awards-lede {
+    margin-top: 0.25rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .awards {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0 0.5rem;
+    font-size: 0.95rem;
+  }
+  .awards caption {
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    padding-bottom: 0.35rem;
+  }
+  .awards th {
+    text-align: left;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+    border-bottom: 1px solid var(--border);
+    padding: 0.4rem 0.5rem 0.4rem 0;
+  }
+  .awards td {
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    padding: 0.55rem 0.75rem 0.55rem 0;
+    overflow-wrap: anywhere;
+  }
+  .awards .what {
+    display: block;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    margin-top: 0.15rem;
+  }
+  .awards .num,
+  .awards .date {
+    white-space: nowrap;
+  }
+  .awards-source {
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+</style>

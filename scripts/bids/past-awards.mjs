@@ -12,9 +12,11 @@
 // same rows the site builds from, less the ones that get no indexed page
 // (DLA parts buys, NAICS 31-33 goods; see markIndexable in src/lib/bids/load.ts).
 //
-// Incremental: an entry fetched within REFRESH_DAYS is kept as is, so a daily
-// run only asks about new combinations and the oldest week's worth. Entries no
-// open bid has needed for DROP_DAYS are dropped.
+// Incremental: an entry is refetched once it is REFRESH_DAYS old, plus up to
+// a week more by a hash of its key, so refreshes spread over the days instead
+// of all landing a week after the first run. A daily run asks about new
+// combinations and about a seventh of the rest. Entries no open bid has needed
+// for DROP_DAYS are dropped.
 //
 // Usage: node scripts/bids/past-awards.mjs [--max-queries N] [--dry-run]
 // Env:   PAST_AWARDS_CONCURRENCY (default 4)
@@ -181,7 +183,7 @@ async function fetchEntry(client, agency, naics, state) {
 
 // ── Run ──────────────────────────────────────────────────────────────────
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : { agencies: {}, entries: {} };
-const out = { v: 1, since: SINCE, builtAt: today.toISOString(), agencies: { ...prev.agencies }, entries: {} };
+const out = { v: 1, since: SINCE, agencies: { ...prev.agencies }, entries: {} };
 const client = new UsaSpendingClient({ concurrency: Number(process.env.PAST_AWARDS_CONCURRENCY ?? 4), spacingMs: 120 });
 
 const bids = await openFederalBids();
@@ -201,7 +203,10 @@ for (const w of wanted.values()) {
   console.log(`[past-awards] agency ${w.sam} -> ${out.agencies[w.agencyKey]?.label ?? 'no match'}`);
 }
 
-const fresh = (e) => e && Date.now() - Date.parse(e.at) < REFRESH_DAYS * 864e5;
+const spread = (key) => [...key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 7;
+const fresh = (key, e) => e && Date.now() - Date.parse(e.at) < (REFRESH_DAYS + spread(key)) * 864e5;
+// "used" moves at most weekly, so an unchanged entry is an unchanged line.
+const usedNow = (e) => (e?.used && Date.now() - Date.parse(e.used) < 7 * 864e5 ? e.used : iso(today));
 const keys = [...wanted.keys()].sort((a, b) => a.split('|').length - b.split('|').length); // national first
 let queries = 0;
 let failed = 0;
@@ -210,8 +215,8 @@ await Promise.all(
     const w = wanted.get(key);
     const agency = out.agencies[w.agencyKey];
     if (!agency) return;
-    if (fresh(prev.entries[key])) {
-      out.entries[key] = { ...prev.entries[key], used: iso(today) };
+    if (fresh(key, prev.entries[key])) {
+      out.entries[key] = { ...prev.entries[key], used: usedNow(prev.entries[key]) };
       return;
     }
     // A state entry is only worth asking for when the nation has some.
@@ -221,10 +226,11 @@ await Promise.all(
       if (nat && nat.n === 0) return;
     }
     if (queries >= MAX_QUERIES) {
-      if (prev.entries[key]) out.entries[key] = { ...prev.entries[key], used: iso(today) };
+      if (prev.entries[key]) out.entries[key] = { ...prev.entries[key], used: usedNow(prev.entries[key]) };
       return;
     }
     queries += 1;
+    if (queries % 200 === 0) console.log(`[past-awards] ${queries} entries fetched so far`);
     try {
       out.entries[key] = { ...(await fetchEntry(client, agency, w.naics, w.state)), used: iso(today) };
     } catch (e) {
@@ -249,6 +255,6 @@ if (failed > Math.max(20, queries / 4)) {
 }
 // One entry per line, so a day's refresh reads as a small diff.
 const lines = (obj) => Object.entries(obj).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n');
-const text = `{"v":1,"since":${JSON.stringify(out.since)},"builtAt":${JSON.stringify(out.builtAt)},\n"agencies":{\n${lines(out.agencies)}\n},\n"entries":{\n${lines(out.entries)}\n}}\n`;
+const text = `{"v":1,"since":${JSON.stringify(out.since)},\n"agencies":{\n${lines(out.agencies)}\n},\n"entries":{\n${lines(out.entries)}\n}}\n`;
 JSON.parse(text);
 if (!DRY_RUN) writeFileSync(OUT, text);

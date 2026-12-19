@@ -1,0 +1,64 @@
+// "Past awards like this one" (src/components/bids/PastAwards.astro): which
+// entry of src/data/bids/past-awards.json a bid page shows. The file is written
+// by scripts/bids/past-awards.mjs from USAspending; see that script for what
+// an entry holds and how often it is refreshed.
+
+import data from '../../data/bids/past-awards.json';
+import type { Bid } from './load';
+
+export interface AwardsEntry {
+  at: string;
+  /** Contracts signed in the period (USAspending's count). */
+  n: number;
+  /** How many of the most recent the median and top winners are taken from (up to 100). */
+  sampled: number;
+  median: number | null;
+  top: { name: string; n: number; amount: number }[];
+  recent: { id: string; recipient: string; amount: number; date: string | null; state: string | null; what: string; ref: string }[];
+}
+
+interface AwardsFile {
+  since: string;
+  agencies: Record<string, { label: string } | null>;
+  entries: Record<string, AwardsEntry>;
+}
+
+const file = data as unknown as AwardsFile;
+
+/** The page uses the state's awards from this many up (scripts/bids/past-awards.mjs MIN_STATE_AWARDS). */
+const MIN_STATE_AWARDS = 3;
+
+export interface PastAwardsView {
+  entry: AwardsEntry;
+  /** USAspending's name for the awarding agency ("Department of the Army"). */
+  agency: string;
+  naics: string;
+  naicsTitle: string | null;
+  /** Set when the entry is the state's; null when it is nationwide. */
+  stateName: string | null;
+  /** The nationwide entry, when the state's is shown. */
+  national: AwardsEntry | null;
+  since: string;
+  asOf: string;
+}
+
+export function pastAwardsFor(bid: Bid): PastAwardsView | null {
+  if (!bid.awardsKey) return null;
+  const [agencyKey, naics] = bid.awardsKey.split('|');
+  const agency = file.agencies[agencyKey]?.label;
+  const national = file.entries[bid.awardsKey] ?? null;
+  if (!agency || !national) return null;
+  const state = bid.stateCode ? file.entries[`${bid.awardsKey}|${bid.stateCode}`] : undefined;
+  const useState = !!state && state.n >= MIN_STATE_AWARDS;
+  const entry = useState ? state : national;
+  return {
+    entry,
+    agency,
+    naics,
+    naicsTitle: bid.naics.find((n) => n.code === naics)?.title ?? null,
+    stateName: useState ? bid.stateName : null,
+    national: useState ? national : null,
+    since: file.since,
+    asOf: entry.at,
+  };
+}
