@@ -5,7 +5,8 @@
 // Pins src/lib/bids/text.ts (titles, slugs, the em-dash rule) and
 // src/lib/bids/categories.ts (which hub a bid lands in) against cases seen in
 // the real data on 2026-10-31.
-import { BID_REF_SHARDS, bidRefShard, cleanTitle, nearDuplicate, noEmDash, overlap, slugify, textPrint } from '../src/lib/bids/text.ts';
+import { BID_REF_SHARDS, bidRefShard, cleanTitle, descriptionParagraphs, nearDuplicate, noEmDash, overlap, slugify, textPrint } from '../src/lib/bids/text.ts';
+import { agencyKey, awardsKey } from './bids/awards-key.mjs';
 import { CATEGORIES, categorize } from '../src/lib/bids/categories.ts';
 import { bidDocuments, classifyDocument, cleanDocumentName } from '../src/lib/bids/documents.ts';
 import { dlaOffice, nsnOf, setAsideShort } from '../src/lib/bids/dla.ts';
@@ -193,6 +194,25 @@ eq(
 eq(overlap(new Set(['a', 'b']), new Set(['b', 'c'])), 1 / 3, 'overlap is shared over either');
 eq(overlap(new Set(), new Set()), 0, 'two empty sets do not match');
 eq([...textPrint('X', 'Too short here').phrases], ['too short here'], 'a summary under four words is one phrase');
+
+// The agency's description (descriptionParagraphs) and the past-awards key.
+eq(
+  descriptionParagraphs('12/10/2026: Site Visit held on 12/8/2026 attendee list posted. ________ 12/7/2026: Solicitation Amendment 0001 posted, revised technical specifications included.').description,
+  ['12/10/2026: Site Visit held on 12/8/2026 attendee list posted.', '12/7/2026: Solicitation Amendment 0001 posted, revised technical specifications included.'],
+  'a SAM.gov amendment log splits at its underscore rules',
+);
+eq(descriptionParagraphs('See attached.').description, null, 'a one-line description is left out');
+eq(descriptionParagraphs('https://sam.gov/opp/0123456789abcdef0123456789abcdef/view?keywords=a-long-enough-link-to-pass-eighty-chars').description, null, 'a description that is only a link is left out');
+eq(descriptionParagraphs('x'.repeat(7995)).descriptionCut, true, 'a description at the source cap is marked as cut');
+eq(descriptionParagraphs('The work \u2014 roofing and gutters \u2014 runs ninety days from notice to proceed, with a site visit before bids are due.').description?.[0].includes('\u2014'), false, 'no em dash in a description');
+eq(
+  descriptionParagraphs('Offers are due 12/21/2026 for solicitation 36C26127Q0197. Contact person is A. Officer, a.officer@va.gov, 650-622-7345 or (509) 527-7230 ext. 12.').description,
+  ['Offers are due 12/21/2026 for solicitation 36C26127Q0197. Contact person is A. Officer, (email on the official notice), (phone on the official notice) or (phone on the official notice).'],
+  'emails and phone numbers in a description point to the official notice; dates and notice numbers stay',
+);
+eq(agencyKey('DEPT OF DEFENSE / DEPT OF THE ARMY / US ARMY ENGINEER DISTRICT WALLA WAL'), 'dept of defense / dept of the army', 'the awards key keeps the department and sub-agency');
+eq(awardsKey('VETERANS AFFAIRS, DEPARTMENT OF / VETERANS AFFAIRS, DEPARTMENT OF / 248-NETWORK CONTRACT OFFICE 8', '238160'), 'veterans affairs department of / veterans affairs department of|238160', 'the awards key adds a six-digit NAICS code');
+eq(awardsKey('DEPT OF DEFENSE / DEPT OF THE ARMY', '2381'), null, 'no awards key without a six-digit NAICS code');
 
 if (fails.length) {
   console.error(`bids selftest: ${fails.length} failed, ${pass} passed\n  - ${fails.join('\n  - ')}`);

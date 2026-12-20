@@ -1,32 +1,55 @@
 ---
 /**
- * One bid, public view. The visitor gets GovHub's summary, the deadline, the
- * identifying facts and, since 2026-11-01 (owner's call), the set-aside and
- * NAICS code, the facts that decide whether a contractor can bid and that make
- * each page distinct in search. Everything else fades into a free-trial gate, the way
- * Reddit and Instagram treat signed-out visitors. The trial button signs them
- * up and lands them on this bid in the app (/signup?next=, see strata-parse
- * src/lib/return-to.ts), where the full description, documents and "Analyze
- * this RFP" are.
+ * One bid, public view. Since 2026-12-18 (owner's call) the page shows what
+ * is public about the bid: GovHub's summary, the agency's own description,
+ * the posted and due dates, the contracting office, the set-aside, the NAICS
+ * code and the names of the posted files, with the source named at the
+ * bottom. For federal bids it adds what the agency has awarded under the
+ * same NAICS code (PastAwards.astro, from USAspending), and every bid links
+ * to more bids like it and to the Insights pages and guides that come next.
  *
- * The gated values are NOT in the HTML: the blurred rows are placeholders.
- * Shipping real values and hiding them with CSS would be content shown to
- * Google but not to people, and anyone could read them in the page source.
- * The gate is part of the page, not an overlay that covers it on load, which
- * Google penalizes on mobile as an intrusive interstitial.
+ * What stays in the app is GovHub's work: the files themselves in one place,
+ * the forms filled out from the company profile, the compliance matrix and a
+ * drafted response. One card offers that (BidCta.astro), right under the bid
+ * details, with a jump link to it under the status line; it signs visitors up
+ * and lands them on this bid in the app (/signup?next=, see strata-parse
+ * src/lib/return-to.ts).
  *
- * The source is never a call to action: it is a plain link at the bottom.
+ * Until then the description and posted date were drawn as blurred
+ * placeholders under a signup card, with "Start free trial" and "Sign in"
+ * repeated: Google visitors left bid pages within 10 seconds 37% of the time
+ * (hubs: 20%), Nov 15 to Dec 15.
+ *
+ * Open or closed is decided at build time and is the only state in the HTML,
+ * so crawlers and AI agents read the right one. Builds run twice a day; a
+ * small script flips Open to Closed if the deadline passes in between.
  *
  * Closed bids keep their page for 90 days; the app only shows open bids, so
- * their trial button lands on the feed instead of the bid. A small script
- * flips Open to Closed the moment the deadline passes between builds.
+ * their card lands on the feed instead of the bid.
  */
 import BidsLayout from './BidsLayout.astro';
-import BidGate from './BidGate.astro';
+import BidCta from './BidCta.astro';
 import BidList from './BidList.astro';
+import PastAwards from './PastAwards.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
 import type { Bid, BidIndex } from '../../lib/bids/load';
-import { INSIGHTS_NAICS_CODES, appearedAt, bidLastmod, bidTitleTag, categoryName, formatDue, formatShortDate, isFresh, neighbourBids, placeName, similarBids } from '../../lib/bids/load';
+import {
+  INSIGHTS_NAICS_CODES,
+  appearedAt,
+  bidLastmod,
+  bidTitleTag,
+  categoryName,
+  categoryPhrase,
+  formatDue,
+  formatShortDate,
+  isFresh,
+  neighbourBids,
+  placeName,
+  similarBids,
+  titleKey,
+} from '../../lib/bids/load';
+import { pastAwardsFor } from '../../lib/bids/awards';
+import { guidesFor, insightsFor } from '../../lib/bids/related';
 import { ctaHref } from '../../config';
 
 interface Props {
@@ -39,8 +62,10 @@ const place = placeName(bid.segment);
 const similar = similarBids(index, bid, 8);
 const appeared = appearedAt(bid, index.builtAt.getTime());
 // The bids just before and after this one in its place's list, so every bid
-// page has links from the pages around it, not only from a hub page.
-const nearby = neighbourBids(index, bid).filter((b) => !similar.includes(b));
+// page has links from the pages around it, not only from a hub page. Never
+// this bid's title, nor one already in the similar list (as similarBids).
+const listedTitles = new Set([bid.title, ...similar.map((b) => b.title)].map(titleKey));
+const nearby = neighbourBids(index, bid).filter((b) => !similar.includes(b) && !listedTitles.has(titleKey(b.title)));
 const hubs = bid.categories
   .map((c) => ({ c, path: bid.stateSlug && index.categoryStateHubs.has(`${c}/${bid.stateSlug}`) ? `/bids/${c}/${bid.stateSlug}/` : index.categoryHubs.has(c) ? `/bids/${c}/` : null }))
   .filter((h): h is { c: string; path: string } => !!h.path);
@@ -53,14 +78,17 @@ const categoryCrumb = bid.categories[0] && bid.stateSlug && index.categoryStateH
 
 const dueLong = bid.dueAt ? formatDue(bid.dueAt, bid.timeZone) : null;
 const dueShort = bid.dueAt ? formatShortDate(bid.dueAt, bid.timeZone) : null;
+// The posted date. SAM.gov stores a date as midnight Eastern, so federal dates
+// read in Eastern time; a date after the build (bad source data) is left out.
+const posted = bid.postedAt && Date.parse(bid.postedAt) <= index.builtAt.getTime() ? formatShortDate(bid.postedAt, bid.federal ? 'America/New_York' : bid.timeZone) : null;
 
 // Into the app: this bid while it is open (the app only shows open bids), the
 // feed once it has closed. gh_cta records which button; it is not a utm_*.
 const appPath = bid.closed ? '/v2/opportunities' : `/v2/opportunities?id=${bid.id}`;
-// analyze: the buttons that say "work on this bid" (start a proposal, fill out
-// its forms, open its documents) also ask the app to start Build proposal on
-// arrival. The app does that once, for a new account with no project yet, on an
-// open bid (strata-parse src/pages/Opportunities.tsx); anyone else gets the button.
+// analyze: a button that says "work on this bid" (fill out its forms, open its
+// documents) also asks the app to start Build proposal on arrival. The app does
+// that once, for a new account with no project yet, on an open bid (strata-parse
+// src/pages/Opportunities.tsx); anyone else gets the button.
 //
 // bid_title: the app's /signup names the bid the visitor is one step from
 // ("One step from your proposal for …"), instead of a generic signup wall.
@@ -79,6 +107,20 @@ const docsShown = docsOrdered.slice(0, DOCS_SHOWN);
 const docTotal = Math.max(bid.attachmentCount, bid.documents.length);
 const docsMore = docTotal - docsShown.length;
 const formCount = bid.documents.filter((d) => d.form).length;
+const offersForms = !bid.closed && docTotal > 0;
+
+// "Roofing bids in Idaho": what "bids like this" means on the card.
+const primary = bid.categories[0];
+const inPlace = bid.stateName ? ` in ${bid.stateName}` : place === 'Federal' ? '' : ` in ${place}`;
+const fed = place === 'Federal' && !bid.stateName ? 'federal ' : '';
+const likeThis = primary ? `${fed}${categoryPhrase(primary)} bids${inPlace}` : `${fed}bids${inPlace}`;
+
+// The forms GovHub fills out, by tag, for the card ("SF 30", "Pricing sheet").
+const formNames = [...new Set(bid.documents.filter((d) => d.form && d.tag).map((d) => d.tag!))];
+
+const awards = bid.federal ? pastAwardsFor(bid) : null;
+const naicsInsights = awards && INSIGHTS_NAICS_CODES.has(awards.naics) ? `/insights/naics/${awards.naics}/` : null;
+const readNext = [...insightsFor(bid), ...guidesFor(bid)];
 
 // <title>: name, solicitation number, agency, due date; unique across all bid
 // pages. See titleTagFor() and markIndexable() in lib/bids/load.ts.
@@ -97,16 +139,23 @@ const budget = 152 - tail.length;
 const summaryShort = bid.summary.length > budget ? `${bid.summary.slice(0, budget - 1).replace(/\s+\S*$/, '')}…` : bid.summary;
 const description = `${summaryShort}${tail}`;
 
-// Public: what identifies the bid and when it is due.
+const titleChanged = bid.rawTitle.toLowerCase().replace(/\W+/g, '') !== bid.title.toLowerCase().replace(/\W+/g, '');
+const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+
+// What identifies the bid and when it is due, all public.
 const facts: { label: string; value: string | null }[] = [
   { label: 'Agency', value: bid.agency },
+  { label: 'Contracting office', value: bid.office },
   { label: 'Level', value: bid.level },
   { label: 'Location', value: bid.stateName ?? (bid.federal ? 'Federal (no place of performance listed)' : null) },
   { label: 'Notice type', value: bid.noticeType },
   { label: 'Solicitation number', value: bid.externalId },
   // SAM.gov writes "No Set aside used" when a bid is open to everyone.
   { label: 'Set-aside', value: bid.setAside && /^no set.?aside/i.test(bid.setAside) ? 'None, open to all businesses' : bid.setAside },
+  { label: 'Posted', value: posted },
   { label: bid.closed ? 'Closed' : 'Due', value: dueLong },
+  { label: 'Estimated value', value: bid.estimatedValue ? money(bid.estimatedValue) : null },
+  { label: 'Title as posted', value: titleChanged ? bid.rawTitle : null },
 ];
 
 // NAICS. public_bid_listings() returns the agency's published codes when the
@@ -118,38 +167,6 @@ const facts: { label: string; value: string | null }[] = [
 // function return a published/inferred flag and label per bid instead.
 const naicsShown = bid.federal ? bid.naics : bid.naics.slice(0, 1);
 const naicsLabel = bid.federal ? (naicsShown.length > 1 ? 'NAICS codes' : 'NAICS code') : "NAICS code (GovHub's match)";
-
-// Gated: drawn as placeholder rows behind the signup card, only the rows this
-// bid really has, so the page never promises something the app will not show.
-// The documents get a row only when their names are unknown (the list below
-// shows them otherwise).
-const titleChanged = bid.rawTitle.toLowerCase().replace(/\W+/g, '') !== bid.title.toLowerCase().replace(/\W+/g, '');
-const docs = bid.attachmentCount;
-const gated = [
-  bid.hasDescription && 'Full description from the agency',
-  docs > 0 && docsShown.length === 0 && `${docs} ${docs === 1 ? 'document' : 'documents'}`,
-  bid.estimatedValue && 'Estimated value',
-  bid.postedAt && 'Posted date',
-  titleChanged && 'Title as posted',
-].filter((x): x is string => !!x);
-
-// What the card says the trial opens, one line each, only what this bid has.
-const andList = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0] ?? '');
-const detailNames = [
-  dueLong && 'due date',
-  bid.setAside && 'set-aside',
-  naicsShown.length > 0 && 'NAICS code',
-  bid.estimatedValue && 'estimated value',
-  bid.postedAt && 'posted date',
-].filter((x): x is string => !!x);
-const includes = [
-  bid.hasDescription && 'The full description from the agency',
-  docTotal > 0 &&
-    `${docTotal === 1 ? 'The document' : `All ${docTotal} documents`} the agency posted` +
-      (formCount > 0 ? `, with ${formCount === 1 ? 'the form' : `${formCount} forms`} GovHub fills out from your profile` : ''),
-  detailNames.length > 1 && `Every detail: ${andList(detailNames)}`,
-  'A compliance matrix and a drafted response, ready to edit',
-].filter((x): x is string => !!x);
 ---
 
 <BidsLayout
@@ -159,7 +176,6 @@ const includes = [
   lastmod={bidLastmod(bid, index.builtAt)}
   datePublished={appeared === null ? null : new Date(appeared).toISOString()}
   fresh={isFresh(bid, index.builtAt)}
-  locked=".bid-locked-content"
   demoBadge={false}
 >
   <Breadcrumbs
@@ -182,96 +198,128 @@ const includes = [
     </p>
   )}
 
-  <p class:list={['bid-status', { 'is-closed': bid.closed }]} data-bid-due={bid.dueAt ?? ''}>
-    <span class="badge"><span class="when-open">Open</span><span class="when-closed">Closed</span></span>
-    {dueLong ? (
-      <span>
-        <span class="when-open">Due {dueLong}</span>
-        <span class="when-closed">Closed {dueLong}</span>
-      </span>
-    ) : (
-      <span>No due date listed</span>
-    )}
+  <p
+    class:list={['bid-status', { 'is-closed': bid.closed }]}
+    data-bid-due={bid.closed ? undefined : (bid.dueAt ?? undefined)}
+    data-closed-text={!bid.closed && dueLong ? `Closed ${dueLong}` : undefined}
+  >
+    <span class="badge">{bid.closed ? 'Closed' : 'Open'}</span>
+    <span class="status-text">{dueLong ? `${bid.closed ? 'Closed' : 'Due'} ${dueLong}` : 'No due date listed'}</span>
+    {posted && <span class="posted">Posted {posted}</span>}
   </p>
+
+  {/* Since 2026-12-19 (owner's call) no "View the official notice" button up
+      here: it sent visitors off to SAM.gov before they read the page. The
+      source stays named and linked at the bottom (and /bot/ promises that
+      every listing links to the agency's page). */}
+  {offersForms && (
+    <p class="jump">
+      <a href="#get-documents">{docTotal === 1 ? 'Download the solicitation document' : `Download all ${docTotal} solicitation documents`}</a>
+    </p>
+  )}
 
   <p class="lede">{bid.summary}</p>
 
-  <div class="closed-note when-closed-block">
-    This bid has closed. The open bids below are the closest matches, and a saved search in GovHub puts the next one
-    like it in your GovHub inbox.
-  </div>
-
-  {/* The signup card over the details it unlocks (BidGate.astro). The details
-      stay in the HTML for search engines and are blurred for visitors. */}
-  <BidGate includes={includes} gated={gated} gateHref={toApp('bid_gate')} appPath={appPath}>
-    <h2>Bid details</h2>
-    <dl class="facts">
-      {facts.filter((f) => f.value).map((f) => (
-        <div>
-          <dt>{f.label}</dt>
-          <dd>{f.value}</dd>
-        </div>
-      ))}
-      {naicsShown.length > 0 && (
-        <div>
-          <dt>{naicsLabel}</dt>
-          <dd>
-            {naicsShown.map((n) => (
-              <span class="naics">
-                {INSIGHTS_NAICS_CODES.has(n.code) ? <a href={`/insights/naics/${n.code}/`}>{n.code}</a> : n.code}
-                {n.title && ` ${n.title}`}
-              </span>
-            ))}
-          </dd>
-        </div>
-      )}
-    </dl>
-    {naicsShown.length > 0 && (
-      <p class="facts-note">
-        {bid.federal
-          ? 'NAICS codes are the ones the agency lists on the notice; when it lists none, GovHub matches one from the notice text.'
-          : 'State and local notices rarely list a NAICS code, so this is GovHub\'s match from the notice text. Check the solicitation before you rely on it.'}
-      </p>
-    )}
-
-    {docsShown.length > 0 && (
-      <section class="docs" aria-labelledby="docs-heading">
-        <h2 id="docs-heading">Documents posted</h2>
-        <p class="docs-lede">
-          {docTotal === 1 ? 'The agency posted 1 file' : `The agency posted ${docTotal} files`} with this solicitation.
-          {formCount > 0 && (formCount === 1 ? ' GovHub fills out the form marked below from your company profile.' : ` GovHub fills out the ${formCount} forms marked below from your company profile.`)}
-          {' '}The files open in GovHub.
-        </p>
-        <ul class="doc-list">
-          {docsShown.map((d) => (
-            <li>
-              <span class="doc-name">{d.name}</span>
-              {d.tag && <span class:list={['doc-tag', { 'is-form': d.form }]}>{d.form ? `Form: ${d.tag}` : d.tag}</span>}
-            </li>
-          ))}
-        </ul>
-        {docsMore > 0 && <p class="docs-more">And {docsMore} more {docsMore === 1 ? 'file' : 'files'}.</p>}
-      </section>
-    )}
-  </BidGate>
-
-  {hubs.length > 0 && (
-    <>
-      <h2>Browse similar bids</h2>
-      <ul class="chip-list">
-        {hubs.map((h) => (
-          <li><a href={h.path}>{categoryName(h.c)} bids{bid.stateName && h.path.endsWith(`/${bid.stateSlug}/`) ? ` in ${bid.stateName}` : ''}</a></li>
-        ))}
-        <li><a href={placeHub}>All {place === 'Federal' ? 'federal' : place} bids</a></li>
-      </ul>
-    </>
+  {bid.closed && (
+    <div class="closed-note">
+      This bid has closed. The open bids below are the closest matches, and a saved search in GovHub puts the next one
+      like it in your GovHub inbox.
+    </div>
   )}
 
-  {similar.length > 0 && (
-    <>
-      <h2>Similar open bids</h2>
-      <BidList bids={similar} caption={`Open bids like this one, soonest deadline first`} />
-    </>
+  <h2>Bid details</h2>
+  <dl class="facts">
+    {facts.filter((f) => f.value).map((f) => (
+      <div>
+        <dt>{f.label}</dt>
+        <dd>{f.value}</dd>
+      </div>
+    ))}
+    {naicsShown.length > 0 && (
+      <div>
+        <dt>{naicsLabel}</dt>
+        <dd>
+          {naicsShown.map((n) => (
+            <span class="naics">
+              {INSIGHTS_NAICS_CODES.has(n.code) ? <a href={`/insights/naics/${n.code}/`}>{n.code}</a> : n.code}
+              {n.title && ` ${n.title}`}
+            </span>
+          ))}
+        </dd>
+      </div>
+    )}
+  </dl>
+  {naicsShown.length > 0 && (
+    <p class="facts-note">
+      {bid.federal
+        ? 'NAICS codes are the ones the agency lists on the notice; when it lists none, GovHub matches one from the notice text.'
+        : 'State and local notices rarely list a NAICS code, so this is GovHub\'s match from the notice text. Check the solicitation before you rely on it.'}
+    </p>
+  )}
+
+  <BidCta
+    href={toApp(offersForms ? 'bid_forms' : 'bid_alerts', offersForms)}
+    closed={bid.closed}
+    docTotal={docTotal}
+    formNames={formNames}
+    likeThis={likeThis}
+  />
+
+  {bid.description && (
+    <section class="agency-description" aria-labelledby="desc-heading">
+      <h2 id="desc-heading">Description from the agency</h2>
+      <div class="desc-text">
+        {bid.description.map((p) => <p>{p}</p>)}
+      </div>
+      {bid.descriptionCut && <p class="desc-more">The agency's description continues on the official notice.</p>}
+    </section>
+  )}
+
+  {docsShown.length > 0 && (
+    <section class="docs" aria-labelledby="docs-heading">
+      <h2 id="docs-heading">Documents posted</h2>
+      <p class="docs-lede">
+        {docTotal === 1 ? 'The agency posted 1 file' : `The agency posted ${docTotal} files`} with this solicitation.
+        {formCount > 0 && (formCount === 1 ? ' The form marked below is one GovHub fills out from your company profile.' : ` The ${formCount} forms marked below are ones GovHub fills out from your company profile.`)}
+        {offersForms && <> <a href="#get-documents">Download them with a free trial</a>.</>}
+      </p>
+      <ul class="doc-list">
+        {docsShown.map((d) => (
+          <li>
+            <span class="doc-name">{d.name}</span>
+            {d.tag && <span class:list={['doc-tag', { 'is-form': d.form }]}>{d.form ? `Form: ${d.tag}` : d.tag}</span>}
+          </li>
+        ))}
+      </ul>
+      {docsMore > 0 && <p class="docs-more">And {docsMore} more {docsMore === 1 ? 'file' : 'files'}.</p>}
+    </section>
+  )}
+
+  {awards && <PastAwards view={awards} naicsInsights={naicsInsights} />}
+
+  <section class="more-like" aria-labelledby="more-heading">
+    <h2 id="more-heading">More bids like this</h2>
+    <ul class="chip-list">
+      {hubs.map((h) => (
+        <li><a href={h.path}>{categoryName(h.c)} bids{bid.stateName && h.path.endsWith(`/${bid.stateSlug}/`) ? ` in ${bid.stateName}` : ''}</a></li>
+      ))}
+      <li><a href={placeHub}>All {place === 'Federal' ? 'federal' : place} bids</a></li>
+    </ul>
+    {similar.length > 0 && <BidList bids={similar} caption={`Open bids like this one, soonest deadline first`} />}
+  </section>
+
+  {readNext.length > 0 && (
+    <section class="read-next" aria-labelledby="next-heading">
+      <h2 id="next-heading">Before you bid</h2>
+      <ul class="next-list">
+        {readNext.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+            <span>{l.note}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   )}
 
   {nearby.length > 0 && (
@@ -281,10 +329,9 @@ const includes = [
     </>
   )}
 
-
   <p class="updated-line">
-    Listing checked {formatShortDate(index.builtAt.toISOString())}. The summary is written by GovHub from the notice; confirm every
-    detail before you bid.
+    Listing checked {formatShortDate(index.builtAt.toISOString())}. The summary is written by GovHub from the notice; the
+    description is the agency's own. Confirm every detail on the official notice before you bid.
     {bid.url && (
       <>
         {' '}Source: <a href={bid.url} target="_blank" rel="nofollow noopener">{bid.sourceName}</a>.
@@ -294,21 +341,25 @@ const includes = [
 </BidsLayout>
 
 <script is:inline>
+  /* Open bids only: the build wrote "Open"; if the deadline passes before the
+     next build (twice a day), say Closed. */
   (function () {
     var el = document.querySelector('[data-bid-due]');
-    if (!el || el.classList.contains('is-closed')) return;
+    if (!el) return;
     var due = Date.parse(el.getAttribute('data-bid-due') || '');
-    if (due && Date.now() > due) {
-      el.classList.add('is-closed');
-      document.documentElement.classList.add('bid-closed');
-    }
+    if (!due || Date.now() <= due) return;
+    el.classList.add('is-closed');
+    var badge = el.querySelector('.badge');
+    var text = el.querySelector('.status-text');
+    if (badge) badge.textContent = 'Closed';
+    if (text && el.getAttribute('data-closed-text')) text.textContent = el.getAttribute('data-closed-text');
   })();
 </script>
 <script is:inline>
-  /* Card seen: the first time the signup card's heading is fully on screen
-     (BidGate.astro). It used to report the bid-trial-card experiment's
-     variant and slot; since 2026-12-17 there is one card in one place, so it
-     reports design "overlay" instead. */
+  /* Card seen: the first time the call to action's heading is fully on screen
+     (BidCta.astro). Until 2026-12-18 it was the signup card laid over the
+     gated details (design "overlay"); the card that offers the forms or more
+     bids like this one reports design "forms_cta". */
   (function () {
     var gh = window.gh || {};
     var heading = document.getElementById('gate-heading');
@@ -319,9 +370,9 @@ const includes = [
         if (!entries[j].isIntersecting) continue;
         io.disconnect();
         gh.track('bid_trial_card_seen', {
-          design: 'overlay',
+          design: 'forms_cta',
           page_path: location.pathname,
-          bid_closed: document.documentElement.classList.contains('bid-closed') || !!document.querySelector('.bid-status.is-closed'),
+          bid_closed: !!document.querySelector('.bid-status.is-closed'),
           seconds_on_page: Math.round((Date.now() - t0) / 1000),
         });
         return;
@@ -336,9 +387,9 @@ const includes = [
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.4rem 0.75rem;
     font-weight: 600;
-    margin: 0.5rem 0 1rem;
+    margin: 0.5rem 0 0.75rem;
   }
   .badge {
     display: inline-block;
@@ -354,12 +405,28 @@ const includes = [
     background: var(--accent-soft);
     color: var(--accent);
   }
-  .when-closed,
-  .bid-status.is-closed .when-open {
-    display: none;
+  .posted {
+    font-weight: 400;
+    color: var(--fg-muted);
   }
-  .bid-status.is-closed .when-closed {
-    display: inline;
+  /* The jump link to the call to action, under the status line. */
+  .jump {
+    margin: 0 0 1rem;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+  }
+  .jump a::before {
+    content: '';
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12' stroke='black' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12' stroke='black' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   }
   .closed-note {
     border-left: 3px solid var(--accent);
@@ -397,9 +464,22 @@ const includes = [
     color: var(--fg-muted);
     margin: 0.5rem 0 0;
   }
+  /* The agency's description, as posted. */
+  .agency-description {
+    margin-top: 2rem;
+    max-width: 46rem;
+  }
+  .desc-text p {
+    margin: 0.6rem 0 0;
+    overflow-wrap: anywhere;
+  }
+  .desc-more {
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
   /* Documents posted: names only, forms GovHub fills out marked. */
   .docs {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
   }
   .docs-lede {
     margin: 0.25rem 0 0.75rem;
@@ -410,6 +490,7 @@ const includes = [
     padding: 0;
     margin: 0;
     border-top: 1px solid var(--border);
+    max-width: 46rem;
   }
   .doc-list li {
     display: flex;
@@ -442,9 +523,28 @@ const includes = [
     color: var(--fg-muted);
     font-size: 0.9rem;
   }
-  /* The gate: placeholder rows fade out under the trial card. */
-  .when-closed-inline {
-    display: none;
+  .more-like {
+    margin-top: 2rem;
+  }
+  /* Before you bid: Insights pages and guides, one line each. */
+  .next-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    max-width: 46rem;
+  }
+  .next-list li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .next-list a {
+    font-weight: 600;
+  }
+  .next-list span {
+    display: block;
+    color: var(--fg-muted);
+    font-size: 0.92rem;
+    margin-top: 0.1rem;
   }
   /* Identifiers in plain text under the title: the solicitation number and
      agency people search a bid by. */
@@ -457,29 +557,5 @@ const includes = [
   .ids strong {
     color: var(--fg);
     font-weight: 600;
-  }
-</style>
-
-<style is:global>
-  /* The closed note and the closed wording sit outside .bid-status, so they
-     key off a root class the script sets, or off the server-rendered status. */
-  html.bid-closed .when-closed-block,
-  .bids:has(.bid-status.is-closed) .when-closed-block {
-    display: block;
-  }
-  .when-closed-block {
-    display: none;
-  }
-  html.bid-closed .bids .when-open-block,
-  .bids:has(.bid-status.is-closed) .when-open-block {
-    display: none;
-  }
-  html.bid-closed .bids .when-open-inline,
-  .bids:has(.bid-status.is-closed) .when-open-inline {
-    display: none;
-  }
-  html.bid-closed .bids .when-closed-inline,
-  .bids:has(.bid-status.is-closed) .when-closed-inline {
-    display: inline;
   }
 </style>

@@ -1,0 +1,49 @@
+name: past-awards
+
+# "Past awards like this one" on federal bid pages: refreshes
+# src/data/bids/past-awards.json from USAspending (scripts/bids/past-awards.mjs)
+# for the open federal bids' agency and NAICS pairs. Incremental: only new
+# pairs and entries older than a week are asked about, so a run is a few
+# minutes. Daily at 13:47 UTC, ahead of the 15:41 bid rebuild, so bids listed
+# overnight get their panel the same day. The push builds the site; nothing
+# else needs starting.
+
+on:
+  schedule:
+    - cron: "47 13 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: past-awards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Refresh past awards
+        run: node scripts/bids/past-awards.mjs
+
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/bids/past-awards.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "bids: past awards refresh $(date -u +%F)"
+            scripts/ci/git-push-retry.sh
+          fi
