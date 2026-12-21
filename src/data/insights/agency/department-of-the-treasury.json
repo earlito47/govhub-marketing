@@ -1,20 +1,20 @@
 {
   "pageType": "agency",
   "slug": "department-of-the-treasury",
-  "title": "Treasury Contract Spending: $961M in FY2027",
+  "title": "Treasury Contract Spending: $1.1B in FY2027",
   "h1": "Department of the Treasury: Federal Contract Spending & Top Vendors",
-  "metaDescription": "Department of the Treasury obligated $961M in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
-  "updated": "2026-12-15",
+  "metaDescription": "Department of the Treasury obligated $1.1B in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 961200450.25,
-    "awardCount": 2170,
-    "yoyGrowthPct": -86.4,
-    "avgAwardSize": 442950,
+    "totalObligations": 1081545443.53,
+    "awardCount": 2324,
+    "yoyGrowthPct": -84.7,
+    "avgAwardSize": 465381,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -40,21 +40,21 @@
             ],
             [
               "FY25",
-              8560865534.99
+              8551129424.22
             ],
             [
               "FY26",
-              7082169857.07
+              7071717892.23
             ],
             [
               "FY27",
-              961200450.25
+              1081545443.53
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 86.4% year over year, from $7.1B in FY2026 to $961M in FY2027 to date."
+      "takeaway": "Obligations fell 84.7% year over year, from $7.1B in FY2026 to $1.1B in FY2027 to date."
     },
     {
       "id": "department-of-the-treasury-top-naics",
@@ -70,11 +70,19 @@
             ],
             [
               "Other Computer Related Services",
-              205479570.42
+              233593932.46
             ],
             [
               "Copper Rolling, Drawing, Extruding, and Alloying",
-              97759376.19
+              97722939.88
+            ],
+            [
+              "Computer Systems Design Services",
+              79686122.44
+            ],
+            [
+              "Paper Mills",
+              46660467.2
             ],
             [
               "Nonferrous Metal (except Copper and Aluminum) Rolling, Drawing, and Extruding",
@@ -82,33 +90,25 @@
             ],
             [
               "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
-              42395341.7
-            ],
-            [
-              "Computer Systems Design Services",
-              36964847.56
-            ],
-            [
-              "Paper Mills",
-              33993619.2
-            ],
-            [
-              "Administrative Management and General Management Consulting Services",
-              14826145.48
-            ],
-            [
-              "Lessors of Other Real Estate Property",
-              14326288.1
+              42394733.38
             ],
             [
               "Software Publishers",
-              14232331.6
+              15335766.67
+            ],
+            [
+              "Administrative Management and General Management Consulting Services",
+              14680638.96
+            ],
+            [
+              "Custom Computer Programming Services",
+              14632927.55
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Nonferrous Metal (except Aluminum) Smelting and Refining was Treasury's largest contract category, with $326M obligated (33.9% of contract spending)."
+      "takeaway": "Nonferrous Metal (except Aluminum) Smelting and Refining was Treasury's largest contract category, with $326M obligated (30.1% of contract spending)."
     },
     {
       "id": "department-of-the-treasury-top-vendors",
@@ -124,7 +124,7 @@
             ],
             [
               "FCN, INC.",
-              90448194.15
+              104211039.21
             ],
             [
               "INTERNATIONAL BUSINESS MACHINES CORPORATION",
@@ -135,8 +135,16 @@
               53270100.29
             ],
             [
+              "CRANE & CO., INC.",
+              51502820.8
+            ],
+            [
+              "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+              46052576.4
+            ],
+            [
               "PMX INDUSTRIES, INC.",
-              44488648.88
+              44452212.57
             ],
             [
               "ASAHI REFINING USA INC",
@@ -147,22 +155,14 @@
               36786860.52
             ],
             [
-              "CRANE & CO., INC.",
-              35959873.6
-            ],
-            [
-              "N.S.P. VENTURES CORP.",
-              14326288.1
-            ],
-            [
               "DELOITTE CONSULTING LLP",
-              14243179.22
+              16677933.22
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "STONEX FINANCIAL LTD led all Treasury contractors with $326M, 33.9% of obligations."
+      "takeaway": "STONEX FINANCIAL LTD led all Treasury contractors with $326M, 30.1% of obligations."
     }
   ],
   "crossLinks": [
@@ -177,6 +177,10 @@
     {
       "label": "NAICS 541611: Administrative Management and General Management Consulting Services",
       "href": "/insights/naics/541611/"
+    },
+    {
+      "label": "NAICS 541511: Custom Computer Programming Services",
+      "href": "/insights/naics/541511/"
     }
   ],
   "tables": [
@@ -202,7 +206,7 @@
             "text": "FCN, INC.",
             "href": "https://www.usaspending.gov/recipient/3792ca7f-d5d2-d89c-872b-8c64e4e6390e-C/latest/"
           },
-          90448194.15
+          104211039.21
         ],
         [
           3,
@@ -223,13 +227,29 @@
         [
           5,
           {
-            "text": "PMX INDUSTRIES, INC.",
-            "href": "https://www.usaspending.gov/recipient/7ac9c230-cad5-6fc9-a095-a7f14a4f5665-C/latest/"
+            "text": "CRANE & CO., INC.",
+            "href": "https://www.usaspending.gov/recipient/57d990eb-6c0b-82fd-a854-5b67e14a3b54-C/latest/"
           },
-          44488648.88
+          51502820.8
         ],
         [
           6,
+          {
+            "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+            "href": "https://www.usaspending.gov/recipient/20af0683-f17d-1f8f-38ee-2f11bd124559-C/latest/"
+          },
+          46052576.4
+        ],
+        [
+          7,
+          {
+            "text": "PMX INDUSTRIES, INC.",
+            "href": "https://www.usaspending.gov/recipient/7ac9c230-cad5-6fc9-a095-a7f14a4f5665-C/latest/"
+          },
+          44452212.57
+        ],
+        [
+          8,
           {
             "text": "ASAHI REFINING USA INC",
             "href": "https://www.usaspending.gov/recipient/bb19d6bf-9975-f10a-ee78-4404ebdc6d61-C/latest/"
@@ -237,7 +257,7 @@
           42866702.16
         ],
         [
-          7,
+          9,
           {
             "text": "PRIORITY FULFILLMENT SERVICES, INC.",
             "href": "https://www.usaspending.gov/recipient/f48f39bb-dd47-eaa3-da35-172f5b26b392-C/latest/"
@@ -245,28 +265,12 @@
           36786860.52
         ],
         [
-          8,
-          {
-            "text": "CRANE & CO., INC.",
-            "href": "https://www.usaspending.gov/recipient/57d990eb-6c0b-82fd-a854-5b67e14a3b54-C/latest/"
-          },
-          35959873.6
-        ],
-        [
-          9,
-          {
-            "text": "N.S.P. VENTURES CORP.",
-            "href": "https://www.usaspending.gov/recipient/2ce26573-cc0f-830f-7cb4-0c7af2700379-C/latest/"
-          },
-          14326288.1
-        ],
-        [
           10,
           {
             "text": "DELOITTE CONSULTING LLP",
             "href": "https://www.usaspending.gov/recipient/92663aec-4451-0476-502b-d8c6919e98e0-C/latest/"
           },
-          14243179.22
+          16677933.22
         ]
       ]
     },
@@ -332,7 +336,7 @@
             "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H525F00053_2050_2032H523A00010_2050/"
           },
-          174984466.18
+          176520986.79
         ],
         [
           8,
@@ -401,10 +405,10 @@
         [
           16,
           {
-            "text": "IRON MOUNTAIN INFORMATION MANAGEMENT LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_2023H225F00139_2050_GS03F049GA_4732/"
+            "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_2099AC26F00075_2099_2032H523A00010_2050/"
           },
-          84010741.3
+          90438504.48
         ],
         [
           17,
@@ -412,10 +416,18 @@
             "text": "DELOITTE CONSULTING LLP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H525F00063_2050_47QTCK18D0029_4732/"
           },
-          82045140.1
+          84479894.1
         ],
         [
           18,
+          {
+            "text": "IRON MOUNTAIN INFORMATION MANAGEMENT LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_2023H225F00139_2050_GS03F049GA_4732/"
+          },
+          84010741.3
+        ],
+        [
+          19,
           {
             "text": "KOENIG & BAUER BANKNOTE SOLUTIONS SA",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2031ZA23C00254_2041_-NONE-_-NONE-/"
@@ -423,7 +435,7 @@
           80151471.8
         ],
         [
-          19,
+          20,
           {
             "text": "ACCENTURE FEDERAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H524F00180_2050_2032H523A00001_2050/"
@@ -431,20 +443,12 @@
           72404783.44
         ],
         [
-          20,
+          21,
           {
             "text": "METGREEN SOLUTIONS INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H524F00012_2050_NNG15SD87B_8000/"
           },
           52419072.89
-        ],
-        [
-          21,
-          {
-            "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_2099AC26F00075_2099_2032H523A00010_2050/"
-          },
-          52071153.49
         ],
         [
           22,
@@ -482,22 +486,22 @@
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, Department of the Treasury obligated $961M across 2,170 contract awards. That is down 86.4% year over year. The average award size was $443K.",
+    "intro": "In FY2027 to date, Department of the Treasury obligated $1.1B across 2,324 contract awards. That is down 84.7% year over year. The average award size was $465K.",
     "sections": [
       {
         "heading": "What does Treasury buy?",
-        "body": "Nonferrous Metal (except Aluminum) Smelting and Refining was Department of the Treasury's largest contract category in FY2027 to date, with $326M obligated, or 33.9% of its contract spending."
+        "body": "Nonferrous Metal (except Aluminum) Smelting and Refining was Department of the Treasury's largest contract category in FY2027 to date, with $326M obligated, or 30.1% of its contract spending."
       },
       {
         "heading": "Who are Treasury's largest contractors?",
-        "body": "STONEX FINANCIAL LTD led all Department of the Treasury contractors with $326M in obligations during FY2027 to date, a 33.9% share."
+        "body": "STONEX FINANCIAL LTD led all Department of the Treasury contractors with $326M in obligations during FY2027 to date, a 30.1% share."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Department of the Treasury spend on contracts?",
-      "a": "Department of the Treasury obligated $961M on federal contracts in FY2027 to date, across 2,170 awards."
+      "a": "Department of the Treasury obligated $1.1B on federal contracts in FY2027 to date, across 2,324 awards."
     },
     {
       "q": "What does Treasury buy?",

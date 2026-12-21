@@ -1,20 +1,20 @@
 {
   "pageType": "agency",
   "slug": "department-of-agriculture",
-  "title": "USDA Contract Spending: $876M in FY2027",
+  "title": "USDA Contract Spending: $970M in FY2027",
   "h1": "Department of Agriculture: Federal Contract Spending & Top Vendors",
-  "metaDescription": "Department of Agriculture obligated $876M in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
-  "updated": "2026-12-15",
+  "metaDescription": "Department of Agriculture obligated $970M in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 875596033.07,
-    "awardCount": 4783,
-    "yoyGrowthPct": -92,
-    "avgAwardSize": 183064,
+    "totalObligations": 970239616.1,
+    "awardCount": 5255,
+    "yoyGrowthPct": -91.1,
+    "avgAwardSize": 184632,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -36,25 +36,25 @@
             ],
             [
               "FY24",
-              11598223213.89
+              11598208961.43
             ],
             [
               "FY25",
-              9571355132.37
+              9570877814
             ],
             [
               "FY26",
-              10919839660.05
+              10911438077.99
             ],
             [
               "FY27",
-              875596033.07
+              970239616.1
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 92.0% year over year, from $10.9B in FY2026 to $876M in FY2027 to date."
+      "takeaway": "Obligations fell 91.1% year over year, from $10.9B in FY2026 to $970M in FY2027 to date."
     },
     {
       "id": "department-of-agriculture-top-naics",
@@ -66,7 +66,7 @@
           "points": [
             [
               "Fruit and Vegetable Canning",
-              103506744.44
+              103509423.79
             ],
             [
               "Logging",
@@ -74,41 +74,41 @@
             ],
             [
               "Poultry Processing",
-              65197374.05
+              88861903.87
+            ],
+            [
+              "Animal (except Poultry) Slaughtering",
+              67817642.49
             ],
             [
               "Support Activities for Forestry",
-              55750428.86
-            ],
-            [
-              "Nonscheduled Chartered Freight Air Transportation",
-              36360784.31
+              63183661.55
             ],
             [
               "Cheese Manufacturing",
-              33446685.5
+              51922794.02
             ],
             [
-              "All Other Miscellaneous Food Manufacturing",
-              31074792.12
+              "Nonscheduled Chartered Freight Air Transportation",
+              41058863.27
             ],
             [
               "Other Computer Related Services",
-              30633175.47
+              35100186.14
+            ],
+            [
+              "All Other Miscellaneous Food Manufacturing",
+              31072693.1
             ],
             [
               "Commercial Air, Rail, and Water Transportation Equipment Rental and Leasing",
               30521105
-            ],
-            [
-              "Animal (except Poultry) Slaughtering",
-              29509446.96
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Fruit and Vegetable Canning was Agriculture's largest contract category, with $104M obligated (11.8% of contract spending)."
+      "takeaway": "Fruit and Vegetable Canning was Agriculture's largest contract category, with $104M obligated (10.7% of contract spending)."
     },
     {
       "id": "department-of-agriculture-top-vendors",
@@ -123,12 +123,12 @@
               99575262
             ],
             [
-              "TENAX AEROSPACE LLC",
-              30521105
+              "TYSON FOODS INC.",
+              35435239.23
             ],
             [
-              "TYSON FOODS INC.",
-              25066069.23
+              "TENAX AEROSPACE LLC",
+              30521105
             ],
             [
               "PACIFIC COAST PRODUCERS",
@@ -144,7 +144,11 @@
             ],
             [
               "INN FOODS, INC.",
-              15442027.46
+              15442053.86
+            ],
+            [
+              "BONGARDS CREAMERIES",
+              14024454.81
             ],
             [
               "SILVER BAY SEAFOODS, L.L.C.",
@@ -153,16 +157,12 @@
             [
               "MICROSOFT CORPORATION",
               13400000.46
-            ],
-            [
-              "CHERRY CENTRAL COOPERATIVE, INC.",
-              12006223.52
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "PEACHTREE LUMBER COMPANY, INC led all Agriculture contractors with $99.6M, 11.4% of obligations."
+      "takeaway": "PEACHTREE LUMBER COMPANY, INC led all Agriculture contractors with $99.6M, 10.3% of obligations."
     }
   ],
   "crossLinks": [
@@ -191,18 +191,18 @@
         [
           2,
           {
-            "text": "TENAX AEROSPACE LLC",
-            "href": "https://www.usaspending.gov/recipient/1ee6edf8-2db3-d98f-9f0a-a86b2b9f0821-C/latest/"
+            "text": "TYSON FOODS INC.",
+            "href": "https://www.usaspending.gov/recipient/388ab88d-74c2-54ac-19e4-cb2df60ad520-C/latest/"
           },
-          30521105
+          35435239.23
         ],
         [
           3,
           {
-            "text": "TYSON FOODS INC.",
-            "href": "https://www.usaspending.gov/recipient/388ab88d-74c2-54ac-19e4-cb2df60ad520-C/latest/"
+            "text": "TENAX AEROSPACE LLC",
+            "href": "https://www.usaspending.gov/recipient/1ee6edf8-2db3-d98f-9f0a-a86b2b9f0821-C/latest/"
           },
-          25066069.23
+          30521105
         ],
         [
           4,
@@ -234,10 +234,18 @@
             "text": "INN FOODS, INC.",
             "href": "https://www.usaspending.gov/recipient/47652ac9-782a-4547-9fd7-c612f24e7c29-C/latest/"
           },
-          15442027.46
+          15442053.86
         ],
         [
           8,
+          {
+            "text": "BONGARDS CREAMERIES",
+            "href": "https://www.usaspending.gov/recipient/52c30402-8c7a-bfb2-3d4f-40a7b1ef4d90-C/latest/"
+          },
+          14024454.81
+        ],
+        [
+          9,
           {
             "text": "SILVER BAY SEAFOODS, L.L.C.",
             "href": "https://www.usaspending.gov/recipient/0b909ff8-cfdc-716a-7a9d-0b6e8f8c9c8f-C/latest/"
@@ -245,20 +253,12 @@
           13948204
         ],
         [
-          9,
+          10,
           {
             "text": "MICROSOFT CORPORATION",
             "href": "https://www.usaspending.gov/recipient/dd77b7c3-663e-cb91-229f-5766a50e9b7f-C/latest/"
           },
           13400000.46
-        ],
-        [
-          10,
-          {
-            "text": "CHERRY CENTRAL COOPERATIVE, INC.",
-            "href": "https://www.usaspending.gov/recipient/0c609cb2-3df0-066a-6593-590c9d1f6060-C/latest/"
-          },
-          12006223.52
         ]
       ]
     },
@@ -276,7 +276,7 @@
             "text": "ACCENTURE FEDERAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314418F0020_1205_HHSN316201200002W_7529/"
           },
-          369247718.81
+          370314476.11
         ],
         [
           2,
@@ -329,13 +329,21 @@
         [
           8,
           {
+            "text": "DELOITTE CONSULTING LLP",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_12319822F0019_12F2_GS00Q14OADU113_4732/"
+          },
+          106893403.72
+        ],
+        [
+          9,
+          {
             "text": "CARAHSOFT TECHNOLOGY CORP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314425F0188_1205_12314424G0013_1205/"
           },
           106813816.97
         ],
         [
-          9,
+          10,
           {
             "text": "PEACHTREE LUMBER COMPANY, INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12363N27C4000_12C2_-NONE-_-NONE-/"
@@ -343,7 +351,7 @@
           99575262
         ],
         [
-          10,
+          11,
           {
             "text": "PALANTIR TECHNOLOGIES INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314426F0126_1205_12314426A0009_1205/"
@@ -351,7 +359,7 @@
           94687811.42
         ],
         [
-          11,
+          12,
           {
             "text": "EPSILON INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314422F0642_1205_47QTCH18D0014_4732/"
@@ -359,7 +367,7 @@
           94259870.4
         ],
         [
-          12,
+          13,
           {
             "text": "SIERRA TAHOE ENVIRONMENTAL MANAGEMENT, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12363N24C4002_12C2_-NONE-_-NONE-/"
@@ -367,7 +375,7 @@
           85826031.96
         ],
         [
-          13,
+          14,
           {
             "text": "DYNAMO TECHNOLOGIES, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314422F0296_1205_12760420A0008_12C2/"
@@ -375,7 +383,7 @@
           81589260.5
         ],
         [
-          14,
+          15,
           {
             "text": "CALIFORNIA DAIRIES INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_123J1426C0923_12K2_-NONE-_-NONE-/"
@@ -383,7 +391,7 @@
           70556712.79
         ],
         [
-          15,
+          16,
           {
             "text": "VENTERA LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314422F0386_1205_12314420A0070_1205/"
@@ -391,15 +399,15 @@
           61744605.01
         ],
         [
-          16,
+          17,
           {
             "text": "ACCENTURE FEDERAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_AG3144D170052_1205_HHSN316201200002W_7529/"
           },
-          48445434.2
+          49515170.73
         ],
         [
-          17,
+          18,
           {
             "text": "PECKHAM VOCATIONAL INDUSTRIES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314424C0021_1205_-NONE-_-NONE-/"
@@ -407,15 +415,15 @@
           46409512.79
         ],
         [
-          18,
+          19,
           {
             "text": "DYNAMO TECHNOLOGIES, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12760423F0176_12C2_GS35F230CA_4732/"
           },
-          45645443.56
+          46395443.56
         ],
         [
-          19,
+          20,
           {
             "text": "COVENTBRIDGE (USA) LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12319821C0004_12F2_-NONE-_-NONE-/"
@@ -423,7 +431,7 @@
           41414360.97
         ],
         [
-          20,
+          21,
           {
             "text": "PERIMETER SOLUTIONS LP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1202SC26K2502_12C2_1202SC26T2500_12C2/"
@@ -431,7 +439,7 @@
           39500000
         ],
         [
-          21,
+          22,
           {
             "text": "MERRICK & COMPANY",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1232SA25C0028_12H2_-NONE-_-NONE-/"
@@ -439,7 +447,15 @@
           39165245.79
         ],
         [
-          22,
+          23,
+          {
+            "text": "DELOITTE CONSULTING LLP",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_12314421F0036_1205_AG3144B170007_1205/"
+          },
+          39059561.75
+        ],
+        [
+          24,
           {
             "text": "10 TANKER AIR CARRIER, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1202SA24K9112_12C2_1202SA23T9100_12C2/"
@@ -447,49 +463,33 @@
           37401739.44
         ],
         [
-          23,
+          25,
           {
             "text": "COULSON AVIATION (USA), INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1202SA24K9116_12C2_1202SA23T9103_12C2/"
           },
           37226652.33
-        ],
-        [
-          24,
-          {
-            "text": "FOCUSED MANAGEMENT, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_12314423F0457_1205_HHSN316201200062W_7529/"
-          },
-          36345780.34
-        ],
-        [
-          25,
-          {
-            "text": "10 TANKER AIR CARRIER, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1202SA24K9128_12C2_1202SA23T9100_12C2/"
-          },
-          35801116.32
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, Department of Agriculture obligated $876M across 4,783 contract awards. That is down 92.0% year over year. The average award size was $183K.",
+    "intro": "In FY2027 to date, Department of Agriculture obligated $970M across 5,255 contract awards. That is down 91.1% year over year. The average award size was $185K.",
     "sections": [
       {
         "heading": "What does Agriculture buy?",
-        "body": "Fruit and Vegetable Canning was Department of Agriculture's largest contract category in FY2027 to date, with $104M obligated, or 11.8% of its contract spending."
+        "body": "Fruit and Vegetable Canning was Department of Agriculture's largest contract category in FY2027 to date, with $104M obligated, or 10.7% of its contract spending."
       },
       {
         "heading": "Who are Agriculture's largest contractors?",
-        "body": "PEACHTREE LUMBER COMPANY, INC led all Department of Agriculture contractors with $99.6M in obligations during FY2027 to date, a 11.4% share."
+        "body": "PEACHTREE LUMBER COMPANY, INC led all Department of Agriculture contractors with $99.6M in obligations during FY2027 to date, a 10.3% share."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Department of Agriculture spend on contracts?",
-      "a": "Department of Agriculture obligated $876M on federal contracts in FY2027 to date, across 4,783 awards."
+      "a": "Department of Agriculture obligated $970M on federal contracts in FY2027 to date, across 5,255 awards."
     },
     {
       "q": "What does Agriculture buy?",

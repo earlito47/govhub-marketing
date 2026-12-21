@@ -3,18 +3,18 @@
   "slug": "science-applications-international",
   "title": "Science Applications International: Federal Contracts FY2027",
   "h1": "Science Applications International: Federal Contracts, Agencies & Awards",
-  "metaDescription": "Science Applications International won $195M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring co",
-  "updated": "2026-12-15",
+  "metaDescription": "Science Applications International won $262M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring co",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 195182845.37,
-    "awardCount": 90,
-    "yoyGrowthPct": -95.4,
-    "avgAwardSize": 2168698,
+    "totalObligations": 261839174.41,
+    "awardCount": 97,
+    "yoyGrowthPct": -94.1,
+    "avgAwardSize": 2699373,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -32,7 +32,7 @@
             ],
             [
               "FY23",
-              4364869482.91
+              4364978369.28
             ],
             [
               "FY24",
@@ -40,21 +40,21 @@
             ],
             [
               "FY25",
-              4421024454.07
+              4411102367.07
             ],
             [
               "FY26",
-              4233277293.27
+              4436248661.08
             ],
             [
               "FY27",
-              195182845.37
+              261839174.41
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 95.4% year over year, from $4.2B in FY2026 to $195M in FY2027 to date."
+      "takeaway": "Obligations fell 94.1% year over year, from $4.4B in FY2026 to $262M in FY2027 to date."
     },
     {
       "id": "science-applications-international-top-agencies",
@@ -66,7 +66,11 @@
           "points": [
             [
               "General Services Administration",
-              82500287.06
+              95061263.33
+            ],
+            [
+              "Department of the Treasury",
+              46052576.4
             ],
             [
               "Department of Justice",
@@ -74,7 +78,7 @@
             ],
             [
               "Department of Transportation",
-              23021161.37
+              24137732.09
             ],
             [
               "Government Accountability Office",
@@ -86,29 +90,25 @@
             ],
             [
               "Department of Commerce",
-              13520571.71
+              14168829.71
             ],
             [
               "National Aeronautics and Space Administration",
-              5814228.18
+              6664031.83
             ],
             [
-              "Department of the Treasury",
-              498589.49
+              "Department of Homeland Security",
+              4128940.64
             ],
             [
-              "Department of the Interior",
-              315042.41
-            ],
-            [
-              "Department of Veterans Affairs",
-              -252979.17
+              "Environmental Protection Agency",
+              1195000
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "General Services Administration is Science Applications International's largest federal customer, with $82.5M obligated (42.3% of the company's federal obligations)."
+      "takeaway": "General Services Administration is Science Applications International's largest federal customer, with $95.1M obligated (36.3% of the company's federal obligations)."
     },
     {
       "id": "science-applications-international-top-naics",
@@ -120,19 +120,27 @@
           "points": [
             [
               "Computer Systems Design Services",
-              89745725.5
+              134335474.11
             ],
             [
               "Engineering Services",
-              68505481.77
+              71313459.68
             ],
             [
               "Other Computer Related Services",
               33092430.05
             ],
             [
+              "Research and Development in the Physical, Engineering, and Life Sciences (except Biotechnology)",
+              9270572.03
+            ],
+            [
               "Administrative Management and General Management Consulting Services",
-              3356660.59
+              7005103.14
+            ],
+            [
+              "Custom Computer Programming Services",
+              6294335.22
             ],
             [
               "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
@@ -145,20 +153,12 @@
             [
               "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
               0
-            ],
-            [
-              "Custom Computer Programming Services",
-              -4038.09
-            ],
-            [
-              "Research and Development in the Physical, Engineering, and Life Sciences (except Biotechnology)",
-              -41214.62
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Computer Systems Design Services is Science Applications International's largest federal market, with $89.7M in obligations."
+      "takeaway": "Computer Systems Design Services is Science Applications International's largest federal market, with $134M in obligations."
     }
   ],
   "crossLinks": [
@@ -167,16 +167,16 @@
       "href": "/insights/agency/general-services-administration/"
     },
     {
+      "label": "Department of the Treasury contracts",
+      "href": "/insights/agency/department-of-the-treasury/"
+    },
+    {
       "label": "Department of Justice contracts",
       "href": "/insights/agency/department-of-justice/"
     },
     {
       "label": "Department of Transportation contracts",
       "href": "/insights/agency/department-of-transportation/"
-    },
-    {
-      "label": "Department of Health and Human Services contracts",
-      "href": "/insights/agency/department-of-health-and-human-services/"
     },
     {
       "label": "NAICS 541512: Computer Systems Design Services",
@@ -191,8 +191,8 @@
       "href": "/insights/naics/541519/"
     },
     {
-      "label": "NAICS 541611: Administrative Management and General Management Consulting Services",
-      "href": "/insights/naics/541611/"
+      "label": "NAICS 541715: Research and Development in the Physical, Engineering, and Life Sciences",
+      "href": "/insights/naics/541715/"
     }
   ],
   "tables": [
@@ -242,12 +242,22 @@
             "text": "47QFCA25F0032",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA25F0032_4732_47QFCA22D0337_4732/"
           },
-          344783818.02,
+          345579565.08,
           "General Services Administration",
           "2030-09-16"
         ],
         [
           5,
+          {
+            "text": "47QFPA22F0028",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFPA22F0028_4732_GS00Q14OADU616_4732/"
+          },
+          250878403.11,
+          "General Services Administration",
+          "2027-03-15"
+        ],
+        [
+          6,
           {
             "text": "36C10B20N10020015",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B20N10020015_3600_VA11816D1002_3600/"
@@ -257,17 +267,27 @@
           "2026-01-22"
         ],
         [
-          6,
+          7,
           {
             "text": "2032H525F00053",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H525F00053_2050_2032H523A00010_2050/"
           },
-          174984466.18,
+          176520986.79,
           "Department of the Treasury",
           "2027-06-19"
         ],
         [
-          7,
+          8,
+          {
+            "text": "70B04C26F00000442",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70B04C26F00000442_7014_47QTCK18D0001_4732/"
+          },
+          149453675.31,
+          "Department of Homeland Security",
+          "2027-09-14"
+        ],
+        [
+          9,
           {
             "text": "36C10B24F0201",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B24F0201_3600_47QTCK18D0001_4732/"
@@ -277,27 +297,27 @@
           "2027-07-31"
         ],
         [
-          8,
-          {
-            "text": "80GSFC22CA049",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_80GSFC22CA049_8000_-NONE-_-NONE-/"
-          },
-          111441707.1,
-          "National Aeronautics and Space Administration",
-          "2027-09-30"
-        ],
-        [
-          9,
+          10,
           {
             "text": "70B04C24F00000184",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B04C24F00000184_7014_47QTCK18D0001_4732/"
           },
-          110881128.98,
+          115612862.47,
           "Department of Homeland Security",
           "2026-04-30"
         ],
         [
-          10,
+          11,
+          {
+            "text": "80GSFC22CA049",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_80GSFC22CA049_8000_-NONE-_-NONE-/"
+          },
+          112291510.75,
+          "National Aeronautics and Space Administration",
+          "2027-09-30"
+        ],
+        [
+          12,
           {
             "text": "80NSSC19C0050",
             "href": "https://www.usaspending.gov/award/CONT_AWD_80NSSC19C0050_8000_-NONE-_-NONE-/"
@@ -307,7 +327,7 @@
           "2027-09-30"
         ],
         [
-          11,
+          13,
           {
             "text": "47QFAA25F0002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFAA25F0002_4732_47QTCK18D0001_4732/"
@@ -317,7 +337,27 @@
           "2027-12-31"
         ],
         [
-          12,
+          14,
+          {
+            "text": "2099AC26F00075",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_2099AC26F00075_2099_2032H523A00010_2050/"
+          },
+          90438504.48,
+          "Department of the Treasury",
+          "2027-09-29"
+        ],
+        [
+          15,
+          {
+            "text": "47QFCA24F0008",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA24F0008_4732_47QFCA22D0337_4732/"
+          },
+          90384082.66,
+          "General Services Administration",
+          "2027-11-30"
+        ],
+        [
+          16,
           {
             "text": "693JJ324F00481N",
             "href": "https://www.usaspending.gov/award/CONT_AWD_693JJ324F00481N_6925_693JK420D500002_6901/"
@@ -327,7 +367,7 @@
           "2027-06-30"
         ],
         [
-          13,
+          17,
           {
             "text": "47QFHA22F0010",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFHA22F0010_4732_47QTCK18D0001_4732/"
@@ -337,7 +377,7 @@
           "2026-12-31"
         ],
         [
-          14,
+          18,
           {
             "text": "15JPSS26F00000020",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS26F00000020_1501_15JPSS25A00000046_1501/"
@@ -347,7 +387,7 @@
           "2027-11-05"
         ],
         [
-          15,
+          19,
           {
             "text": "1305M425F0049",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1305M425F0049_1330_1305L419ANAAJ0008_1330/"
@@ -357,17 +397,7 @@
           "2027-06-30"
         ],
         [
-          16,
-          {
-            "text": "2099AC26F00075",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_2099AC26F00075_2099_2032H523A00010_2050/"
-          },
-          52071153.49,
-          "Department of the Treasury",
-          "2027-09-29"
-        ],
-        [
-          17,
+          20,
           {
             "text": "70RSAT23CB0000003",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70RSAT23CB0000003_7001_-NONE-_-NONE-/"
@@ -377,7 +407,7 @@
           "2028-08-24"
         ],
         [
-          18,
+          21,
           {
             "text": "75P00126F37002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75P00126F37002_7570_HHSP233201800011B_7570/"
@@ -387,7 +417,7 @@
           "2027-07-23"
         ],
         [
-          19,
+          22,
           {
             "text": "05GA0A25F0029",
             "href": "https://www.usaspending.gov/award/CONT_AWD_05GA0A25F0029_0559_HHSN316201200012W_7529/"
@@ -397,7 +427,7 @@
           "2027-12-09"
         ],
         [
-          20,
+          23,
           {
             "text": "693JJ321F000193",
             "href": "https://www.usaspending.gov/award/CONT_AWD_693JJ321F000193_6925_693JK420D500002_6901/"
@@ -407,7 +437,7 @@
           "2023-08-31"
         ],
         [
-          21,
+          24,
           {
             "text": "1333BJ23C00280002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1333BJ23C00280002_1344_-NONE-_-NONE-/"
@@ -417,7 +447,7 @@
           "2027-07-03"
         ],
         [
-          22,
+          25,
           {
             "text": "80JSC022CA003",
             "href": "https://www.usaspending.gov/award/CONT_AWD_80JSC022CA003_8000_-NONE-_-NONE-/"
@@ -425,36 +455,6 @@
           25429343.12,
           "National Aeronautics and Space Administration",
           "2027-09-30"
-        ],
-        [
-          23,
-          {
-            "text": "140D0424F0755",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140D0424F0755_1406_140D0424D0090_1406/"
-          },
-          22947340.58,
-          "Department of the Interior",
-          "2027-06-11"
-        ],
-        [
-          24,
-          {
-            "text": "6913G622F50047N",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_6913G622F50047N_6901_693JK420D500002_6901/"
-          },
-          22157963.46,
-          "Department of Transportation",
-          "2027-01-07"
-        ],
-        [
-          25,
-          {
-            "text": "205AE926F00012",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_205AE926F00012_2050_2032H523D00001_2050/"
-          },
-          20952492.45,
-          "Department of the Treasury",
-          "2027-06-11"
         ]
       ]
     },
@@ -500,7 +500,7 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_FA873022F0071_9700_47QTCK18D0001_4732/"
           },
           "Department of Defense",
-          369874466.81,
+          370489572.68,
           "2027-08-08"
         ],
         [
@@ -527,8 +527,17 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFPA22F0028_4732_GS00Q14OADU616_4732/"
           },
           "General Services Administration",
-          241566616.45,
+          250878403.11,
           "2027-03-15"
+        ],
+        [
+          {
+            "text": "N6523623F3026",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_N6523623F3026_9700_N0017819D8470_9700/"
+          },
+          "Department of Defense",
+          236969328.75,
+          "2027-08-27"
         ],
         [
           {
@@ -536,7 +545,7 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_W9126022FD508_9700_W9113M17D0007_9700/"
           },
           "Department of Defense",
-          222273083.93,
+          232573902.78,
           "2027-09-03"
         ],
         [
@@ -545,17 +554,8 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H525F00053_2050_2032H523A00010_2050/"
           },
           "Department of the Treasury",
-          174984466.18,
+          176520986.79,
           "2027-06-19"
-        ],
-        [
-          {
-            "text": "70B04C26F00000442",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70B04C26F00000442_7014_47QTCK18D0001_4732/"
-          },
-          "Department of Homeland Security",
-          149453675.31,
-          "2027-09-14"
         ]
       ]
     },
@@ -582,30 +582,30 @@
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, Science Applications International won $195M across 90 contract awards. That is down 95.4% year over year. The average award size was $2.2M.",
+    "intro": "In FY2027 to date, Science Applications International won $262M across 97 contract awards. That is down 94.1% year over year. The average award size was $2.7M.",
     "sections": [
       {
         "heading": "Which agencies buy from Science Applications International?",
-        "body": "General Services Administration accounted for $82.5M of Science Applications International's federal contract obligations in FY2027 to date, or 42.3% of the company's federal work."
+        "body": "General Services Administration accounted for $95.1M of Science Applications International's federal contract obligations in FY2027 to date, or 36.3% of the company's federal work."
       },
       {
         "heading": "What does Science Applications International sell to the government?",
-        "body": "Computer Systems Design Services is Science Applications International's largest federal market by obligations, at $89.7M in FY2027 to date, a 46.0% share of its federal business."
+        "body": "Computer Systems Design Services is Science Applications International's largest federal market by obligations, at $134M in FY2027 to date, a 51.3% share of its federal business."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Science Applications International make from federal contracts?",
-      "a": "Science Applications International won $195M in federal contract obligations in FY2027 to date, across 90 awards."
+      "a": "Science Applications International won $262M in federal contract obligations in FY2027 to date, across 97 awards."
     },
     {
       "q": "Which agencies buy from Science Applications International?",
-      "a": "General Services Administration is Science Applications International's largest federal customer, with $82.5M obligated in FY2027 to date."
+      "a": "General Services Administration is Science Applications International's largest federal customer, with $95.1M obligated in FY2027 to date."
     },
     {
       "q": "What does Science Applications International sell to the government?",
-      "a": "Science Applications International's largest federal market is Computer Systems Design Services, with $89.7M in obligations in FY2027 to date."
+      "a": "Science Applications International's largest federal market is Computer Systems Design Services, with $134M in obligations in FY2027 to date."
     },
     {
       "q": "Which Science Applications International contracts are expiring soon?",
@@ -618,12 +618,12 @@
       "href": "/insights/expiring-federal-contracts/"
     },
     {
-      "label": "Accenture Federal Services federal contracts",
-      "href": "/insights/vendor/accenture-federal-services/"
+      "label": "Peraton federal contracts",
+      "href": "/insights/vendor/peraton/"
     },
     {
-      "label": "Bechtel National federal contracts",
-      "href": "/insights/vendor/bechtel-national/"
+      "label": "Hanford Tank Waste Operations and Closure federal contracts",
+      "href": "/insights/vendor/hanford-tank-waste-operations-and-closure/"
     },
     {
       "label": "Guidehouse federal contracts",

@@ -1,20 +1,20 @@
 {
   "pageType": "agency",
   "slug": "department-of-homeland-security",
-  "title": "DHS Federal Contracts: $5.9B in FY2027",
+  "title": "DHS Federal Contracts: $6.6B in FY2027",
   "h1": "Department of Homeland Security: Federal Contract Spending & Top Vendors",
-  "metaDescription": "Department of Homeland Security obligated $5.9B in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
-  "updated": "2026-12-15",
+  "metaDescription": "Department of Homeland Security obligated $6.6B in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 5858142103.32,
-    "awardCount": 4667,
-    "yoyGrowthPct": -92,
-    "avgAwardSize": 1255227,
+    "totalObligations": 6557112617.34,
+    "awardCount": 5307,
+    "yoyGrowthPct": -91.1,
+    "avgAwardSize": 1235559,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,33 +28,33 @@
           "points": [
             [
               "FY22",
-              20845371661.34
+              20829126896.15
             ],
             [
               "FY23",
-              23895179209.92
+              23873942511.03
             ],
             [
               "FY24",
-              23607174032.99
+              23606874962.54
             ],
             [
               "FY25",
-              28339280090.78
+              28337753044.25
             ],
             [
               "FY26",
-              73292027079.87
+              73280548320.62
             ],
             [
               "FY27",
-              5858142103.32
+              6557112617.34
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 92.0% year over year, from $73.3B in FY2026 to $5.9B in FY2027 to date."
+      "takeaway": "Obligations fell 91.1% year over year, from $73.3B in FY2026 to $6.6B in FY2027 to date."
     },
     {
       "id": "department-of-homeland-security-top-naics",
@@ -66,49 +66,49 @@
           "points": [
             [
               "Security Guards and Patrol Services",
-              1551862663.9
-            ],
-            [
-              "All Other Travel Arrangement and Reservation Services",
-              1348044105.14
+              1694232802.31
             ],
             [
               "Commercial and Institutional Building Construction",
-              1181510919.51
+              1486766665.36
+            ],
+            [
+              "All Other Travel Arrangement and Reservation Services",
+              1350383618.79
+            ],
+            [
+              "Computer Systems Design Services",
+              272753563.89
+            ],
+            [
+              "Ship Building and Repairing",
+              192454722.05
+            ],
+            [
+              "Engineering Services",
+              152560556.58
             ],
             [
               "Nonscheduled Chartered Passenger Air Transportation",
               151882633.31
             ],
             [
-              "Engineering Services",
-              139802891.96
-            ],
-            [
-              "Ship Building and Repairing",
-              127210571.45
-            ],
-            [
-              "Computer Systems Design Services",
-              126762007.6
-            ],
-            [
-              "Other Computer Related Services",
-              103771308.95
-            ],
-            [
               "Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing",
-              100685041.58
+              101832498.57
+            ],
+            [
+              "Administrative Management and General Management Consulting Services",
+              84059261.82
             ],
             [
               "Custom Computer Programming Services",
-              82285217.82
+              81296420.3
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Security Guards and Patrol Services was Homeland Security's largest contract category, with $1.6B obligated (26.5% of contract spending)."
+      "takeaway": "Security Guards and Patrol Services was Homeland Security's largest contract category, with $1.7B obligated (25.8% of contract spending)."
     },
     {
       "id": "department-of-homeland-security-top-vendors",
@@ -127,6 +127,10 @@
               919784483.02
             ],
             [
+              "WHITING-TURNER CONTRACTING COMPANY, THE",
+              356711340.22
+            ],
+            [
               "SOUTHWEST VALLEY CONSTRUCTORS CO",
               291860425.84
             ],
@@ -135,34 +139,30 @@
               218773670
             ],
             [
+              "THE GEO GROUP, INC.",
+              200017091.41
+            ],
+            [
               "HENSEL PHELPS CONSTRUCTION CO",
               185861990
             ],
             [
-              "THE GEO GROUP, INC.",
-              170854862.11
-            ],
-            [
-              "WHITING-TURNER CONTRACTING COMPANY, THE",
-              156711340.22
+              "GILBANE FEDERAL",
+              172317526
             ],
             [
               "SALUS WORLDWIDE SOLUTIONS CORP.",
               150000000
             ],
             [
-              "GILBANE FEDERAL",
-              113748477
-            ],
-            [
-              "BL HARBERT INTERNATIONAL LLC",
-              112667733
+              "SALIENT CRGT, INC.",
+              137577952.48
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "CSI AVIATION, INC led all Homeland Security contractors with $1.3B, 23.0% of obligations."
+      "takeaway": "CSI AVIATION, INC led all Homeland Security contractors with $1.3B, 20.5% of obligations."
     }
   ],
   "crossLinks": [
@@ -175,8 +175,8 @@
       "href": "/insights/naics/236220/"
     },
     {
-      "label": "NAICS 541330: Engineering Services",
-      "href": "/insights/naics/541330/"
+      "label": "NAICS 541512: Computer Systems Design Services",
+      "href": "/insights/naics/541512/"
     },
     {
       "label": "NAICS 336611: Ship Building and Repairing",
@@ -211,13 +211,21 @@
         [
           3,
           {
+            "text": "WHITING-TURNER CONTRACTING COMPANY, THE",
+            "href": "https://www.usaspending.gov/recipient/71cf1e91-51f2-f450-1fe3-3576b19bb828-C/latest/"
+          },
+          356711340.22
+        ],
+        [
+          4,
+          {
             "text": "SOUTHWEST VALLEY CONSTRUCTORS CO",
             "href": "https://www.usaspending.gov/recipient/50730e17-bc78-a2a6-9220-91b71f88258c-C/latest/"
           },
           291860425.84
         ],
         [
-          4,
+          5,
           {
             "text": "WALSH FEDERAL LLC",
             "href": "https://www.usaspending.gov/recipient/05ed5d46-f203-4dc6-623a-3f47ed6933dd-C/latest/"
@@ -225,7 +233,15 @@
           218773670
         ],
         [
-          5,
+          6,
+          {
+            "text": "THE GEO GROUP, INC.",
+            "href": "https://www.usaspending.gov/recipient/9b308edb-a62c-659b-704b-ef4e5cf3f795-C/latest/"
+          },
+          200017091.41
+        ],
+        [
+          7,
           {
             "text": "HENSEL PHELPS CONSTRUCTION CO",
             "href": "https://www.usaspending.gov/recipient/37c2461c-00d3-c639-feb1-26ec6e6da3f6-C/latest/"
@@ -233,23 +249,15 @@
           185861990
         ],
         [
-          6,
-          {
-            "text": "THE GEO GROUP, INC.",
-            "href": "https://www.usaspending.gov/recipient/9b308edb-a62c-659b-704b-ef4e5cf3f795-C/latest/"
-          },
-          170854862.11
-        ],
-        [
-          7,
-          {
-            "text": "WHITING-TURNER CONTRACTING COMPANY, THE",
-            "href": "https://www.usaspending.gov/recipient/71cf1e91-51f2-f450-1fe3-3576b19bb828-C/latest/"
-          },
-          156711340.22
-        ],
-        [
           8,
+          {
+            "text": "GILBANE FEDERAL",
+            "href": "https://www.usaspending.gov/recipient/d1f86443-3285-37ee-befe-b5aa1131a802-C/latest/"
+          },
+          172317526
+        ],
+        [
+          9,
           {
             "text": "SALUS WORLDWIDE SOLUTIONS CORP.",
             "href": "https://www.usaspending.gov/recipient/4d259793-4763-6ee9-bd31-75c0d85d1107-C/latest/"
@@ -257,20 +265,12 @@
           150000000
         ],
         [
-          9,
-          {
-            "text": "GILBANE FEDERAL",
-            "href": "https://www.usaspending.gov/recipient/d1f86443-3285-37ee-befe-b5aa1131a802-C/latest/"
-          },
-          113748477
-        ],
-        [
           10,
           {
-            "text": "BL HARBERT INTERNATIONAL LLC",
-            "href": "https://www.usaspending.gov/recipient/f9896eaa-17af-6d01-f48f-cda50097f023-C/latest/"
+            "text": "SALIENT CRGT, INC.",
+            "href": "https://www.usaspending.gov/recipient/fd25b722-602d-ec58-3a7a-d6555b8d8ea7-C/latest/"
           },
-          112667733
+          137577952.48
         ]
       ]
     },
@@ -373,13 +373,21 @@
         [
           12,
           {
+            "text": "CSI AVIATION, INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70CDCR26FC0000001_7012_70CDCR24A00000001_7012/"
+          },
+          1290404814.91
+        ],
+        [
+          13,
+          {
             "text": "FISHER SAND & GRAVEL CO",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000169_7014_70B01C26D00000012_7014/"
           },
           1223124000
         ],
         [
-          13,
+          14,
           {
             "text": "RAUMA MARINE CONSTRUCTIONS OY",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70Z02326C93210001_7008_-NONE-_-NONE-/"
@@ -387,7 +395,7 @@
           1135248775.26
         ],
         [
-          14,
+          15,
           {
             "text": "GENERAL ATOMICS AERONAUTICAL SYSTEMS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B02C22C00000016_7014_-NONE-_-NONE-/"
@@ -395,7 +403,7 @@
           1051975038.57
         ],
         [
-          15,
+          16,
           {
             "text": "BARNARD CONSTRUCTION COMPANY, INCORPORATED",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000201_7014_70B01C26D00000006_7014/"
@@ -403,7 +411,7 @@
           960423540
         ],
         [
-          16,
+          17,
           {
             "text": "SALUS WORLDWIDE SOLUTIONS CORP.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70RDA225FR0000018_7001_70RDA225D00000005_7001/"
@@ -411,7 +419,7 @@
           898131718.65
         ],
         [
-          17,
+          18,
           {
             "text": "AMENTUM SERVICES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B02C21C00000005_7014_-NONE-_-NONE-/"
@@ -419,7 +427,7 @@
           844839718.3
         ],
         [
-          18,
+          19,
           {
             "text": "BARNARD CONSTRUCTION COMPANY, INCORPORATED",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000141_7014_70B01C26D00000006_7014/"
@@ -427,7 +435,7 @@
           651914474
         ],
         [
-          19,
+          20,
           {
             "text": "COCHRANE USA INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000188_7014_70B01C26D00000008_7014/"
@@ -435,7 +443,7 @@
           644596524
         ],
         [
-          20,
+          21,
           {
             "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B04C20F00001359_7014_47QTCK18D0001_4732/"
@@ -443,7 +451,15 @@
           615526452.02
         ],
         [
-          21,
+          22,
+          {
+            "text": "GRANITE CONSTRUCTION COMPANY",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000165_7014_70B01C26D00000004_7014/"
+          },
+          574557704.59
+        ],
+        [
+          23,
           {
             "text": "SOUTHWEST VALLEY CONSTRUCTORS CO",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000138_7014_70B01C26D00000007_7014/"
@@ -451,61 +467,45 @@
           560056853.36
         ],
         [
-          22,
+          24,
+          {
+            "text": "SPENCER CONSTRUCTION LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000207_7014_70B01C26D00000013_7014/"
+          },
+          514964827
+        ],
+        [
+          25,
           {
             "text": "FISHER SAND & GRAVEL CO",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00000067_7014_70B01C26D00000012_7014/"
           },
           459330440
-        ],
-        [
-          23,
-          {
-            "text": "LEIDOS, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70T04025C7672N001_7013_-NONE-_-NONE-/"
-          },
-          457768635.89
-        ],
-        [
-          24,
-          {
-            "text": "BCCG A JOINT VENTURE",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C25F00001151_7014_70B01C23D00000009_7014/"
-          },
-          390110000
-        ],
-        [
-          25,
-          {
-            "text": "ASRC FEDERAL FIELD SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70RSAT18FR0000005_7001_70RSAT18D00000001_7001/"
-          },
-          381757657.78
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, Department of Homeland Security obligated $5.9B across 4,667 contract awards. That is down 92.0% year over year. The average award size was $1.3M.",
+    "intro": "In FY2027 to date, Department of Homeland Security obligated $6.6B across 5,307 contract awards. That is down 91.1% year over year. The average award size was $1.2M.",
     "sections": [
       {
         "heading": "What does Homeland Security buy?",
-        "body": "Security Guards and Patrol Services was Department of Homeland Security's largest contract category in FY2027 to date, with $1.6B obligated, or 26.5% of its contract spending."
+        "body": "Security Guards and Patrol Services was Department of Homeland Security's largest contract category in FY2027 to date, with $1.7B obligated, or 25.8% of its contract spending."
       },
       {
         "heading": "Who are Homeland Security's largest contractors?",
-        "body": "CSI AVIATION, INC led all Department of Homeland Security contractors with $1.3B in obligations during FY2027 to date, a 23.0% share."
+        "body": "CSI AVIATION, INC led all Department of Homeland Security contractors with $1.3B in obligations during FY2027 to date, a 20.5% share."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Department of Homeland Security spend on contracts?",
-      "a": "Department of Homeland Security obligated $5.9B on federal contracts in FY2027 to date, across 4,667 awards."
+      "a": "Department of Homeland Security obligated $6.6B on federal contracts in FY2027 to date, across 5,307 awards."
     },
     {
       "q": "What does Homeland Security buy?",
-      "a": "Homeland Security's largest contract category is Security Guards and Patrol Services, with $1.6B obligated in FY2027 to date."
+      "a": "Homeland Security's largest contract category is Security Guards and Patrol Services, with $1.7B obligated in FY2027 to date."
     },
     {
       "q": "Who are Homeland Security's largest contractors?",

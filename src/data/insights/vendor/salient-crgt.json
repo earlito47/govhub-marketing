@@ -1,20 +1,20 @@
 {
   "pageType": "vendor",
   "slug": "salient-crgt",
-  "title": "Salient Crgt Federal Contracts: $86.8M in FY2027",
+  "title": "Salient Crgt Federal Contracts: $187M in FY2027",
   "h1": "Salient Crgt: Federal Contracts, Agencies & Awards",
-  "metaDescription": "Salient Crgt won $86.8M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
-  "updated": "2026-12-15",
+  "metaDescription": "Salient Crgt won $187M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 86843495.14,
-    "awardCount": 10,
-    "yoyGrowthPct": -93.6,
-    "avgAwardSize": 8684350,
+    "totalObligations": 187416673.98,
+    "awardCount": 12,
+    "yoyGrowthPct": -86.1,
+    "avgAwardSize": 15618056,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -44,17 +44,17 @@
             ],
             [
               "FY26",
-              1347447900.05
+              1350429559.63
             ],
             [
               "FY27",
-              86843495.14
+              187416673.98
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 93.6% year over year, from $1.3B in FY2026 to $86.8M in FY2027 to date."
+      "takeaway": "Obligations fell 86.1% year over year, from $1.4B in FY2026 to $187M in FY2027 to date."
     },
     {
       "id": "salient-crgt-top-agencies",
@@ -66,11 +66,15 @@
           "points": [
             [
               "Department of Homeland Security",
-              53939475.88
+              137577952.48
             ],
             [
               "General Services Administration",
-              32021248.38
+              33621248.38
+            ],
+            [
+              "Department of Veterans Affairs",
+              15334702.24
             ],
             [
               "Pension Benefit Guaranty Corporation",
@@ -88,7 +92,7 @@
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Homeland Security is Salient Crgt's largest federal customer, with $53.9M obligated (62.1% of the company's federal obligations)."
+      "takeaway": "Department of Homeland Security is Salient Crgt's largest federal customer, with $138M obligated (73.4% of the company's federal obligations)."
     },
     {
       "id": "salient-crgt-top-naics",
@@ -100,11 +104,11 @@
           "points": [
             [
               "Computer Systems Design Services",
-              66467596.26
+              167030775.1
             ],
             [
               "Engineering Services",
-              19493128
+              19503128
             ],
             [
               "Administrative Management and General Management Consulting Services",
@@ -118,7 +122,7 @@
         }
       ],
       "unit": "usd",
-      "takeaway": "Computer Systems Design Services is Salient Crgt's largest federal market, with $66.5M in obligations."
+      "takeaway": "Computer Systems Design Services is Salient Crgt's largest federal market, with $167M in obligations."
     }
   ],
   "crossLinks": [
@@ -129,6 +133,10 @@
     {
       "label": "General Services Administration contracts",
       "href": "/insights/agency/general-services-administration/"
+    },
+    {
+      "label": "Department of Veterans Affairs contracts",
+      "href": "/insights/agency/department-of-veterans-affairs/"
     },
     {
       "label": "Department of the Interior contracts",
@@ -168,7 +176,7 @@
             "text": "47QFCA24F0020",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA24F0020_4732_47QTCK18D0060_4732/"
           },
-          933448650.6,
+          935048650.6,
           "General Services Administration",
           "2029-05-16"
         ],
@@ -195,6 +203,16 @@
         [
           4,
           {
+            "text": "36C10B24F0226",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B24F0226_3600_47QTCK18D0060_4732/"
+          },
+          285352588.4,
+          "Department of Veterans Affairs",
+          "2027-09-24"
+        ],
+        [
+          5,
+          {
             "text": "86615424C00013",
             "href": "https://www.usaspending.gov/award/CONT_AWD_86615424C00013_8600_-NONE-_-NONE-/"
           },
@@ -203,17 +221,27 @@
           "2027-09-29"
         ],
         [
-          5,
+          6,
+          {
+            "text": "70FA3127F00000002",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70FA3127F00000002_7022_70FA3126A00000002_7022/"
+          },
+          83628476.6,
+          "Department of Homeland Security",
+          "2027-12-10"
+        ],
+        [
+          7,
           {
             "text": "70CDCR24FR0000059",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70CDCR24FR0000059_7012_47QRAD20DU127_4732/"
           },
-          59521872.62,
+          59531872.62,
           "Department of Homeland Security",
           "2028-01-23"
         ],
         [
-          6,
+          8,
           {
             "text": "70SBUR26F00000002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70SBUR26F00000002_7003_47QTCK18D0060_4732/"
@@ -223,7 +251,7 @@
           "2027-11-06"
         ],
         [
-          7,
+          9,
           {
             "text": "70T03026F7667N095",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70T03026F7667N095_7013_47QTCA21D001Y_4732/"
@@ -233,7 +261,7 @@
           "2028-01-31"
         ],
         [
-          8,
+          10,
           {
             "text": "16PBGC23T0002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_16PBGC23T0002_1665_16PBGC19D0020_1665/"
@@ -243,7 +271,7 @@
           "2027-11-14"
         ],
         [
-          9,
+          11,
           {
             "text": "140E0122F0054",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140E0122F0054_1436_GS00F357CA_4732/"
@@ -253,7 +281,7 @@
           "2027-06-30"
         ],
         [
-          10,
+          12,
           {
             "text": "70FA3127F00000001",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70FA3127F00000001_7022_70FA3126A00000002_7022/"
@@ -297,7 +325,7 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B24F0226_3600_47QTCK18D0060_4732/"
           },
           "Department of Veterans Affairs",
-          270017886.16,
+          285352588.4,
           "2027-09-24"
         ],
         [
@@ -329,6 +357,15 @@
         ],
         [
           {
+            "text": "70FA3127F00000002",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70FA3127F00000002_7022_70FA3126A00000002_7022/"
+          },
+          "Department of Homeland Security",
+          83628476.6,
+          "2027-12-10"
+        ],
+        [
+          {
             "text": "36C10D23F0011",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10D23F0011_3600_47QTCK18D0060_4732/"
           },
@@ -353,15 +390,6 @@
           "Department of Homeland Security",
           56263190.69,
           "2027-11-06"
-        ],
-        [
-          {
-            "text": "HS002123F0085",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_HS002123F0085_9700_47QTCK18D0060_4732/"
-          },
-          "Department of Defense",
-          36406594.26,
-          "2027-01-24"
         ]
       ]
     },
@@ -388,30 +416,30 @@
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, Salient Crgt won $86.8M across 10 contract awards. That is down 93.6% year over year. The average award size was $8.7M.",
+    "intro": "In FY2027 to date, Salient Crgt won $187M across 12 contract awards. That is down 86.1% year over year. The average award size was $15.6M.",
     "sections": [
       {
         "heading": "Which agencies buy from Salient Crgt?",
-        "body": "Department of Homeland Security accounted for $53.9M of Salient Crgt's federal contract obligations in FY2027 to date, or 62.1% of the company's federal work."
+        "body": "Department of Homeland Security accounted for $138M of Salient Crgt's federal contract obligations in FY2027 to date, or 73.4% of the company's federal work."
       },
       {
         "heading": "What does Salient Crgt sell to the government?",
-        "body": "Computer Systems Design Services is Salient Crgt's largest federal market by obligations, at $66.5M in FY2027 to date, a 76.5% share of its federal business."
+        "body": "Computer Systems Design Services is Salient Crgt's largest federal market by obligations, at $167M in FY2027 to date, a 89.1% share of its federal business."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Salient Crgt make from federal contracts?",
-      "a": "Salient Crgt won $86.8M in federal contract obligations in FY2027 to date, across 10 awards."
+      "a": "Salient Crgt won $187M in federal contract obligations in FY2027 to date, across 12 awards."
     },
     {
       "q": "Which agencies buy from Salient Crgt?",
-      "a": "Department of Homeland Security is Salient Crgt's largest federal customer, with $53.9M obligated in FY2027 to date."
+      "a": "Department of Homeland Security is Salient Crgt's largest federal customer, with $138M obligated in FY2027 to date."
     },
     {
       "q": "What does Salient Crgt sell to the government?",
-      "a": "Salient Crgt's largest federal market is Computer Systems Design Services, with $66.5M in obligations in FY2027 to date."
+      "a": "Salient Crgt's largest federal market is Computer Systems Design Services, with $167M in obligations in FY2027 to date."
     },
     {
       "q": "Which Salient Crgt contracts are expiring soon?",
@@ -440,12 +468,12 @@
       "href": "/insights/vendor/fedex-supply-chain-distribution-system/"
     },
     {
-      "label": "Minburn Technology Group federal contracts",
-      "href": "/insights/vendor/minburn-technology-group/"
+      "label": "Westat federal contracts",
+      "href": "/insights/vendor/westat/"
     },
     {
-      "label": "Elevated Technologies Services federal contracts",
-      "href": "/insights/vendor/elevated-technologies-services/"
+      "label": "Minburn Technology Group federal contracts",
+      "href": "/insights/vendor/minburn-technology-group/"
     }
   ],
   "sources": [
@@ -453,6 +481,5 @@
       "label": "USAspending.gov award data",
       "href": "https://www.usaspending.gov"
     }
-  ],
-  "noindex": true
+  ]
 }

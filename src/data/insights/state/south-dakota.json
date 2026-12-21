@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "south-dakota",
-  "title": "South Dakota Federal Contracts: $780M in FY2026",
+  "title": "South Dakota Federal Contracts: $66.6M in FY2027",
   "h1": "Federal Contracts in South Dakota: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $780M to contractors in South Dakota in FY2026 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-09-28",
+  "metaDescription": "Federal agencies obligated $66.6M to contractors in South Dakota in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-21",
   "fyWindow": {
-    "label": "FY2026 to date",
-    "start": "2025-10-01",
-    "end": "2026-09-28"
+    "label": "FY2027 to date",
+    "start": "2026-10-01",
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 780211284.29,
-    "awardCount": 3457,
-    "yoyGrowthPct": -3,
-    "avgAwardSize": 225690,
+    "totalObligations": 66606158.27,
+    "awardCount": 407,
+    "yoyGrowthPct": -94,
+    "avgAwardSize": 163651,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -27,10 +27,6 @@
           "label": "Obligations",
           "points": [
             [
-              "FY21",
-              623642801.75
-            ],
-            [
               "FY22",
               1167383513.65
             ],
@@ -40,209 +36,217 @@
             ],
             [
               "FY24",
-              1286315051.2
+              1285716364.95
             ],
             [
               "FY25",
-              804276681.92
+              804321086.72
             ],
             [
               "FY26",
-              780211284.29
+              1112155393.69
+            ],
+            [
+              "FY27",
+              66606158.27
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 3.0% year over year, from $804M in FY2025 to $780M in FY2026 to date."
+      "takeaway": "Obligations fell 94.0% year over year, from $1.1B in FY2026 to $66.6M in FY2027 to date."
     },
     {
       "id": "south-dakota-top-agencies",
       "type": "bar",
-      "title": "Top 10 buying agencies, FY2026 to date",
+      "title": "Top 10 buying agencies, FY2027 to date",
       "series": [
         {
           "label": "Obligations",
           "points": [
             [
-              "Department of Defense",
-              337920864.79
+              "Department of the Interior",
+              18853400.91
             ],
             [
               "Department of Health and Human Services",
-              135469662.38
-            ],
-            [
-              "Department of the Interior",
-              114585427.65
+              18791232.18
             ],
             [
               "Department of Veterans Affairs",
-              102376424.89
-            ],
-            [
-              "Department of Homeland Security",
-              21891693.06
-            ],
-            [
-              "Department of Agriculture",
-              18580526.33
-            ],
-            [
-              "Department of the Treasury",
-              14781208.49
-            ],
-            [
-              "Department of Justice",
-              11469178.42
+              15235384.55
             ],
             [
               "Department of Transportation",
-              7516900.83
+              4568057.43
             ],
             [
-              "Department of Energy",
-              4932706.04
+              "Department of the Treasury",
+              4114829.86
+            ],
+            [
+              "Department of Agriculture",
+              1691174.17
+            ],
+            [
+              "Department of Justice",
+              954398.63
+            ],
+            [
+              "National Aeronautics and Space Administration",
+              802268.66
+            ],
+            [
+              "Department of Homeland Security",
+              638428.4
+            ],
+            [
+              "General Services Administration",
+              607215.84
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Defense was the top federal buyer in South Dakota, obligating $338M (43.3% of the state total)."
+      "takeaway": "Department of the Interior was the top federal buyer in South Dakota, obligating $18.9M (28.3% of the state total)."
     },
     {
       "id": "south-dakota-top-vendors",
       "type": "bar",
-      "title": "Top 10 vendors, FY2026 to date",
+      "title": "Top 10 vendors, FY2027 to date",
       "series": [
         {
           "label": "Obligations",
           "points": [
             [
-              "CONTI FEDERAL SERVICES, LLC",
-              86630858.13
+              "DEAN KURTZ CONSTRUCTION COMPANY",
+              14190500
             ],
             [
-              "KBR WYLE SERVICES, LLC",
-              70886950.35
+              "GREENSTONE CONSTRUCTION, INC.",
+              11978800
             ],
             [
               "STERLING COMPUTERS CORPORATION",
-              50058687.43
+              4595307.16
             ],
             [
-              "BLACK HILLS SERVICE COMPANY, LLC",
-              42788300.67
+              "VISION QUEST SOLUTIONS INC",
+              4016147.58
             ],
             [
-              "FEDERAL CONTRACTING INC",
-              40682818.9
+              "TATCO RC JV, LLC",
+              1878087
             ],
             [
-              "BL HARBERT INTERNATIONAL LLC",
-              31065299.87
+              "KBR WYLE SERVICES, LLC",
+              1722821.36
             ],
             [
-              "TRIBAL HEALTH, LLC",
-              27043729.26
+              "CREDIBLE STAFFING LLC",
+              1563400
             ],
             [
-              "VRC METAL SYSTEMS, LLC",
-              23958964.06
+              "TATCO LLC",
+              1502489.74
             ],
             [
-              "LACREEK DEVELOPMENT CORP",
-              22566401.56
+              "BAY AREA ANESTHESIA LLC",
+              1340564.8
             ],
             [
-              "L.S. BLACK CONSTRUCTORS, LLC",
-              22092640
+              "SCRIPTPRO USA INC",
+              940392.84
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "CONTI FEDERAL SERVICES, LLC led all contractors in South Dakota with $86.6M, 11.1% of the state total."
+      "takeaway": "DEAN KURTZ CONSTRUCTION COMPANY led all contractors in South Dakota with $14.2M, 21.3% of the state total."
     },
     {
       "id": "south-dakota-top-naics",
       "type": "bar",
-      "title": "Top 10 industries (NAICS), FY2026 to date",
+      "title": "Top 10 industries (NAICS), FY2027 to date",
       "series": [
         {
           "label": "Obligations",
           "points": [
             [
               "Commercial and Institutional Building Construction",
-              211019424.09
-            ],
-            [
-              "Computer Facilities Management Services",
-              71201632.67
-            ],
-            [
-              "Electric Power Distribution",
-              43682557.22
-            ],
-            [
-              "Electronic Computer Manufacturing",
-              42713453.85
-            ],
-            [
-              "Offices of Physicians (except Mental Health Specialists)",
-              37771990.74
-            ],
-            [
-              "Other Heavy and Civil Engineering Construction",
-              33554156.7
-            ],
-            [
-              "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
-              30188967.72
+              30620421.33
             ],
             [
               "Temporary Help Services",
-              29885333.61
+              6599301.08
             ],
             [
-              "Construction Machinery Manufacturing",
-              20642163.15
+              "Security Guards and Patrol Services",
+              5133245.34
             ],
             [
-              "Plumbing, Heating, and Air-Conditioning Contractors",
-              19595819.01
+              "Electronic Computer Manufacturing",
+              4248582.93
+            ],
+            [
+              "Computer Facilities Management Services",
+              1412589.72
+            ],
+            [
+              "Offices of All Other Miscellaneous Health Practitioners",
+              1209706.96
+            ],
+            [
+              "Offices of Physicians (except Mental Health Specialists)",
+              1199620.75
+            ],
+            [
+              "Other Commercial and Industrial Machinery and Equipment Rental and Leasing",
+              940392.84
+            ],
+            [
+              "All Other Professional, Scientific, and Technical Services",
+              924927.32
+            ],
+            [
+              "Water and Sewer Line and Related Structures Construction",
+              781276
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Commercial and Institutional Building Construction was the largest industry in South Dakota, with $211M obligated."
+      "takeaway": "Commercial and Institutional Building Construction was the largest industry in South Dakota, with $30.6M obligated."
     }
   ],
   "crossLinks": [
     {
-      "label": "Department of Defense contracts",
-      "href": "/insights/agency/department-of-defense/"
+      "label": "Department of the Interior contracts",
+      "href": "/insights/agency/department-of-the-interior/"
     },
     {
       "label": "Department of Health and Human Services contracts",
       "href": "/insights/agency/department-of-health-and-human-services/"
     },
     {
-      "label": "Department of the Interior contracts",
-      "href": "/insights/agency/department-of-the-interior/"
-    },
-    {
       "label": "Department of Veterans Affairs contracts",
       "href": "/insights/agency/department-of-veterans-affairs/"
+    },
+    {
+      "label": "Department of Transportation contracts",
+      "href": "/insights/agency/department-of-transportation/"
     },
     {
       "label": "NAICS 236220: Commercial and Institutional Building Construction",
       "href": "/insights/naics/236220/"
     },
     {
-      "label": "NAICS 541715: Research and Development in the Physical, Engineering, and Life Sciences",
-      "href": "/insights/naics/541715/"
+      "label": "NAICS 561612: Security Guards and Patrol Services",
+      "href": "/insights/naics/561612/"
+    },
+    {
+      "label": "NAICS 541990: All Other Professional, Scientific, and Technical Services",
+      "href": "/insights/naics/541990/"
     }
   ],
   "tables": [
@@ -257,18 +261,18 @@
         [
           1,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/recipient/32bfdd74-df48-7d09-1af8-fc9916ce367f-C/latest/"
+            "text": "DEAN KURTZ CONSTRUCTION COMPANY",
+            "href": "https://www.usaspending.gov/recipient/06d66513-18a6-c4b3-618a-5ebbc256a3ef-C/latest/"
           },
-          86630858.13
+          14190500
         ],
         [
           2,
           {
-            "text": "KBR WYLE SERVICES, LLC",
-            "href": "https://www.usaspending.gov/recipient/eb13e842-2068-e3ee-0453-d02b9582e5cd-C/latest/"
+            "text": "GREENSTONE CONSTRUCTION, INC.",
+            "href": "https://www.usaspending.gov/recipient/22483d49-dc26-1b8c-75a8-91ed5beaf839-C/latest/"
           },
-          70886950.35
+          11978800
         ],
         [
           3,
@@ -276,68 +280,68 @@
             "text": "STERLING COMPUTERS CORPORATION",
             "href": "https://www.usaspending.gov/recipient/456a17c9-3bd9-f107-77ee-816e474d173e-C/latest/"
           },
-          50058687.43
+          4595307.16
         ],
         [
           4,
           {
-            "text": "BLACK HILLS SERVICE COMPANY, LLC",
-            "href": "https://www.usaspending.gov/recipient/78a12dd2-7da1-7e05-f607-e54b9b68fe0e-C/latest/"
+            "text": "VISION QUEST SOLUTIONS INC",
+            "href": "https://www.usaspending.gov/recipient/309d0a19-442f-d98b-1839-d99d68295358-C/latest/"
           },
-          42788300.67
+          4016147.58
         ],
         [
           5,
           {
-            "text": "FEDERAL CONTRACTING INC",
-            "href": "https://www.usaspending.gov/recipient/f29549c8-b463-8ac6-8ee0-c8ebabdb6ea8-C/latest/"
+            "text": "TATCO RC JV, LLC",
+            "href": "https://www.usaspending.gov/recipient/aaeb496f-0b03-d3b1-cc60-b9575c44fd02-C/latest/"
           },
-          40682818.9
+          1878087
         ],
         [
           6,
           {
-            "text": "BL HARBERT INTERNATIONAL LLC",
-            "href": "https://www.usaspending.gov/recipient/f9896eaa-17af-6d01-f48f-cda50097f023-C/latest/"
+            "text": "KBR WYLE SERVICES, LLC",
+            "href": "https://www.usaspending.gov/recipient/eb13e842-2068-e3ee-0453-d02b9582e5cd-C/latest/"
           },
-          31065299.87
+          1722821.36
         ],
         [
           7,
           {
-            "text": "TRIBAL HEALTH, LLC",
-            "href": "https://www.usaspending.gov/recipient/5082f1ef-6d88-b98e-c80e-61e2d42bf656-C/latest/"
+            "text": "CREDIBLE STAFFING LLC",
+            "href": "https://www.usaspending.gov/recipient/9c5a0fec-3b9f-f3a6-a8be-e9c1afa08e19-C/latest/"
           },
-          27043729.26
+          1563400
         ],
         [
           8,
           {
-            "text": "VRC METAL SYSTEMS, LLC",
-            "href": "https://www.usaspending.gov/recipient/8826e307-596a-dcea-c22a-5185fc852c44-C/latest/"
+            "text": "TATCO LLC",
+            "href": "https://www.usaspending.gov/recipient/b47fa9a7-d9ca-130d-2382-ac5b4b68b98a-C/latest/"
           },
-          23958964.06
+          1502489.74
         ],
         [
           9,
           {
-            "text": "LACREEK DEVELOPMENT CORP",
-            "href": "https://www.usaspending.gov/recipient/f80945c0-596e-de5e-c9fb-2c2110044d9b-C/latest/"
+            "text": "BAY AREA ANESTHESIA LLC",
+            "href": "https://www.usaspending.gov/recipient/bafd60a7-0373-6295-8b2e-70b56e3bd9e9-C/latest/"
           },
-          22566401.56
+          1340564.8
         ],
         [
           10,
           {
-            "text": "L.S. BLACK CONSTRUCTORS, LLC",
-            "href": "https://www.usaspending.gov/recipient/a44382d8-7f09-6290-5102-640d938fed83-C/latest/"
+            "text": "SCRIPTPRO USA INC",
+            "href": "https://www.usaspending.gov/recipient/7b9bb773-c0a8-39d5-4010-8e7f81fa790c-C/latest/"
           },
-          22092640
+          940392.84
         ]
       ]
     },
     {
-      "title": "Largest awards, FY2026 to date",
+      "title": "Largest awards, FY2027 to date",
       "columns": [
         "Rank",
         "Recipient",
@@ -348,256 +352,256 @@
         [
           1,
           {
-            "text": "BL HARBERT INTERNATIONAL LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F24C0005_9700_-NONE-_-NONE-/"
+            "text": "R.C.S. CONSTRUCTION, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140P2025C0007_1443_-NONE-_-NONE-/"
           },
-          208808633.58,
-          "Department of Defense"
+          27839612.07,
+          "Department of the Interior"
         ],
         [
           2,
           {
-            "text": "VOITH HYDRO INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F22C0003_9700_-NONE-_-NONE-/"
+            "text": "MDM CONSTRUCTION LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77625C0109_3600_-NONE-_-NONE-/"
           },
-          163956139.74,
-          "Department of Defense"
+          23187964,
+          "Department of Veterans Affairs"
         ],
         [
           3,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F24C0013_9700_-NONE-_-NONE-/"
+            "text": "LACREEK DEVELOPMENT CORP",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75H70124C00054_7527_-NONE-_-NONE-/"
           },
-          140761739.47,
-          "Department of Defense"
+          15755488.17,
+          "Department of Health and Human Services"
         ],
         [
           4,
           {
-            "text": "WALSH FEDERAL LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F21C0045_9700_-NONE-_-NONE-/"
+            "text": "MDM CONSTRUCTION LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C26322N1011_3600_36C26319D0065_3600/"
           },
-          138925785.52,
-          "Department of Defense"
+          14726685.33,
+          "Department of Veterans Affairs"
         ],
         [
           5,
           {
-            "text": "R. C. CONSTRUCTION CO., INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F24F0112_9700_W9128F21D0069_9700/"
+            "text": "DEAN KURTZ CONSTRUCTION COMPANY",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140PP027C0016_1406_-NONE-_-NONE-/"
           },
-          123122433,
-          "Department of Defense"
+          14190500,
+          "Department of the Interior"
         ],
         [
           6,
           {
-            "text": "FEDERAL CONTRACTING INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F22C0025_9700_-NONE-_-NONE-/"
+            "text": "T1 CONSTRUCTION LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140R6025C0002_1425_-NONE-_-NONE-/"
           },
-          111915963.28,
-          "Department of Defense"
+          13218563,
+          "Department of the Interior"
         ],
         [
           7,
           {
-            "text": "FEDERAL CONTRACTING INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F22C0024_9700_-NONE-_-NONE-/"
+            "text": "GREENSTONE CONSTRUCTION, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C26327C0009_3600_-NONE-_-NONE-/"
           },
-          78400284.11,
-          "Department of Defense"
+          11978800,
+          "Department of Veterans Affairs"
         ],
         [
           8,
           {
-            "text": "FEDERAL CONTRACTING INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F23C0003_9700_-NONE-_-NONE-/"
+            "text": "KBR WYLE SERVICES, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140G0126F0112_1434_140G0126D0001_1434/"
           },
-          76396030,
-          "Department of Defense"
+          8539906.65,
+          "Department of the Interior"
         ],
         [
           9,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F23C0014_9700_-NONE-_-NONE-/"
+            "text": "KBR WYLE SERVICES, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140G0124F0260_1434_140G0121D0001_1434/"
           },
-          73759870.65,
-          "Department of Defense"
+          8043135.08,
+          "Department of the Interior"
         ],
         [
           10,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F24C0014_9700_-NONE-_-NONE-/"
+            "text": "STERLING COMPUTERS CORPORATION",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_2032L226F00002_2050_NNG15SC20B_8000/"
           },
-          67540239,
-          "Department of Defense"
+          8036568.51,
+          "Department of the Treasury"
         ],
         [
           11,
           {
-            "text": "KOMADA LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140A1623C0014_1450_-NONE-_-NONE-/"
+            "text": "INDUSTRIAL MAINTENANCE SERVICES INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C26322N0331_3600_36C26319D0067_3600/"
           },
-          67013962.43,
-          "Department of the Interior"
+          6476463.56,
+          "Department of Veterans Affairs"
         ],
         [
           12,
           {
-            "text": "BLACK HILLS SERVICE COMPANY, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77624F0019_3600_47PA0419D0014_4740/"
+            "text": "VISION QUEST SOLUTIONS INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_693KA826F00317_6920_693KA826D00017_6920/"
           },
-          60446112.2,
-          "Department of Veterans Affairs"
+          6266147.58,
+          "Department of Transportation"
         ],
         [
           13,
           {
-            "text": "FEDERAL CONTRACTING INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F25CA050_9700_-NONE-_-NONE-/"
+            "text": "SEALASKA CONSTRUCTORS LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140A1622F0056_1450_140A1618D0007_1450/"
           },
-          59713973,
-          "Department of Defense"
+          6258400.68,
+          "Department of the Interior"
         ],
         [
           14,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F23C0033_9700_-NONE-_-NONE-/"
+            "text": "KBR WYLE SERVICES, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140G0126F0111_1434_140G0126D0001_1434/"
           },
-          47191576.19,
-          "Department of Defense"
+          5217094.18,
+          "Department of the Interior"
         ],
         [
           15,
           {
-            "text": "FEDERAL CONTRACTING INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F23C0002_9700_-NONE-_-NONE-/"
+            "text": "MAC CONSTRUCTION COMPANY, INCORPORATED",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47PJ0025C0019_4740_-NONE-_-NONE-/"
           },
-          44638838,
-          "Department of Defense"
+          5101763.62,
+          "General Services Administration"
         ],
         [
           16,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F26CA041_9700_-NONE-_-NONE-/"
+            "text": "LACREEK DEVELOPMENT CORP",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75H70124C00051_7527_-NONE-_-NONE-/"
           },
-          43987788,
-          "Department of Defense"
+          4610309.06,
+          "Department of Health and Human Services"
         ],
         [
           17,
           {
-            "text": "FEDERAL CONTRACTING INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F26CA024_9700_-NONE-_-NONE-/"
+            "text": "SCRIPTPRO USA INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75H70623C00017_7527_-NONE-_-NONE-/"
           },
-          39264803,
-          "Department of Defense"
+          4522905.83,
+          "Department of Health and Human Services"
         ],
         [
           18,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F26CA030_9700_-NONE-_-NONE-/"
+            "text": "KBR WYLE SERVICES, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140G0124F0309_1434_140G0121D0001_1434/"
           },
-          36337321,
-          "Department of Defense"
+          4335169.19,
+          "Department of the Interior"
         ],
         [
           19,
           {
-            "text": "SAW GREENLAND, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C26325C0059_3600_-NONE-_-NONE-/"
+            "text": "ELEVATED TECHNOLOGIES SERVICES, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77626C0173_3600_-NONE-_-NONE-/"
           },
-          34638080,
+          4209040,
           "Department of Veterans Affairs"
         ],
         [
           20,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F24C0034_9700_-NONE-_-NONE-/"
+            "text": "PEDERSEN & RANGEL",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C26326C0045_3600_-NONE-_-NONE-/"
           },
-          34469341,
-          "Department of Defense"
+          4188000,
+          "Department of Veterans Affairs"
         ],
         [
           21,
           {
-            "text": "RICHARD GROUP LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77622C0079_3600_-NONE-_-NONE-/"
+            "text": "CREWFACILITIES.COM, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70Z08421FBB800300_7008_47QMCB21D0001_4732/"
           },
-          34412926.33,
-          "Department of Veterans Affairs"
+          3113712.76,
+          "Department of Homeland Security"
         ],
         [
           22,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F25CA035_9700_-NONE-_-NONE-/"
+            "text": "SANFORD RESEARCH",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75N91024F00001_7529_75N91018D00022_7529/"
           },
-          33497794,
-          "Department of Defense"
+          2994414,
+          "Department of Health and Human Services"
         ],
         [
           23,
           {
-            "text": "R.C.S. CONSTRUCTION, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140P2025C0007_1443_-NONE-_-NONE-/"
+            "text": "SUNKOTA CONSTRUCTION, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47PJ0025C0007_4740_-NONE-_-NONE-/"
           },
-          27144486.07,
-          "Department of the Interior"
+          2884423.58,
+          "General Services Administration"
         ],
         [
           24,
           {
-            "text": "AVIATION SECURITY MANAGEMENT LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70T05021F5900N036_7013_HSTS0516DSPP902_7013/"
+            "text": "COLOSSAL CONTRACTING LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75H70621F80098_7527_47QTCH18D0012_4732/"
           },
-          26608223.37,
-          "Department of Homeland Security"
+          2431229.78,
+          "Department of Health and Human Services"
         ],
         [
           25,
           {
-            "text": "PCC VENTURES",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F22C0022_9700_-NONE-_-NONE-/"
+            "text": "STANDARD COMMUNICATIONS INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C26324C0087_3600_-NONE-_-NONE-/"
           },
-          23153510.46,
-          "Department of Defense"
+          2340246.42,
+          "Department of Veterans Affairs"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "South Dakota recorded $780M in federal contract obligations in FY2026 to date. The state logged 3,457 awards with an average award size of $226K. Obligations fell 3.0% year over year. The Department of Defense is the largest buyer, obligating $338M, followed by the Department of Health and Human Services with $135M and the Department of the Interior with $115M. Commercial and Institutional Building Construction is the largest industry by obligations, receiving $211M, with Computer Facilities Management Services next at $71.2M. CONTI FEDERAL SERVICES, LLC is the largest vendor, receiving $86.6M, followed by KBR WYLE SERVICES, LLC with $70.9M and STERLING COMPUTERS CORPORATION with $50.1M. Year-to-date totals are partial because the figures cover the fiscal year to date. The FY21 through FY26 series shows variation: FY21 was $624M, FY22 was $1.2B, FY23 was $1B, FY24 was $1.3B, FY25 was $804M, and FY26 is $780M.",
+    "intro": "In FY2027 to date, federal agencies obligated $66.6M across 407 contract awards. That is down 94.0% year over year. The average award size was $164K.",
     "sections": [
       {
-        "heading": "How has federal spending in South Dakota changed this fiscal year?",
-        "body": "Obligations fell 3.0% year over year. FY26 obligations to date total $780M, down from FY25 obligations of $804M. The six-year sequence shows FY21 at $624M, FY22 at $1.2B, FY23 at $1B, FY24 at $1.3B, FY25 at $804M, and FY26 at $780M. The current-year totals are partial because the period covers the fiscal year to date."
+        "heading": "Which agencies award the most contracts in South Dakota?",
+        "body": "Department of the Interior was the largest federal buyer in South Dakota, obligating $18.9M in FY2027 to date, or 28.3% of the state total."
       },
       {
-        "heading": "Which agencies, industries, and vendors dominate FY2026 spending?",
-        "body": "The Department of Defense is the top buyer with $338M, followed by the Department of Health and Human Services with $135M and the Department of the Interior with $115M. Commercial and Institutional Building Construction leads industries with $211M, followed by Computer Facilities Management Services with $71.2M and Electric Power Distribution with $43.7M. CONTI FEDERAL SERVICES, LLC is the top vendor with $86.6M, followed by KBR WYLE SERVICES, LLC with $70.9M and STERLING COMPUTERS CORPORATION with $50.1M."
+        "heading": "Who are the top federal contractors in South Dakota?",
+        "body": "DEAN KURTZ CONSTRUCTION COMPANY led all contractors performing work in South Dakota with $14.2M in obligations during FY2027 to date."
       }
     ]
   },
   "faq": [
     {
       "q": "How much federal contract money goes to South Dakota?",
-      "a": "South Dakota received $780M in federal contract obligations in FY2026 to date. The state had 3,457 awards with an average award size of $226K. Obligations fell 3.0% year over year and the FY21–FY26 series shows FY21 at $624M, FY22 at $1.2B, FY23 at $1B, FY24 at $1.3B, FY25 at $804M, and FY26 at $780M."
+      "a": "Federal agencies obligated $66.6M to contractors performing work in South Dakota in FY2027 to date, across 407 awards."
     },
     {
       "q": "Which agencies award the most contracts in South Dakota?",
-      "a": "The Department of Defense obligated $338M, the Department of Health and Human Services obligated $135M, and the Department of the Interior obligated $115M. Other top buyers include the Department of Veterans Affairs with $102M and the Department of Homeland Security with $21.9M."
+      "a": "Department of the Interior is the largest federal buyer in South Dakota, with $18.9M obligated in FY2027 to date."
     },
     {
       "q": "Who are the largest federal contractors in South Dakota?",
-      "a": "CONTI FEDERAL SERVICES, LLC received $86.6M, KBR WYLE SERVICES, LLC received $70.9M, and STERLING COMPUTERS CORPORATION received $50.1M. Other leading vendors include BLACK HILLS SERVICE COMPANY, LLC with $42.8M and FEDERAL CONTRACTING INC with $40.7M."
+      "a": "DEAN KURTZ CONSTRUCTION COMPANY is the largest federal contractor performing work in South Dakota by obligated dollars in FY2027 to date, with $14.2M."
     }
   ],
   "related": [
@@ -631,5 +635,6 @@
       "label": "USAspending.gov award data",
       "href": "https://www.usaspending.gov"
     }
-  ]
+  ],
+  "noindex": true
 }

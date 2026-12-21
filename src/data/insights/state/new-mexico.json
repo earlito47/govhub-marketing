@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "new-mexico",
-  "title": "New Mexico Federal Contracts: $2.1B in FY2027",
+  "title": "New Mexico Federal Contracts: $2.2B in FY2027",
   "h1": "Federal Contracts in New Mexico: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $2.1B to contractors in New Mexico in FY2027 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-12-15",
+  "metaDescription": "Federal agencies obligated $2.2B to contractors in New Mexico in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 2121968991.92,
-    "awardCount": 805,
-    "yoyGrowthPct": -86.7,
-    "avgAwardSize": 2635986,
+    "totalObligations": 2159666340.68,
+    "awardCount": 917,
+    "yoyGrowthPct": -86.6,
+    "avgAwardSize": 2355143,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,33 +28,33 @@
           "points": [
             [
               "FY22",
-              11656954263.83
+              11656684263.83
             ],
             [
               "FY23",
-              12363467983.95
+              12358237152.2
             ],
             [
               "FY24",
-              13103413922.24
+              13103306902
             ],
             [
               "FY25",
-              13488269273.11
+              13487493217.65
             ],
             [
               "FY26",
-              15958962239.63
+              16082844065.29
             ],
             [
               "FY27",
-              2121968991.92
+              2159666340.68
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 86.7% year over year, from $16B in FY2026 to $2.1B in FY2027 to date."
+      "takeaway": "Obligations fell 86.6% year over year, from $16.1B in FY2026 to $2.2B in FY2027 to date."
     },
     {
       "id": "new-mexico-top-agencies",
@@ -66,23 +66,27 @@
           "points": [
             [
               "Department of Energy",
-              1962353428.18
+              1961411196.15
             ],
             [
               "Department of the Interior",
-              56184492.33
-            ],
-            [
-              "Department of Health and Human Services",
-              33909138.09
+              59716020.58
             ],
             [
               "Department of Homeland Security",
-              30706587.92
+              49318958.19
+            ],
+            [
+              "Department of Health and Human Services",
+              38852948.1
             ],
             [
               "Department of Veterans Affairs",
-              21274621.94
+              21404329.84
+            ],
+            [
+              "Department of Agriculture",
+              14454554.81
             ],
             [
               "National Science Foundation",
@@ -90,25 +94,21 @@
             ],
             [
               "Department of Justice",
-              5477572.99
+              5440915.53
             ],
             [
-              "Department of Agriculture",
-              4690620.93
+              "National Aeronautics and Space Administration",
+              1921487.92
             ],
             [
               "Department of Labor",
               1530167.77
-            ],
-            [
-              "National Aeronautics and Space Administration",
-              918109.56
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Energy was the top federal buyer in New Mexico, obligating $2B (92.5% of the state total)."
+      "takeaway": "Department of Energy was the top federal buyer in New Mexico, obligating $2B (90.8% of the state total)."
     },
     {
       "id": "new-mexico-top-vendors",
@@ -135,6 +135,14 @@
               17902319.94
             ],
             [
+              "LEPRINO FOODS DAIRY PRODUCTS COMPANY",
+              12252925.79
+            ],
+            [
+              "NEW MEXICO GAS COMPANY, INC",
+              12097058
+            ],
+            [
               "APTIM FEDERAL SERVICES, LLC",
               9995293
             ],
@@ -147,22 +155,14 @@
               9242854.56
             ],
             [
-              "SOUTHWESTERN DAKOTAH INC",
-              5691000
-            ],
-            [
-              "NAVARRO RESEARCH AND ENGINEERING, INC.",
-              4955412.49
-            ],
-            [
-              "RHINOCORPS LTD. CO.",
-              4770960
+              "CORECIVIC, INC.",
+              7026734.75
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC led all contractors in New Mexico with $971M, 45.8% of the state total."
+      "takeaway": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC led all contractors in New Mexico with $971M, 45.0% of the state total."
     },
     {
       "id": "new-mexico-top-naics",
@@ -174,7 +174,7 @@
           "points": [
             [
               "Facilities Support Services",
-              1921595401.35
+              1923558602.03
             ],
             [
               "Water and Sewer Line and Related Structures Construction",
@@ -182,35 +182,35 @@
             ],
             [
               "Temporary Help Services",
-              19652868.01
+              22660931.53
             ],
             [
               "Food Service Contractors",
-              17902319.94
+              18525490.94
             ],
             [
               "Remediation Services",
-              17499252.46
+              17698179.46
+            ],
+            [
+              "Cheese Manufacturing",
+              12252925.79
+            ],
+            [
+              "Natural Gas Distribution",
+              12097058
             ],
             [
               "All Other Outpatient Care Centers",
               10523099.66
             ],
             [
+              "Commercial and Institutional Building Construction",
+              10019416.54
+            ],
+            [
               "Professional Organizations",
               9800000
-            ],
-            [
-              "Janitorial Services",
-              9524133.39
-            ],
-            [
-              "Commercial and Institutional Building Construction",
-              8938322.34
-            ],
-            [
-              "Computer Systems Design Services",
-              5763116.1
             ]
           ]
         }
@@ -229,28 +229,20 @@
       "href": "/insights/agency/department-of-the-interior/"
     },
     {
-      "label": "Department of Health and Human Services contracts",
-      "href": "/insights/agency/department-of-health-and-human-services/"
-    },
-    {
       "label": "Department of Homeland Security contracts",
       "href": "/insights/agency/department-of-homeland-security/"
+    },
+    {
+      "label": "Department of Health and Human Services contracts",
+      "href": "/insights/agency/department-of-health-and-human-services/"
     },
     {
       "label": "NAICS 561210: Facilities Support Services",
       "href": "/insights/naics/561210/"
     },
     {
-      "label": "NAICS 561720: Janitorial Services",
-      "href": "/insights/naics/561720/"
-    },
-    {
       "label": "NAICS 236220: Commercial and Institutional Building Construction",
       "href": "/insights/naics/236220/"
-    },
-    {
-      "label": "NAICS 541512: Computer Systems Design Services",
-      "href": "/insights/naics/541512/"
     }
   ],
   "tables": [
@@ -297,13 +289,29 @@
         [
           5,
           {
+            "text": "LEPRINO FOODS DAIRY PRODUCTS COMPANY",
+            "href": "https://www.usaspending.gov/recipient/7fe7157c-07fe-8d49-d54a-a415e23b9aad-C/latest/"
+          },
+          12252925.79
+        ],
+        [
+          6,
+          {
+            "text": "NEW MEXICO GAS COMPANY, INC",
+            "href": "https://www.usaspending.gov/recipient/4b57f4cf-0d6a-1dbc-fcc0-28077bc80d42-C/latest/"
+          },
+          12097058
+        ],
+        [
+          7,
+          {
             "text": "APTIM FEDERAL SERVICES, LLC",
             "href": "https://www.usaspending.gov/recipient/c5912817-ed0a-c755-b348-a6281e8c41cc-C/latest/"
           },
           9995293
         ],
         [
-          6,
+          8,
           {
             "text": "NEW MEXICO STATE UNIVERSITY",
             "href": "https://www.usaspending.gov/recipient/de97a5f2-1275-d5ec-1246-554167802175-C/latest/"
@@ -311,7 +319,7 @@
           9798168.16
         ],
         [
-          7,
+          9,
           {
             "text": "ADELANTE DEVELOPMENT CENTER INC",
             "href": "https://www.usaspending.gov/recipient/6752b040-8cdf-0067-c23d-c42340431e43-C/latest/"
@@ -319,28 +327,12 @@
           9242854.56
         ],
         [
-          8,
-          {
-            "text": "SOUTHWESTERN DAKOTAH INC",
-            "href": "https://www.usaspending.gov/recipient/36f732ef-f93b-8c26-6476-3c4f945f2510-C/latest/"
-          },
-          5691000
-        ],
-        [
-          9,
-          {
-            "text": "NAVARRO RESEARCH AND ENGINEERING, INC.",
-            "href": "https://www.usaspending.gov/recipient/31a48083-38b6-288f-93a4-acb371f700ab-C/latest/"
-          },
-          4955412.49
-        ],
-        [
           10,
           {
-            "text": "RHINOCORPS LTD. CO.",
-            "href": "https://www.usaspending.gov/recipient/7990a54a-fd03-6b5c-2462-ce71d2e1c268-C/latest/"
+            "text": "CORECIVIC, INC.",
+            "href": "https://www.usaspending.gov/recipient/b7ab6cd4-f511-cfe7-c92f-b20d45921e9c-C/latest/"
           },
-          4770960
+          7026734.75
         ]
       ]
     },
@@ -374,6 +366,15 @@
         [
           3,
           {
+            "text": "JAYNES CORPORATION",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75H70125C00040_7527_-NONE-_-NONE-/"
+          },
+          174341430.08,
+          "Department of Health and Human Services"
+        ],
+        [
+          4,
+          {
             "text": "CLARK CONSTRUCTION GROUP LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C26F00001079_7014_70B01C26D00000021_7014/"
           },
@@ -381,7 +382,7 @@
           "Department of Homeland Security"
         ],
         [
-          4,
+          5,
           {
             "text": "JAYNES CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75H70126C00025_7527_-NONE-_-NONE-/"
@@ -390,7 +391,7 @@
           "Department of Health and Human Services"
         ],
         [
-          5,
+          6,
           {
             "text": "APTIM FEDERAL SERVICES, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89303323FEM400377_8900_89303320DEM000038_8900/"
@@ -399,7 +400,7 @@
           "Department of Energy"
         ],
         [
-          6,
+          7,
           {
             "text": "ARCHER WESTERN CONSTRUCTION, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140R4022C0012_1425_-NONE-_-NONE-/"
@@ -408,7 +409,7 @@
           "Department of the Interior"
         ],
         [
-          7,
+          8,
           {
             "text": "ALEUT-ODLE TRAINING AND DEVELOPMENT, JV",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1605JW21C0007_1605_-NONE-_-NONE-/"
@@ -417,7 +418,7 @@
           "Department of Labor"
         ],
         [
-          8,
+          9,
           {
             "text": "THE NEW MEXICO COMMISION FOR BLIND",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70LART23CPFB00001_7015_-NONE-_-NONE-/"
@@ -426,7 +427,7 @@
           "Department of Homeland Security"
         ],
         [
-          9,
+          10,
           {
             "text": "SMITHCO CONSTRUCTION INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140PP027C0022_1406_-NONE-_-NONE-/"
@@ -435,7 +436,7 @@
           "Department of the Interior"
         ],
         [
-          10,
+          11,
           {
             "text": "CAST SPECIALTY TRANSPORTATION INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89303222FEM400018_8900_89303322DEM000076_8900/"
@@ -444,7 +445,16 @@
           "Department of Energy"
         ],
         [
-          11,
+          12,
+          {
+            "text": "TECHSOURCE, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_89233125FNA400727_8900_GS00F003DA_4732/"
+          },
+          41791746.48,
+          "Department of Energy"
+        ],
+        [
+          13,
           {
             "text": "NAVARRO RESEARCH AND ENGINEERING, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89303225FEM400023_8900_89303321DEM000063_8900/"
@@ -453,7 +463,7 @@
           "Department of Energy"
         ],
         [
-          12,
+          14,
           {
             "text": "EAGLE HARBOR, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89303025FEA400008_8900_89303024DEA000010_8900/"
@@ -462,7 +472,7 @@
           "Department of Energy"
         ],
         [
-          13,
+          15,
           {
             "text": "MCLANE ADVANCED TECHNOLOGIES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89233121FNA400365_8900_W52P1J18DA005_9700/"
@@ -471,7 +481,7 @@
           "Department of Energy"
         ],
         [
-          14,
+          16,
           {
             "text": "ADELANTE DEVELOPMENT CENTER INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70LART23CPFB00002_7015_-NONE-_-NONE-/"
@@ -480,7 +490,7 @@
           "Department of Homeland Security"
         ],
         [
-          15,
+          17,
           {
             "text": "TUVA LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_DENA0003424_8900_-NONE-_-NONE-/"
@@ -489,7 +499,7 @@
           "Department of Energy"
         ],
         [
-          16,
+          18,
           {
             "text": "CAREER SYSTEMS DEVELOPMENT CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1605JW24F00002_1605_1605JE22D0012_1605/"
@@ -498,7 +508,7 @@
           "Department of Labor"
         ],
         [
-          17,
+          19,
           {
             "text": "ADC LTD NM",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B06C23F00000197_7014_70CMSD21A00000001_7012/"
@@ -507,7 +517,7 @@
           "Department of Homeland Security"
         ],
         [
-          18,
+          20,
           {
             "text": "A2Z MEDICAL & SAFETY SUPPLY, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10G23C0002_3600_-NONE-_-NONE-/"
@@ -516,7 +526,7 @@
           "Department of Veterans Affairs"
         ],
         [
-          19,
+          21,
           {
             "text": "CHENEGA HEALTHCARE SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89233120CNA000130_8900_-NONE-_-NONE-/"
@@ -525,7 +535,7 @@
           "Department of Energy"
         ],
         [
-          20,
+          22,
           {
             "text": "LAM CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75H70124C00013_7527_-NONE-_-NONE-/"
@@ -534,7 +544,16 @@
           "Department of Health and Human Services"
         ],
         [
-          21,
+          23,
+          {
+            "text": "CORECIVIC, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70CDCR26FR0000058_7012_70CDCR26D00000029_7012/"
+          },
+          21112684.75,
+          "Department of Homeland Security"
+        ],
+        [
+          24,
           {
             "text": "CHENEGA PROFESSIONAL & TECHNICAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89233119CNA000081_8900_-NONE-_-NONE-/"
@@ -543,50 +562,23 @@
           "Department of Energy"
         ],
         [
-          22,
+          25,
           {
             "text": "TKC GLOBAL SOLUTIONS, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89233124CNA000329_8900_-NONE-_-NONE-/"
           },
-          20330045.5,
+          19005975.5,
           "Department of Energy"
-        ],
-        [
-          23,
-          {
-            "text": "ROTAK LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1202SA25K9215_12C2_1202SA25T9231_12C2/"
-          },
-          18800767.26,
-          "Department of Agriculture"
-        ],
-        [
-          24,
-          {
-            "text": "YULISTA SOLUTIONS, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_89233124CNA000349_8900_-NONE-_-NONE-/"
-          },
-          18587664.87,
-          "Department of Energy"
-        ],
-        [
-          25,
-          {
-            "text": "KBR WYLE SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140G0222C0008_1434_-NONE-_-NONE-/"
-          },
-          18101649.18,
-          "Department of the Interior"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, federal agencies obligated $2.1B across 805 contract awards. That is down 86.7% year over year. The average award size was $2.6M.",
+    "intro": "In FY2027 to date, federal agencies obligated $2.2B across 917 contract awards. That is down 86.6% year over year. The average award size was $2.4M.",
     "sections": [
       {
         "heading": "Which agencies award the most contracts in New Mexico?",
-        "body": "Department of Energy was the largest federal buyer in New Mexico, obligating $2B in FY2027 to date, or 92.5% of the state total."
+        "body": "Department of Energy was the largest federal buyer in New Mexico, obligating $2B in FY2027 to date, or 90.8% of the state total."
       },
       {
         "heading": "Who are the top federal contractors in New Mexico?",
@@ -597,7 +589,7 @@
   "faq": [
     {
       "q": "How much federal contract money goes to New Mexico?",
-      "a": "Federal agencies obligated $2.1B to contractors performing work in New Mexico in FY2027 to date, across 805 awards."
+      "a": "Federal agencies obligated $2.2B to contractors performing work in New Mexico in FY2027 to date, across 917 awards."
     },
     {
       "q": "Which agencies award the most contracts in New Mexico?",

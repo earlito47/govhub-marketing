@@ -1,0 +1,212 @@
+{
+  "pageType": "report",
+  "slug": "top-agencies",
+  "week": "2026-w52",
+  "publishedDate": "2026-12-21",
+  "title": "Top Federal Agencies This Week, Dec 15–21, 2026",
+  "h1": "Top agencies by newly reported contract obligations, week of Dec 15–21, 2026",
+  "metaDescription": "The federal agencies with the most newly reported contract obligations the week of Dec 15–21, 2026, led by Department of Homeland Security.",
+  "updated": "2026-12-21",
+  "fyWindow": {
+    "label": "Week of Dec 15–21, 2026",
+    "start": "2026-12-15",
+    "end": "2026-12-21"
+  },
+  "stats": {
+    "totalObligations": 1903757245.06,
+    "awardCount": null,
+    "yoyGrowthPct": null,
+    "avgAwardSize": null,
+    "smallBusinessSharePct": null
+  },
+  "charts": [
+    {
+      "id": "2026-w52-top-agencies",
+      "type": "bar",
+      "title": "Top agencies by newly reported obligations, week of Dec 15–21, 2026",
+      "series": [
+        {
+          "label": "Obligations",
+          "points": [
+            [
+              "Department of Homeland Security",
+              538598621.06
+            ],
+            [
+              "Department of Veterans Affairs",
+              293543787.14
+            ],
+            [
+              "General Services Administration",
+              263001693.37
+            ],
+            [
+              "Department of Justice",
+              196987647.89
+            ],
+            [
+              "Department of Health and Human Services",
+              164907145.02
+            ],
+            [
+              "Department of Transportation",
+              100012282.07
+            ],
+            [
+              "National Aeronautics and Space Administration",
+              93221239.83
+            ],
+            [
+              "Department of the Treasury",
+              91422832.15
+            ],
+            [
+              "Social Security Administration",
+              87308942.22
+            ],
+            [
+              "Department of Commerce",
+              74753054.31
+            ]
+          ]
+        }
+      ],
+      "unit": "usd",
+      "takeaway": "Department of Homeland Security led all agencies with $539M in newly reported contract obligations."
+    }
+  ],
+  "tables": [
+    {
+      "title": "Top agencies, week of Dec 15–21, 2026",
+      "columns": [
+        "Rank",
+        "Agency",
+        "Obligations"
+      ],
+      "rows": [
+        [
+          1,
+          {
+            "text": "Department of Homeland Security",
+            "href": "/insights/agency/department-of-homeland-security/"
+          },
+          538598621.06
+        ],
+        [
+          2,
+          {
+            "text": "Department of Veterans Affairs",
+            "href": "/insights/agency/department-of-veterans-affairs/"
+          },
+          293543787.14
+        ],
+        [
+          3,
+          {
+            "text": "General Services Administration",
+            "href": "/insights/agency/general-services-administration/"
+          },
+          263001693.37
+        ],
+        [
+          4,
+          {
+            "text": "Department of Justice",
+            "href": "/insights/agency/department-of-justice/"
+          },
+          196987647.89
+        ],
+        [
+          5,
+          {
+            "text": "Department of Health and Human Services",
+            "href": "/insights/agency/department-of-health-and-human-services/"
+          },
+          164907145.02
+        ],
+        [
+          6,
+          {
+            "text": "Department of Transportation",
+            "href": "/insights/agency/department-of-transportation/"
+          },
+          100012282.07
+        ],
+        [
+          7,
+          {
+            "text": "National Aeronautics and Space Administration",
+            "href": "/insights/agency/national-aeronautics-and-space-administration/"
+          },
+          93221239.83
+        ],
+        [
+          8,
+          {
+            "text": "Department of the Treasury",
+            "href": "/insights/agency/department-of-the-treasury/"
+          },
+          91422832.15
+        ],
+        [
+          9,
+          {
+            "text": "Social Security Administration",
+            "href": null
+          },
+          87308942.22
+        ],
+        [
+          10,
+          {
+            "text": "Department of Commerce",
+            "href": "/insights/agency/department-of-commerce/"
+          },
+          74753054.31
+        ]
+      ]
+    }
+  ],
+  "narrative": {
+    "intro": "In the week of Dec 15–21, 2026, Department of Homeland Security led all federal agencies with $539M in newly reported contract obligations. The ten most active agencies obligated $1.9B combined.",
+    "sections": []
+  },
+  "faq": [
+    {
+      "q": "Which federal agency reported the most contract obligations the week of Dec 15–21, 2026?",
+      "a": "Department of Homeland Security, with $539M in newly reported contract obligations."
+    }
+  ],
+  "related": [
+    {
+      "label": "Department of Homeland Security",
+      "href": "/insights/agency/department-of-homeland-security/"
+    },
+    {
+      "label": "Department of Veterans Affairs",
+      "href": "/insights/agency/department-of-veterans-affairs/"
+    },
+    {
+      "label": "General Services Administration",
+      "href": "/insights/agency/general-services-administration/"
+    },
+    {
+      "label": "Department of Justice",
+      "href": "/insights/agency/department-of-justice/"
+    },
+    {
+      "label": "Department of Health and Human Services",
+      "href": "/insights/agency/department-of-health-and-human-services/"
+    },
+    {
+      "label": "Department of Transportation",
+      "href": "/insights/agency/department-of-transportation/"
+    }
+  ],
+  "sources": [
+    {
+      "label": "USAspending.gov award data",
+      "href": "https://www.usaspending.gov"
+    }
+  ]
+}

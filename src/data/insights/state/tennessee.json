@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "tennessee",
-  "title": "Federal Contracts in Tennessee: $1.6B (FY2027)",
+  "title": "Federal Contracts in Tennessee: $1.7B (FY2027)",
   "h1": "Federal Contracts in Tennessee: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $1.6B to contractors in Tennessee in FY2027 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-12-15",
+  "metaDescription": "Federal agencies obligated $1.7B to contractors in Tennessee in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 1613161787.93,
-    "awardCount": 1175,
-    "yoyGrowthPct": -87.1,
-    "avgAwardSize": 1372904,
+    "totalObligations": 1696987426.57,
+    "awardCount": 1282,
+    "yoyGrowthPct": -86.8,
+    "avgAwardSize": 1323703,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,33 +28,33 @@
           "points": [
             [
               "FY22",
-              11425328608.35
+              11422678190.45
             ],
             [
               "FY23",
-              11280812291.97
+              11280815288.97
             ],
             [
               "FY24",
-              10771313326.21
+              10771264201.45
             ],
             [
               "FY25",
-              10952678091.64
+              10952651413.58
             ],
             [
               "FY26",
-              12521519470.04
+              12862591921.35
             ],
             [
               "FY27",
-              1613161787.93
+              1696987426.57
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 87.1% year over year, from $12.5B in FY2026 to $1.6B in FY2027 to date."
+      "takeaway": "Obligations fell 86.8% year over year, from $12.9B in FY2026 to $1.7B in FY2027 to date."
     },
     {
       "id": "tennessee-top-agencies",
@@ -66,23 +66,31 @@
           "points": [
             [
               "Department of Energy",
-              1346029083.38
+              1347569584.8
             ],
             [
               "Department of Veterans Affairs",
-              175256500
+              195952347.02
+            ],
+            [
+              "Department of Health and Human Services",
+              50084640.78
             ],
             [
               "Department of Justice",
-              46249704.63
+              47418779.05
             ],
             [
               "General Services Administration",
-              11965268.5
+              12363767.11
+            ],
+            [
+              "Department of Agriculture",
+              12291810.65
             ],
             [
               "Department of Homeland Security",
-              10253560.76
+              11408262.29
             ],
             [
               "Department of Labor",
@@ -93,22 +101,14 @@
               8106308.75
             ],
             [
-              "Department of Agriculture",
-              7760404.86
-            ],
-            [
               "Department of Transportation",
-              3312873.06
-            ],
-            [
-              "National Aeronautics and Space Administration",
-              2283016
+              3371618.06
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Energy was the top federal buyer in Tennessee, obligating $1.3B (83.4% of the state total)."
+      "takeaway": "Department of Energy was the top federal buyer in Tennessee, obligating $1.3B (79.4% of the state total)."
     },
     {
       "id": "tennessee-top-vendors",
@@ -135,6 +135,14 @@
               68000000
             ],
             [
+              "MCKESSON SPECIALTY DISTRIBUTION LLC",
+              54097241
+            ],
+            [
+              "VALIANT CONSTRUCTION LLC",
+              37890136.18
+            ],
+            [
               "METROPOLITAN SECURITY SERVICES, INC.",
               28279834.78
             ],
@@ -149,20 +157,12 @@
             [
               "RSI ENTECH, LLC",
               24287764.14
-            ],
-            [
-              "VALIANT CONSTRUCTION LLC",
-              22537160.18
-            ],
-            [
-              "VANDERBILT UNIVERSITY MEDICAL CENTER",
-              15742034.96
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "UT-BATTELLE LLC led all contractors in Tennessee with $645M, 40.0% of the state total."
+      "takeaway": "UT-BATTELLE LLC led all contractors in Tennessee with $645M, 38.0% of the state total."
     },
     {
       "id": "tennessee-top-naics",
@@ -174,7 +174,7 @@
           "points": [
             [
               "Facilities Support Services",
-              1106003788.74
+              1106970318.47
             ],
             [
               "Remediation Services",
@@ -185,8 +185,16 @@
               68000000
             ],
             [
+              "Pharmaceutical Preparation Manufacturing",
+              61081332.13
+            ],
+            [
               "Security Guards and Patrol Services",
-              41727734.46
+              42032884.59
+            ],
+            [
+              "Commercial and Institutional Building Construction",
+              29772537.12
             ],
             [
               "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
@@ -198,19 +206,11 @@
             ],
             [
               "Colleges, Universities, and Professional Schools",
-              23589577.35
-            ],
-            [
-              "Commercial and Institutional Building Construction",
-              14090971.82
+              24097053.39
             ],
             [
               "All Other Outpatient Care Centers",
-              11643567.14
-            ],
-            [
-              "Plumbing, Heating, and Air-Conditioning Contractors",
-              10880001.27
+              11976461.88
             ]
           ]
         }
@@ -229,24 +229,24 @@
       "href": "/insights/agency/department-of-veterans-affairs/"
     },
     {
-      "label": "Department of Justice contracts",
-      "href": "/insights/agency/department-of-justice/"
+      "label": "Department of Health and Human Services contracts",
+      "href": "/insights/agency/department-of-health-and-human-services/"
     },
     {
-      "label": "General Services Administration contracts",
-      "href": "/insights/agency/general-services-administration/"
+      "label": "Department of Justice contracts",
+      "href": "/insights/agency/department-of-justice/"
     },
     {
       "label": "NAICS 561210: Facilities Support Services",
       "href": "/insights/naics/561210/"
     },
     {
-      "label": "NAICS 561612: Security Guards and Patrol Services",
-      "href": "/insights/naics/561612/"
+      "label": "NAICS 325412: Pharmaceutical Preparation Manufacturing",
+      "href": "/insights/naics/325412/"
     },
     {
-      "label": "NAICS 541990: All Other Professional, Scientific, and Technical Services",
-      "href": "/insights/naics/541990/"
+      "label": "NAICS 561612: Security Guards and Patrol Services",
+      "href": "/insights/naics/561612/"
     },
     {
       "label": "NAICS 236220: Commercial and Institutional Building Construction",
@@ -297,13 +297,29 @@
         [
           5,
           {
+            "text": "MCKESSON SPECIALTY DISTRIBUTION LLC",
+            "href": "https://www.usaspending.gov/recipient/97abd44f-2906-37fd-4204-8421831a9414-C/latest/"
+          },
+          54097241
+        ],
+        [
+          6,
+          {
+            "text": "VALIANT CONSTRUCTION LLC",
+            "href": "https://www.usaspending.gov/recipient/eeb4e9e0-f8b4-2c39-8b74-3bba1f767b3e-C/latest/"
+          },
+          37890136.18
+        ],
+        [
+          7,
+          {
             "text": "METROPOLITAN SECURITY SERVICES, INC.",
             "href": "https://www.usaspending.gov/recipient/835e42fb-f461-4e30-e17e-3205a1805635-C/latest/"
           },
           28279834.78
         ],
         [
-          6,
+          8,
           {
             "text": "OAK RIDGE ASSOCIATED UNIVERSITIES, INCORPORATED",
             "href": "https://www.usaspending.gov/recipient/e6b7e416-a508-1880-a035-fd6fd043049b-C/latest/"
@@ -311,7 +327,7 @@
           27276368.56
         ],
         [
-          7,
+          9,
           {
             "text": "CHANGE HEALTHCARE OPERATIONS, LLC",
             "href": "https://www.usaspending.gov/recipient/3d6c62dd-afb7-6b62-76f9-0a803019320c-C/latest/"
@@ -319,28 +335,12 @@
           27230871.48
         ],
         [
-          8,
+          10,
           {
             "text": "RSI ENTECH, LLC",
             "href": "https://www.usaspending.gov/recipient/2849bfd9-14a1-7b23-ab16-67a820866b4f-C/latest/"
           },
           24287764.14
-        ],
-        [
-          9,
-          {
-            "text": "VALIANT CONSTRUCTION LLC",
-            "href": "https://www.usaspending.gov/recipient/eeb4e9e0-f8b4-2c39-8b74-3bba1f767b3e-C/latest/"
-          },
-          22537160.18
-        ],
-        [
-          10,
-          {
-            "text": "VANDERBILT UNIVERSITY MEDICAL CENTER",
-            "href": "https://www.usaspending.gov/recipient/af8e08af-9f61-5dc4-b13f-32b17f32dc92-C/latest/"
-          },
-          15742034.96
         ]
       ]
     },
@@ -419,6 +419,15 @@
         [
           8,
           {
+            "text": "MCKESSON SPECIALTY DISTRIBUTION LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75D30123C17978_7523_-NONE-_-NONE-/"
+          },
+          258022685.57,
+          "Department of Health and Human Services"
+        ],
+        [
+          9,
+          {
             "text": "EDFINANCIAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_91003124F0319_9100_91003123D0003_9100/"
           },
@@ -426,7 +435,16 @@
           "Department of Education"
         ],
         [
-          9,
+          10,
+          {
+            "text": "CGS ADMINISTRATORS, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC24C0005_7530_-NONE-_-NONE-/"
+          },
+          208510368,
+          "Department of Health and Human Services"
+        ],
+        [
+          11,
           {
             "text": "BWXT ORDNANCE TENNESSEE, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89233125CNA000429_8900_-NONE-_-NONE-/"
@@ -435,16 +453,16 @@
           "Department of Energy"
         ],
         [
-          10,
+          12,
           {
             "text": "EDFINANCIAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_91003126F0020_9100_91003123D0003_9100/"
           },
-          194351203.01,
+          194952262.77,
           "Department of Education"
         ],
         [
-          11,
+          13,
           {
             "text": "RSI ENTECH, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89303323FLM400007_8900_89303020DLM000001_8900/"
@@ -453,7 +471,7 @@
           "Department of Energy"
         ],
         [
-          12,
+          14,
           {
             "text": "RSI ENTECH, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89303323FLM400008_8900_89303020DLM000001_8900/"
@@ -462,7 +480,16 @@
           "Department of Energy"
         ],
         [
-          13,
+          15,
+          {
+            "text": "ST JUDE CHILDREN'S RESEARCH HOSPITAL INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75N93021C00016_7529_-NONE-_-NONE-/"
+          },
+          105666007.16,
+          "Department of Health and Human Services"
+        ],
+        [
+          16,
           {
             "text": "OAK RIDGE ASSOCIATED UNIVERSITIES, INCORPORATED",
             "href": "https://www.usaspending.gov/award/CONT_AWD_80HQTR21CA005_8000_-NONE-_-NONE-/"
@@ -471,7 +498,7 @@
           "National Aeronautics and Space Administration"
         ],
         [
-          14,
+          17,
           {
             "text": "CGS ADMINISTRATORS, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC23C0013_7530_-NONE-_-NONE-/"
@@ -480,7 +507,7 @@
           "Department of Health and Human Services"
         ],
         [
-          15,
+          18,
           {
             "text": "EDFINANCIAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_91003125F0042_9100_91003123D0003_9100/"
@@ -489,7 +516,7 @@
           "Department of Education"
         ],
         [
-          16,
+          19,
           {
             "text": "EDFINANCIAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_91003125F0302_9100_91003120D0001_9100/"
@@ -498,7 +525,7 @@
           "Department of Education"
         ],
         [
-          17,
+          20,
           {
             "text": "SKOOKUM EDUCATIONAL PROGRAMS",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89233119CNA000027_8900_-NONE-_-NONE-/"
@@ -507,7 +534,7 @@
           "Department of Energy"
         ],
         [
-          18,
+          21,
           {
             "text": "EDUCATION & TRAINING RESOURCES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1605JE20C0007_1605_-NONE-_-NONE-/"
@@ -516,7 +543,7 @@
           "Department of Labor"
         ],
         [
-          19,
+          22,
           {
             "text": "RSI ENTECH, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89303326FLM400016_8900_89303020DLM000001_8900/"
@@ -525,7 +552,16 @@
           "Department of Energy"
         ],
         [
-          20,
+          23,
+          {
+            "text": "EDGEWATER FEDERAL SOLUTIONS, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_89243122FSC400412_8900_47QRAD20D1038_4732/"
+          },
+          42988512.43,
+          "Department of Energy"
+        ],
+        [
+          24,
           {
             "text": "DRC EMERGENCY SERVICES, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_W912P526FA088_9700_W912EK22D0006_9700/"
@@ -534,59 +570,23 @@
           "Department of Defense"
         ],
         [
-          21,
+          25,
           {
             "text": "FIVE STONES INTELLIGENCE, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15A00023FAQA00214_1560_15JPSS23D00000067_1501/"
           },
           38077319.4,
           "Department of Justice"
-        ],
-        [
-          22,
-          {
-            "text": "PROFESSIONAL PROJECT SERVICES, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_89303323FEM400324_8900_GS00F112CA_4732/"
-          },
-          36910925.28,
-          "Department of Energy"
-        ],
-        [
-          23,
-          {
-            "text": "FEDEX SUPPLY CHAIN DISTRIBUTION SYSTEM, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77026N0006_3600_36C77020A0009_3600/"
-          },
-          34470106.81,
-          "Department of Veterans Affairs"
-        ],
-        [
-          24,
-          {
-            "text": "CORECIVIC, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_15M40026FA3500008_1544_70CDCR20D00000007_7012/"
-          },
-          30428950.51,
-          "Department of Justice"
-        ],
-        [
-          25,
-          {
-            "text": "ATHERTON CONSTRUCTION LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140P2024C0046_1443_-NONE-_-NONE-/"
-          },
-          28363432.45,
-          "Department of the Interior"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, federal agencies obligated $1.6B across 1,175 contract awards. That is down 87.1% year over year. The average award size was $1.4M.",
+    "intro": "In FY2027 to date, federal agencies obligated $1.7B across 1,282 contract awards. That is down 86.8% year over year. The average award size was $1.3M.",
     "sections": [
       {
         "heading": "Which agencies award the most contracts in Tennessee?",
-        "body": "Department of Energy was the largest federal buyer in Tennessee, obligating $1.3B in FY2027 to date, or 83.4% of the state total."
+        "body": "Department of Energy was the largest federal buyer in Tennessee, obligating $1.3B in FY2027 to date, or 79.4% of the state total."
       },
       {
         "heading": "Who are the top federal contractors in Tennessee?",
@@ -597,7 +597,7 @@
   "faq": [
     {
       "q": "How much federal contract money goes to Tennessee?",
-      "a": "Federal agencies obligated $1.6B to contractors performing work in Tennessee in FY2027 to date, across 1,175 awards."
+      "a": "Federal agencies obligated $1.7B to contractors performing work in Tennessee in FY2027 to date, across 1,282 awards."
     },
     {
       "q": "Which agencies award the most contracts in Tennessee?",

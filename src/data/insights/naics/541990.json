@@ -1,20 +1,20 @@
 {
   "pageType": "naics",
   "slug": "541990",
-  "title": "NAICS 541990: $900M in Federal Contracts, FY2027",
+  "title": "NAICS 541990: $1B in Federal Contracts, FY2027",
   "h1": "All Other Professional, Scientific, and Technical Services (NAICS 541990): Federal Contract Market",
-  "metaDescription": "Federal agencies obligated $900M on All Other Professional, Scientific, and Technical Services (NAICS 541990) in FY2027 to date. See top vendors, top agenc",
-  "updated": "2026-12-15",
+  "metaDescription": "Federal agencies obligated $1B on All Other Professional, Scientific, and Technical Services (NAICS 541990) in FY2027 to date. See top vendors, top agencie",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 899683043.99,
-    "awardCount": 880,
-    "yoyGrowthPct": -92.3,
-    "avgAwardSize": 1022367,
+    "totalObligations": 1000110978.53,
+    "awardCount": 993,
+    "yoyGrowthPct": -91.6,
+    "avgAwardSize": 1007161,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,33 +28,33 @@
           "points": [
             [
               "FY22",
-              11236576693.38
+              11217614126.6
             ],
             [
               "FY23",
-              13844549951.74
+              13840749576.92
             ],
             [
               "FY24",
-              13577430633.81
+              13577371156.68
             ],
             [
               "FY25",
-              11083146590.22
+              11073445798.58
             ],
             [
               "FY26",
-              11682403209.41
+              11889606525.04
             ],
             [
               "FY27",
-              899683043.99
+              1000110978.53
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 92.3% year over year, from $11.7B in FY2026 to $900M in FY2027 to date."
+      "takeaway": "Obligations fell 91.6% year over year, from $11.9B in FY2026 to $1B in FY2027 to date."
     },
     {
       "id": "541990-top-agencies",
@@ -70,45 +70,45 @@
             ],
             [
               "Department of Health and Human Services",
-              128844066.26
+              164306280.62
             ],
             [
               "General Services Administration",
-              63400902.27
+              80214680.34
             ],
             [
               "Department of Transportation",
-              34841011.08
-            ],
-            [
-              "National Aeronautics and Space Administration",
-              24295186.78
-            ],
-            [
-              "Department of Veterans Affairs",
-              22630512.53
+              39779928.81
             ],
             [
               "Department of State",
-              20875597.51
+              32379756.97
             ],
             [
-              "Smithsonian Institution",
-              4314374.98
+              "Department of Veterans Affairs",
+              28263395.51
+            ],
+            [
+              "National Aeronautics and Space Administration",
+              27124563.51
             ],
             [
               "Agency for International Development",
-              2881052.69
+              12282296.96
+            ],
+            [
+              "Department of Homeland Security",
+              8359789.05
             ],
             [
               "Department of Commerce",
-              2850373.49
+              4444102.39
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Energy was the top buyer, obligating $585M (65.1% of all obligations)."
+      "takeaway": "Department of Energy was the top buyer, obligating $585M (58.5% of all obligations)."
     },
     {
       "id": "541990-top-vendors",
@@ -127,6 +127,10 @@
               39369086
             ],
             [
+              "BLUESTAQ LLC",
+              38404951.69
+            ],
+            [
               "OAK RIDGE ASSOCIATED UNIVERSITIES, INCORPORATED",
               37914562.13
             ],
@@ -135,12 +139,12 @@
               35425268.07
             ],
             [
-              "BLUESTAQ LLC",
-              29360931.69
+              "STRATEGIC ANALYSIS, INC.",
+              32000000
             ],
             [
               "HII MISSION TECHNOLOGIES CORP",
-              24986082.67
+              31123751.67
             ],
             [
               "THE MITRE CORPORATION",
@@ -153,16 +157,12 @@
             [
               "CACI, INC. - FEDERAL",
               14489323.62
-            ],
-            [
-              "CDM INTERNATIONAL INC",
-              11700000
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "BATTELLE ENERGY ALLIANCE, LLC led all vendors with $551M in obligations, 61.3% of the market."
+      "takeaway": "BATTELLE ENERGY ALLIANCE, LLC led all vendors with $551M in obligations, 55.1% of the market."
     }
   ],
   "crossLinks": [
@@ -211,13 +211,21 @@
         [
           3,
           {
+            "text": "BLUESTAQ LLC",
+            "href": "https://www.usaspending.gov/recipient/2a158929-2aa4-64c0-bde6-f28f2102a1b3-C/latest/"
+          },
+          38404951.69
+        ],
+        [
+          4,
+          {
             "text": "OAK RIDGE ASSOCIATED UNIVERSITIES, INCORPORATED",
             "href": "https://www.usaspending.gov/recipient/e6b7e416-a508-1880-a035-fd6fd043049b-C/latest/"
           },
           37914562.13
         ],
         [
-          4,
+          5,
           {
             "text": "SAFEGUARD SERVICES LLC",
             "href": "https://www.usaspending.gov/recipient/27790fe4-47c7-0d3f-5ff9-316d14d4319d-C/latest/"
@@ -225,23 +233,23 @@
           35425268.07
         ],
         [
-          5,
+          6,
           {
-            "text": "BLUESTAQ LLC",
-            "href": "https://www.usaspending.gov/recipient/2a158929-2aa4-64c0-bde6-f28f2102a1b3-C/latest/"
+            "text": "STRATEGIC ANALYSIS, INC.",
+            "href": "https://www.usaspending.gov/recipient/ceb4bbef-8bd3-df25-15b1-03e132bff513-C/latest/"
           },
-          29360931.69
+          32000000
         ],
         [
-          6,
+          7,
           {
             "text": "HII MISSION TECHNOLOGIES CORP",
             "href": "https://www.usaspending.gov/recipient/af71a671-8628-cf92-9d09-39fda820ddac-C/latest/"
           },
-          24986082.67
+          31123751.67
         ],
         [
-          7,
+          8,
           {
             "text": "THE MITRE CORPORATION",
             "href": "https://www.usaspending.gov/recipient/3903ae3c-2661-60bb-cdd3-1f26ad214167-C/latest/"
@@ -249,7 +257,7 @@
           17248171.49
         ],
         [
-          8,
+          9,
           {
             "text": "PLANET LABS FEDERAL, INC.",
             "href": "https://www.usaspending.gov/recipient/c16085fe-4cfa-e9bb-443e-c1bdbb521612-C/latest/"
@@ -257,20 +265,12 @@
           14500000
         ],
         [
-          9,
+          10,
           {
             "text": "CACI, INC. - FEDERAL",
             "href": "https://www.usaspending.gov/recipient/28eee911-76af-7147-f760-4ec5f90bec2d-C/latest/"
           },
           14489323.62
-        ],
-        [
-          10,
-          {
-            "text": "CDM INTERNATIONAL INC",
-            "href": "https://www.usaspending.gov/recipient/11cc9701-9aba-6d9d-f81f-72a4bcee776b-C/latest/"
-          },
-          11700000
         ]
       ]
     },
@@ -307,7 +307,7 @@
             "text": "HII MISSION TECHNOLOGIES CORP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA24F0043_4732_47QFCA22D0401_4732/"
           },
-          805087997.97,
+          811225666.97,
           "General Services Administration"
         ],
         [
@@ -316,7 +316,7 @@
             "text": "PTSI MANAGED SERVICES INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_693KA923F00076_6920_693KA923D00005_6920/"
           },
-          735295922.72,
+          739964231.44,
           "Department of Transportation"
         ],
         [
@@ -334,20 +334,29 @@
             "text": "BLUESTAQ LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA19C0016_4732_-NONE-_-NONE-/"
           },
-          585502568.93,
+          594546588.93,
           "General Services Administration"
         ],
         [
           7,
           {
             "text": "ABT GLOBAL LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_7200AA23C00012_7200_-NONE-_-NONE-/"
+            "href": "https://www.usaspending.gov/award/CONT_AWD_7200AA23C00012_1900_-NONE-_-NONE-/"
           },
           295954038.68,
           "Department of State"
         ],
         [
           8,
+          {
+            "text": "ABT GLOBAL LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_72065619C00008_1900_-NONE-_-NONE-/"
+          },
+          254905362.8,
+          "Department of State"
+        ],
+        [
+          9,
           {
             "text": "SAFEGUARD SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500T0001_7530_HHSM500201600083I_7530/"
@@ -356,7 +365,7 @@
           "Department of Health and Human Services"
         ],
         [
-          9,
+          10,
           {
             "text": "QLARANT INTEGRITY SOLUTIONS LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500T0002_7530_HHSM500201600080I_7530/"
@@ -365,7 +374,7 @@
           "Department of Health and Human Services"
         ],
         [
-          10,
+          11,
           {
             "text": "RESEARCH TRIANGLE INSTITUTE",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75S20322C00001_7522_-NONE-_-NONE-/"
@@ -374,7 +383,7 @@
           "Department of Health and Human Services"
         ],
         [
-          11,
+          12,
           {
             "text": "CACI, INC. - FEDERAL",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA24F0018_4732_47QFCA22D0408_4732/"
@@ -383,7 +392,7 @@
           "General Services Administration"
         ],
         [
-          12,
+          13,
           {
             "text": "NATIONAL MARROW DONOR PROGRAM",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75R60222C00008_7526_-NONE-_-NONE-/"
@@ -392,7 +401,7 @@
           "Department of Health and Human Services"
         ],
         [
-          13,
+          14,
           {
             "text": "RESEARCH TRIANGLE INSTITUTE",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75D30124F00004_7523_75D30123D16071_7523/"
@@ -401,16 +410,25 @@
           "Department of Health and Human Services"
         ],
         [
-          14,
+          15,
           {
-            "text": "DELOITTE CONSULTING LIMITED",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_72062122C00002_7200_-NONE-_-NONE-/"
+            "text": "STRATEGIC ANALYSIS, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_75N99225F00001_7529_75N99224D00005_7529/"
           },
-          103646420.06,
-          "Agency for International Development"
+          105059550.92,
+          "Department of Health and Human Services"
         ],
         [
-          15,
+          16,
+          {
+            "text": "DELOITTE CONSULTING LIMITED",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_72062122C00002_1900_-NONE-_-NONE-/"
+          },
+          103646420.06,
+          "Department of State"
+        ],
+        [
+          17,
           {
             "text": "BLUMONT ENGINEERING SOLUTIONS INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_AID278C1600002_7200_-NONE-_-NONE-/"
@@ -419,7 +437,7 @@
           "Agency for International Development"
         ],
         [
-          16,
+          18,
           {
             "text": "CACI, INC. - FEDERAL",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA25F0014_4732_47QFCA22D0408_4732/"
@@ -428,7 +446,7 @@
           "General Services Administration"
         ],
         [
-          17,
+          19,
           {
             "text": "NOVITAS SOLUTIONS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC22F0001_7530_75FCMC20D0020_7530/"
@@ -437,7 +455,7 @@
           "Department of Health and Human Services"
         ],
         [
-          18,
+          20,
           {
             "text": "HII MISSION TECHNOLOGIES CORP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFWA25F0010_4732_47QFCA22D0401_4732/"
@@ -446,7 +464,7 @@
           "General Services Administration"
         ],
         [
-          19,
+          21,
           {
             "text": "SCIENTIFIC RESEARCH CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA25F0020_4732_47QFCA22D0434_4732/"
@@ -455,7 +473,7 @@
           "General Services Administration"
         ],
         [
-          20,
+          22,
           {
             "text": "BOOZ ALLEN HAMILTON INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89703025FAR400021_8900_89703024DAR000002_8900/"
@@ -464,48 +482,30 @@
           "Department of Energy"
         ],
         [
-          21,
+          23,
           {
             "text": "INTRAHEALTH INTERNATIONAL, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_72066821C00001_7200_-NONE-_-NONE-/"
+            "href": "https://www.usaspending.gov/award/CONT_AWD_72066821C00001_1900_-NONE-_-NONE-/"
           },
           58661839.83,
           "Department of State"
         ],
         [
-          22,
-          {
-            "text": "QLARANT INTEGRITY SOLUTIONS LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC20C0021_7530_-NONE-_-NONE-/"
-          },
-          50087406,
-          "Department of Health and Human Services"
-        ],
-        [
-          23,
-          {
-            "text": "GOLDBELT C6, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM22F3858_1900_19AQMM22D0108_1900/"
-          },
-          47550691.86,
-          "Department of State"
-        ],
-        [
           24,
           {
-            "text": "BOOZ ALLEN HAMILTON INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFSA24F0018_4732_47QFCA22D0406_4732/"
+            "text": "JOINT MEDICAL STORE",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_72061723F00003_1900_72061721D00002_1900/"
           },
-          45338419.11,
-          "General Services Administration"
+          57857390.01,
+          "Department of State"
         ],
         [
           25,
           {
-            "text": "SHIELDS POINT LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM22C0072_1900_-NONE-_-NONE-/"
+            "text": "ALUTIIQ SOLUTIONS, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM22F3916_1900_19AQMM22D0106_1900/"
           },
-          42978074.65,
+          50957005.24,
           "Department of State"
         ]
       ]
@@ -559,7 +559,7 @@
             "text": "HII MISSION TECHNOLOGIES CORP",
             "href": "https://www.usaspending.gov/recipient/af71a671-8628-cf92-9d09-39fda820ddac-C/latest/"
           },
-          805087997.97,
+          811225666.97,
           "General Services Administration",
           "2027-09-15"
         ],
@@ -587,7 +587,7 @@
             "text": "BLUESTAQ LLC",
             "href": "https://www.usaspending.gov/recipient/2a158929-2aa4-64c0-bde6-f28f2102a1b3-C/latest/"
           },
-          585502568.93,
+          594546588.93,
           "General Services Administration",
           "2027-07-31"
         ],
@@ -601,7 +601,7 @@
             "text": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
             "href": "https://www.usaspending.gov/recipient/fe5032b4-c053-b1d1-c4c9-7d6d9e770723-C/latest/"
           },
-          478390944.21,
+          472339658.05,
           "Department of Defense",
           "2027-05-16"
         ],
@@ -650,6 +650,20 @@
         [
           10,
           {
+            "text": "7200AA23C00012",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_7200AA23C00012_1900_-NONE-_-NONE-/"
+          },
+          {
+            "text": "ABT GLOBAL LLC",
+            "href": "https://www.usaspending.gov/recipient/4b2f02c9-273a-8c69-ef1f-2e98bf47f78b-C/latest/"
+          },
+          295954038.68,
+          "Department of State",
+          "2027-12-18"
+        ],
+        [
+          11,
+          {
             "text": "HHSM500T0002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500T0002_7530_HHSM500201600083I_7530/"
           },
@@ -662,7 +676,7 @@
           "2027-02-17"
         ],
         [
-          11,
+          12,
           {
             "text": "HHSM500T0001",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500T0001_7530_HHSM500201600083I_7530/"
@@ -676,7 +690,7 @@
           "2027-10-31"
         ],
         [
-          12,
+          13,
           {
             "text": "HHSM500T0002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500T0002_7530_HHSM500201600080I_7530/"
@@ -690,7 +704,7 @@
           "2027-11-30"
         ],
         [
-          13,
+          14,
           {
             "text": "HQ003424F0002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_HQ003424F0002_9700_HQ003419D0001_9700/"
@@ -704,7 +718,7 @@
           "2027-04-23"
         ],
         [
-          14,
+          15,
           {
             "text": "47QFCA24F0018",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA24F0018_4732_47QFCA22D0408_4732/"
@@ -716,41 +730,27 @@
           218110347.78,
           "General Services Administration",
           "2027-05-19"
-        ],
-        [
-          15,
-          {
-            "text": "HHSM500T0001",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_HHSM500T0001_7530_HHSM500201600080I_7530/"
-          },
-          {
-            "text": "QLARANT INTEGRITY SOLUTIONS LLC",
-            "href": "https://www.usaspending.gov/recipient/d7b3b465-0df3-9721-9819-de856dd224e3-C/latest/"
-          },
-          214379853.32,
-          "Department of Health and Human Services",
-          "2026-12-31"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, federal agencies obligated $900M across 880 contract awards in NAICS 541990 (All Other Professional, Scientific, and Technical Services). That is down 92.3% year over year. The average award size was $1M.",
+    "intro": "In FY2027 to date, federal agencies obligated $1B across 993 contract awards in NAICS 541990 (All Other Professional, Scientific, and Technical Services). That is down 91.6% year over year. The average award size was $1M.",
     "sections": [
       {
         "heading": "Which agencies buy the most NAICS 541990 (All Other Professional, Scientific, and Technical Services) services?",
-        "body": "Department of Energy was the top buyer in NAICS 541990 (All Other Professional, Scientific, and Technical Services), obligating $585M in FY2027 to date, or 65.1% of all obligations in this market."
+        "body": "Department of Energy was the top buyer in NAICS 541990 (All Other Professional, Scientific, and Technical Services), obligating $585M in FY2027 to date, or 58.5% of all obligations in this market."
       },
       {
         "heading": "Who are the largest NAICS 541990 (All Other Professional, Scientific, and Technical Services) government contractors?",
-        "body": "BATTELLE ENERGY ALLIANCE, LLC led all vendors with $551M in obligated contract awards in NAICS 541990 (All Other Professional, Scientific, and Technical Services) during FY2027 to date, a 61.3% share of the market."
+        "body": "BATTELLE ENERGY ALLIANCE, LLC led all vendors with $551M in obligated contract awards in NAICS 541990 (All Other Professional, Scientific, and Technical Services) during FY2027 to date, a 55.1% share of the market."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does the federal government spend on NAICS 541990?",
-      "a": "Federal agencies obligated $900M on NAICS 541990 (All Other Professional, Scientific, and Technical Services) contracts in FY2027 to date, across 880 awards."
+      "a": "Federal agencies obligated $1B on NAICS 541990 (All Other Professional, Scientific, and Technical Services) contracts in FY2027 to date, across 993 awards."
     },
     {
       "q": "Which agencies buy the most NAICS 541990 services?",

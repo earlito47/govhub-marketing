@@ -1,0 +1,152 @@
+---
+/**
+ * The one call to action on a bid page (since 2026-12-18), right under the
+ * bid details: sign up and download the solicitation's files, with the forms
+ * filled out. A bid without files, or one that has closed, offers the next
+ * bids like it instead. A jump link under the status line (BidPage) brings
+ * visitors here from the top of the page: id="get-documents".
+ *
+ * It replaced the free-trial gate (BidGate.astro), which laid a signup card
+ * over blurred placeholder rows ("Full description from the agency", "Posted
+ * date") and repeated "Start free trial" and "Sign in" in the page: Google
+ * visitors left bid pages within 10 seconds 37% of the time, against 20% on
+ * hubs (Nov 15 to Dec 15). The agency's description, the posted date and the
+ * office are public, so the page shows them; the files in one place and the
+ * forms filled out are GovHub's, and that is the offer. It is part of the
+ * page, never an overlay (Google treats an overlay on load as an intrusive
+ * interstitial). Signing in stays in the site header.
+ *
+ * gh_cta=bid_forms when the card offers the files, bid_alerts otherwise; the
+ * card-seen event in BidPage reads #gate-heading.
+ */
+interface Props {
+  href: string;
+  closed: boolean;
+  /** Files the agency posted (names may be unknown). */
+  docTotal: number;
+  /** The forms among them GovHub fills out, by tag ("SF 30", "Pricing sheet"). */
+  formNames: string[];
+  /** "roofing bids in Idaho": what "bids like this" means for this one. */
+  likeThis: string;
+}
+
+const { href, closed, docTotal, formNames, likeThis } = Astro.props;
+const files = !closed && docTotal > 0;
+// "the SF 30", "the pricing sheet", "the SF 30 and pricing sheet", "all 3 forms".
+const formName = (t: string) => (/^[A-Z]{2,3} \d/.test(t) ? t : t.toLowerCase());
+const forms =
+  formNames.length === 0
+    ? null
+    : formNames.length === 1
+      ? `The ${formName(formNames[0])}`
+      : formNames.length === 2
+        ? `The ${formName(formNames[0])} and ${formName(formNames[1])}`
+        : `All ${formNames.length} forms`;
+const heading = files
+  ? docTotal === 1
+    ? 'Download the solicitation document'
+    : `Download all ${docTotal} solicitation documents`
+  : closed
+    ? 'This one has closed. Get the next one first.'
+    : 'Get bids like this one first';
+const lede = files
+  ? 'Start a free trial to open every file the agency posted, in one place, and get a head start on your response.'
+  : `Start a free trial and GovHub sends new ${likeThis} to your inbox the day they post.`;
+const lines = files
+  ? [
+      forms && `${forms} filled out from your company profile`,
+      'A compliance matrix and a first draft of your response',
+      `New ${likeThis} in your inbox the day they post`,
+    ]
+  : ['The full details and every document for each one', 'The forms filled out from your company profile', 'A compliance matrix and a first draft of your response'];
+---
+
+<section class="bid-cta" id="get-documents" aria-labelledby="gate-heading">
+  <p class="cta-kicker">Free 14-day trial · No credit card</p>
+  <h2 id="gate-heading">{heading}</h2>
+  <p class="cta-lede">{lede}</p>
+  <ul class="cta-lines">
+    {lines.filter((l): l is string => !!l).map((l) => <li>{l}</li>)}
+  </ul>
+  <a class="btn primary" href={href}>{files ? 'Start free trial and download' : 'Start free trial'}</a>
+  <p class="cta-fine">A free plan stays on after the trial.</p>
+</section>
+
+<style>
+  .bid-cta {
+    box-sizing: border-box;
+    max-width: 40rem;
+    margin: 1.75rem 0 2rem;
+    padding: 1.5rem 1.5rem 1.25rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow);
+    scroll-margin-top: 5rem;
+  }
+  .cta-kicker {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gh-gold-600, var(--fg-muted));
+  }
+  .bid-cta h2 {
+    margin: 0 0 0.5rem;
+  }
+  .cta-lede {
+    margin: 0 0 0.5rem;
+  }
+  .cta-lines {
+    margin: 0 0 1.15rem;
+    padding: 0;
+    list-style: none;
+  }
+  .cta-lines li {
+    position: relative;
+    margin: 0.45rem 0 0;
+    padding-left: 1.6rem;
+    line-height: 1.45;
+  }
+  .cta-lines li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.35rem;
+    width: 0.45rem;
+    height: 0.8rem;
+    border: solid var(--accent);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn.primary:hover {
+    background: var(--accent-hover);
+  }
+  .cta-fine {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+  @media (max-width: 30rem) {
+    .btn {
+      width: 100%;
+    }
+  }
+</style>

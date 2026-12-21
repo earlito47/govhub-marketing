@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "utah",
-  "title": "Federal Contracts in Utah: $196M (FY2027)",
+  "title": "Federal Contracts in Utah: $249M (FY2027)",
   "h1": "Federal Contracts in Utah: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $196M to contractors in Utah in FY2027 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-12-15",
+  "metaDescription": "Federal agencies obligated $249M to contractors in Utah in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 196389723.66,
-    "awardCount": 667,
-    "yoyGrowthPct": -97.4,
-    "avgAwardSize": 294437,
+    "totalObligations": 248949013.43,
+    "awardCount": 735,
+    "yoyGrowthPct": -96.8,
+    "avgAwardSize": 338706,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,11 +28,11 @@
           "points": [
             [
               "FY22",
-              5261166919.61
+              5260983703.38
             ],
             [
               "FY23",
-              6283251441.56
+              6282994911.56
             ],
             [
               "FY24",
@@ -40,21 +40,21 @@
             ],
             [
               "FY25",
-              5224861331.71
+              5224719791.71
             ],
             [
               "FY26",
-              7509345610.39
+              7741145785.25
             ],
             [
               "FY27",
-              196389723.66
+              248949013.43
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 97.4% year over year, from $7.5B in FY2026 to $196M in FY2027 to date."
+      "takeaway": "Obligations fell 96.8% year over year, from $7.7B in FY2026 to $249M in FY2027 to date."
     },
     {
       "id": "utah-top-agencies",
@@ -66,23 +66,27 @@
           "points": [
             [
               "Department of Veterans Affairs",
-              51107453.15
+              65032205.79
             ],
             [
               "Department of the Treasury",
               47792169.87
             ],
             [
+              "Department of Homeland Security",
+              40560079.24
+            ],
+            [
               "Department of Housing and Urban Development",
               27150088.8
             ],
             [
-              "Department of the Interior",
-              14979345.55
+              "General Services Administration",
+              14923414.69
             ],
             [
-              "General Services Administration",
-              14976203.13
+              "Department of the Interior",
+              14807385.08
             ],
             [
               "Department of Energy",
@@ -94,21 +98,17 @@
             ],
             [
               "Department of Agriculture",
-              6769554.28
+              6806902.89
             ],
             [
               "Department of Health and Human Services",
-              6288500.27
-            ],
-            [
-              "National Aeronautics and Space Administration",
-              4203560.5
+              6619282.77
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Veterans Affairs was the top federal buyer in Utah, obligating $51.1M (26.0% of the state total)."
+      "takeaway": "Department of Veterans Affairs was the top federal buyer in Utah, obligating $65M (26.1% of the state total)."
     },
     {
       "id": "utah-top-vendors",
@@ -123,16 +123,24 @@
               42866702.16
             ],
             [
+              "MANAGEMENT & TRAINING CORPORATION",
+              40032427.43
+            ],
+            [
               "ALPINE COMPANIES, INC.",
               27164198
             ],
             [
               "BIOMERIEUX INC",
-              23396310.92
+              23066233.03
             ],
             [
               "UNIVERSITY OF UTAH",
               15632988.69
+            ],
+            [
+              "SOLVENTUM HEALTH INFORMATION SYSTEMS, INC.",
+              12757139.41
             ],
             [
               "METRO LOGICS INC",
@@ -149,20 +157,12 @@
             [
               "UTAH STATE UNIVERSITY",
               7313472.2
-            ],
-            [
-              "GOVTRANZ, LLC",
-              4177960.15
-            ],
-            [
-              "NORTHROP GRUMMAN SYSTEMS CORPORATION",
-              4149440
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "ASAHI REFINING USA INC led all contractors in Utah with $42.9M, 21.8% of the state total."
+      "takeaway": "ASAHI REFINING USA INC led all contractors in Utah with $42.9M, 17.2% of the state total."
     },
     {
       "id": "utah-top-naics",
@@ -177,12 +177,20 @@
               42866702.16
             ],
             [
+              "Security Guards and Patrol Services",
+              41533010.3
+            ],
+            [
               "Residential Property Managers",
               27164198
             ],
             [
               "In-Vitro Diagnostic Substance Manufacturing",
-              21455487.49
+              21829972.74
+            ],
+            [
+              "Computer Systems Design Services",
+              12386956.96
             ],
             [
               "Refrigerated Warehousing and Storage",
@@ -190,7 +198,7 @@
             ],
             [
               "Remediation Services",
-              11713450.5
+              11753007.63
             ],
             [
               "Water and Sewer Line and Related Structures Construction",
@@ -203,14 +211,6 @@
             [
               "Professional Organizations",
               7242872.2
-            ],
-            [
-              "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
-              6593914.66
-            ],
-            [
-              "Special Needs Transportation",
-              4912400.61
             ]
           ]
         }
@@ -229,16 +229,20 @@
       "href": "/insights/agency/department-of-the-treasury/"
     },
     {
-      "label": "Department of the Interior contracts",
-      "href": "/insights/agency/department-of-the-interior/"
+      "label": "Department of Homeland Security contracts",
+      "href": "/insights/agency/department-of-homeland-security/"
     },
     {
       "label": "General Services Administration contracts",
       "href": "/insights/agency/general-services-administration/"
     },
     {
-      "label": "NAICS 541715: Research and Development in the Physical, Engineering, and Life Sciences",
-      "href": "/insights/naics/541715/"
+      "label": "NAICS 561612: Security Guards and Patrol Services",
+      "href": "/insights/naics/561612/"
+    },
+    {
+      "label": "NAICS 541512: Computer Systems Design Services",
+      "href": "/insights/naics/541512/"
     }
   ],
   "tables": [
@@ -261,21 +265,29 @@
         [
           2,
           {
+            "text": "MANAGEMENT & TRAINING CORPORATION",
+            "href": "https://www.usaspending.gov/recipient/05d0fd70-3b91-2efe-b533-5d973d1ea671-C/latest/"
+          },
+          40032427.43
+        ],
+        [
+          3,
+          {
             "text": "ALPINE COMPANIES, INC.",
             "href": "https://www.usaspending.gov/recipient/fb160c3e-1afa-9252-a136-edfcdac5dfe4-C/latest/"
           },
           27164198
         ],
         [
-          3,
+          4,
           {
             "text": "BIOMERIEUX INC",
             "href": "https://www.usaspending.gov/recipient/d91909b1-ebd8-1290-63e1-383f4ec40193-C/latest/"
           },
-          23396310.92
+          23066233.03
         ],
         [
-          4,
+          5,
           {
             "text": "UNIVERSITY OF UTAH",
             "href": "https://www.usaspending.gov/recipient/105d3de4-6fbf-6e42-7259-4c62267aa84f-C/latest/"
@@ -283,7 +295,15 @@
           15632988.69
         ],
         [
-          5,
+          6,
+          {
+            "text": "SOLVENTUM HEALTH INFORMATION SYSTEMS, INC.",
+            "href": "https://www.usaspending.gov/recipient/b0c565ea-9f7c-3496-3550-1a39cb057302-C/latest/"
+          },
+          12757139.41
+        ],
+        [
+          7,
           {
             "text": "METRO LOGICS INC",
             "href": "https://www.usaspending.gov/recipient/5fb6ddd9-1df9-2df3-9cfb-490528034796-C/latest/"
@@ -291,7 +311,7 @@
           11974260
         ],
         [
-          6,
+          8,
           {
             "text": "NORTH WIND PORTAGE, INC.",
             "href": "https://www.usaspending.gov/recipient/0987ae8f-e732-c210-3851-79a20fca4454-C/latest/"
@@ -299,7 +319,7 @@
           11552986.52
         ],
         [
-          7,
+          9,
           {
             "text": "GIDEON CONTRACTING, LIMITED LIABILITY COMPANY",
             "href": "https://www.usaspending.gov/recipient/f0a032e8-b592-9a60-5131-ad02fc6d190e-C/latest/"
@@ -307,28 +327,12 @@
           8988898
         ],
         [
-          8,
+          10,
           {
             "text": "UTAH STATE UNIVERSITY",
             "href": "https://www.usaspending.gov/recipient/d345a8ea-b0ac-7e5d-b949-6507917f2140-C/latest/"
           },
           7313472.2
-        ],
-        [
-          9,
-          {
-            "text": "GOVTRANZ, LLC",
-            "href": "https://www.usaspending.gov/recipient/d14d78e2-baf9-f441-ff55-7ef617f05b79-C/latest/"
-          },
-          4177960.15
-        ],
-        [
-          10,
-          {
-            "text": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
-            "href": "https://www.usaspending.gov/recipient/828ad15f-2b75-eb7a-ab63-b3f56dd45597-C/latest/"
-          },
-          4149440
         ]
       ]
     },
@@ -398,6 +402,15 @@
         [
           7,
           {
+            "text": "MANAGEMENT & TRAINING CORPORATION",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70CDCR26FR0000010_7012_70CDCR20D00000006_7012/"
+          },
+          52039408.97,
+          "Department of Homeland Security"
+        ],
+        [
+          8,
+          {
             "text": "UNIVERSITY OF UTAH",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75N95022C00007_7529_-NONE-_-NONE-/"
           },
@@ -405,7 +418,7 @@
           "Department of Health and Human Services"
         ],
         [
-          8,
+          9,
           {
             "text": "KAIVA STRATEGIES, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75D30123C16177_7523_-NONE-_-NONE-/"
@@ -414,7 +427,16 @@
           "Department of Health and Human Services"
         ],
         [
-          9,
+          10,
+          {
+            "text": "MANAGEMENT & TRAINING CORPORATION",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70CDCR27FR0000005_7012_70CDCR20D00000006_7012/"
+          },
+          27414729.6,
+          "Department of Homeland Security"
+        ],
+        [
+          11,
           {
             "text": "BELL AND HOWELL, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H523C00046_2050_-NONE-_-NONE-/"
@@ -423,7 +445,16 @@
           "Department of the Treasury"
         ],
         [
-          10,
+          12,
+          {
+            "text": "SOLVENTUM HEALTH INFORMATION SYSTEMS, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B26C0017_3600_-NONE-_-NONE-/"
+          },
+          24434399.58,
+          "Department of Veterans Affairs"
+        ],
+        [
+          13,
           {
             "text": "DIVERSIFIED PROTECTION CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70RFPW25FRW800006_7001_70RFP224DEC000004_7001/"
@@ -432,7 +463,7 @@
           "Department of Homeland Security"
         ],
         [
-          11,
+          14,
           {
             "text": "ROTAK LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1202SA25K9216_12C2_1202SA25T9231_12C2/"
@@ -441,7 +472,7 @@
           "Department of Agriculture"
         ],
         [
-          12,
+          15,
           {
             "text": "KILGORE COMPANIES, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_6982AF24C000009_6925_-NONE-_-NONE-/"
@@ -450,7 +481,7 @@
           "Department of Transportation"
         ],
         [
-          13,
+          16,
           {
             "text": "UNIVERSITY OF UTAH",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C25926N0251_3600_36C25926D0021_3600/"
@@ -459,7 +490,7 @@
           "Department of Veterans Affairs"
         ],
         [
-          14,
+          17,
           {
             "text": "CAPITOL HELICOPTERS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1202SA24K9222_12C2_1202SA23T9256_12C2/"
@@ -468,7 +499,16 @@
           "Department of Agriculture"
         ],
         [
-          15,
+          18,
+          {
+            "text": "GLOBAL MIRACLE SOLUTIONS LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70FA2022F00000093_7022_47QRAD20D1047_4732/"
+          },
+          11958269.27,
+          "Department of Homeland Security"
+        ],
+        [
+          19,
           {
             "text": "E CORP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_697DCK24F01123_6920_697DCK23G00009_6920/"
@@ -477,7 +517,7 @@
           "Department of Transportation"
         ],
         [
-          16,
+          20,
           {
             "text": "KERBEROS INTERNATIONAL, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70RFPW26FRW800002_7001_70RFP225DEC000008_7001/"
@@ -486,7 +526,7 @@
           "Department of Homeland Security"
         ],
         [
-          17,
+          21,
           {
             "text": "ALPINE COMPANIES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_86616027F00001_8600_86614526D00002_8600/"
@@ -495,7 +535,7 @@
           "Department of Housing and Urban Development"
         ],
         [
-          18,
+          22,
           {
             "text": "SIEMENS GOVERNMENT TECHNOLOGIES INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFRA24F0009_4732_47QFRA22A0002_4732/"
@@ -504,7 +544,7 @@
           "General Services Administration"
         ],
         [
-          19,
+          23,
           {
             "text": "GIDEON CONTRACTING, LIMITED LIABILITY COMPANY",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140PP027C0005_1406_-NONE-_-NONE-/"
@@ -513,7 +553,7 @@
           "Department of the Interior"
         ],
         [
-          20,
+          24,
           {
             "text": "DB SYSTEMS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_693KA825F00258_6920_693KA825D00001_6920/"
@@ -522,59 +562,23 @@
           "Department of Transportation"
         ],
         [
-          21,
+          25,
           {
             "text": "ALPINE COMPANIES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_86614527F00001_8600_86614526D00007_8600/"
           },
           8010038,
           "Department of Housing and Urban Development"
-        ],
-        [
-          22,
-          {
-            "text": "MSC DESIGN BUILD LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25924N0536_3600_36C25924D0038_3600/"
-          },
-          7841897.05,
-          "Department of Veterans Affairs"
-        ],
-        [
-          23,
-          {
-            "text": "UNIVERSITY OF UTAH",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25922C0018_3600_-NONE-_-NONE-/"
-          },
-          7740299.49,
-          "Department of Veterans Affairs"
-        ],
-        [
-          24,
-          {
-            "text": "UTAH STATE UNIVERSITY",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_49100427C0006_4900_-NONE-_-NONE-/"
-          },
-          7242872.2,
-          "National Science Foundation"
-        ],
-        [
-          25,
-          {
-            "text": "AIR RESOURCES HELICOPTERS, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1202SA25K9233_12C2_1202SA25T9201_12C2/"
-          },
-          7150747.01,
-          "Department of Agriculture"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, federal agencies obligated $196M across 667 contract awards. That is down 97.4% year over year. The average award size was $294K.",
+    "intro": "In FY2027 to date, federal agencies obligated $249M across 735 contract awards. That is down 96.8% year over year. The average award size was $339K.",
     "sections": [
       {
         "heading": "Which agencies award the most contracts in Utah?",
-        "body": "Department of Veterans Affairs was the largest federal buyer in Utah, obligating $51.1M in FY2027 to date, or 26.0% of the state total."
+        "body": "Department of Veterans Affairs was the largest federal buyer in Utah, obligating $65M in FY2027 to date, or 26.1% of the state total."
       },
       {
         "heading": "Who are the top federal contractors in Utah?",
@@ -585,11 +589,11 @@
   "faq": [
     {
       "q": "How much federal contract money goes to Utah?",
-      "a": "Federal agencies obligated $196M to contractors performing work in Utah in FY2027 to date, across 667 awards."
+      "a": "Federal agencies obligated $249M to contractors performing work in Utah in FY2027 to date, across 735 awards."
     },
     {
       "q": "Which agencies award the most contracts in Utah?",
-      "a": "Department of Veterans Affairs is the largest federal buyer in Utah, with $51.1M obligated in FY2027 to date."
+      "a": "Department of Veterans Affairs is the largest federal buyer in Utah, with $65M obligated in FY2027 to date."
     },
     {
       "q": "Who are the largest federal contractors in Utah?",

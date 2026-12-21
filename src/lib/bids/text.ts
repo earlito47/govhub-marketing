@@ -120,3 +120,27 @@ export function nearDuplicate(a: TextPrint, b: TextPrint): boolean {
   const title = overlap(a.titleWords, b.titleWords);
   return title === 1 || (phrases >= 0.75 && title >= 0.5);
 }
+
+// The source caps a description at 8,000 characters (opportunities.description).
+const DESCRIPTION_CAP = 7990;
+
+/**
+ * The agency's description as paragraphs. SAM.gov amendment logs separate
+ * entries with long runs of underscores; those become paragraph breaks. A
+ * description under 80 characters ("See attached") or only a link says
+ * nothing the page does not, and is left out. Email addresses and phone
+ * numbers (a contracting officer's, usually) point to the official notice
+ * instead, so the page does not hand them to scrapers.
+ */
+export function descriptionParagraphs(text: string | null | undefined): { description: string[] | null; descriptionCut: boolean } {
+  const raw = (text ?? '').trim();
+  if (raw.length < 80 || /^https?:\/\/\S+$/.test(raw)) return { description: null, descriptionCut: false };
+  const paras = noEmDash(raw)
+    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '(email on the official notice)')
+    .replace(/(?<![\w/-])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?:\s*(?:x|ext\.?)\s*\d+)?(?![\w/-])/gi, '(phone on the official notice)')
+    .replace(/[_=*~-]{4,}/g, '\n\n')
+    .split(/\n\s*\n|\r?\n(?=\s*(?:\d+[.)]|[A-Z][A-Z ]{3,}:|\d{1,2}\/\d{1,2}\/\d{2,4}:))/)
+    .map((p) => p.replace(/\s+/g, ' ').trim())
+    .filter((p) => p.length > 1);
+  return paras.length ? { description: paras, descriptionCut: raw.length >= DESCRIPTION_CAP } : { description: null, descriptionCut: false };
+}

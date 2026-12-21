@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "nevada",
-  "title": "Federal Contracts in Nevada: $331M (FY2027)",
+  "title": "Federal Contracts in Nevada: $336M (FY2027)",
   "h1": "Federal Contracts in Nevada: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $331M to contractors in Nevada in FY2027 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-12-15",
+  "metaDescription": "Federal agencies obligated $336M to contractors in Nevada in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 330792050.89,
-    "awardCount": 589,
-    "yoyGrowthPct": -91.2,
-    "avgAwardSize": 561616,
+    "totalObligations": 335994293.95,
+    "awardCount": 1652,
+    "yoyGrowthPct": -91.3,
+    "avgAwardSize": 203386,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,7 +28,7 @@
           "points": [
             [
               "FY22",
-              3258013960.7
+              3257972649.7
             ],
             [
               "FY23",
@@ -40,21 +40,21 @@
             ],
             [
               "FY25",
-              4031916284.56
+              4031635832
             ],
             [
               "FY26",
-              3741617407.6
+              3879948374.81
             ],
             [
               "FY27",
-              330792050.89
+              335994293.95
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 91.2% year over year, from $3.7B in FY2026 to $331M in FY2027 to date."
+      "takeaway": "Obligations fell 91.3% year over year, from $3.9B in FY2026 to $336M in FY2027 to date."
     },
     {
       "id": "nevada-top-agencies",
@@ -70,7 +70,7 @@
             ],
             [
               "Department of Veterans Affairs",
-              20480827.87
+              21983262.47
             ],
             [
               "Department of Labor",
@@ -78,19 +78,19 @@
             ],
             [
               "Department of Justice",
-              6941043.93
+              7136119.98
             ],
             [
               "Department of the Interior",
-              5517967.81
-            ],
-            [
-              "Department of Agriculture",
-              3437922.41
+              6394877.11
             ],
             [
               "General Services Administration",
-              3110687.42
+              4766699.02
+            ],
+            [
+              "Department of Agriculture",
+              3532060.81
             ],
             [
               "Department of the Treasury",
@@ -98,17 +98,17 @@
             ],
             [
               "Department of Homeland Security",
-              1262005.1
+              1604417.69
             ],
             [
-              "National Aeronautics and Space Administration",
-              784406.24
+              "Environmental Protection Agency",
+              835601.1
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Energy was the top federal buyer in Nevada, obligating $269M (81.2% of the state total)."
+      "takeaway": "Department of Energy was the top federal buyer in Nevada, obligating $269M (79.9% of the state total)."
     },
     {
       "id": "nevada-top-vendors",
@@ -127,6 +127,10 @@
               12175598.03
             ],
             [
+              "FIDELIS SUSTAINABILITY DISTRIBUTION LLC",
+              5909346.85
+            ],
+            [
               "ADAMS AND ASSOCIATES INC",
               5709691.83
             ],
@@ -137,10 +141,6 @@
             [
               "CORECIVIC, INC.",
               5265383.13
-            ],
-            [
-              "FIDELIS SUSTAINABILITY DISTRIBUTION LLC",
-              4895684.58
             ],
             [
               "TITAN-AUXO, LLC",
@@ -155,14 +155,14 @@
               2448148
             ],
             [
-              "VANGUARD INTEGRITY PROFESSIONALS INC",
-              1968917
+              "FEDVET CONSTRUCTION",
+              2098882
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "MISSION SUPPORT & TEST SERVICES LLC led all contractors in Nevada with $263M, 79.4% of the state total."
+      "takeaway": "MISSION SUPPORT & TEST SERVICES LLC led all contractors in Nevada with $263M, 78.2% of the state total."
     },
     {
       "id": "nevada-top-naics",
@@ -174,31 +174,31 @@
           "points": [
             [
               "Facilities Support Services",
-              264429505.49
+              264827328.08
             ],
             [
               "Vocational Rehabilitation Services",
               12175598.03
             ],
             [
-              "Other Technical and Trade Schools",
-              5695646.6
+              "Electromedical and Electrotherapeutic Apparatus Manufacturing",
+              5959095.58
             ],
             [
               "Remediation Services",
-              5475329.64
+              5715675.68
+            ],
+            [
+              "Other Technical and Trade Schools",
+              5695646.6
             ],
             [
               "Other Justice, Public Order, and Safety Activities",
               5265383.13
             ],
             [
-              "Electromedical and Electrotherapeutic Apparatus Manufacturing",
-              4945433.31
-            ],
-            [
               "Analytical Laboratory Instrument Manufacturing",
-              3481062.68
+              3472538.62
             ],
             [
               "Temporary Help Services",
@@ -206,17 +206,17 @@
             ],
             [
               "Security Guards and Patrol Services",
-              2570329.52
+              3231982.2
             ],
             [
-              "Automobile Manufacturing",
-              2448148
+              "Commercial and Institutional Building Construction",
+              2996917.55
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Facilities Support Services was the largest industry in Nevada, with $264M obligated."
+      "takeaway": "Facilities Support Services was the largest industry in Nevada, with $265M obligated."
     }
   ],
   "crossLinks": [
@@ -243,6 +243,10 @@
     {
       "label": "NAICS 561612: Security Guards and Patrol Services",
       "href": "/insights/naics/561612/"
+    },
+    {
+      "label": "NAICS 236220: Commercial and Institutional Building Construction",
+      "href": "/insights/naics/236220/"
     }
   ],
   "tables": [
@@ -273,13 +277,21 @@
         [
           3,
           {
+            "text": "FIDELIS SUSTAINABILITY DISTRIBUTION LLC",
+            "href": "https://www.usaspending.gov/recipient/1b49d128-4309-5fb7-55d6-11d85defa8fa-C/latest/"
+          },
+          5909346.85
+        ],
+        [
+          4,
+          {
             "text": "ADAMS AND ASSOCIATES INC",
             "href": "https://www.usaspending.gov/recipient/ffae81b7-8d4e-c9dc-555a-f0aa0d9adf7e-C/latest/"
           },
           5709691.83
         ],
         [
-          4,
+          5,
           {
             "text": "NAVARRO RESEARCH AND ENGINEERING, INC.",
             "href": "https://www.usaspending.gov/recipient/31a48083-38b6-288f-93a4-acb371f700ab-C/latest/"
@@ -287,20 +299,12 @@
           5440000
         ],
         [
-          5,
+          6,
           {
             "text": "CORECIVIC, INC.",
             "href": "https://www.usaspending.gov/recipient/b7ab6cd4-f511-cfe7-c92f-b20d45921e9c-C/latest/"
           },
           5265383.13
-        ],
-        [
-          6,
-          {
-            "text": "FIDELIS SUSTAINABILITY DISTRIBUTION LLC",
-            "href": "https://www.usaspending.gov/recipient/1b49d128-4309-5fb7-55d6-11d85defa8fa-C/latest/"
-          },
-          4895684.58
         ],
         [
           7,
@@ -329,10 +333,10 @@
         [
           10,
           {
-            "text": "VANGUARD INTEGRITY PROFESSIONALS INC",
-            "href": "https://www.usaspending.gov/recipient/2473704c-c99a-2341-c7ee-80f9e616f3e2-C/latest/"
+            "text": "FEDVET CONSTRUCTION",
+            "href": "https://www.usaspending.gov/recipient/ca629efc-d107-0362-f7ab-1d87b8b89818-C/latest/"
           },
-          1968917
+          2098882
         ]
       ]
     },
@@ -474,6 +478,24 @@
         [
           15,
           {
+            "text": "KERBEROS INTERNATIONAL, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140R3023C0004_1425_-NONE-_-NONE-/"
+          },
+          7604485.97,
+          "Department of the Interior"
+        ],
+        [
+          16,
+          {
+            "text": "STRATEGIC RESOLUTION EXPERTS INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B24F0428_3600_GS10F154AA_4732/"
+          },
+          7596179.49,
+          "Department of Veterans Affairs"
+        ],
+        [
+          17,
+          {
             "text": "METROPOLITAN SECURITY SERVICES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15M10525FD4826CSO_1544_15M10523DA4700068_1544/"
           },
@@ -481,7 +503,7 @@
           "Department of Justice"
         ],
         [
-          16,
+          18,
           {
             "text": "PUNDIR GROUP, INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47PK0225F0002_4740_47PK0225A0001_4740/"
@@ -490,7 +512,7 @@
           "General Services Administration"
         ],
         [
-          17,
+          19,
           {
             "text": "TEYA ENTERPRISES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140P8121C0007_1443_-NONE-_-NONE-/"
@@ -499,7 +521,7 @@
           "Department of the Interior"
         ],
         [
-          18,
+          20,
           {
             "text": "HELIQWEST INTERNATIONAL INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140D0426F0826_1406_1202SA25T9219_12C2/"
@@ -508,7 +530,16 @@
           "Department of the Interior"
         ],
         [
-          19,
+          21,
+          {
+            "text": "JOHNSON CONTROLS SECURITY SOLUTIONS LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15M10522FA47NPB16_1544_15M20019AA32NP01B_1544/"
+          },
+          4105193.01,
+          "Department of Justice"
+        ],
+        [
+          22,
           {
             "text": "FIDELIS SUSTAINABILITY DISTRIBUTION LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10X27K0201_3600_36C10G24D0111_3600/"
@@ -517,7 +548,7 @@
           "Department of Veterans Affairs"
         ],
         [
-          20,
+          23,
           {
             "text": "TEAMGOV, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47PK0225F0008_4740_47PK0225A0002_4740/"
@@ -526,7 +557,7 @@
           "General Services Administration"
         ],
         [
-          21,
+          24,
           {
             "text": "BLUESKY HELICOPTERS LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140D0426F0742_1406_1202SA25T9204_12C2/"
@@ -535,50 +566,23 @@
           "Department of the Interior"
         ],
         [
-          22,
+          25,
           {
             "text": "VANGUARD INTEGRITY PROFESSIONALS INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H526C00001_2050_-NONE-_-NONE-/"
           },
           3609526,
           "Department of the Treasury"
-        ],
-        [
-          23,
-          {
-            "text": "TITAN-AUXO, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C26127F0021_3600_36C10X24D0008_3600/"
-          },
-          3311408.88,
-          "Department of Veterans Affairs"
-        ],
-        [
-          24,
-          {
-            "text": "AIR SHASTA ROTOR & WING, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1202SA24K9321_12C2_1202SA23T9301_12C2/"
-          },
-          3301518.11,
-          "Department of Agriculture"
-        ],
-        [
-          25,
-          {
-            "text": "OPPORTUNITY VILLAGE",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140L0622C0005_1422_-NONE-_-NONE-/"
-          },
-          3051809.59,
-          "Department of the Interior"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, federal agencies obligated $331M across 589 contract awards. That is down 91.2% year over year. The average award size was $562K.",
+    "intro": "In FY2027 to date, federal agencies obligated $336M across 1,652 contract awards. That is down 91.3% year over year. The average award size was $203K.",
     "sections": [
       {
         "heading": "Which agencies award the most contracts in Nevada?",
-        "body": "Department of Energy was the largest federal buyer in Nevada, obligating $269M in FY2027 to date, or 81.2% of the state total."
+        "body": "Department of Energy was the largest federal buyer in Nevada, obligating $269M in FY2027 to date, or 79.9% of the state total."
       },
       {
         "heading": "Who are the top federal contractors in Nevada?",
@@ -589,7 +593,7 @@
   "faq": [
     {
       "q": "How much federal contract money goes to Nevada?",
-      "a": "Federal agencies obligated $331M to contractors performing work in Nevada in FY2027 to date, across 589 awards."
+      "a": "Federal agencies obligated $336M to contractors performing work in Nevada in FY2027 to date, across 1,652 awards."
     },
     {
       "q": "Which agencies award the most contracts in Nevada?",
