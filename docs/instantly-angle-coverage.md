@@ -8124,3 +8124,100 @@ oldest 43 days.
 8. **Whether to pause the campaigns on `no_push_dates`** — **2026-12-24 is next
    Thursday**, and on 11-26 and 11-27 this cost 224 cold first-touches on
    federal holidays.
+
+## 2026-12-21 — the outage spread into B2's domains, and Friday's "recovery" was not one
+
+### 24 of 52 now, and the new domain is one of B2's
+
+`bidwithgovhub.com` went down over the weekend — all three boxes — taking the
+count from **21 to 24 of 52**, across eight whole domains. This is the first
+addition since the outage began and it matters because of which domain it is:
+
+| campaign | domains | boxes live |
+|---|---|---|
+| A1 | buildwithgovhub (down), usegovhub | 3 of 6 |
+| A2 / **B2** | **bidwithgovhub (down today)**, **govhubbids (down)**, **govhubcapture (down)**, govhubcontracts, govhubprocurement, govhubproposal, **trygovhub (down)** | **9 of 21** |
+| A4 | getgovhub, govhubteam, winwithgovhub | 9 of 9 |
+| A5 / B4 | govhubhq, **govhubnow (down)**, **govhubrfp (down)**, **govhubsubmittals (down)** | 3 of 12 |
+
+**B2 has one domain of headroom left.** Nine live boxes at 25/day is 225 a day
+against a `daily_limit` of 150, so B2 is not capacity-constrained yet — it sent
+its full 150 today. One more domain takes it to six boxes and **exactly** 150,
+and the one after that puts it under its own limit, at which point B2 starts
+behaving like B4.
+
+That is the number worth watching this week, and it is new: until today the
+outage had not touched a B2 domain.
+
+### Correcting Friday: B4's first touches are not recovering
+
+On Friday I wrote that B4's 0, 0, 0, 14, **46** was "the predicted mechanism,
+visible three days running" — follow-ups draining and first touches filling the
+gap. Today:
+
+| B4 | sent | first-contacted |
+|---|---|---|
+| 12-16 | 63 | 0 |
+| 12-17 | 66 | 14 |
+| 12-18 | 63 | **46** |
+| 12-21 | 63 | **0** |
+
+Back to zero, same 63 sent. So the 46 was not a trend: B4's three live boxes
+send about 63 a day whatever happens, and whether any of it is a *first* email
+depends on how many sequence steps happen to fall due that morning. Steps fire
+three and five days apart, so the follow-up load is lumpy, and Friday simply had
+a light day — 17 follow-ups instead of 63.
+
+**Third time this month I have read a short run as a trend** — after the signals
+query timed once on a warm cache (11-27, corrected 12-01) and B2's first 4%
+cohort called noise (12-11, corrected 12-14). The shape is always the same: two
+or three readings moving one way, a mechanism that would explain them, and no
+test of whether the mechanism is actually what is moving. Here the test was
+cheap and I did not run it: if first touches were tracking a draining
+follow-up load, the follow-up count should fall steadily, and it has not — it
+went 63, 52, 17, 63.
+
+B4 pushed **17** against a cap of 75 and holds **20 ready, 46 after tonight's
+hand run**. B2's first touches fell to **18** for the same reason, having sent
+its full 150.
+
+### Overall bounce is at 1.98%, its closest to the gate
+
+**174 / 8,786 = 1.98%**, with the numerator up 3 today. A1 1.03%, A2 2.17%, A4
+2.29%, A5 1.73%, **B4 2.21%**, **B2 2.51%**. No campaign is near the 5% line and
+the gate has not been crossed, so nothing is paused — but this is the first
+reading within 0.02 of it, and the thing the routine says to act on without
+asking. If it crosses tomorrow I will pause and say so.
+
+### B2's past-close count keeps climbing
+
+`queued to state a passed date 0 (of 7 already past close)`, against 4 on 12-18
+and 2 on 12-17. **Zero queued to a passed date** every day, so the guard has
+held seven times out of seven. The count tripling in four days says B2's queue
+depth is outrunning its 16-30 day close window, as recorded on 12-18.
+
+### The rest
+
+`opportunities` shard 0 failed at 03:00 with **`WORKER_RESOURCE_LIMIT`** — the
+11-08 failure mode — and **its guarded retry succeeded at 03:08**. `opp_mem_trace`
+shows the run reaching 26 MB of heap while streaming 32,768 records. One failure
+out of 336 job rows, self-healed, and the retry machinery is the reason it cost
+nothing. No cron-level failures for a fifth day.
+
+`dropped_stale` 54 over the weekend. Audit otherwise clean: 0 incomplete, 0
+missing first name, 0 leaked `{{token}}`, 0 bad openers. **No replies since
+12-18.** Desk **needs_human 14, drafted 51**; accepts behind `--apply` still
+**ten**, oldest 46 days.
+
+### Waiting on a person
+
+1. **24 dead mailboxes across eight domains**, now including one of B2's. B4 is
+   at 3 of 12 boxes; B2 at 9 of 21 with one domain of headroom.
+2. **Whether to pause the campaigns on `no_push_dates`** — **2026-12-24 is this
+   Thursday**. On 11-26 and 11-27 this cost 224 cold first-touches on federal
+   holidays, and the question has been open since.
+3. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`).
+4. **Deploy `outreach-assign`** (`8606fd8b`).
+5. **Apply the signals index** (`20261201233000`).
+6. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 46 days.
+7. **The two judgement calls from 12-07.**
