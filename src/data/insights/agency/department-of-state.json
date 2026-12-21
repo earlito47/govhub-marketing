@@ -1,20 +1,20 @@
 {
   "pageType": "agency",
   "slug": "department-of-state",
-  "title": "State Dept. Contract Spending: $415M in FY2027",
+  "title": "State Dept. Contract Spending: $520M in FY2027",
   "h1": "Department of State: Federal Contract Spending & Top Vendors",
-  "metaDescription": "Department of State obligated $415M in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
-  "updated": "2026-12-15",
+  "metaDescription": "Department of State obligated $520M in federal contracts in FY2027 to date. See what it buys, its top vendors, and multi-year trend.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 414867641.38,
-    "awardCount": 3015,
-    "yoyGrowthPct": -95.8,
-    "avgAwardSize": 137601,
+    "totalObligations": 520385666.51,
+    "awardCount": 3503,
+    "yoyGrowthPct": -95.1,
+    "avgAwardSize": 148554,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,33 +28,33 @@
           "points": [
             [
               "FY22",
-              11974277895.25
+              13364499482.99
             ],
             [
               "FY23",
-              11670889888.56
+              13115631509.28
             ],
             [
               "FY24",
-              11662342411.37
+              13864214147.77
             ],
             [
               "FY25",
-              9838413750.9
+              12404936524.5
             ],
             [
               "FY26",
-              9781358675.5
+              10697863777.22
             ],
             [
               "FY27",
-              414867641.38
+              520385666.51
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 95.8% year over year, from $9.8B in FY2026 to $415M in FY2027 to date."
+      "takeaway": "Obligations fell 95.1% year over year, from $10.7B in FY2026 to $520M in FY2027 to date."
     },
     {
       "id": "department-of-state-top-naics",
@@ -66,49 +66,49 @@
           "points": [
             [
               "Security Guards and Patrol Services",
-              93071396.12
-            ],
-            [
-              "Custom Computer Programming Services",
-              41077886.56
+              111633635.52
             ],
             [
               "Facilities Support Services",
-              28296592.15
+              46713458.07
             ],
             [
-              "Administrative Management and General Management Consulting Services",
-              27658690.43
-            ],
-            [
-              "Other Computer Related Services",
-              24610781.2
-            ],
-            [
-              "Electrical Contractors and Other Wiring Installation Contractors",
-              22911469.89
-            ],
-            [
-              "Computer Systems Design Services",
-              22445616.69
+              "Custom Computer Programming Services",
+              41797684
             ],
             [
               "All Other Professional, Scientific, and Technical Services",
-              20875597.51
+              32379756.97
+            ],
+            [
+              "Computer Systems Design Services",
+              30757324.64
+            ],
+            [
+              "Administrative Management and General Management Consulting Services",
+              27935901.2
+            ],
+            [
+              "Other Computer Related Services",
+              26547427
+            ],
+            [
+              "Electrical Contractors and Other Wiring Installation Contractors",
+              22947546.58
             ],
             [
               "Hotels (except Casino Hotels) and Motels",
-              13703623.34
+              18373480.08
             ],
             [
               "Process, Physical Distribution, and Logistics Consulting Services",
-              7566346.34
+              11834619.91
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Security Guards and Patrol Services was State's largest contract category, with $93.1M obligated (22.4% of contract spending)."
+      "takeaway": "Security Guards and Patrol Services was State's largest contract category, with $112M obligated (21.5% of contract spending)."
     },
     {
       "id": "department-of-state-top-vendors",
@@ -124,7 +124,7 @@
             ],
             [
               "INTER-CON SECURITY SYSTEMS, INC.",
-              23686794.65
+              27669018.63
             ],
             [
               "XATOR LLC",
@@ -132,37 +132,37 @@
             ],
             [
               "MISCELLANEOUS FOREIGN AWARDEES",
-              16071614.1
+              19991346.81
             ],
             [
               "CDM INTERNATIONAL INC",
-              11700000
+              11207661.91
+            ],
+            [
+              "ACCENTURE FEDERAL SERVICES LLC",
+              10025908.85
             ],
             [
               "PUTZ SECURITY AG",
-              9508459.5
+              9522419.44
+            ],
+            [
+              "V2X SYSTEMS LLC",
+              9340781.43
             ],
             [
               "PERATON INC.",
               8322214.42
             ],
             [
-              "MEC ENERGY SERVICES LLC",
-              7422531.05
-            ],
-            [
-              "AAR GOVERNMENT SERVICES, INC.",
-              6051796.16
-            ],
-            [
-              "ARK GROUP DMCC",
-              5769384.67
+              "KBR SERVICES, LLC",
+              8253314.46
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "INTERNATIONAL BUSINESS MACHINES CORPORATION led all State contractors with $35.8M, 8.6% of obligations."
+      "takeaway": "INTERNATIONAL BUSINESS MACHINES CORPORATION led all State contractors with $35.8M, 6.9% of obligations."
     }
   ],
   "crossLinks": [
@@ -171,16 +171,16 @@
       "href": "/insights/naics/561612/"
     },
     {
-      "label": "NAICS 541511: Custom Computer Programming Services",
-      "href": "/insights/naics/541511/"
-    },
-    {
       "label": "NAICS 561210: Facilities Support Services",
       "href": "/insights/naics/561210/"
     },
     {
-      "label": "NAICS 541611: Administrative Management and General Management Consulting Services",
-      "href": "/insights/naics/541611/"
+      "label": "NAICS 541511: Custom Computer Programming Services",
+      "href": "/insights/naics/541511/"
+    },
+    {
+      "label": "NAICS 541990: All Other Professional, Scientific, and Technical Services",
+      "href": "/insights/naics/541990/"
     }
   ],
   "tables": [
@@ -206,7 +206,7 @@
             "text": "INTER-CON SECURITY SYSTEMS, INC.",
             "href": "https://www.usaspending.gov/recipient/d980dbd4-7628-6bf4-7e48-301f8a222324-C/latest/"
           },
-          23686794.65
+          27669018.63
         ],
         [
           3,
@@ -222,7 +222,7 @@
             "text": "MISCELLANEOUS FOREIGN AWARDEES",
             "href": "https://www.usaspending.gov/recipient/123456787/latest/"
           },
-          16071614.1
+          19991346.81
         ],
         [
           5,
@@ -230,18 +230,34 @@
             "text": "CDM INTERNATIONAL INC",
             "href": "https://www.usaspending.gov/recipient/11cc9701-9aba-6d9d-f81f-72a4bcee776b-C/latest/"
           },
-          11700000
+          11207661.91
         ],
         [
           6,
           {
-            "text": "PUTZ SECURITY AG",
-            "href": "https://www.usaspending.gov/recipient/73e27cd2-20f9-baf7-2c57-3e04e2206c18-C/latest/"
+            "text": "ACCENTURE FEDERAL SERVICES LLC",
+            "href": "https://www.usaspending.gov/recipient/d41a6b8a-9d6a-0d28-7e24-989e31731aad-C/latest/"
           },
-          9508459.5
+          10025908.85
         ],
         [
           7,
+          {
+            "text": "PUTZ SECURITY AG",
+            "href": "https://www.usaspending.gov/recipient/73e27cd2-20f9-baf7-2c57-3e04e2206c18-C/latest/"
+          },
+          9522419.44
+        ],
+        [
+          8,
+          {
+            "text": "V2X SYSTEMS LLC",
+            "href": "https://www.usaspending.gov/recipient/385c148c-559c-6218-53ff-80836c64dc4c-C/latest/"
+          },
+          9340781.43
+        ],
+        [
+          9,
           {
             "text": "PERATON INC.",
             "href": "https://www.usaspending.gov/recipient/129fccb1-783c-9fd1-7b6d-6ddea65ace79-C/latest/"
@@ -249,28 +265,12 @@
           8322214.42
         ],
         [
-          8,
-          {
-            "text": "MEC ENERGY SERVICES LLC",
-            "href": "https://www.usaspending.gov/recipient/a26e7c6d-aead-3872-0ebb-0eec5a792b6a-C/latest/"
-          },
-          7422531.05
-        ],
-        [
-          9,
-          {
-            "text": "AAR GOVERNMENT SERVICES, INC.",
-            "href": "https://www.usaspending.gov/recipient/f21bf992-9b99-df82-c21a-898a38331075-C/latest/"
-          },
-          6051796.16
-        ],
-        [
           10,
           {
-            "text": "ARK GROUP DMCC",
-            "href": "https://www.usaspending.gov/recipient/f90ea6a4-4011-a93a-1d5c-b289cccfabd5-C/latest/"
+            "text": "KBR SERVICES, LLC",
+            "href": "https://www.usaspending.gov/recipient/77b600af-8a01-de99-cfcc-06558d83a984-C/latest/"
           },
-          5769384.67
+          8253314.46
         ]
       ]
     },
@@ -288,7 +288,7 @@
             "text": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM18C0185_1900_-NONE-_-NONE-/"
           },
-          1846582193.3
+          1850779727.3
         ],
         [
           2,
@@ -304,7 +304,7 @@
             "text": "INTER-CON SECURITY SYSTEMS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21C0066_1900_-NONE-_-NONE-/"
           },
-          669793983.48
+          673776207.46
         ],
         [
           4,
@@ -325,21 +325,29 @@
         [
           6,
           {
+            "text": "BL HARBERT INTERNATIONAL LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM22C0144_1900_-NONE-_-NONE-/"
+          },
+          548433054.96
+        ],
+        [
+          7,
+          {
             "text": "MANTECH ADVANCED SYSTEMS INTERNATIONAL, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_SAQMMA17C0178_1900_-NONE-_-NONE-/"
           },
           524383686.19
         ],
         [
-          7,
+          8,
           {
             "text": "CADDELL CONSTRUCTION CO. (DE), LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM22C0102_1900_-NONE-_-NONE-/"
           },
-          415761276.5
+          415771895.5
         ],
         [
-          8,
+          9,
           {
             "text": "GARDAWORLD FEDERAL SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM22F3446_1900_19AQMM21D0008_1900/"
@@ -347,15 +355,15 @@
           406666998.53
         ],
         [
-          9,
+          10,
           {
             "text": "MINBURN TECHNOLOGY GROUP, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F0570_1900_NNG15SD34B_8000/"
           },
-          381291410.01
+          381393284.94
         ],
         [
-          10,
+          11,
           {
             "text": "PERATON INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM20F1777_1900_HHSN316201200036W_7529/"
@@ -363,7 +371,7 @@
           360517359.28
         ],
         [
-          11,
+          12,
           {
             "text": "CADDELL CONSTRUCTION CO. (DE), LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24C0122_1900_-NONE-_-NONE-/"
@@ -371,15 +379,15 @@
           329313470.98
         ],
         [
-          12,
+          13,
           {
             "text": "ABT GLOBAL LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_7200AA23C00012_7200_-NONE-_-NONE-/"
+            "href": "https://www.usaspending.gov/award/CONT_AWD_7200AA23C00012_1900_-NONE-_-NONE-/"
           },
           295954038.68
         ],
         [
-          13,
+          14,
           {
             "text": "CHEROKEE NATION MANAGEMENT & CONSULTING, L.L.C..",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21F3648_1900_19AQMM21D0125_1900/"
@@ -387,7 +395,7 @@
           287001614.17
         ],
         [
-          14,
+          15,
           {
             "text": "PECKHAM VOCATIONAL INDUSTRIES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM25C1078_1900_-NONE-_-NONE-/"
@@ -395,7 +403,7 @@
           284548311.93
         ],
         [
-          15,
+          16,
           {
             "text": "PAE GOVERNMENT SERVICES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_SAQMMA15F1245_1900_SAQMMA12D0165_1900/"
@@ -403,15 +411,15 @@
           272273432.32
         ],
         [
-          16,
+          17,
           {
-            "text": "AT&T TECHNICAL SERVICES COMPANY, INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21F0420_1900_GS00Q12NSD0004_4732/"
+            "text": "ABT GLOBAL LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_72065619C00008_1900_-NONE-_-NONE-/"
           },
-          249463957.45
+          254905362.8
         ],
         [
-          17,
+          18,
           {
             "text": "TETRA TECH, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM22F3911_1900_19AQMM18D0080_1900/"
@@ -419,7 +427,15 @@
           249176005.59
         ],
         [
-          18,
+          19,
+          {
+            "text": "AT&T TECHNICAL SERVICES COMPANY, INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21F0420_1900_GS00Q12NSD0004_4732/"
+          },
+          248853904.32
+        ],
+        [
+          20,
           {
             "text": "AAR GOVERNMENT SERVICES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F0983_1900_SAQMMA16D0136_1900/"
@@ -427,7 +443,7 @@
           242317201.09
         ],
         [
-          19,
+          21,
           {
             "text": "AMERICAN INTERNATIONAL CONTRACTORS (SPECIAL PROJECTS) INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21C0155_1900_-NONE-_-NONE-/"
@@ -435,7 +451,7 @@
           241626203.4
         ],
         [
-          20,
+          22,
           {
             "text": "CADDELL CONSTRUCTION CO. (DE), LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_SAQMMA17C0314_1900_-NONE-_-NONE-/"
@@ -443,7 +459,7 @@
           239642770.14
         ],
         [
-          21,
+          23,
           {
             "text": "DELOITTE CONSULTING LLP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21F7091_1900_19AQMM19A0280_1900/"
@@ -451,61 +467,45 @@
           237568832.36
         ],
         [
-          22,
-          {
-            "text": "DELOITTE CONSULTING LLP",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21F4397_1900_47QTCK18D0029_4732/"
-          },
-          212110052.86
-        ],
-        [
-          23,
-          {
-            "text": "CADDELL CONSTRUCTION CO. (DE), LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21C0160_1900_-NONE-_-NONE-/"
-          },
-          211927514
-        ],
-        [
           24,
           {
-            "text": "PAE GOVERNMENT SERVICES, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_SAQMMA15F1246_1900_SAQMMA13D0120_1900/"
+            "text": "GUIDEHOUSE LLP",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM20F7351_1900_19AQMM19A0281_1900/"
           },
-          195255977.01
+          230946546.93
         ],
         [
           25,
           {
-            "text": "PAE GOVERNMENT SERVICES, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM19F0009_1900_SAQMMA17D0080_1900/"
+            "text": "DELOITTE CONSULTING LLP",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM21F4397_1900_47QTCK18D0029_4732/"
           },
-          193866204.87
+          212998979.44
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, Department of State obligated $415M across 3,015 contract awards. That is down 95.8% year over year. The average award size was $138K.",
+    "intro": "In FY2027 to date, Department of State obligated $520M across 3,503 contract awards. That is down 95.1% year over year. The average award size was $149K.",
     "sections": [
       {
         "heading": "What does State buy?",
-        "body": "Security Guards and Patrol Services was Department of State's largest contract category in FY2027 to date, with $93.1M obligated, or 22.4% of its contract spending."
+        "body": "Security Guards and Patrol Services was Department of State's largest contract category in FY2027 to date, with $112M obligated, or 21.5% of its contract spending."
       },
       {
         "heading": "Who are State's largest contractors?",
-        "body": "INTERNATIONAL BUSINESS MACHINES CORPORATION led all Department of State contractors with $35.8M in obligations during FY2027 to date, a 8.6% share."
+        "body": "INTERNATIONAL BUSINESS MACHINES CORPORATION led all Department of State contractors with $35.8M in obligations during FY2027 to date, a 6.9% share."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Department of State spend on contracts?",
-      "a": "Department of State obligated $415M on federal contracts in FY2027 to date, across 3,015 awards."
+      "a": "Department of State obligated $520M on federal contracts in FY2027 to date, across 3,503 awards."
     },
     {
       "q": "What does State buy?",
-      "a": "State's largest contract category is Security Guards and Patrol Services, with $93.1M obligated in FY2027 to date."
+      "a": "State's largest contract category is Security Guards and Patrol Services, with $112M obligated in FY2027 to date."
     },
     {
       "q": "Who are State's largest contractors?",

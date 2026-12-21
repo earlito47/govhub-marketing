@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "hawaii",
-  "title": "Hawaii Federal Contracts: $68.9M in FY2027",
+  "title": "Hawaii Federal Contracts: $94.9M in FY2027",
   "h1": "Federal Contracts in Hawaii: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $68.9M to contractors in Hawaii in FY2027 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-12-15",
+  "metaDescription": "Federal agencies obligated $94.9M to contractors in Hawaii in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 68920642.96,
-    "awardCount": 1749,
-    "yoyGrowthPct": -98.2,
-    "avgAwardSize": 39406,
+    "totalObligations": 94929552.15,
+    "awardCount": 1866,
+    "yoyGrowthPct": -97.8,
+    "avgAwardSize": 50873,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,11 +28,11 @@
           "points": [
             [
               "FY22",
-              3519023400.41
+              3512567652.97
             ],
             [
               "FY23",
-              4410963073.02
+              4410961381.02
             ],
             [
               "FY24",
@@ -40,21 +40,21 @@
             ],
             [
               "FY25",
-              5520039547.46
+              5519752966.95
             ],
             [
               "FY26",
-              3925308520.47
+              4306201483.45
             ],
             [
               "FY27",
-              68920642.96
+              94929552.15
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 98.2% year over year, from $3.9B in FY2026 to $68.9M in FY2027 to date."
+      "takeaway": "Obligations fell 97.8% year over year, from $4.3B in FY2026 to $94.9M in FY2027 to date."
     },
     {
       "id": "hawaii-top-agencies",
@@ -66,49 +66,49 @@
           "points": [
             [
               "General Services Administration",
-              30486772.7
-            ],
-            [
-              "Department of Homeland Security",
-              13540646.77
+              50745468.72
             ],
             [
               "Department of Veterans Affairs",
-              13372444.71
+              16904933
+            ],
+            [
+              "Department of Homeland Security",
+              14787269.52
             ],
             [
               "Department of Justice",
-              9454031.19
+              9456031.19
             ],
             [
               "Department of Commerce",
-              2062086.55
+              2659045.12
             ],
             [
               "Department of Transportation",
-              717720.58
+              742126.95
             ],
             [
               "Department of the Interior",
-              343058.59
+              442245.31
+            ],
+            [
+              "Department of Labor",
+              195156.37
             ],
             [
               "Department of Agriculture",
-              117725.42
+              124374.99
             ],
             [
               "Federal Communications Commission",
               8810.4
-            ],
-            [
-              "Smithsonian Institution",
-              0
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "General Services Administration was the top federal buyer in Hawaii, obligating $30.5M (44.2% of the state total)."
+      "takeaway": "General Services Administration was the top federal buyer in Hawaii, obligating $50.7M (53.5% of the state total)."
     },
     {
       "id": "hawaii-top-vendors",
@@ -118,6 +118,10 @@
         {
           "label": "Obligations",
           "points": [
+            [
+              "CACI, INC. - FEDERAL",
+              18428362
+            ],
             [
               "AMENTUM SERVICES, INC.",
               14852287
@@ -147,22 +151,18 @@
               2227523.67
             ],
             [
-              "GUARDIAN FLIGHT LLC",
-              1699953.23
-            ],
-            [
               "LIMA CHARLIE, INC",
-              1687029.31
+              2217016.52
             ],
             [
-              "BHPE LLC",
-              1400000
+              "CULPEPPER & ASSOCIATES SECURITY SERVICES INC",
+              1884438
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "AMENTUM SERVICES, INC. led all contractors in Hawaii with $14.9M, 21.5% of the state total."
+      "takeaway": "CACI, INC. - FEDERAL led all contractors in Hawaii with $18.4M, 19.4% of the state total."
     },
     {
       "id": "hawaii-top-naics",
@@ -177,40 +177,40 @@
               27353430.41
             ],
             [
-              "Electrical Contractors and Other Wiring Installation Contractors",
-              8464837.48
+              "Computer Systems Design Services",
+              18382672.47
             ],
             [
               "Ship Building and Repairing",
-              8255983.81
+              8771101.55
+            ],
+            [
+              "Electrical Contractors and Other Wiring Installation Contractors",
+              8469139.15
             ],
             [
               "Hotels (except Casino Hotels) and Motels",
-              4752300
+              4833221.99
             ],
             [
               "Residential Property Managers",
-              3156832.9
+              4191490.11
             ],
             [
               "Security Guards and Patrol Services",
-              2069638.82
+              3657988.82
+            ],
+            [
+              "Other Measuring and Controlling Device Manufacturing",
+              1799898.78
+            ],
+            [
+              "Nursing Care Facilities (Skilled Nursing Facilities)",
+              1717056.3
             ],
             [
               "Ambulance Services",
               1699953.23
-            ],
-            [
-              "Medical Laboratories",
-              1652503.34
-            ],
-            [
-              "Other Measuring and Controlling Device Manufacturing",
-              1240546.36
-            ],
-            [
-              "Special Needs Transportation",
-              981600
             ]
           ]
         }
@@ -225,12 +225,12 @@
       "href": "/insights/agency/general-services-administration/"
     },
     {
-      "label": "Department of Homeland Security contracts",
-      "href": "/insights/agency/department-of-homeland-security/"
-    },
-    {
       "label": "Department of Veterans Affairs contracts",
       "href": "/insights/agency/department-of-veterans-affairs/"
+    },
+    {
+      "label": "Department of Homeland Security contracts",
+      "href": "/insights/agency/department-of-homeland-security/"
     },
     {
       "label": "Department of Justice contracts",
@@ -241,16 +241,16 @@
       "href": "/insights/naics/541330/"
     },
     {
-      "label": "NAICS 238210: Electrical Contractors and Other Wiring Installation Contractors",
-      "href": "/insights/naics/238210/"
+      "label": "NAICS 541512: Computer Systems Design Services",
+      "href": "/insights/naics/541512/"
     },
     {
       "label": "NAICS 336611: Ship Building and Repairing",
       "href": "/insights/naics/336611/"
     },
     {
-      "label": "NAICS 561612: Security Guards and Patrol Services",
-      "href": "/insights/naics/561612/"
+      "label": "NAICS 238210: Electrical Contractors and Other Wiring Installation Contractors",
+      "href": "/insights/naics/238210/"
     }
   ],
   "tables": [
@@ -265,13 +265,21 @@
         [
           1,
           {
+            "text": "CACI, INC. - FEDERAL",
+            "href": "https://www.usaspending.gov/recipient/28eee911-76af-7147-f760-4ec5f90bec2d-C/latest/"
+          },
+          18428362
+        ],
+        [
+          2,
+          {
             "text": "AMENTUM SERVICES, INC.",
             "href": "https://www.usaspending.gov/recipient/fe5366b4-84c8-12ff-126f-f123de29819c-C/latest/"
           },
           14852287
         ],
         [
-          2,
+          3,
           {
             "text": "AMERICAN ALARM CO., INC.",
             "href": "https://www.usaspending.gov/recipient/0a44cdcc-91e8-2ae9-f6cc-ef8ae7837e01-C/latest/"
@@ -279,7 +287,7 @@
           8453646
         ],
         [
-          3,
+          4,
           {
             "text": "DELOITTE CONSULTING LLP",
             "href": "https://www.usaspending.gov/recipient/92663aec-4451-0476-502b-d8c6919e98e0-C/latest/"
@@ -287,7 +295,7 @@
           7781175
         ],
         [
-          4,
+          5,
           {
             "text": "PACIFIC SHIPYARDS INTERNATIONAL, LLC",
             "href": "https://www.usaspending.gov/recipient/28490d5e-9932-d968-1fd8-6d629a1f9b96-C/latest/"
@@ -295,7 +303,7 @@
           5961779.06
         ],
         [
-          5,
+          6,
           {
             "text": "TEG HOTELS, LLC",
             "href": "https://www.usaspending.gov/recipient/ef88004d-9e64-ea0f-d460-63700d87259d-C/latest/"
@@ -303,7 +311,7 @@
           4752300
         ],
         [
-          6,
+          7,
           {
             "text": "M. C. DEAN, INC.",
             "href": "https://www.usaspending.gov/recipient/a81ae18c-cbc0-5d23-ac06-c9243fff1ad0-C/latest/"
@@ -311,7 +319,7 @@
           2595777.57
         ],
         [
-          7,
+          8,
           {
             "text": "LEIDOS, INC.",
             "href": "https://www.usaspending.gov/recipient/b37ddcf2-0924-f6e0-0fee-c40823f5789b-C/latest/"
@@ -319,28 +327,20 @@
           2227523.67
         ],
         [
-          8,
-          {
-            "text": "GUARDIAN FLIGHT LLC",
-            "href": "https://www.usaspending.gov/recipient/462c7fb4-911e-073d-84ee-f4a67f831a00-C/latest/"
-          },
-          1699953.23
-        ],
-        [
           9,
           {
             "text": "LIMA CHARLIE, INC",
             "href": "https://www.usaspending.gov/recipient/61f65f0d-396b-29b0-d24f-28ea74ce71be-C/latest/"
           },
-          1687029.31
+          2217016.52
         ],
         [
           10,
           {
-            "text": "BHPE LLC",
-            "href": "https://www.usaspending.gov/recipient/eb740f90-c1f8-73bf-85b6-3e58d3e5967e-C/latest/"
+            "text": "CULPEPPER & ASSOCIATES SECURITY SERVICES INC",
+            "href": "https://www.usaspending.gov/recipient/0eb0b6d1-2acb-4cf7-e304-2256055b56b1-C/latest/"
           },
-          1400000
+          1884438
         ]
       ]
     },
@@ -383,14 +383,23 @@
         [
           4,
           {
-            "text": "MANAGEMENT & TRAINING CORPORATION",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1605JW22C0007_1605_-NONE-_-NONE-/"
+            "text": "CHESAPEAKE TECHNOLOGY INTERNATIONAL, CORP.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA21C0021_4732_-NONE-_-NONE-/"
           },
-          72692694.76,
-          "Department of Labor"
+          90183540.08,
+          "General Services Administration"
         ],
         [
           5,
+          {
+            "text": "MANAGEMENT & TRAINING CORPORATION",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_1605JW22C0007_1605_-NONE-_-NONE-/"
+          },
+          72934595.66,
+          "Department of Labor"
+        ],
+        [
+          6,
           {
             "text": "MANAGEMENT & TRAINING CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1630DC17H0002_1605_-NONE-_-NONE-/"
@@ -399,7 +408,16 @@
           "Department of Labor"
         ],
         [
-          6,
+          7,
+          {
+            "text": "CACI, INC. - FEDERAL",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA24F0005_4732_47QTCK18D0009_4732/"
+          },
+          65917051,
+          "General Services Administration"
+        ],
+        [
+          8,
           {
             "text": "WALSH FEDERAL LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_697DCK24F00471_6920_697DCK23G00011_6920/"
@@ -408,7 +426,7 @@
           "Department of Transportation"
         ],
         [
-          7,
+          9,
           {
             "text": "HAWAIIAN DREDGING CONSTRUCTION COMPANY, INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_6982AF19F000031_6925_DTFH6817D00004_6925/"
@@ -417,7 +435,7 @@
           "Department of Transportation"
         ],
         [
-          8,
+          10,
           {
             "text": "UNIVERSAL PROTECTION SERVICE, LIMITED PARTNERSHIP",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70RFPW25FRW900007_7001_70RFP224DEC000009_7001/"
@@ -426,7 +444,7 @@
           "Department of Homeland Security"
         ],
         [
-          9,
+          11,
           {
             "text": "LEIDOS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFPA26F0006_4732_47QFPA22D0003_4732/"
@@ -435,7 +453,7 @@
           "General Services Administration"
         ],
         [
-          10,
+          12,
           {
             "text": "TEYA SUPPORT SERVICES LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140D0426C0004_1406_-NONE-_-NONE-/"
@@ -444,7 +462,7 @@
           "Department of the Interior"
         ],
         [
-          11,
+          13,
           {
             "text": "GOODFELLOW-SUN JV, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140P2024C0082_1443_-NONE-_-NONE-/"
@@ -453,7 +471,7 @@
           "Department of the Interior"
         ],
         [
-          12,
+          14,
           {
             "text": "MI TECHNICAL SOLUTIONS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFLA25F0087_4732_47QFLA25D0003_4732/"
@@ -462,7 +480,16 @@
           "General Services Administration"
         ],
         [
-          13,
+          15,
+          {
+            "text": "ARCHITECTS HAWAII LTD",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140G0321C0003_1434_-NONE-_-NONE-/"
+          },
+          11081873.38,
+          "Department of the Interior"
+        ],
+        [
+          16,
           {
             "text": "AKTARIUS LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1305M424C0001_1330_-NONE-_-NONE-/"
@@ -471,7 +498,7 @@
           "Department of Commerce"
         ],
         [
-          14,
+          17,
           {
             "text": "AMERICAN ALARM CO., INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15BBNF27C60300001_1540_-NONE-_-NONE-/"
@@ -480,7 +507,16 @@
           "Department of Justice"
         ],
         [
-          15,
+          18,
+          {
+            "text": "ELITE PACIFIC CONSTRUCTION INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47PK0124F0004_4740_47PK0121D0033_4740/"
+          },
+          7322983.59,
+          "General Services Administration"
+        ],
+        [
+          19,
           {
             "text": "MANTECH ADVANCED SYSTEMS INTERNATIONAL, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA26F0034_4732_47QRCA25DU223_4732/"
@@ -489,7 +525,7 @@
           "General Services Administration"
         ],
         [
-          16,
+          20,
           {
             "text": "CGI FEDERAL INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFLA26F0010_4732_47QFLA21D0004_4732/"
@@ -498,7 +534,7 @@
           "General Services Administration"
         ],
         [
-          17,
+          21,
           {
             "text": "NAVARRE CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C26122C0003_3600_-NONE-_-NONE-/"
@@ -507,16 +543,16 @@
           "Department of Veterans Affairs"
         ],
         [
-          18,
+          22,
           {
             "text": "LIMA CHARLIE, INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70FBR926F00000002_7022_70FBR924A00000004_7022/"
           },
-          5760187.16,
+          5870131.16,
           "Department of Homeland Security"
         ],
         [
-          19,
+          23,
           {
             "text": "SAN JOSE STATE UNIVERSITY RESEARCH FOUNDATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1332KP25C0004_1330_-NONE-_-NONE-/"
@@ -525,87 +561,51 @@
           "Department of Commerce"
         ],
         [
-          20,
+          24,
           {
             "text": "LIMA CHARLIE, INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70FBR926F00000001_7022_70FBR924A00000004_7022/"
           },
-          5534732.21,
+          5633480.21,
           "Department of Homeland Security"
         ],
         [
-          21,
+          25,
           {
             "text": "M. C. DEAN, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFRA25F0006_4732_47QFRA25A0002_4732/"
           },
           5104214.08,
           "General Services Administration"
-        ],
-        [
-          22,
-          {
-            "text": "LIMA CHARLIE, INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70FBR926F00000004_7022_70FBR924A00000004_7022/"
-          },
-          4962137.82,
-          "Department of Homeland Security"
-        ],
-        [
-          23,
-          {
-            "text": "JBA CONSTRUCTION LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70Z08623CHONO0004_7008_-NONE-_-NONE-/"
-          },
-          4939392,
-          "Department of Homeland Security"
-        ],
-        [
-          24,
-          {
-            "text": "TEG HOTELS, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C26127N0076_3600_36C26123D0115_3600/"
-          },
-          4752300,
-          "Department of Veterans Affairs"
-        ],
-        [
-          25,
-          {
-            "text": "LEIDOS, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFPA23F0055_4732_47QFPA22D0003_4732/"
-          },
-          4749959.31,
-          "General Services Administration"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, federal agencies obligated $68.9M across 1,749 contract awards. That is down 98.2% year over year. The average award size was $39.4K.",
+    "intro": "In FY2027 to date, federal agencies obligated $94.9M across 1,866 contract awards. That is down 97.8% year over year. The average award size was $50.9K.",
     "sections": [
       {
         "heading": "Which agencies award the most contracts in Hawaii?",
-        "body": "General Services Administration was the largest federal buyer in Hawaii, obligating $30.5M in FY2027 to date, or 44.2% of the state total."
+        "body": "General Services Administration was the largest federal buyer in Hawaii, obligating $50.7M in FY2027 to date, or 53.5% of the state total."
       },
       {
         "heading": "Who are the top federal contractors in Hawaii?",
-        "body": "AMENTUM SERVICES, INC. led all contractors performing work in Hawaii with $14.9M in obligations during FY2027 to date."
+        "body": "CACI, INC. - FEDERAL led all contractors performing work in Hawaii with $18.4M in obligations during FY2027 to date."
       }
     ]
   },
   "faq": [
     {
       "q": "How much federal contract money goes to Hawaii?",
-      "a": "Federal agencies obligated $68.9M to contractors performing work in Hawaii in FY2027 to date, across 1,749 awards."
+      "a": "Federal agencies obligated $94.9M to contractors performing work in Hawaii in FY2027 to date, across 1,866 awards."
     },
     {
       "q": "Which agencies award the most contracts in Hawaii?",
-      "a": "General Services Administration is the largest federal buyer in Hawaii, with $30.5M obligated in FY2027 to date."
+      "a": "General Services Administration is the largest federal buyer in Hawaii, with $50.7M obligated in FY2027 to date."
     },
     {
       "q": "Who are the largest federal contractors in Hawaii?",
-      "a": "AMENTUM SERVICES, INC. is the largest federal contractor performing work in Hawaii by obligated dollars in FY2027 to date, with $14.9M."
+      "a": "CACI, INC. - FEDERAL is the largest federal contractor performing work in Hawaii by obligated dollars in FY2027 to date, with $18.4M."
     }
   ],
   "related": [

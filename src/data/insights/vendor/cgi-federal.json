@@ -1,20 +1,20 @@
 {
   "pageType": "vendor",
   "slug": "cgi-federal",
-  "title": "Cgi Federal Government Contracts: $193M (FY2027)",
+  "title": "Cgi Federal Government Contracts: $209M (FY2027)",
   "h1": "Cgi Federal: Federal Contracts, Agencies & Awards",
-  "metaDescription": "Cgi Federal won $193M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
-  "updated": "2026-12-15",
+  "metaDescription": "Cgi Federal won $209M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 193118429.79,
-    "awardCount": 75,
-    "yoyGrowthPct": -86.7,
-    "avgAwardSize": 2574912,
+    "totalObligations": 209370756.6,
+    "awardCount": 81,
+    "yoyGrowthPct": -85.6,
+    "avgAwardSize": 2584824,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,15 +28,15 @@
           "points": [
             [
               "FY22",
-              1121768899.38
+              1046199354.01
             ],
             [
               "FY23",
-              1104009921.74
+              1103069167.31
             ],
             [
               "FY24",
-              1217709781.82
+              1194469388.94
             ],
             [
               "FY25",
@@ -44,17 +44,17 @@
             ],
             [
               "FY26",
-              1455370582.76
+              1458508721.45
             ],
             [
               "FY27",
-              193118429.79
+              209370756.6
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 86.7% year over year, from $1.5B in FY2026 to $193M in FY2027 to date."
+      "takeaway": "Obligations fell 85.6% year over year, from $1.5B in FY2026 to $209M in FY2027 to date."
     },
     {
       "id": "cgi-federal-top-agencies",
@@ -66,7 +66,7 @@
           "points": [
             [
               "General Services Administration",
-              84602987.99
+              84536031.12
             ],
             [
               "Department of Health and Human Services",
@@ -74,23 +74,23 @@
             ],
             [
               "Department of Justice",
-              25188085.92
+              30254450.67
+            ],
+            [
+              "Department of Commerce",
+              11303576.31
+            ],
+            [
+              "Department of Transportation",
+              8430005.73
             ],
             [
               "Department of the Interior",
               8426241.23
             ],
             [
-              "Department of Transportation",
-              7233332
-            ],
-            [
               "Department of Veterans Affairs",
               5829496.23
-            ],
-            [
-              "Department of Commerce",
-              2441660.37
             ],
             [
               "Department of State",
@@ -98,17 +98,17 @@
             ],
             [
               "Environmental Protection Agency",
-              1710269.86
+              1617831.44
             ],
             [
-              "Government Accountability Office",
-              1041662.58
+              "Nuclear Regulatory Commission",
+              1446756.8
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "General Services Administration is Cgi Federal's largest federal customer, with $84.6M obligated (43.8% of the company's federal obligations)."
+      "takeaway": "General Services Administration is Cgi Federal's largest federal customer, with $84.5M obligated (40.4% of the company's federal obligations)."
     },
     {
       "id": "cgi-federal-top-naics",
@@ -120,11 +120,11 @@
           "points": [
             [
               "Computer Systems Design Services",
-              111930240.67
+              120792156.61
             ],
             [
               "Other Computer Related Services",
-              52334408.51
+              58528145.65
             ],
             [
               "Facilities Support Services",
@@ -132,7 +132,7 @@
             ],
             [
               "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
-              6613113.66
+              7809787.39
             ],
             [
               "Custom Computer Programming Services",
@@ -151,18 +151,18 @@
               768186.62
             ],
             [
-              "Engineering Services",
+              "Administrative Management and General Management Consulting Services",
               0
             ],
             [
-              "Administrative Management and General Management Consulting Services",
+              "Engineering Services",
               0
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Computer Systems Design Services is Cgi Federal's largest federal market, with $112M in obligations."
+      "takeaway": "Computer Systems Design Services is Cgi Federal's largest federal market, with $121M in obligations."
     }
   ],
   "crossLinks": [
@@ -179,8 +179,8 @@
       "href": "/insights/agency/department-of-justice/"
     },
     {
-      "label": "Department of the Interior contracts",
-      "href": "/insights/agency/department-of-the-interior/"
+      "label": "Department of Commerce contracts",
+      "href": "/insights/agency/department-of-commerce/"
     },
     {
       "label": "NAICS 541512: Computer Systems Design Services",
@@ -316,7 +316,7 @@
             "text": "693KA725F00017",
             "href": "https://www.usaspending.gov/award/CONT_AWD_693KA725F00017_6920_693KA725D00001_6920/"
           },
-          82512736.5,
+          83709410.23,
           "Department of Transportation",
           "2026-12-31"
         ],
@@ -433,6 +433,16 @@
         [
           23,
           {
+            "text": "15JPSS24F00000434",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS24F00000434_1501_15JPSS22A00000026_1501/"
+          },
+          27421480.63,
+          "Department of Justice",
+          "2027-04-30"
+        ],
+        [
+          24,
+          {
             "text": "19AQMM24F7235",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F7235_1900_19AQMM24A0165_1900/"
           },
@@ -441,24 +451,14 @@
           "2027-01-31"
         ],
         [
-          24,
-          {
-            "text": "47QFLA23F0196",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFLA23F0196_4732_47QFLA21D0004_4732/"
-          },
-          23113716.87,
-          "General Services Administration",
-          "2027-09-17"
-        ],
-        [
           25,
           {
-            "text": "19AQMM24F1235",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F1235_1900_19AQMM21D0003_1900/"
+            "text": "1333BJ24F00280010",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_1333BJ24F00280010_1344_47QTCK18D0022_4732/"
           },
-          22274650.5,
-          "Department of State",
-          "2028-07-31"
+          23765550.28,
+          "Department of Commerce",
+          "2028-01-22"
         ]
       ]
     },
@@ -559,7 +559,7 @@
           },
           "Department of Veterans Affairs",
           98458893.5,
-          "2027-03-03"
+          "2027-02-01"
         ]
       ]
     },
@@ -590,30 +590,30 @@
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, Cgi Federal won $193M across 75 contract awards. That is down 86.7% year over year. The average award size was $2.6M.",
+    "intro": "In FY2027 to date, Cgi Federal won $209M across 81 contract awards. That is down 85.6% year over year. The average award size was $2.6M.",
     "sections": [
       {
         "heading": "Which agencies buy from Cgi Federal?",
-        "body": "General Services Administration accounted for $84.6M of Cgi Federal's federal contract obligations in FY2027 to date, or 43.8% of the company's federal work."
+        "body": "General Services Administration accounted for $84.5M of Cgi Federal's federal contract obligations in FY2027 to date, or 40.4% of the company's federal work."
       },
       {
         "heading": "What does Cgi Federal sell to the government?",
-        "body": "Computer Systems Design Services is Cgi Federal's largest federal market by obligations, at $112M in FY2027 to date, a 58.0% share of its federal business."
+        "body": "Computer Systems Design Services is Cgi Federal's largest federal market by obligations, at $121M in FY2027 to date, a 57.7% share of its federal business."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Cgi Federal make from federal contracts?",
-      "a": "Cgi Federal won $193M in federal contract obligations in FY2027 to date, across 75 awards."
+      "a": "Cgi Federal won $209M in federal contract obligations in FY2027 to date, across 81 awards."
     },
     {
       "q": "Which agencies buy from Cgi Federal?",
-      "a": "General Services Administration is Cgi Federal's largest federal customer, with $84.6M obligated in FY2027 to date."
+      "a": "General Services Administration is Cgi Federal's largest federal customer, with $84.5M obligated in FY2027 to date."
     },
     {
       "q": "What does Cgi Federal sell to the government?",
-      "a": "Cgi Federal's largest federal market is Computer Systems Design Services, with $112M in obligations in FY2027 to date."
+      "a": "Cgi Federal's largest federal market is Computer Systems Design Services, with $121M in obligations in FY2027 to date."
     },
     {
       "q": "Which Cgi Federal contracts are expiring soon?",
@@ -626,8 +626,8 @@
       "href": "/insights/expiring-federal-contracts/"
     },
     {
-      "label": "Bechtel National federal contracts",
-      "href": "/insights/vendor/bechtel-national/"
+      "label": "Hanford Tank Waste Operations and Closure federal contracts",
+      "href": "/insights/vendor/hanford-tank-waste-operations-and-closure/"
     },
     {
       "label": "Guidehouse federal contracts",

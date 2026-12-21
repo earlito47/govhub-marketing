@@ -1,20 +1,20 @@
 {
   "pageType": "vendor",
   "slug": "accenture-federal-services",
-  "title": "Accenture Federal Services Government Contracts: $380M (FY2027)",
+  "title": "Accenture Federal Services Government Contracts: $430M (FY2027)",
   "h1": "Accenture Federal Services: Federal Contracts, Agencies & Awards",
-  "metaDescription": "Accenture Federal Services won $380M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
-  "updated": "2026-12-15",
+  "metaDescription": "Accenture Federal Services won $430M in federal contract obligations in FY2027 to date. See its top agencies, markets, largest awards, and expiring contracts.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 379864496.7,
-    "awardCount": 98,
-    "yoyGrowthPct": -89.4,
-    "avgAwardSize": 3876168,
+    "totalObligations": 429712692.44,
+    "awardCount": 106,
+    "yoyGrowthPct": -88.1,
+    "avgAwardSize": 4053893,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -36,7 +36,7 @@
             ],
             [
               "FY24",
-              3372008368.25
+              3371963743.24
             ],
             [
               "FY25",
@@ -44,17 +44,17 @@
             ],
             [
               "FY26",
-              3569530268.9
+              3620379478.76
             ],
             [
               "FY27",
-              379864496.7
+              429712692.44
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 89.4% year over year, from $3.6B in FY2026 to $380M in FY2027 to date."
+      "takeaway": "Obligations fell 88.1% year over year, from $3.6B in FY2026 to $430M in FY2027 to date."
     },
     {
       "id": "accenture-federal-services-top-agencies",
@@ -66,15 +66,19 @@
           "points": [
             [
               "Department of Veterans Affairs",
-              150807169.55
+              152833310.67
             ],
             [
               "Department of Health and Human Services",
-              69549107
+              68515153.1
             ],
             [
               "Department of Energy",
-              51246667.49
+              61888580.85
+            ],
+            [
+              "Department of Homeland Security",
+              45727936.29
             ],
             [
               "General Services Administration",
@@ -82,11 +86,7 @@
             ],
             [
               "Department of Commerce",
-              23683787.57
-            ],
-            [
-              "Department of Homeland Security",
-              15290037.84
+              24331181.2
             ],
             [
               "Department of the Treasury",
@@ -102,13 +102,13 @@
             ],
             [
               "Department of State",
-              5033599.6
+              10025908.85
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Veterans Affairs is Accenture Federal Services's largest federal customer, with $151M obligated (39.7% of the company's federal obligations)."
+      "takeaway": "Department of Veterans Affairs is Accenture Federal Services's largest federal customer, with $153M obligated (35.6% of the company's federal obligations)."
     },
     {
       "id": "accenture-federal-services-top-naics",
@@ -120,15 +120,15 @@
           "points": [
             [
               "Computer Systems Design Services",
-              366900445.35
+              417765554.59
             ],
             [
               "Administrative Management and General Management Consulting Services",
-              10487624.52
+              9453670.62
             ],
             [
               "Other Computer Related Services",
-              1556593.55
+              1573633.95
             ],
             [
               "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
@@ -138,7 +138,7 @@
         }
       ],
       "unit": "usd",
-      "takeaway": "Computer Systems Design Services is Accenture Federal Services's largest federal market, with $367M in obligations."
+      "takeaway": "Computer Systems Design Services is Accenture Federal Services's largest federal market, with $418M in obligations."
     }
   ],
   "crossLinks": [
@@ -155,8 +155,8 @@
       "href": "/insights/agency/department-of-energy/"
     },
     {
-      "label": "General Services Administration contracts",
-      "href": "/insights/agency/general-services-administration/"
+      "label": "Department of Homeland Security contracts",
+      "href": "/insights/agency/department-of-homeland-security/"
     },
     {
       "label": "NAICS 541512: Computer Systems Design Services",
@@ -185,6 +185,16 @@
         [
           1,
           {
+            "text": "91003119F0003",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_91003119F0003_9100_HHSN316201200002W_7529/"
+          },
+          943157459.01,
+          "Department of Education",
+          "2027-02-19"
+        ],
+        [
+          2,
+          {
             "text": "75FCMC21F0002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC21F0002_7530_HHSM500201600003I_7530/"
           },
@@ -193,7 +203,17 @@
           "2027-01-10"
         ],
         [
-          2,
+          3,
+          {
+            "text": "36C10D24F0021",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C10D24F0021_3600_47QTCK18D0036_4732/"
+          },
+          385730049.72,
+          "Department of Veterans Affairs",
+          "2026-12-29"
+        ],
+        [
+          4,
           {
             "text": "91003125C0013",
             "href": "https://www.usaspending.gov/award/CONT_AWD_91003125C0013_9100_-NONE-_-NONE-/"
@@ -203,27 +223,27 @@
           "2031-07-31"
         ],
         [
-          3,
+          5,
           {
             "text": "12314418F0020",
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314418F0020_1205_HHSN316201200002W_7529/"
           },
-          369247718.81,
+          370314476.11,
           "Department of Agriculture",
           "2027-05-31"
         ],
         [
-          4,
+          6,
           {
             "text": "70B04C23F00000074",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B04C23F00000074_7014_47QTCK18D0036_4732/"
           },
-          287757783.13,
+          294116193.08,
           "Department of Homeland Security",
-          "2026-12-29"
+          "2027-01-26"
         ],
         [
-          5,
+          7,
           {
             "text": "36C10B26F0033",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10B26F0033_3600_47QTCK18D0036_4732/"
@@ -233,7 +253,7 @@
           "2027-05-16"
         ],
         [
-          6,
+          8,
           {
             "text": "1331L520C13OS0005",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1331L520C13OS0005_1301_-NONE-_-NONE-/"
@@ -243,7 +263,7 @@
           "2027-09-30"
         ],
         [
-          7,
+          9,
           {
             "text": "47QFCA26F0004",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA26F0004_4732_47QTCK18D0036_4732/"
@@ -253,7 +273,7 @@
           "2027-06-07"
         ],
         [
-          8,
+          10,
           {
             "text": "47QFCA21F0065",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA21F0065_4732_47QTCK18D0036_4732/"
@@ -263,7 +283,17 @@
           "2027-08-05"
         ],
         [
-          9,
+          11,
+          {
+            "text": "70T02020F3KOIA019",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_70T02020F3KOIA019_7013_47QTCK18D0036_4732/"
+          },
+          162291603.86,
+          "Department of Homeland Security",
+          "2027-12-06"
+        ],
+        [
+          12,
           {
             "text": "89603024F0002",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89603024F0002_8960_89303019AIM000005_8900/"
@@ -273,7 +303,7 @@
           "2027-11-30"
         ],
         [
-          10,
+          13,
           {
             "text": "205AE926F00106",
             "href": "https://www.usaspending.gov/award/CONT_AWD_205AE926F00106_2050_47QTCK18D0036_4732/"
@@ -283,17 +313,27 @@
           "2027-08-14"
         ],
         [
-          11,
+          14,
           {
             "text": "19AQMM25F7037",
             "href": "https://www.usaspending.gov/award/CONT_AWD_19AQMM25F7037_1900_19AQMM23A0218_1900/"
           },
-          128066476.03,
+          132687252.98,
           "Department of State",
           "2027-05-31"
         ],
         [
-          12,
+          15,
+          {
+            "text": "89303026FIM000188",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_89303026FIM000188_8900_89303025AIM000023_8900/"
+          },
+          100131543.7,
+          "Department of Energy",
+          "2027-12-17"
+        ],
+        [
+          16,
           {
             "text": "89233125FNA000176",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89233125FNA000176_8900_89303019AIM000005_8900/"
@@ -303,7 +343,7 @@
           "2027-01-22"
         ],
         [
-          13,
+          17,
           {
             "text": "70T02022F7500N001",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70T02022F7500N001_7013_47QTCK18D0036_4732/"
@@ -313,17 +353,7 @@
           "2031-02-05"
         ],
         [
-          14,
-          {
-            "text": "89303026FIM000188",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_89303026FIM000188_8900_89303025AIM000023_8900/"
-          },
-          93266611.35,
-          "Department of Energy",
-          "2027-12-17"
-        ],
-        [
-          15,
+          18,
           {
             "text": "89303024FIM000144",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89303024FIM000144_8900_89303019AIM000005_8900/"
@@ -333,7 +363,7 @@
           "2026-12-28"
         ],
         [
-          16,
+          19,
           {
             "text": "28321321C00060001",
             "href": "https://www.usaspending.gov/award/CONT_AWD_28321321C00060001_2800_-NONE-_-NONE-/"
@@ -343,7 +373,7 @@
           "2026-11-01"
         ],
         [
-          17,
+          20,
           {
             "text": "2032H524F00180",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H524F00180_2050_2032H523A00001_2050/"
@@ -353,7 +383,7 @@
           "2027-03-20"
         ],
         [
-          18,
+          21,
           {
             "text": "75FCMC26F0129",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC26F0129_7530_GS35F540GA_4732/"
@@ -363,7 +393,7 @@
           "2027-11-29"
         ],
         [
-          19,
+          22,
           {
             "text": "75N91023F00001",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75N91023F00001_7529_75N91023A00001_7529/"
@@ -373,7 +403,7 @@
           "2027-05-14"
         ],
         [
-          20,
+          23,
           {
             "text": "15JPSS23F00000125",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15JPSS23F00000125_1501_GS35F540GA_4732/"
@@ -383,7 +413,7 @@
           "2026-09-30"
         ],
         [
-          21,
+          24,
           {
             "text": "140D0421F0253",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140D0421F0253_1406_140D0421D0004_1406/"
@@ -393,7 +423,7 @@
           "2027-09-30"
         ],
         [
-          22,
+          25,
           {
             "text": "47QFCA26F0023",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47QFCA26F0023_4732_47QTCK18D0036_4732/"
@@ -401,36 +431,6 @@
           59694523,
           "General Services Administration",
           "2027-07-27"
-        ],
-        [
-          23,
-          {
-            "text": "15F06724F0000128",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_15F06724F0000128_1549_GS35F540GA_4732/"
-          },
-          55267102.4,
-          "Department of Justice",
-          "2027-03-03"
-        ],
-        [
-          24,
-          {
-            "text": "89303026FIM000213",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_89303026FIM000213_8900_89303025AIM000023_8900/"
-          },
-          54010554.02,
-          "Department of Energy",
-          "2032-07-27"
-        ],
-        [
-          25,
-          {
-            "text": "AG3144D170052",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_AG3144D170052_1205_HHSN316201200002W_7529/"
-          },
-          48445434.2,
-          "Department of Agriculture",
-          "2026-12-31"
         ]
       ]
     },
@@ -458,7 +458,7 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_W52P1J20C0005_9700_-NONE-_-NONE-/"
           },
           "Department of Defense",
-          919756073.83,
+          922960274.14,
           "2027-04-30"
         ],
         [
@@ -476,7 +476,7 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C10D24F0021_3600_47QTCK18D0036_4732/"
           },
           "Department of Veterans Affairs",
-          383703908.6,
+          385730049.72,
           "2026-12-29"
         ],
         [
@@ -485,7 +485,7 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_12314418F0020_1205_HHSN316201200002W_7529/"
           },
           "Department of Agriculture",
-          369247718.81,
+          370314476.11,
           "2027-05-31"
         ],
         [
@@ -503,8 +503,8 @@
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B04C23F00000074_7014_47QTCK18D0036_4732/"
           },
           "Department of Homeland Security",
-          287757783.13,
-          "2026-12-29"
+          294116193.08,
+          "2027-01-26"
         ],
         [
           {
@@ -562,30 +562,30 @@
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, Accenture Federal Services won $380M across 98 contract awards. That is down 89.4% year over year. The average award size was $3.9M.",
+    "intro": "In FY2027 to date, Accenture Federal Services won $430M across 106 contract awards. That is down 88.1% year over year. The average award size was $4.1M.",
     "sections": [
       {
         "heading": "Which agencies buy from Accenture Federal Services?",
-        "body": "Department of Veterans Affairs accounted for $151M of Accenture Federal Services's federal contract obligations in FY2027 to date, or 39.7% of the company's federal work."
+        "body": "Department of Veterans Affairs accounted for $153M of Accenture Federal Services's federal contract obligations in FY2027 to date, or 35.6% of the company's federal work."
       },
       {
         "heading": "What does Accenture Federal Services sell to the government?",
-        "body": "Computer Systems Design Services is Accenture Federal Services's largest federal market by obligations, at $367M in FY2027 to date, a 96.6% share of its federal business."
+        "body": "Computer Systems Design Services is Accenture Federal Services's largest federal market by obligations, at $418M in FY2027 to date, a 97.2% share of its federal business."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does Accenture Federal Services make from federal contracts?",
-      "a": "Accenture Federal Services won $380M in federal contract obligations in FY2027 to date, across 98 awards."
+      "a": "Accenture Federal Services won $430M in federal contract obligations in FY2027 to date, across 106 awards."
     },
     {
       "q": "Which agencies buy from Accenture Federal Services?",
-      "a": "Department of Veterans Affairs is Accenture Federal Services's largest federal customer, with $151M obligated in FY2027 to date."
+      "a": "Department of Veterans Affairs is Accenture Federal Services's largest federal customer, with $153M obligated in FY2027 to date."
     },
     {
       "q": "What does Accenture Federal Services sell to the government?",
-      "a": "Accenture Federal Services's largest federal market is Computer Systems Design Services, with $367M in obligations in FY2027 to date."
+      "a": "Accenture Federal Services's largest federal market is Computer Systems Design Services, with $418M in obligations in FY2027 to date."
     },
     {
       "q": "Which Accenture Federal Services contracts are expiring soon?",
@@ -614,12 +614,12 @@
       "href": "/insights/vendor/bechtel-national/"
     },
     {
-      "label": "Stonex Financial federal contracts",
-      "href": "/insights/vendor/stonex-financial/"
+      "label": "Guidehouse federal contracts",
+      "href": "/insights/vendor/guidehouse/"
     },
     {
-      "label": "PanTeXas Deterrence federal contracts",
-      "href": "/insights/vendor/pantexas-deterrence/"
+      "label": "Science Applications International federal contracts",
+      "href": "/insights/vendor/science-applications-international/"
     }
   ],
   "sources": [

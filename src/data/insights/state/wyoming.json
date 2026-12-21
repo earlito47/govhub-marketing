@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "wyoming",
-  "title": "Wyoming Federal Contracts: $616M in FY2026",
+  "title": "Wyoming Federal Contracts: $59.9M in FY2027",
   "h1": "Federal Contracts in Wyoming: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $616M to contractors in Wyoming in FY2026 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-09-28",
+  "metaDescription": "Federal agencies obligated $59.9M to contractors in Wyoming in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-21",
   "fyWindow": {
-    "label": "FY2026 to date",
-    "start": "2025-10-01",
-    "end": "2026-09-28"
+    "label": "FY2027 to date",
+    "start": "2026-10-01",
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 616150933.01,
-    "awardCount": 2662,
-    "yoyGrowthPct": 24,
-    "avgAwardSize": 231462,
+    "totalObligations": 59909692.69,
+    "awardCount": 219,
+    "yoyGrowthPct": -93.5,
+    "avgAwardSize": 273560,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -27,10 +27,6 @@
           "label": "Obligations",
           "points": [
             [
-              "FY21",
-              389644230.35
-            ],
-            [
               "FY22",
               559182583.09
             ],
@@ -40,183 +36,187 @@
             ],
             [
               "FY24",
-              532289141.08
+              532586858.08
             ],
             [
               "FY25",
-              496865115.18
+              496328605.9
             ],
             [
               "FY26",
-              616150933.01
+              916127587.16
+            ],
+            [
+              "FY27",
+              59909692.69
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations grew 24.0% year over year, from $497M in FY2025 to $616M in FY2026 to date."
+      "takeaway": "Obligations fell 93.5% year over year, from $916M in FY2026 to $59.9M in FY2027 to date."
     },
     {
       "id": "wyoming-top-agencies",
       "type": "bar",
-      "title": "Top 10 buying agencies, FY2026 to date",
+      "title": "Top 10 buying agencies, FY2027 to date",
       "series": [
         {
           "label": "Obligations",
           "points": [
             [
               "Department of the Interior",
-              330978094.86
-            ],
-            [
-              "Department of Defense",
-              90355668.72
+              31702612.91
             ],
             [
               "Department of Veterans Affairs",
-              85249978.84
-            ],
-            [
-              "Department of Transportation",
-              41071969.35
-            ],
-            [
-              "Department of Agriculture",
-              37448021.44
-            ],
-            [
-              "General Services Administration",
-              26936317.89
+              21387769.76
             ],
             [
               "Department of Labor",
-              10699369.37
+              5716136.38
             ],
             [
-              "Department of Energy",
-              2732513.94
+              "Department of Agriculture",
+              909195.77
             ],
             [
               "Department of Justice",
-              1642866.37
+              646298.95
+            ],
+            [
+              "Department of Energy",
+              89923.47
+            ],
+            [
+              "Social Security Administration",
+              69008.88
             ],
             [
               "Department of Commerce",
-              645277.7
+              13200
+            ],
+            [
+              "National Aeronautics and Space Administration",
+              275
+            ],
+            [
+              "General Services Administration",
+              0
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of the Interior was the top federal buyer in Wyoming, obligating $331M (53.7% of the state total)."
+      "takeaway": "Department of the Interior was the top federal buyer in Wyoming, obligating $31.7M (52.9% of the state total)."
     },
     {
       "id": "wyoming-top-vendors",
       "type": "bar",
-      "title": "Top 10 vendors, FY2026 to date",
+      "title": "Top 10 vendors, FY2027 to date",
       "series": [
         {
           "label": "Obligations",
           "points": [
             [
-              "RECORD STEEL AND CONSTRUCTION, INC.",
-              129810665
+              "KREW HEAVY CIVIL LLC",
+              22349317.15
             ],
             [
-              "G.S.E. CONSTRUCTION COMPANY, INC.",
-              109487800
+              "THE POVOLNY GROUP INC",
+              8516559
             ],
             [
-              "THE ARMORED GROUP LLC",
-              26424505.55
+              "ZIMMETAL AND WELDING, LLC",
+              5988500
             ],
             [
-              "BRIDGER RICHARD JV LLC",
-              25749970.33
+              "RHI LLC",
+              5892792.42
             ],
             [
-              "AECOM + TETRA TECH JOINT VENTURE",
-              22684359.88
+              "ARBOR E & T LLC",
+              5716136.38
             ],
             [
-              "OFTEDAL CONSTRUCTION, INC.",
-              21887889.96
+              "TITAN-AUXO, LLC",
+              1765400
             ],
             [
-              "TRANS AERO LLC",
-              12139646.5
+              "GARDNER ZEMKE CO",
+              1455572
             ],
             [
-              "PARAMOUNT CONSTRUCTION GROUP, LLC",
-              11792716
+              "MILLBROOK SUPPORT SERVICES INC",
+              1188400.99
             ],
             [
-              "HENSEL PHELPS CONSTRUCTION CO",
-              11462826
+              "STG INTERNATIONAL, INC.",
+              1050481.53
             ],
             [
-              "MISSOURI RIVER CONTRACTORS, LLC",
-              10697406.13
+              "FAITH ENTERPRISES INCORPORATED",
+              858007
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "RECORD STEEL AND CONSTRUCTION, INC. led all contractors in Wyoming with $130M, 21.1% of the state total."
+      "takeaway": "KREW HEAVY CIVIL LLC led all contractors in Wyoming with $22.3M, 37.3% of the state total."
     },
     {
       "id": "wyoming-top-naics",
       "type": "bar",
-      "title": "Top 10 industries (NAICS), FY2026 to date",
+      "title": "Top 10 industries (NAICS), FY2027 to date",
       "series": [
         {
           "label": "Obligations",
           "points": [
             [
-              "Water and Sewer Line and Related Structures Construction",
-              247282014.12
+              "Other Heavy and Civil Engineering Construction",
+              22347067.15
             ],
             [
               "Commercial and Institutional Building Construction",
-              88901796.51
-            ],
-            [
-              "Highway, Street, and Bridge Construction",
-              65384072.9
-            ],
-            [
-              "Engineering Services",
-              33837642.94
-            ],
-            [
-              "Automobile and Light Duty Motor Vehicle Manufacturing",
-              26424505.55
-            ],
-            [
-              "Support Activities for Forestry",
-              12623306.15
-            ],
-            [
-              "Nonscheduled Chartered Freight Air Transportation",
-              11845690.45
-            ],
-            [
-              "Other Technical and Trade Schools",
-              10699369.37
+              15264588.68
             ],
             [
               "Support Activities for Animal Production",
-              9206068.61
+              6041286.4
             ],
             [
-              "Computer Systems Design Services",
-              9180326.69
+              "Other Technical and Trade Schools",
+              5716136.38
+            ],
+            [
+              "Temporary Help Services",
+              2598599.63
+            ],
+            [
+              "All Other Specialty Trade Contractors",
+              1455572
+            ],
+            [
+              "Plumbing, Heating, and Air-Conditioning Contractors",
+              1230908.1
+            ],
+            [
+              "All Other Outpatient Care Centers",
+              1050481.53
+            ],
+            [
+              "Engineering Services",
+              928991.2
+            ],
+            [
+              "Irradiation Apparatus Manufacturing",
+              679248.6
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Water and Sewer Line and Related Structures Construction was the largest industry in Wyoming, with $247M obligated."
+      "takeaway": "Other Heavy and Civil Engineering Construction was the largest industry in Wyoming, with $22.3M obligated."
     }
   ],
   "crossLinks": [
@@ -225,32 +225,24 @@
       "href": "/insights/agency/department-of-the-interior/"
     },
     {
-      "label": "Department of Defense contracts",
-      "href": "/insights/agency/department-of-defense/"
-    },
-    {
       "label": "Department of Veterans Affairs contracts",
       "href": "/insights/agency/department-of-veterans-affairs/"
     },
     {
-      "label": "Department of Transportation contracts",
-      "href": "/insights/agency/department-of-transportation/"
+      "label": "Department of Agriculture contracts",
+      "href": "/insights/agency/department-of-agriculture/"
+    },
+    {
+      "label": "Department of Justice contracts",
+      "href": "/insights/agency/department-of-justice/"
     },
     {
       "label": "NAICS 236220: Commercial and Institutional Building Construction",
       "href": "/insights/naics/236220/"
     },
     {
-      "label": "NAICS 237310: Highway, Street, and Bridge Construction",
-      "href": "/insights/naics/237310/"
-    },
-    {
       "label": "NAICS 541330: Engineering Services",
       "href": "/insights/naics/541330/"
-    },
-    {
-      "label": "NAICS 541512: Computer Systems Design Services",
-      "href": "/insights/naics/541512/"
     }
   ],
   "tables": [
@@ -265,87 +257,87 @@
         [
           1,
           {
-            "text": "RECORD STEEL AND CONSTRUCTION, INC.",
-            "href": "https://www.usaspending.gov/recipient/a0c4db84-5a51-9128-a33d-a27a13b317b1-C/latest/"
+            "text": "KREW HEAVY CIVIL LLC",
+            "href": "https://www.usaspending.gov/recipient/0c449199-70dd-c76c-43e7-06b27920949e-C/latest/"
           },
-          129810665
+          22349317.15
         ],
         [
           2,
           {
-            "text": "G.S.E. CONSTRUCTION COMPANY, INC.",
-            "href": "https://www.usaspending.gov/recipient/42800bf0-ed89-8bcd-aedc-feaf70997738-C/latest/"
+            "text": "THE POVOLNY GROUP INC",
+            "href": "https://www.usaspending.gov/recipient/f107f798-ef9a-71a4-38eb-65327ca2f231-C/latest/"
           },
-          109487800
+          8516559
         ],
         [
           3,
           {
-            "text": "THE ARMORED GROUP LLC",
-            "href": "https://www.usaspending.gov/recipient/062cb616-b1c6-324a-7c5e-57ff763ac029-C/latest/"
+            "text": "ZIMMETAL AND WELDING, LLC",
+            "href": "https://www.usaspending.gov/recipient/367c1303-5018-02eb-13ea-4316122b604d-C/latest/"
           },
-          26424505.55
+          5988500
         ],
         [
           4,
           {
-            "text": "BRIDGER RICHARD JV LLC",
-            "href": "https://www.usaspending.gov/recipient/bbd9cdaf-3cab-ae99-377d-22ae5540910f-C/latest/"
+            "text": "RHI LLC",
+            "href": "https://www.usaspending.gov/recipient/cde10db1-b18e-1505-2ee0-a2e513c5f43d-C/latest/"
           },
-          25749970.33
+          5892792.42
         ],
         [
           5,
           {
-            "text": "AECOM + TETRA TECH JOINT VENTURE",
-            "href": "https://www.usaspending.gov/recipient/b02361d4-8de4-4ce7-9e73-ab5ea4bffce1-C/latest/"
+            "text": "ARBOR E & T LLC",
+            "href": "https://www.usaspending.gov/recipient/44213b5a-dc81-b921-3612-38dc71703644-C/latest/"
           },
-          22684359.88
+          5716136.38
         ],
         [
           6,
           {
-            "text": "OFTEDAL CONSTRUCTION, INC.",
-            "href": "https://www.usaspending.gov/recipient/228df9e8-c76c-1532-1d4d-9e3abcba7866-C/latest/"
+            "text": "TITAN-AUXO, LLC",
+            "href": "https://www.usaspending.gov/recipient/9dfd2b83-39c3-ad19-bc47-d1e4709fe735-C/latest/"
           },
-          21887889.96
+          1765400
         ],
         [
           7,
           {
-            "text": "TRANS AERO LLC",
-            "href": "https://www.usaspending.gov/recipient/7eb34e67-0550-1e68-bd3b-79057611aa30-C/latest/"
+            "text": "GARDNER ZEMKE CO",
+            "href": "https://www.usaspending.gov/recipient/ef7ed07f-eca6-b369-9711-5e5bfce09688-C/latest/"
           },
-          12139646.5
+          1455572
         ],
         [
           8,
           {
-            "text": "PARAMOUNT CONSTRUCTION GROUP, LLC",
-            "href": "https://www.usaspending.gov/recipient/d0d42a06-f25a-b570-293c-37b95b0eb935-C/latest/"
+            "text": "MILLBROOK SUPPORT SERVICES INC",
+            "href": "https://www.usaspending.gov/recipient/a7cd73b8-fd54-3ac2-53d5-69e6793c47aa-C/latest/"
           },
-          11792716
+          1188400.99
         ],
         [
           9,
           {
-            "text": "HENSEL PHELPS CONSTRUCTION CO",
-            "href": "https://www.usaspending.gov/recipient/37c2461c-00d3-c639-feb1-26ec6e6da3f6-C/latest/"
+            "text": "STG INTERNATIONAL, INC.",
+            "href": "https://www.usaspending.gov/recipient/8630a7d3-8a1b-1306-cfbc-9587febee443-C/latest/"
           },
-          11462826
+          1050481.53
         ],
         [
           10,
           {
-            "text": "MISSOURI RIVER CONTRACTORS, LLC",
-            "href": "https://www.usaspending.gov/recipient/99a855ea-428f-13e6-f304-74994abdf754-C/latest/"
+            "text": "FAITH ENTERPRISES INCORPORATED",
+            "href": "https://www.usaspending.gov/recipient/1b85e5a3-1aa8-07f7-d12f-bc80bbb73b82-C/latest/"
           },
-          10697406.13
+          858007
         ]
       ]
     },
     {
-      "title": "Largest awards, FY2026 to date",
+      "title": "Largest awards, FY2027 to date",
       "columns": [
         "Rank",
         "Recipient",
@@ -356,50 +348,23 @@
         [
           1,
           {
-            "text": "FLUOR FEDERAL SOLUTIONS, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F19C0005_9700_-NONE-_-NONE-/"
+            "text": "KREW HEAVY CIVIL LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140R6018C0015_1425_-NONE-_-NONE-/"
           },
-          162280306.8,
-          "Department of Defense"
+          131340413.19,
+          "Department of the Interior"
         ],
         [
           2,
           {
-            "text": "CONTI FEDERAL SERVICES, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F22C0029_9700_-NONE-_-NONE-/"
-          },
-          135025919.33,
-          "Department of Defense"
-        ],
-        [
-          3,
-          {
             "text": "RECORD STEEL AND CONSTRUCTION, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140P2026C0016_1443_-NONE-_-NONE-/"
           },
-          129150000,
+          129239568,
           "Department of the Interior"
         ],
         [
-          4,
-          {
-            "text": "H-K CONTRACTORS, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_69056723F00021N_6925_69056719D000006_6925/"
-          },
-          120930892.72,
-          "Department of Transportation"
-        ],
-        [
-          5,
-          {
-            "text": "HENSEL PHELPS CONSTRUCTION CO",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F24C0009_9700_-NONE-_-NONE-/"
-          },
-          118724307,
-          "Department of Defense"
-        ],
-        [
-          6,
+          3,
           {
             "text": "G.S.E. CONSTRUCTION COMPANY, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140P2026C0017_1443_-NONE-_-NONE-/"
@@ -408,160 +373,25 @@
           "Department of the Interior"
         ],
         [
-          7,
-          {
-            "text": "KREW HEAVY CIVIL LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140R6018C0015_1425_-NONE-_-NONE-/"
-          },
-          108991096.04,
-          "Department of the Interior"
-        ],
-        [
-          8,
-          {
-            "text": "FEDERAL CONTRACTING INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F24C0011_9700_-NONE-_-NONE-/"
-          },
-          58130359.55,
-          "Department of Defense"
-        ],
-        [
-          9,
-          {
-            "text": "RECORD STEEL AND CONSTRUCTION, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140P2025C0040_1443_-NONE-_-NONE-/"
-          },
-          46195805,
-          "Department of the Interior"
-        ],
-        [
-          10,
-          {
-            "text": "H-K CONTRACTORS, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_69056722F000034_6925_69056719D000006_6925/"
-          },
-          44450172.5,
-          "Department of Transportation"
-        ],
-        [
-          11,
-          {
-            "text": "COMPASS PTS JV, THE",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70FA6018F00000034_7022_HSFE6015D0003_7022/"
-          },
-          42995466.59,
-          "Department of Homeland Security"
-        ],
-        [
-          12,
-          {
-            "text": "COMPASS PTS JV, THE",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70FA6019F00000036_7022_HSFE6015D0003_7022/"
-          },
-          40090148.76,
-          "Department of Homeland Security"
-        ],
-        [
-          13,
-          {
-            "text": "COMPASS PTS JV, THE",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_HSFE6017J0003_7022_HSFE6015D0003_7022/"
-          },
-          39060182.87,
-          "Department of Homeland Security"
-        ],
-        [
-          14,
-          {
-            "text": "ARBOR E & T LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1605JW23F00008_1605_1605JE22D0017_1605/"
-          },
-          38585320.8,
-          "Department of Labor"
-        ],
-        [
-          15,
-          {
-            "text": "HIGH WEST ENERGY, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_FA251708C6901_9700_-NONE-_-NONE-/"
-          },
-          37293827.72,
-          "Department of Defense"
-        ],
-        [
-          16,
-          {
-            "text": "ALTERNATE PERSPECTIVES INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_1605JW20C0001_1605_-NONE-_-NONE-/"
-          },
-          35217438.35,
-          "Department of Labor"
-        ],
-        [
-          17,
+          4,
           {
             "text": "M.A. DEATLEY CONSTRUCTION, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_69056722F000073_6925_69056719D000005_6925/"
           },
-          33964645.28,
+          33479848.45,
           "Department of Transportation"
         ],
         [
-          18,
+          5,
           {
-            "text": "AECOM + TETRA TECH JOINT VENTURE",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F25FA079_9700_W912DY20D0013_9700/"
-          },
-          28354015.47,
-          "Department of Defense"
-        ],
-        [
-          19,
-          {
-            "text": "TETRA TECH, INC.",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_W9128F25FA032_9700_W9128F24D0018_9700/"
-          },
-          27397707.66,
-          "Department of Defense"
-        ],
-        [
-          20,
-          {
-            "text": "PAULSEN CONSTRUCTION, LLC",
+            "text": "PAULSEN CONSTRUCTION LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_140P2024C0070_1443_-NONE-_-NONE-/"
           },
-          27157682.1,
+          27287307.1,
           "Department of the Interior"
         ],
         [
-          21,
-          {
-            "text": "THE ARMORED GROUP LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_47QSWC26F0083_4732_47QSWC23D0001_4732/"
-          },
-          26424505.55,
-          "General Services Administration"
-        ],
-        [
-          22,
-          {
-            "text": "COMPASS PTS JV, THE",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_70FA6021F00000007_7022_HSFE6015D0003_7022/"
-          },
-          24553412.59,
-          "Department of Homeland Security"
-        ],
-        [
-          23,
-          {
-            "text": "BRIDGER RICHARD JV LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77626C0064_3600_-NONE-_-NONE-/"
-          },
-          23568900,
-          "Department of Veterans Affairs"
-        ],
-        [
-          24,
+          6,
           {
             "text": "OFTEDAL CONSTRUCTION, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_69056726F00033N_6925_69056724D000013_6925/"
@@ -570,42 +400,204 @@
           "Department of Transportation"
         ],
         [
-          25,
+          7,
           {
             "text": "BRIDGER NATIONAL CONSTRUCTION LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C77625C0014_3600_-NONE-_-NONE-/"
           },
           21190712,
           "Department of Veterans Affairs"
+        ],
+        [
+          8,
+          {
+            "text": "SGJV, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25922C0039_3600_-NONE-_-NONE-/"
+          },
+          12714219.8,
+          "Department of Veterans Affairs"
+        ],
+        [
+          9,
+          {
+            "text": "RICHARD GROUP LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25924C0067_3600_-NONE-_-NONE-/"
+          },
+          10316262.39,
+          "Department of Veterans Affairs"
+        ],
+        [
+          10,
+          {
+            "text": "THE POVOLNY GROUP INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25927N0093_3600_36C25924D0042_3600/"
+          },
+          8516559,
+          "Department of Veterans Affairs"
+        ],
+        [
+          11,
+          {
+            "text": "TEHAMA TECHNICAL SERVICES, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140P2026C0036_1443_-NONE-_-NONE-/"
+          },
+          6644630,
+          "Department of the Interior"
+        ],
+        [
+          12,
+          {
+            "text": "ZIMMETAL AND WELDING, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140LL027C0005_1406_-NONE-_-NONE-/"
+          },
+          5988500,
+          "Department of the Interior"
+        ],
+        [
+          13,
+          {
+            "text": "STG INTERNATIONAL, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140P1422C0010_1443_-NONE-_-NONE-/"
+          },
+          5809700.99,
+          "Department of the Interior"
+        ],
+        [
+          14,
+          {
+            "text": "ARBOR E & T LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_1605JW27F00002_1605_1605JE22D0017_1605/"
+          },
+          5716136.38,
+          "Department of Labor"
+        ],
+        [
+          15,
+          {
+            "text": "NATIONAL CONTRACTING SERVICES, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140P2026C0007_1443_-NONE-_-NONE-/"
+          },
+          4165480.36,
+          "Department of the Interior"
+        ],
+        [
+          16,
+          {
+            "text": "BIGHORN AIRWAYS INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140D0426F0264_1406_140D0426D0003_1406/"
+          },
+          4162983.48,
+          "Department of the Interior"
+        ],
+        [
+          17,
+          {
+            "text": "STEPHEN R MANTLE",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_140L0122C0002_1422_-NONE-_-NONE-/"
+          },
+          4072809.71,
+          "Department of the Interior"
+        ],
+        [
+          18,
+          {
+            "text": "FAITH ENTERPRISES INCORPORATED",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77625C0138_3600_-NONE-_-NONE-/"
+          },
+          3967725,
+          "Department of Veterans Affairs"
+        ],
+        [
+          19,
+          {
+            "text": "RHI LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25927N0077_3600_36C25924D0017_3600/"
+          },
+          3708073,
+          "Department of Veterans Affairs"
+        ],
+        [
+          20,
+          {
+            "text": "TITAN-AUXO, LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25926N0117_3600_36C10X24D0008_3600/"
+          },
+          3530800,
+          "Department of Veterans Affairs"
+        ],
+        [
+          21,
+          {
+            "text": "HELICOPTER EXPRESS LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_1202SA24K9301_12C2_1202SA23T9316_12C2/"
+          },
+          3484930.14,
+          "Department of Agriculture"
+        ],
+        [
+          22,
+          {
+            "text": "FAITH ENTERPRISES INCORPORATED",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25923F0029_3600_GS21F0051W_4730/"
+          },
+          3478893.69,
+          "Department of Veterans Affairs"
+        ],
+        [
+          23,
+          {
+            "text": "ONSITE CONSTRUCTION GROUP LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25925N0601_3600_36C25924D0039_3600/"
+          },
+          3367012.9,
+          "Department of Veterans Affairs"
+        ],
+        [
+          24,
+          {
+            "text": "TRIPLE C-THE A & E GROUP LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C77622C0168_3600_-NONE-_-NONE-/"
+          },
+          3012571.95,
+          "Department of Veterans Affairs"
+        ],
+        [
+          25,
+          {
+            "text": "BRIDGER RICHARD JV LLC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_36C25926C0029_3600_-NONE-_-NONE-/"
+          },
+          2181070.33,
+          "Department of Veterans Affairs"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "Wyoming recorded $616M in federal contract obligations in FY2026 to date. Federal buying in the state includes 2,662 awards, with an average award size of $231K. Obligations are up 24.0% year over year, and current-year totals are partial because the fiscal year is still in progress. The Department of the Interior is the largest buyer, obligating $331M, followed by the Department of Defense with $90.4M and the Department of Veterans Affairs with $85.2M. Construction-related industries dominate spending: Water and Sewer Line and Related Structures Construction accounts for $247M, and Commercial and Institutional Building Construction accounts for $88.9M. Major contractors include RECORD STEEL AND CONSTRUCTION, INC. with $130M and G.S.E. CONSTRUCTION COMPANY, INC. with $109M. Historical obligations show variation by fiscal year, from $390M in FY21 to $616M in FY26. The data reflect contract obligations only and do not represent completed project values or full fiscal-year totals for FY2026 to date.",
+    "intro": "In FY2027 to date, federal agencies obligated $59.9M across 219 contract awards. That is down 93.5% year over year. The average award size was $274K.",
     "sections": [
       {
-        "heading": "Which agencies drive federal spending in Wyoming?",
-        "body": "The Department of the Interior is the largest buyer, obligating $331M in FY2026 to date. The Department of Defense obligated $90.4M, and the Department of Veterans Affairs obligated $85.2M. Smaller buyers include the Department of Transportation with $41.1M and the Department of Agriculture with $37.4M."
+        "heading": "Which agencies award the most contracts in Wyoming?",
+        "body": "Department of the Interior was the largest federal buyer in Wyoming, obligating $31.7M in FY2027 to date, or 52.9% of the state total."
       },
       {
-        "heading": "What industries and vendors capture the most federal dollars in Wyoming?",
-        "body": "Water and Sewer Line and Related Structures Construction is the top industry with $247M in obligations. Commercial and Institutional Building Construction follows with $88.9M and Highway, Street, and Bridge Construction with $65.4M. RECORD STEEL AND CONSTRUCTION, INC. leads vendors with $130M, and G.S.E. CONSTRUCTION COMPANY, INC. follows with $109M."
+        "heading": "Who are the top federal contractors in Wyoming?",
+        "body": "KREW HEAVY CIVIL LLC led all contractors performing work in Wyoming with $22.3M in obligations during FY2027 to date."
       }
     ]
   },
   "faq": [
     {
       "q": "How much federal contract money goes to Wyoming?",
-      "a": "Wyoming receives $616M in federal contract obligations in FY2026 to date. The state has 2,662 awards with an average award size of $231K, and obligations are up 24.0% year over year. Note that FY2026 totals are partial because the fiscal year is ongoing."
+      "a": "Federal agencies obligated $59.9M to contractors performing work in Wyoming in FY2027 to date, across 219 awards."
     },
     {
       "q": "Which agencies award the most contracts in Wyoming?",
-      "a": "The Department of the Interior awards the most contracts in Wyoming, obligating $331M in FY2026 to date. The Department of Defense obligated $90.4M and the Department of Veterans Affairs obligated $85.2M during the same period. Other notable buyers include the Department of Transportation with $41.1M and the Department of Agriculture with $37.4M."
+      "a": "Department of the Interior is the largest federal buyer in Wyoming, with $31.7M obligated in FY2027 to date."
     },
     {
       "q": "Who are the largest federal contractors in Wyoming?",
-      "a": "RECORD STEEL AND CONSTRUCTION, INC. is the largest federal contractor in Wyoming, receiving $130M in FY2026 to date. G.S.E. CONSTRUCTION COMPANY, INC. is the second-largest with $109M, followed by THE ARMORED GROUP LLC with $26.4M and BRIDGER RICHARD JV LLC with $25.7M."
+      "a": "KREW HEAVY CIVIL LLC is the largest federal contractor performing work in Wyoming by obligated dollars in FY2027 to date, with $22.3M."
     }
   ],
   "related": [
@@ -639,5 +631,6 @@
       "label": "USAspending.gov award data",
       "href": "https://www.usaspending.gov"
     }
-  ]
+  ],
+  "noindex": true
 }

@@ -4,14 +4,14 @@
   "title": "Federal Spending by Agency, FY2027",
   "h1": "Federal contract spending by agency, FY2027 to date",
   "metaDescription": "Which federal agencies spend the most on contracts in FY2027 to date. Ranked by obligations from USAspending.gov, led by Department of Energy.",
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 38541014094.13,
+    "totalObligations": 41831599007.06999,
     "awardCount": null,
     "yoyGrowthPct": null,
     "avgAwardSize": null,
@@ -28,49 +28,49 @@
           "points": [
             [
               "Department of Energy",
-              9045259128.46
+              9095474083.12
             ],
             [
               "Department of Veterans Affairs",
-              7915399861.92
+              8335805331.34
             ],
             [
               "Department of Homeland Security",
-              5858142103.32
+              6557112617.34
             ],
             [
               "National Aeronautics and Space Administration",
-              3354191480.68
+              3542183342.02
             ],
             [
               "General Services Administration",
-              2422253287.63
+              2916586939.49
             ],
             [
               "Department of Health and Human Services",
-              2203680453.74
-            ],
-            [
-              "Department of Defense",
-              1178142059.08
+              2472812310.59
             ],
             [
               "Department of Transportation",
-              1172322903.24
+              1300425823.62
             ],
             [
               "Department of Justice",
-              1070535340.01
+              1298110147.41
+            ],
+            [
+              "Department of Defense",
+              1283657211.4
             ],
             [
               "Department of the Treasury",
-              961200450.25
+              1081545443.53
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Energy obligated the most on contracts in FY2027 to date, with $9B."
+      "takeaway": "Department of Energy obligated the most on contracts in FY2027 to date, with $9.1B."
     }
   ],
   "tables": [
@@ -88,7 +88,7 @@
             "text": "Department of Energy",
             "href": "/insights/agency/department-of-energy/"
           },
-          9045259128.46
+          9095474083.12
         ],
         [
           2,
@@ -96,7 +96,7 @@
             "text": "Department of Veterans Affairs",
             "href": "/insights/agency/department-of-veterans-affairs/"
           },
-          7915399861.92
+          8335805331.34
         ],
         [
           3,
@@ -104,7 +104,7 @@
             "text": "Department of Homeland Security",
             "href": "/insights/agency/department-of-homeland-security/"
           },
-          5858142103.32
+          6557112617.34
         ],
         [
           4,
@@ -112,7 +112,7 @@
             "text": "National Aeronautics and Space Administration",
             "href": "/insights/agency/national-aeronautics-and-space-administration/"
           },
-          3354191480.68
+          3542183342.02
         ],
         [
           5,
@@ -120,7 +120,7 @@
             "text": "General Services Administration",
             "href": "/insights/agency/general-services-administration/"
           },
-          2422253287.63
+          2916586939.49
         ],
         [
           6,
@@ -128,31 +128,31 @@
             "text": "Department of Health and Human Services",
             "href": "/insights/agency/department-of-health-and-human-services/"
           },
-          2203680453.74
+          2472812310.59
         ],
         [
           7,
           {
-            "text": "Department of Defense",
-            "href": "/insights/agency/department-of-defense/"
+            "text": "Department of Transportation",
+            "href": "/insights/agency/department-of-transportation/"
           },
-          1178142059.08
+          1300425823.62
         ],
         [
           8,
           {
-            "text": "Department of Transportation",
-            "href": "/insights/agency/department-of-transportation/"
+            "text": "Department of Justice",
+            "href": "/insights/agency/department-of-justice/"
           },
-          1172322903.24
+          1298110147.41
         ],
         [
           9,
           {
-            "text": "Department of Justice",
-            "href": "/insights/agency/department-of-justice/"
+            "text": "Department of Defense",
+            "href": "/insights/agency/department-of-defense/"
           },
-          1070535340.01
+          1283657211.4
         ],
         [
           10,
@@ -160,7 +160,7 @@
             "text": "Department of the Treasury",
             "href": "/insights/agency/department-of-the-treasury/"
           },
-          961200450.25
+          1081545443.53
         ],
         [
           11,
@@ -168,7 +168,7 @@
             "text": "Department of Agriculture",
             "href": "/insights/agency/department-of-agriculture/"
           },
-          875596033.07
+          970239616.1
         ],
         [
           12,
@@ -176,7 +176,7 @@
             "text": "Department of the Interior",
             "href": "/insights/agency/department-of-the-interior/"
           },
-          680445705.52
+          691167065.18
         ],
         [
           13,
@@ -184,7 +184,7 @@
             "text": "Department of State",
             "href": "/insights/agency/department-of-state/"
           },
-          414867641.38
+          520385666.51
         ],
         [
           14,
@@ -192,7 +192,7 @@
             "text": "Department of Labor",
             "href": null
           },
-          408927487.74
+          464882875.11
         ],
         [
           15,
@@ -200,23 +200,23 @@
             "text": "Department of Commerce",
             "href": "/insights/agency/department-of-commerce/"
           },
-          291905832.94
+          428410481.59
         ],
         [
           16,
           {
-            "text": "Department of Housing and Urban Development",
+            "text": "Environmental Protection Agency",
             "href": null
           },
-          167263915.11
+          186931981.62
         ],
         [
           17,
           {
-            "text": "Environmental Protection Agency",
+            "text": "Department of Housing and Urban Development",
             "href": null
           },
-          162021126.65
+          167481448.13
         ],
         [
           18,
@@ -224,75 +224,75 @@
             "text": "Department of Education",
             "href": "/insights/agency/department-of-education/"
           },
-          114527482.19
+          152654225.21
         ],
         [
           19,
           {
-            "text": "National Science Foundation",
+            "text": "Social Security Administration",
             "href": null
           },
-          58360398.68
+          96213477.34
         ],
         [
           20,
           {
-            "text": "Securities and Exchange Commission",
+            "text": "National Science Foundation",
             "href": null
           },
-          52318088.37
+          71887774.94
         ],
         [
           21,
           {
-            "text": "Smithsonian Institution",
+            "text": "Securities and Exchange Commission",
             "href": null
           },
-          47836123.59
+          57257429.58
         ],
         [
           22,
           {
-            "text": "Government Accountability Office",
+            "text": "Smithsonian Institution",
             "href": null
           },
-          29163341.56
+          49405528.85
         ],
         [
           23,
           {
-            "text": "National Archives and Records Administration",
+            "text": "Pension Benefit Guaranty Corporation",
             "href": null
           },
-          24596269.31
+          33103615.59
         ],
         [
           24,
           {
-            "text": "Agency for International Development",
+            "text": "Government Accountability Office",
             "href": null
           },
-          16134179.37
+          29018745.52
         ],
         [
           25,
           {
-            "text": "Pension Benefit Guaranty Corporation",
+            "text": "National Archives and Records Administration",
             "href": null
           },
-          15923400.32
+          28845825.94
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "Department of Energy obligated more on federal contracts than any other agency in FY2027 to date, $9B. Across the top 25 agencies, $38.5B was obligated.",
+    "intro": "Department of Energy obligated more on federal contracts than any other agency in FY2027 to date, $9.1B. Across the top 25 agencies, $41.8B was obligated.",
     "sections": []
   },
   "faq": [
     {
       "q": "Which federal agency spends the most on contracts?",
-      "a": "Department of Energy, with $9B in contract obligations in FY2027 to date."
+      "a": "Department of Energy, with $9.1B in contract obligations in FY2027 to date."
     }
   ],
   "related": [

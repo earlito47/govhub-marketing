@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "west-virginia",
-  "title": "West Virginia Federal Contracts: $153M in FY2027",
+  "title": "West Virginia Federal Contracts: $224M in FY2027",
   "h1": "Federal Contracts in West Virginia: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $153M to contractors in West Virginia in FY2027 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-12-15",
+  "metaDescription": "Federal agencies obligated $224M to contractors in West Virginia in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 152662238.7,
-    "awardCount": 803,
-    "yoyGrowthPct": -91.5,
-    "avgAwardSize": 190115,
+    "totalObligations": 223507131.96,
+    "awardCount": 875,
+    "yoyGrowthPct": -88,
+    "avgAwardSize": 255437,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,7 +28,7 @@
           "points": [
             [
               "FY22",
-              1499343798.45
+              1499349731.45
             ],
             [
               "FY23",
@@ -36,25 +36,25 @@
             ],
             [
               "FY24",
-              1995484516.8
+              1995440816.8
             ],
             [
               "FY25",
-              1879900746.05
+              1879897991.05
             ],
             [
               "FY26",
-              1801617785.9
+              1857379569.79
             ],
             [
               "FY27",
-              152662238.7
+              223507131.96
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 91.5% year over year, from $1.8B in FY2026 to $153M in FY2027 to date."
+      "takeaway": "Obligations fell 88.0% year over year, from $1.9B in FY2026 to $224M in FY2027 to date."
     },
     {
       "id": "west-virginia-top-agencies",
@@ -65,50 +65,50 @@
           "label": "Obligations",
           "points": [
             [
+              "Department of Justice",
+              77976882.06
+            ],
+            [
               "Department of Veterans Affairs",
-              52864596.21
+              53442905.37
             ],
             [
               "Department of the Treasury",
-              46513139.12
-            ],
-            [
-              "Department of Justice",
-              19559355.35
+              47446531.02
             ],
             [
               "Department of Energy",
-              17665745.95
+              18863654.26
             ],
             [
               "Department of Homeland Security",
-              6842590.87
+              14358595.1
             ],
             [
               "National Aeronautics and Space Administration",
-              3306175.69
+              4155979.34
             ],
             [
               "General Services Administration",
-              2955158.94
+              3530614.75
             ],
             [
               "Department of the Interior",
-              2154533.06
+              2372520
             ],
             [
               "Department of Labor",
-              374952.44
+              2028048.37
             ],
             [
               "Department of Transportation",
-              298010.16
+              579953.04
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of Veterans Affairs was the top federal buyer in West Virginia, obligating $52.9M (34.6% of the state total)."
+      "takeaway": "Department of Justice was the top federal buyer in West Virginia, obligating $78M (34.9% of the state total)."
     },
     {
       "id": "west-virginia-top-vendors",
@@ -119,20 +119,36 @@
           "label": "Obligations",
           "points": [
             [
+              "ACTION FACILITIES MANAGEMENT INC",
+              55944514.13
+            ],
+            [
               "INTERNATIONAL BUSINESS MACHINES CORPORATION",
               41587587.43
             ],
             [
               "LEIDOS, INC.",
-              5258921
+              6374850
+            ],
+            [
+              "THUNDERCAT TECHNOLOGY, LLC",
+              4747791.66
             ],
             [
               "WASEYABEK FEDERAL SERVICES, L.L.C.",
               4613768
             ],
             [
+              "CARAHSOFT TECHNOLOGY CORP",
+              4206163.23
+            ],
+            [
               "SEVEN CORNERS INC",
               4195665.12
+            ],
+            [
+              "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+              4040803.65
             ],
             [
               "HAMILTON PACIFIC CHAMBERLAIN LLC",
@@ -141,28 +157,12 @@
             [
               "AAECON GENERAL CONTRACTING LLC",
               3845169
-            ],
-            [
-              "JAN-CARE AMBULANCE OF RALEIGH COUNTY, INC.",
-              3832968
-            ],
-            [
-              "NEXTGEN FEDERAL SYSTEMS LLC",
-              3682887.47
-            ],
-            [
-              "RAPID EMS LLC",
-              3228661.92
-            ],
-            [
-              "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
-              3191000
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "INTERNATIONAL BUSINESS MACHINES CORPORATION led all contractors in West Virginia with $41.6M, 27.2% of the state total."
+      "takeaway": "ACTION FACILITIES MANAGEMENT INC led all contractors in West Virginia with $55.9M, 25.0% of the state total."
     },
     {
       "id": "west-virginia-top-naics",
@@ -173,40 +173,40 @@
           "label": "Obligations",
           "points": [
             [
+              "Facilities Support Services",
+              62172982.03
+            ],
+            [
               "Other Computer Related Services",
-              46345780.01
+              53473170.52
             ],
             [
               "Engineering Services",
-              15165856.52
+              16524878.09
             ],
             [
               "Commercial and Institutional Building Construction",
-              11551422.05
+              11706985.34
             ],
             [
               "Ambulance Services",
-              10285468.91
+              10333468.91
             ],
             [
               "General Medical and Surgical Hospitals",
-              8839207.16
-            ],
-            [
-              "Temporary Help Services",
-              6717458.12
+              8803500.95
             ],
             [
               "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
-              6521920.06
+              7637849.06
             ],
             [
-              "Facilities Support Services",
-              6352780.74
+              "Temporary Help Services",
+              6736088.54
             ],
             [
               "Computer Systems Design Services",
-              4561400.07
+              4596469.07
             ],
             [
               "Home Health Equipment Rental",
@@ -216,10 +216,14 @@
         }
       ],
       "unit": "usd",
-      "takeaway": "Other Computer Related Services was the largest industry in West Virginia, with $46.3M obligated."
+      "takeaway": "Facilities Support Services was the largest industry in West Virginia, with $62.2M obligated."
     }
   ],
   "crossLinks": [
+    {
+      "label": "Department of Justice contracts",
+      "href": "/insights/agency/department-of-justice/"
+    },
     {
       "label": "Department of Veterans Affairs contracts",
       "href": "/insights/agency/department-of-veterans-affairs/"
@@ -229,12 +233,12 @@
       "href": "/insights/agency/department-of-the-treasury/"
     },
     {
-      "label": "Department of Justice contracts",
-      "href": "/insights/agency/department-of-justice/"
-    },
-    {
       "label": "Department of Energy contracts",
       "href": "/insights/agency/department-of-energy/"
+    },
+    {
+      "label": "NAICS 561210: Facilities Support Services",
+      "href": "/insights/naics/561210/"
     },
     {
       "label": "NAICS 541519: Other Computer Related Services",
@@ -247,10 +251,6 @@
     {
       "label": "NAICS 236220: Commercial and Institutional Building Construction",
       "href": "/insights/naics/236220/"
-    },
-    {
-      "label": "NAICS 541715: Research and Development in the Physical, Engineering, and Life Sciences",
-      "href": "/insights/naics/541715/"
     }
   ],
   "tables": [
@@ -265,21 +265,37 @@
         [
           1,
           {
+            "text": "ACTION FACILITIES MANAGEMENT INC",
+            "href": "https://www.usaspending.gov/recipient/f0b5ad28-54d1-49a3-e86c-e3dd896cce70-C/latest/"
+          },
+          55944514.13
+        ],
+        [
+          2,
+          {
             "text": "INTERNATIONAL BUSINESS MACHINES CORPORATION",
             "href": "https://www.usaspending.gov/recipient/6ffc4386-853e-ef89-67e8-22c28ddcf15c-C/latest/"
           },
           41587587.43
         ],
         [
-          2,
+          3,
           {
             "text": "LEIDOS, INC.",
             "href": "https://www.usaspending.gov/recipient/32109085-1976-8da6-d5cd-7c8077389b75-C/latest/"
           },
-          5258921
+          6374850
         ],
         [
-          3,
+          4,
+          {
+            "text": "THUNDERCAT TECHNOLOGY, LLC",
+            "href": "https://www.usaspending.gov/recipient/dbceb126-f729-60e7-d55a-ba235f519653-C/latest/"
+          },
+          4747791.66
+        ],
+        [
+          5,
           {
             "text": "WASEYABEK FEDERAL SERVICES, L.L.C.",
             "href": "https://www.usaspending.gov/recipient/da975887-799b-7c75-2c62-ce1c86abe366-C/latest/"
@@ -287,7 +303,15 @@
           4613768
         ],
         [
-          4,
+          6,
+          {
+            "text": "CARAHSOFT TECHNOLOGY CORP",
+            "href": "https://www.usaspending.gov/recipient/4e74aeb5-dd21-20a7-63bd-e9f934d69583-C/latest/"
+          },
+          4206163.23
+        ],
+        [
+          7,
           {
             "text": "SEVEN CORNERS INC",
             "href": "https://www.usaspending.gov/recipient/1566640c-e32f-d759-cb4e-0e95ea51cba1-C/latest/"
@@ -295,7 +319,15 @@
           4195665.12
         ],
         [
-          5,
+          8,
+          {
+            "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+            "href": "https://www.usaspending.gov/recipient/20af0683-f17d-1f8f-38ee-2f11bd124559-C/latest/"
+          },
+          4040803.65
+        ],
+        [
+          9,
           {
             "text": "HAMILTON PACIFIC CHAMBERLAIN LLC",
             "href": "https://www.usaspending.gov/recipient/ed307c29-aefa-ff1b-e916-57e4e5222536-C/latest/"
@@ -303,44 +335,12 @@
           3951123.46
         ],
         [
-          6,
+          10,
           {
             "text": "AAECON GENERAL CONTRACTING LLC",
             "href": "https://www.usaspending.gov/recipient/2263288c-06c2-65b9-6762-ad208c9462d4-C/latest/"
           },
           3845169
-        ],
-        [
-          7,
-          {
-            "text": "JAN-CARE AMBULANCE OF RALEIGH COUNTY, INC.",
-            "href": "https://www.usaspending.gov/recipient/458a084a-2a03-03a6-4046-c2fb10063b04-C/latest/"
-          },
-          3832968
-        ],
-        [
-          8,
-          {
-            "text": "NEXTGEN FEDERAL SYSTEMS LLC",
-            "href": "https://www.usaspending.gov/recipient/78ce2c19-d730-7658-7267-f323436e66d9-C/latest/"
-          },
-          3682887.47
-        ],
-        [
-          9,
-          {
-            "text": "RAPID EMS LLC",
-            "href": "https://www.usaspending.gov/recipient/39444899-4575-82f7-2c20-76643be115c7-C/latest/"
-          },
-          3228661.92
-        ],
-        [
-          10,
-          {
-            "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
-            "href": "https://www.usaspending.gov/recipient/20af0683-f17d-1f8f-38ee-2f11bd124559-C/latest/"
-          },
-          3191000
         ]
       ]
     },
@@ -359,7 +359,7 @@
             "text": "LEIDOS, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89243318CFE000003_8900_-NONE-_-NONE-/"
           },
-          1088546806,
+          1089662735,
           "Department of Energy"
         ],
         [
@@ -383,14 +383,23 @@
         [
           4,
           {
-            "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_80GSFC22CA049_8000_-NONE-_-NONE-/"
+            "text": "ACTION FACILITIES MANAGEMENT INC",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_15F06723F0000103_1549_GS06Q16BQDS102_4732/"
           },
-          111441707.1,
-          "National Aeronautics and Space Administration"
+          113686142.98,
+          "Department of Justice"
         ],
         [
           5,
+          {
+            "text": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_80GSFC22CA049_8000_-NONE-_-NONE-/"
+          },
+          112291510.75,
+          "National Aeronautics and Space Administration"
+        ],
+        [
+          6,
           {
             "text": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1305M424F0170_1330_DOCST133018CQ0073_1330/"
@@ -399,7 +408,7 @@
           "Department of Commerce"
         ],
         [
-          6,
+          7,
           {
             "text": "FUSION TECHNOLOGY LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15F06724F0000127_1549_GS35F0425W_4730/"
@@ -408,7 +417,7 @@
           "Department of Justice"
         ],
         [
-          7,
+          8,
           {
             "text": "WASEYABEK FEDERAL SERVICES, L.L.C.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89243325CFE000098_8900_-NONE-_-NONE-/"
@@ -417,7 +426,7 @@
           "Department of Energy"
         ],
         [
-          8,
+          9,
           {
             "text": "MAXIMUS FEDERAL SERVICES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89243325FFE400652_8900_HHSN316201600006W_7529/"
@@ -426,7 +435,7 @@
           "Department of Energy"
         ],
         [
-          9,
+          10,
           {
             "text": "SILVER LAKE CONSTRUCTION LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89243324CFE000088_8900_-NONE-_-NONE-/"
@@ -435,16 +444,16 @@
           "Department of Energy"
         ],
         [
-          10,
+          11,
           {
             "text": "MANAGEMENT & TRAINING CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1605JE23C0003_1605_-NONE-_-NONE-/"
           },
-          42611509.75,
+          42675897.4,
           "Department of Labor"
         ],
         [
-          11,
+          12,
           {
             "text": "INTERNATIONAL BUSINESS MACHINES CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_205AE927F00010_2050_2032H523D00007_2050/"
@@ -453,7 +462,16 @@
           "Department of the Treasury"
         ],
         [
-          12,
+          13,
+          {
+            "text": "MANTECH ADVANCED SYSTEMS INTERNATIONAL, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_1305M425F0055_1330_47QTCA21D0031_4732/"
+          },
+          36837545.78,
+          "Department of Commerce"
+        ],
+        [
+          14,
           {
             "text": "ALLEGIANT FACILITY SERVICES JOINT VENTURE LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B01C19F00000546_7014_47QSHA19D000M_4732/"
@@ -462,7 +480,7 @@
           "Department of Homeland Security"
         ],
         [
-          13,
+          15,
           {
             "text": "NEXTGEN FEDERAL SYSTEMS LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15M10422FA4700005_1544_47QRAD20D1206_4732/"
@@ -471,7 +489,7 @@
           "Department of Justice"
         ],
         [
-          14,
+          16,
           {
             "text": "BURCHICK CONSTRUCTION CO INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_47PD0224C0003_4740_-NONE-_-NONE-/"
@@ -480,7 +498,7 @@
           "General Services Administration"
         ],
         [
-          15,
+          17,
           {
             "text": "HEALTHCARE MANAGEMENT SOLUTIONS, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_75FCMC24F0169_7530_GS35F0001Y_4732/"
@@ -489,16 +507,16 @@
           "Department of Health and Human Services"
         ],
         [
-          16,
+          18,
           {
             "text": "TYGART TECHNOLOGY INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_15F06722F0000913_1549_GS35F0619V_4730/"
           },
-          20629235.39,
+          21009184.13,
           "Department of Justice"
         ],
         [
-          17,
+          19,
           {
             "text": "SYNERGY BUSINESS INNOVATION & SOLUTIONS INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70Z0G326FESD30002_7008_75N98120D00084_7529/"
@@ -507,7 +525,7 @@
           "Department of Homeland Security"
         ],
         [
-          18,
+          20,
           {
             "text": "ALLEGHENY SCIENCE & TECHNOLOGY CORPORATION",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89243220FNE400054_8900_GS10F053AA_4732/"
@@ -516,7 +534,7 @@
           "Department of Energy"
         ],
         [
-          19,
+          21,
           {
             "text": "FCN, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2032H523F00756_2050_NNG15SC71B_8000/"
@@ -525,16 +543,16 @@
           "Department of the Treasury"
         ],
         [
-          20,
+          22,
           {
             "text": "RBVETCO, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C77624C0122_3600_-NONE-_-NONE-/"
           },
-          15104012.61,
+          15177308.49,
           "Department of Veterans Affairs"
         ],
         [
-          21,
+          23,
           {
             "text": "AKIMA INFRASTRUCTURE PROTECTION LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_70B06C24C00000009_7014_-NONE-_-NONE-/"
@@ -543,7 +561,7 @@
           "Department of Homeland Security"
         ],
         [
-          22,
+          24,
           {
             "text": "DISTRICT VETERANS CONTRACTING, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C24523C0139_3600_-NONE-_-NONE-/"
@@ -552,60 +570,42 @@
           "Department of Veterans Affairs"
         ],
         [
-          23,
+          25,
           {
             "text": "BOOZ ALLEN HAMILTON INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_2033H626F00013_2036_2033H625A00006_2036/"
           },
           13500373.51,
           "Department of the Treasury"
-        ],
-        [
-          24,
-          {
-            "text": "H2 CONSTRUCTION INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_2032H826F00082_2050_2032H823A00010_2050/"
-          },
-          13177462.8,
-          "Department of the Treasury"
-        ],
-        [
-          25,
-          {
-            "text": "CMI MANAGEMENT, LLC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_140F0421F0057_1448_GS06Q16BQDS106_4732/"
-          },
-          12560903.05,
-          "Department of the Interior"
         ]
       ]
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, federal agencies obligated $153M across 803 contract awards. That is down 91.5% year over year. The average award size was $190K.",
+    "intro": "In FY2027 to date, federal agencies obligated $224M across 875 contract awards. That is down 88.0% year over year. The average award size was $255K.",
     "sections": [
       {
         "heading": "Which agencies award the most contracts in West Virginia?",
-        "body": "Department of Veterans Affairs was the largest federal buyer in West Virginia, obligating $52.9M in FY2027 to date, or 34.6% of the state total."
+        "body": "Department of Justice was the largest federal buyer in West Virginia, obligating $78M in FY2027 to date, or 34.9% of the state total."
       },
       {
         "heading": "Who are the top federal contractors in West Virginia?",
-        "body": "INTERNATIONAL BUSINESS MACHINES CORPORATION led all contractors performing work in West Virginia with $41.6M in obligations during FY2027 to date."
+        "body": "ACTION FACILITIES MANAGEMENT INC led all contractors performing work in West Virginia with $55.9M in obligations during FY2027 to date."
       }
     ]
   },
   "faq": [
     {
       "q": "How much federal contract money goes to West Virginia?",
-      "a": "Federal agencies obligated $153M to contractors performing work in West Virginia in FY2027 to date, across 803 awards."
+      "a": "Federal agencies obligated $224M to contractors performing work in West Virginia in FY2027 to date, across 875 awards."
     },
     {
       "q": "Which agencies award the most contracts in West Virginia?",
-      "a": "Department of Veterans Affairs is the largest federal buyer in West Virginia, with $52.9M obligated in FY2027 to date."
+      "a": "Department of Justice is the largest federal buyer in West Virginia, with $78M obligated in FY2027 to date."
     },
     {
       "q": "Who are the largest federal contractors in West Virginia?",
-      "a": "INTERNATIONAL BUSINESS MACHINES CORPORATION is the largest federal contractor performing work in West Virginia by obligated dollars in FY2027 to date, with $41.6M."
+      "a": "ACTION FACILITIES MANAGEMENT INC is the largest federal contractor performing work in West Virginia by obligated dollars in FY2027 to date, with $55.9M."
     }
   ],
   "related": [

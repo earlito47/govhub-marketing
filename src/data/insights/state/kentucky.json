@@ -1,20 +1,20 @@
 {
   "pageType": "state",
   "slug": "kentucky",
-  "title": "Kentucky Federal Contracts: $132M in FY2027",
+  "title": "Kentucky Federal Contracts: $142M in FY2027",
   "h1": "Federal Contracts in Kentucky: Spending, Agencies & Vendors",
-  "metaDescription": "Federal agencies obligated $132M to contractors in Kentucky in FY2027 to date. See top buying agencies, top vendors, and industries.",
-  "updated": "2026-12-15",
+  "metaDescription": "Federal agencies obligated $142M to contractors in Kentucky in FY2027 to date. See top buying agencies, top vendors, and industries.",
+  "updated": "2026-12-21",
   "fyWindow": {
     "label": "FY2027 to date",
     "start": "2026-10-01",
-    "end": "2026-12-15"
+    "end": "2026-12-21"
   },
   "stats": {
-    "totalObligations": 132487068.29,
-    "awardCount": 831,
-    "yoyGrowthPct": -98.7,
-    "avgAwardSize": 159431,
+    "totalObligations": 142410127.4,
+    "awardCount": 906,
+    "yoyGrowthPct": -98.6,
+    "avgAwardSize": 157186,
     "smallBusinessSharePct": null
   },
   "charts": [
@@ -28,7 +28,7 @@
           "points": [
             [
               "FY22",
-              11855222524.21
+              11854197905.71
             ],
             [
               "FY23",
@@ -36,7 +36,7 @@
             ],
             [
               "FY24",
-              12307044993.82
+              12307057585.99
             ],
             [
               "FY25",
@@ -44,17 +44,17 @@
             ],
             [
               "FY26",
-              9977055670.15
+              10462482856
             ],
             [
               "FY27",
-              132487068.29
+              142410127.4
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Obligations fell 98.7% year over year, from $10B in FY2026 to $132M in FY2027 to date."
+      "takeaway": "Obligations fell 98.6% year over year, from $10.5B in FY2026 to $142M in FY2027 to date."
     },
     {
       "id": "kentucky-top-agencies",
@@ -70,23 +70,23 @@
             ],
             [
               "Department of Veterans Affairs",
-              41186040.3
+              42722220.49
             ],
             [
               "Department of Justice",
-              15709045.97
+              18621064.52
             ],
             [
               "Department of Agriculture",
-              9564447.56
+              9702909.14
             ],
             [
               "General Services Administration",
-              4373770.01
+              8595499.84
             ],
             [
               "Department of Homeland Security",
-              2485106.37
+              2618764.55
             ],
             [
               "Department of Transportation",
@@ -94,21 +94,21 @@
             ],
             [
               "Department of the Interior",
-              697279.57
+              945565.85
             ],
             [
               "National Aeronautics and Space Administration",
               621216
             ],
             [
-              "Department of Energy",
-              277095.67
+              "Department of Housing and Urban Development",
+              407733.48
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "Department of the Treasury was the top federal buyer in Kentucky, obligating $56.3M (42.5% of the state total)."
+      "takeaway": "Department of the Treasury was the top federal buyer in Kentucky, obligating $56.3M (39.5% of the state total)."
     },
     {
       "id": "kentucky-top-vendors",
@@ -124,15 +124,15 @@
             ],
             [
               "PDS CONSULTANTS, INC",
-              7952638.09
+              8144507.09
+            ],
+            [
+              "UNITED PARCEL SERVICE CO.",
+              7879853.62
             ],
             [
               "UNIVERSITY OF LOUISVILLE",
               7812357.42
-            ],
-            [
-              "UNITED PARCEL SERVICE CO.",
-              7505326.91
             ],
             [
               "STRATEGIC MEDICAL EQUIPMENT SOLUTIONS, LLC",
@@ -143,26 +143,26 @@
               6591284.45
             ],
             [
+              "UNIVERSITY OF KENTUCKY",
+              5808148.14
+            ],
+            [
               "VALOR HEALTHCARE INC",
               4804790.9
             ],
             [
-              "UNIVERSITY OF KENTUCKY",
-              4012421.35
+              "FORGELINE SOLUTIONS, INC.",
+              3287193
             ],
             [
               "INVISIO COMMUNICATIONS INC",
               2610348.82
-            ],
-            [
-              "DISMAS CHARITIES INC",
-              2419813.17
             ]
           ]
         }
       ],
       "unit": "usd",
-      "takeaway": "WIELAND ROLLED PRODUCTS NORTH AMERICA, LLC led all contractors in Kentucky with $53.3M, 40.2% of the state total."
+      "takeaway": "WIELAND ROLLED PRODUCTS NORTH AMERICA, LLC led all contractors in Kentucky with $53.3M, 37.4% of the state total."
     },
     {
       "id": "kentucky-top-naics",
@@ -178,7 +178,11 @@
             ],
             [
               "Ophthalmic Goods Manufacturing",
-              7973778.35
+              8165647.35
+            ],
+            [
+              "General Medical and Surgical Hospitals",
+              8107902.28
             ],
             [
               "Colleges, Universities, and Professional Schools",
@@ -186,31 +190,27 @@
             ],
             [
               "Couriers and Express Delivery Services",
-              7552295.81
+              7926822.52
             ],
             [
               "Process, Physical Distribution, and Logistics Consulting Services",
               7059256.91
             ],
             [
-              "Roasted Nuts and Peanut Butter Manufacturing",
-              6645198.05
+              "Apparel Accessories and Other Apparel Manufacturing",
+              6710970.69
             ],
             [
-              "General Medical and Surgical Hospitals",
-              5910175.49
+              "Roasted Nuts and Peanut Butter Manufacturing",
+              6645198.05
             ],
             [
               "All Other Outpatient Care Centers",
               4804790.9
             ],
             [
-              "Security Guards and Patrol Services",
-              3258837.4
-            ],
-            [
               "Electrical Contractors and Other Wiring Installation Contractors",
-              2823926.47
+              3385225.47
             ]
           ]
         }
@@ -235,10 +235,6 @@
     {
       "label": "Department of Agriculture contracts",
       "href": "/insights/agency/department-of-agriculture/"
-    },
-    {
-      "label": "NAICS 561612: Security Guards and Patrol Services",
-      "href": "/insights/naics/561612/"
     },
     {
       "label": "NAICS 238210: Electrical Contractors and Other Wiring Installation Contractors",
@@ -268,23 +264,23 @@
             "text": "PDS CONSULTANTS, INC",
             "href": "https://www.usaspending.gov/recipient/ce4a7714-d97d-ddd7-307e-6b02b759368b-C/latest/"
           },
-          7952638.09
+          8144507.09
         ],
         [
           3,
+          {
+            "text": "UNITED PARCEL SERVICE CO.",
+            "href": "https://www.usaspending.gov/recipient/a8e90c7c-8175-41a5-b841-5b038f67a07d-C/latest/"
+          },
+          7879853.62
+        ],
+        [
+          4,
           {
             "text": "UNIVERSITY OF LOUISVILLE",
             "href": "https://www.usaspending.gov/recipient/3c9476c3-c39d-74de-31b6-2c9a10197e11-C/latest/"
           },
           7812357.42
-        ],
-        [
-          4,
-          {
-            "text": "UNITED PARCEL SERVICE CO.",
-            "href": "https://www.usaspending.gov/recipient/a8e90c7c-8175-41a5-b841-5b038f67a07d-C/latest/"
-          },
-          7505326.91
         ],
         [
           5,
@@ -305,34 +301,34 @@
         [
           7,
           {
+            "text": "UNIVERSITY OF KENTUCKY",
+            "href": "https://www.usaspending.gov/recipient/a57786e2-7699-a2d8-7b33-6a621d5c9654-C/latest/"
+          },
+          5808148.14
+        ],
+        [
+          8,
+          {
             "text": "VALOR HEALTHCARE INC",
             "href": "https://www.usaspending.gov/recipient/df822c86-4385-9615-7abf-ce7dec0f7b3c-C/latest/"
           },
           4804790.9
         ],
         [
-          8,
+          9,
           {
-            "text": "UNIVERSITY OF KENTUCKY",
-            "href": "https://www.usaspending.gov/recipient/a57786e2-7699-a2d8-7b33-6a621d5c9654-C/latest/"
+            "text": "FORGELINE SOLUTIONS, INC.",
+            "href": "https://www.usaspending.gov/recipient/e64b3a46-a764-d54e-67eb-3b4aedc8a17c-C/latest/"
           },
-          4012421.35
+          3287193
         ],
         [
-          9,
+          10,
           {
             "text": "INVISIO COMMUNICATIONS INC",
             "href": "https://www.usaspending.gov/recipient/d321ad0b-9d16-dc94-b5a9-25336e574553-C/latest/"
           },
           2610348.82
-        ],
-        [
-          10,
-          {
-            "text": "DISMAS CHARITIES INC",
-            "href": "https://www.usaspending.gov/recipient/2df3efb5-a82f-690f-d027-cd1964a46c6a-C/latest/"
-          },
-          2419813.17
         ]
       ]
     },
@@ -360,7 +356,7 @@
             "text": "INSIGHTS TRAINING GROUP, LLC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_1605JE21C0009_1605_-NONE-_-NONE-/"
           },
-          57158612.69,
+          57289613.51,
           "Department of Labor"
         ],
         [
@@ -537,6 +533,15 @@
         [
           22,
           {
+            "text": "FORGELINE SOLUTIONS, INC.",
+            "href": "https://www.usaspending.gov/award/CONT_AWD_47QFNA25F0009_4732_47QFNA24A0003_4732/"
+          },
+          4930830.25,
+          "General Services Administration"
+        ],
+        [
+          23,
+          {
             "text": "VALOR HEALTHCARE INC",
             "href": "https://www.usaspending.gov/award/CONT_AWD_36C24927N0163_3600_36C24921D0014_3600/"
           },
@@ -544,22 +549,13 @@
           "Department of Veterans Affairs"
         ],
         [
-          23,
+          24,
           {
             "text": "EDWARD HOLMES, INC.",
             "href": "https://www.usaspending.gov/award/CONT_AWD_89303322CEM000095_8900_-NONE-_-NONE-/"
           },
           4659947,
           "Department of Energy"
-        ],
-        [
-          24,
-          {
-            "text": "PDS CONSULTANTS, INC",
-            "href": "https://www.usaspending.gov/award/CONT_AWD_36C24126N0577_3600_36C24126D0018_3600/"
-          },
-          4506650,
-          "Department of Veterans Affairs"
         ],
         [
           25,
@@ -574,11 +570,11 @@
     }
   ],
   "narrative": {
-    "intro": "In FY2027 to date, federal agencies obligated $132M across 831 contract awards. That is down 98.7% year over year. The average award size was $159K.",
+    "intro": "In FY2027 to date, federal agencies obligated $142M across 906 contract awards. That is down 98.6% year over year. The average award size was $157K.",
     "sections": [
       {
         "heading": "Which agencies award the most contracts in Kentucky?",
-        "body": "Department of the Treasury was the largest federal buyer in Kentucky, obligating $56.3M in FY2027 to date, or 42.5% of the state total."
+        "body": "Department of the Treasury was the largest federal buyer in Kentucky, obligating $56.3M in FY2027 to date, or 39.5% of the state total."
       },
       {
         "heading": "Who are the top federal contractors in Kentucky?",
@@ -589,7 +585,7 @@
   "faq": [
     {
       "q": "How much federal contract money goes to Kentucky?",
-      "a": "Federal agencies obligated $132M to contractors performing work in Kentucky in FY2027 to date, across 831 awards."
+      "a": "Federal agencies obligated $142M to contractors performing work in Kentucky in FY2027 to date, across 906 awards."
     },
     {
       "q": "Which agencies award the most contracts in Kentucky?",
