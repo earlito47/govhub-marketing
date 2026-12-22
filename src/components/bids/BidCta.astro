@@ -18,6 +18,11 @@
  *
  * gh_cta=bid_forms when the card offers the files, bid_alerts otherwise; the
  * card-seen event in BidPage reads #gate-heading.
+ *
+ * rel="nofollow": the link is unique to each bid (its id and title ride
+ * along), so crawlers followed thousands of noindexed sign-up pages on
+ * app.govhub.online (Ahrefs counted 1,050, 2026-12-22). Nofollow tells them
+ * not to spend the crawl there.
  */
 interface Props {
   href: string;
@@ -68,7 +73,7 @@ const lines = files
   <ul class="cta-lines">
     {lines.filter((l): l is string => !!l).map((l) => <li>{l}</li>)}
   </ul>
-  <a class="btn primary" href={href}>{files ? 'Start free trial and download' : 'Start free trial'}</a>
+  <a class="btn primary" href={href} rel="nofollow">{files ? 'Start free trial and download' : 'Start free trial'}</a>
   <p class="cta-fine">A free plan stays on after the trial.</p>
 </section>
 
