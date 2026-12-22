@@ -31,7 +31,7 @@ const bidsLink = bidsHub
 
 <InsightsLayout
   title={page.title}
-  noindex={page.noindex}
+  noindex={page.noindex ? 'follow' : false}
   description={page.metaDescription}
   dataset={{
     name: `Federal contract obligations: ${stateLabel}`,

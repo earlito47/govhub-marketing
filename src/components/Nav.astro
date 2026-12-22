@@ -26,8 +26,10 @@ const links = [
       </ul>
     </nav>
     <div class="actions">
-      <a class="signin" href={SIGNIN_URL}>Sign in</a>
-      <a class="cta" href={SIGNUP_URL}>Start free trial</a>
+      {/* rel="nofollow" on links into the app: its sign-in and sign-up screens
+          are noindex and have nothing for a crawler (see BidCta.astro). */}
+      <a class="signin" href={SIGNIN_URL} rel="nofollow">Sign in</a>
+      <a class="cta" href={SIGNUP_URL} rel="nofollow">Start free trial</a>
       <button
         class="menu-toggle"
         type="button"
@@ -45,9 +47,9 @@ const links = [
       {links.map((l) => (
         <li><a href={l.href}>{l.label}</a></li>
       ))}
-      <li><a href={SIGNIN_URL}>Sign in</a></li>
+      <li><a href={SIGNIN_URL} rel="nofollow">Sign in</a></li>
     </ul>
-    <a class="cta menu-cta" href={SIGNUP_URL}>Start free trial</a>
+    <a class="cta menu-cta" href={SIGNUP_URL} rel="nofollow">Start free trial</a>
   </div>
 </header>
 

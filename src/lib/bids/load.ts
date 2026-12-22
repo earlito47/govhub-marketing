@@ -965,6 +965,23 @@ export function bidLastmod(b: Bid, builtAt: Date): string | null {
   return appeared === null ? null : new Date(appeared).toISOString();
 }
 
+/**
+ * When the bid page template last changed what every bid page says: the deploy
+ * of 2026-12-19 (PR 173) that added the agency's description, the posted date,
+ * the contracting office, past awards and "Before you bid". A bid page's
+ * <lastmod> and dateModified are never older than this, so search engines
+ * re-read pages that really did change; a bid list's are not (its list did not
+ * change), which is why listLastmod reads bidLastmod. Move it forward only for
+ * a change that alters the content of every bid page, not for styling.
+ */
+export const BID_PAGE_REVISED = '2026-12-20T00:33:02.000Z';
+
+/** The bid page's own <lastmod>: when the bid changed (bidLastmod) or the page template did (BID_PAGE_REVISED), whichever is later. */
+export function bidPageLastmod(b: Bid, builtAt: Date): string {
+  const own = bidLastmod(b, builtAt);
+  return own && own > BID_PAGE_REVISED ? own : BID_PAGE_REVISED;
+}
+
 /** Appeared (appearedAt) within FRESH_DAYS of the build, still open, and indexable. */
 export function isFresh(b: Bid, builtAt: Date): boolean {
   const appeared = appearedAt(b, builtAt.getTime());

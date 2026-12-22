@@ -54,4 +54,6 @@ child.on('close', async (code, signal) => {
     );
   }
   process.exitCode = signal ? 1 : (code ?? 1);
+  // Date each sitemap part by when its file changed (scripts/sitemap-lastmod.mjs).
+  if (process.exitCode === 0) await (await import('./sitemap-lastmod.mjs')).main();
 });
