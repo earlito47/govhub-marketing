@@ -1,9 +1,12 @@
 ---
 import { SIGNUP_URL } from '../config';
+import AbText from './AbText.astro';
+import type { Copy } from '../lib/ab';
 
 interface Props {
   heading: string;
-  sub?: string;
+  /** A string, or cardTrial(control, test) when it states the trial's terms (src/lib/ab.ts). */
+  sub?: Copy;
   primaryHref?: string;
   primaryLabel?: string;
   secondaryHref?: string;
@@ -23,14 +26,14 @@ const {
 <section class="cta-band">
   <div class="inner">
     <h2>{heading}</h2>
-    {sub && <p>{sub}</p>}
+    {sub && <p><AbText copy={sub} /></p>}
     <div class="buttons">
       <a class="primary" href={primaryHref}>{primaryLabel}</a>
       {secondaryHref && secondaryLabel && (
         <a class="secondary" href={secondaryHref}>{secondaryLabel}</a>
       )}
     </div>
-    <p class="trust">No credit card required · 14-day free trial</p>
+    <p class="trust"><AbText test="7-day free trial · Cancel anytime">No credit card required · 14-day free trial</AbText></p>
   </div>
 </section>
 

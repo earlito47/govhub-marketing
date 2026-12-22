@@ -13,8 +13,9 @@ import FAQSchema from '../components/seo/FAQSchema.astro';
 import CTABand from '../components/CTABand.astro';
 import Icon from '../components/Icon.astro';
 import { PRIMARY_KEYWORD, SIGNUP_URL, TRIAL_DAYS } from '../config';
-import { PRICE_RANGE, formatUsd } from '../data/pricing';
+import { CARD_TRIAL_DAYS, PRICE_RANGE, formatUsd } from '../data/pricing';
 import { faqsForPage } from '../data/faqs';
+import { cardTrial } from '../lib/ab';
 
 // Primary term is single-sourced — see src/config.ts PRIMARY_KEYWORD.
 // <title> keeps the exact-match phrase; the H1 carries it inside a real pitch.
@@ -64,7 +65,8 @@ const steps = [
 
 const stats = [
   { value: `${formatUsd(PRICE_RANGE.low)}/mo`, label: 'Starting price' },
-  { value: `${TRIAL_DAYS} days`, label: 'Free trial, no card' },
+  // The card-trial-7d test group (src/lib/ab.ts) adds a card for a 7-day trial.
+  { value: cardTrial(`${TRIAL_DAYS} days`, `${CARD_TRIAL_DAYS} days`), label: cardTrial('Free trial, no card', 'Free trial, cancel anytime') },
   { value: 'Federal · state · local', label: 'Solicitations supported' },
 ];
 
@@ -218,7 +220,10 @@ const homeFaqs = faqsForPage('/');
 
     <CTABand
       heading="Dig up your next contract."
-      sub="14 days free, no card, your first proposal is ready before the trial ends."
+      sub={cardTrial(
+        '14 days free, no card, your first proposal is ready before the trial ends.',
+        '7 days free, cancel anytime, your first proposal is ready before the trial ends.',
+      )}
       secondaryHref="/pricing/"
       secondaryLabel="See pricing"
     />

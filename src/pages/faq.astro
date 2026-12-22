@@ -5,6 +5,7 @@ import { faqs } from '../data/faqs';
 import { faqPages } from '../data/faqPages';
 import PageHero from '../components/PageHero.astro';
 import CTABand from '../components/CTABand.astro';
+import { cardTrial } from '../lib/ab';
 ---
 
 <BaseLayout
@@ -37,7 +38,10 @@ import CTABand from '../components/CTABand.astro';
 
     <CTABand
       heading="Answered everything? Try it on a real RFP."
-      sub="Start a free 14-day trial and see the first draft on your own solicitation."
+      sub={cardTrial(
+        'Start a free 14-day trial and see the first draft on your own solicitation.',
+        'Start a free 7-day trial and see the first draft on your own solicitation.',
+      )}
       secondaryHref="/pricing/"
       secondaryLabel="See pricing"
     />

@@ -95,7 +95,7 @@ Every commercial email, from every domain and tool:
 
 ## 7. Refunds
 
-Policy: Terms section 5. 7-day money-back guarantee on the first payment (once per customer; a first payment made before December 17, 2026 keeps 30 days); full refund of an annual renewal if asked within 14 days of the charge; otherwise discretionary.
+Policy: Terms section 5. 7-day money-back guarantee on the first payment (once per customer; a first payment made before December 17, 2026 keeps 30 days); full refund of an annual renewal if asked within 14 days of the charge; otherwise discretionary. A trial that started with a card and was not cancelled (Terms section 3, since December 22, 2026) makes its first payment when the trial ends; that is a first payment under the guarantee.
 
 1. Requests arrive at support@govhub.online, usually from the "Request a refund by email" button in billing, with the account email and plan filled in.
 2. Check the date of the charge in Stripe (Customers, search the email, Payments).

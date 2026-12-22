@@ -269,16 +269,27 @@ const { enabled } = Astro.props;
      *   variant:    sha1("<flag>.<id>variant")[0:15] / 0xfffffffffffffff, then
      *               the first variant whose [min, max) range holds it.
      * AB_TESTS must match the flag in PostHog: same keys, rollout and split,
-     * in the same order. If they drift, bid pages send ab_variant_mismatch.
+     * in the same order. If they drift, www shows a visitor one variant and
+     * PostHog files them under the other.
      *
      * Who is in: only visitors PostHog would record. Bots, opt-outs and
      * previews (SEND false) always get control; on a preview, ?ab=test or
      * ?ab=control picks a variant to look at.
+     *
+     * Copy that differs by variant: src/lib/ab.ts and AbText.astro, with the
+     * CSS at the end of this file. Nothing on www calls getFeatureFlag or
+     * records an exposure for these; that is the app's job.
      * ---------------------------------------------------------------- */
-    /* None running. bid-trial-card (Dec 3 to Dec 17, 2026: the bid page
-       trial card under the summary or after the details) ended when the
-       card under the summary became the page for everyone. */
-    var AB_TESTS = {};
+    /* card-trial-7d (from Dec 22, 2026; new signups only). control: the free
+       14-day trial, no card, Free after it. test: a card to start, 7 days of
+       Solo free, then $129/month unless cancelled first. www shows each group
+       the trial it will get (AbText); the app's signup page records the
+       exposure. Ended: bid-trial-card (Dec 3 to Dec 17, 2026: the bid page
+       trial card under the summary or after the details), when the card
+       under the summary became the page for everyone. */
+    var AB_TESTS = {
+      'card-trial-7d': { rollout: 100, variants: [['control', 50], ['test', 50]] },
+    };
     function rol(x, n) { return (x << n) | (x >>> (32 - n)); }
     /* SHA-1, hex. Synchronous because the variant is needed before paint
        (crypto.subtle is async). Checked against Node's sha1 on 6,000 strings. */
@@ -492,11 +503,39 @@ const { enabled } = Astro.props;
       };
     }
     window.gh.ctaClickProps = ctaClickProps;
+    /* The button's words as shown. innerText leaves out CSS-generated text,
+       so a label swapped by AbText (src/lib/ab.ts) is read from its
+       attribute for a visitor in that test's test group. */
+    function shownText(a) {
+      if (!a.querySelector('.ab-text')) return a.innerText || a.textContent;
+      var c = a.cloneNode(true), swaps = c.querySelectorAll('.ab-text');
+      for (var i = 0; i < swaps.length; i++) {
+        if (AB[swaps[i].getAttribute('data-ab-flag')] === 'test') swaps[i].textContent = swaps[i].getAttribute('data-ab-test');
+      }
+      return c.textContent;
+    }
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!a) return;
-      var props = ctaClickProps(a.href, location.pathname, a.innerText || a.textContent);
+      var props = ctaClickProps(a.href, location.pathname, shownText(a));
       if (props) track('signup_cta_click', props);
     }, true);
   })();
 </script>
+
+<style is:global>
+  /* A/B copy swaps (src/lib/ab.ts, AbText.astro), applied before first paint:
+     9b above sets <html data-ab-<flag>> in the head, ahead of the body. The
+     control wording is the HTML text; for the test group it is hidden and the
+     test wording (only in data-ab-test) is drawn in its place, inline, in the
+     surrounding font, color and case. A flag that swaps copy needs these
+     rules with its own name. */
+  html[data-ab-card-trial-7d='test'] .ab-text[data-ab-flag='card-trial-7d'] > .ab-c,
+  html[data-ab-card-trial-7d='test'] [data-ab-control-only='card-trial-7d'],
+  html:not([data-ab-card-trial-7d='test']) [data-ab-test-only='card-trial-7d'] {
+    display: none;
+  }
+  html[data-ab-card-trial-7d='test'] .ab-text[data-ab-flag='card-trial-7d']::after {
+    content: attr(data-ab-test);
+  }
+</style>
