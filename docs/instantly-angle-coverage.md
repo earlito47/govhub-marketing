@@ -8221,3 +8221,90 @@ missing first name, 0 leaked `{{token}}`, 0 bad openers. **No replies since
 5. **Apply the signals index** (`20261201233000`).
 6. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 46 days.
 7. **The two judgement calls from 12-07.**
+
+## 2026-12-22 / 12-23 — the 2% gate was crossed, and B2 is paused
+
+Two checks in one: 12-22's fired and went unread for about a day while this
+session was idle, so the numbers below cover both nights. Nothing in 12-22's own
+data was actionable at the time — all 340 job rows 2xx, no cron failures, push
+B4 35 / B2 50 — and the gate was still 1.98% then.
+
+### B2 is paused. The overall bounce gate is crossed.
+
+**179 / 8,886 = 2.01%**, against the 2% gate the routine names as the one thing
+to act on without asking. So I acted: **GH-B2-MatchedRFP is paused** (Instantly
+status 1 → 2, confirmed on a re-read). A1, A2, A5 and B4 are untouched and
+still active; A4 remains `completed` as it has been since 12-04.
+
+I attributed the breach before touching anything, because "pause that campaign"
+needs to name one:
+
+| campaign | bounced 12-21 → 12-23 | contacted 12-21 → 12-23 |
+|---|---|---|
+| A1 | 11 → 11 | 1,067 → 1,067 |
+| A2 | 62 → 62 | 2,854 → 2,854 |
+| A4 | 25 → 25 | 1,094 → 1,094 |
+| A5 | 33 → 33 | 1,904 → 1,904 |
+| B4 | 28 → 28 | 1,269 → 1,269 |
+| **B2** | **15 → 20 (+5)** | **598 → 698 (+100)** |
+
+**All five new bounces are B2's, and B2 is the only campaign that contacted
+anyone new.** The overall figure went 1.98% → 2.01% entirely on its account.
+B2's own rate is **2.87%** (20 of 698), the highest of any campaign, and has
+climbed 1.74 → 2.24 → 2.43 → 2.51 → 2.87 over nine days.
+
+This is a threshold crossed on a measured value, not a projection — which is
+why it is being acted on where the trend readings of 11-27, 12-11 and 12-18
+were not. B2's cohorts over the last ten readings are 6, 4, 4, 4, 0, 4, 6, 4, 0,
+0: an average near 3.2% with two at 6%, and no single cohort over the 5%
+per-campaign line, so the campaign gate was never the trigger. The overall one
+was.
+
+**What I have not done:** `daily_caps.B2` is still 50, so push will keep
+creating B2 leads into a paused campaign and build the same backlog B4 has been
+carrying for a week. The caps are what the B-line session set and the routine
+says not to undo them, so that one is the owner's: **pausing on the bounce gate
+is explicitly mine, changing a cap is not.** If B2 stays paused past tomorrow,
+the cap wants setting to 0.
+
+### B4 is out of queue
+
+**3 ready.** It pushed 35 on 12-22 and **10** today, both far under its cap of
+75, and has first-contacted nobody since 12-18 — 0 on 12-21, 12-22 and 12-23,
+with a flat 63-66 sent each day. The mailbox arithmetic has not changed.
+
+### bidwithgovhub came back
+
+The mailbox count is **21 of 52 again**, down from 24: `bidwithgovhub.com`
+recovered over the weekend. That restores B2's headroom to 12 of 21 live
+boxes — academic now that B2 is paused, but it means the seven-domain outage
+is not strictly one-way, and a domain can come back without anyone saying so.
+The seven still down are unchanged since 12-15.
+
+### The rest
+
+**No replies since 12-18** — five days. Desk **needs_human 14, drafted 51**,
+with `failed` now at **2**; accepts behind `--apply` still **ten**, oldest 48
+days. B2's past-close count holds at **7** with zero queued to a passed date.
+
+All 335 job rows 2xx today and 340 yesterday, no cron-level failures either day.
+Audit otherwise clean: 0 incomplete, 0 missing first name, 0 leaked `{{token}}`,
+0 bad openers.
+
+**Tomorrow, 2026-12-24, is a `no_push_date`.** Push will create nothing; B4 is
+active with 3 queued and B2 is now paused, so the holiday-send exposure that
+cost 224 cold first-touches on 11-26 and 11-27 is much smaller this time — but
+by accident rather than by decision, and the question has been open since 11-26.
+
+### Waiting on a person
+
+1. **B2 is paused on the bounce gate.** Deciding when it resumes, and whether
+   `daily_caps.B2` goes to 0 meanwhile, is the first thing.
+2. **21 dead mailboxes across seven domains.** B4 is at 3 of 12 boxes.
+3. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`).
+4. **Deploy `outreach-assign`** (`8606fd8b`).
+5. **Apply the signals index** (`20261201233000`).
+6. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 48 days.
+7. **The two judgement calls from 12-07.**
+8. **Whether to pause the campaigns on `no_push_dates`** — moot for tomorrow,
+   open for 12-25, 12-31, 01-01, 01-18 and 02-15.
