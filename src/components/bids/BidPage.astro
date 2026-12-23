@@ -36,7 +36,7 @@ import type { Bid, BidIndex } from '../../lib/bids/load';
 import {
   INSIGHTS_NAICS_CODES,
   appearedAt,
-  bidLastmod,
+  bidPageLastmod,
   bidTitleTag,
   categoryName,
   categoryPhrase,
@@ -173,7 +173,7 @@ const naicsLabel = bid.federal ? (naicsShown.length > 1 ? 'NAICS codes' : 'NAICS
   title={title}
   description={description}
   noindex={bid.indexable ? false : 'follow'}
-  lastmod={bidLastmod(bid, index.builtAt)}
+  lastmod={bidPageLastmod(bid, index.builtAt)}
   datePublished={appeared === null ? null : new Date(appeared).toISOString()}
   fresh={isFresh(bid, index.builtAt)}
   demoBadge={false}
