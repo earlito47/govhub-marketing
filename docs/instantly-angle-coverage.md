@@ -8308,3 +8308,105 @@ by accident rather than by decision, and the question has been open since 11-26.
 7. **The two judgement calls from 12-07.**
 8. **Whether to pause the campaigns on `no_push_dates`** — moot for tomorrow,
    open for 12-25, 12-31, 01-01, 01-18 and 02-15.
+
+## 2026-12-24 — the gate is still breached, and pausing cannot fix it
+
+Christmas Eve, a `no_push_date`. Push created nothing (three runs, all
+`{"pushed":0,"note":"holiday (no_push_dates)"}`), and **the B2 pause is
+working**: B2 first-contacted nobody today, against 50 a day before it.
+
+### The overall rate went up, not down, and that is the point
+
+**180 / 8,904 = 2.02%**, against 2.01% last night. B2 is paused and the number
+still rose.
+
+That is not a failure of the pause, it is the shape of the measure. **The gate
+is a lifetime ratio and pausing cannot lower it.** Pausing stops new first
+touches, which freezes the denominator, while late bounces from people already
+contacted keep arriving — so the measured rate drifts *up*. Nothing I can do
+tonight moves it down; only contacting more good addresses does, by growing the
+denominator.
+
+What the pause does do, and what the gate is actually for, is stop the inflow of
+bad addresses. That was right for B2: its own rate is **2.87%** and its recent
+cohorts ran 4-6%. It is not right for B4, and this is the number that settles
+it:
+
+| B4 cohort | leads | bounced |
+|---|---|---|
+| 12-11 → 12-23, nine cohorts | **496** | **0** |
+
+**Zero bounces in 496 leads.** B4's 2.25% lifetime figure is entirely its early
+cohorts — 11-12 came in at 6.67% — and nothing it has sent in two weeks has
+bounced at all. Pausing it would stop the cleanest sending in the programme to
+improve a number it is not driving, and would push the overall rate further up
+by freezing another denominator.
+
+**So: no further pause. B2 stays paused, B4 stays running, and I am saying
+plainly that the gate will not come back under 2% by anything in my reach.** It
+recovers when clean contacts accumulate, which needs the mailboxes back.
+
+If the intent behind the 2% gate was "stop sending when the list goes bad", the
+measure that tracks that is the per-cohort rate, not the lifetime one — B2's
+cohorts told the story nine days before the lifetime figure crossed, and B4's
+say it is fine today while its lifetime figure says otherwise. Worth considering
+whether the gate should read cohorts.
+
+### B4 first-emailed 18 people on Christmas Eve
+
+Sent 60, first-contacted **18**. Push honoured the holiday and the campaign did
+not, which is the same split as 11-26 and 11-27 — just 18 people this time
+rather than 112, because B4 is nearly out of queue (**6 ready**). The
+holiday-pause question has been open since 11-26 and the next dates are 12-25,
+12-31, 01-01, 01-18 and 02-15.
+
+### A tenth autoresponder shape, and it is seasonal
+
+> *"The offices are closed from December 21 - January 1. We will reopen at
+> 8:30am on January 4."*
+
+Flagged `human_reply = true`. None of the nine patterns in `AUTO_BODY` reach it,
+and the reason is worth keeping: every one of them describes a **person** being
+away, delegating, changing an address, acknowledging receipt or announcing a
+delay. A closed office is none of those — it is the firm itself shut, with
+nobody named.
+
+Added `(office|offices) (are|is|will be) closed (from|until|through|for|on|
+between)` and `will reopen (on|at)`, both requiring the range or the reopening
+so that "our office is closed today, but yes — send the list" stays human; that
+is the negative control. Fixed now rather than in January because a fortnight of
+holidays is still to run.
+
+Swept over all 188 stored replies: **three rows flip, no false positives** —
+today's, plus the auto-acknowledgement and the address change already recorded
+as deploy-only. All three sit inside or keep re-entering the classifier's
+three-day re-read window, so none can be hand-corrected durably. Reported human
+replies **106, true 103**. Committed `cc3af17`, 32 cases, 27/27 guards.
+
+### The rest
+
+`opportunities_3` took a **`WORKER_RESOURCE_LIMIT`** at 03:45 and **its guarded
+retry succeeded at 03:53** — second time this week, self-healed both times. No
+cron-level failures. Audit otherwise clean: 0 incomplete, 0 missing first name,
+0 leaked `{{token}}`, 0 bad openers.
+
+Per campaign: A1 1.03%, A2 2.17%, A4 2.29%, A5 1.73%, **B4 2.25%**, **B2 2.87%
+(paused)**. Queues B4 **6**, B2 **133**. Desk **needs_human 14, drafted 51**,
+`failed` now **3**; accepts behind `--apply` still **ten**, oldest 49 days.
+
+### Waiting on a person
+
+1. **B2 is paused.** When it resumes, and whether `daily_caps.B2` goes to 0
+   meanwhile — push will refill it into a paused campaign on the next send day.
+2. **Whether the 2% gate should read per-cohort rather than lifetime.** Tonight
+   is the case for it: the lifetime figure says pause B4, its cohorts say B4 is
+   the cleanest thing running.
+3. **21 dead mailboxes across seven domains.** The only thing that brings the
+   overall rate down is clean sending, and that needs the boxes.
+4. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`, `cc3af17`)
+   — three mis-flagged replies now, none fixable any other way.
+5. **Deploy `outreach-assign`** (`8606fd8b`).
+6. **Apply the signals index** (`20261201233000`).
+7. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 49 days.
+8. **Whether to pause the campaigns on `no_push_dates`** — 18 people today;
+   12-25 is tomorrow.
