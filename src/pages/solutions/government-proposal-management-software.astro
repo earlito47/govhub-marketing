@@ -14,6 +14,8 @@ import PageHero from '../../components/PageHero.astro';
 import Tldr from '../../components/Tldr.astro';
 import { getSolution } from '../../data/solutions';
 import { PLANS, formatUsd, proposalsLabel } from '../../data/pricing';
+import AbText from '../../components/AbText.astro';
+import { cardTrial } from '../../lib/ab';
 
 const solution = getSolution('government-proposal-management-software')!;
 
@@ -230,8 +232,8 @@ const faqs = [
 
       <h2>Pricing</h2>
       <p>
-        Published prices, monthly or annual, with a 14-day free trial and no
-        credit card:
+        <AbText test="Published prices, monthly or annual, with a 7-day free trial you can cancel anytime:">Published prices, monthly or annual, with a 14-day free trial and no
+        credit card:</AbText>
       </p>
       <ul>
         {PLANS.map((p) => (
@@ -247,7 +249,10 @@ const faqs = [
 
     <CTABand
       heading="Run your next government proposal in GovHub"
-      sub="Upload the RFP and get the requirements, compliance matrix and a first draft. 14-day free trial, no credit card."
+      sub={cardTrial(
+        'Upload the RFP and get the requirements, compliance matrix and a first draft. 14-day free trial, no credit card.',
+        'Upload the RFP and get the requirements, compliance matrix and a first draft. 7-day free trial, cancel anytime.',
+      )}
       secondaryHref="/solutions/compliance-matrix-generator/"
       secondaryLabel="Try the free compliance matrix tool"
     />

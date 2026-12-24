@@ -1,7 +1,11 @@
 ---
+import AbText from './AbText.astro';
+import type { Copy } from '../lib/ab';
+
 interface Stat {
-  value: string;
-  label: string;
+  /** Strings, or cardTrial(control, test) for the trial's terms (src/lib/ab.ts). */
+  value: Copy;
+  label: Copy;
 }
 
 interface Props {
@@ -14,8 +18,8 @@ const { stats } = Astro.props;
 <div class="stat-row">
   {stats.map((s) => (
     <div class="stat">
-      <span class="value">{s.value}</span>
-      <span class="label">{s.label}</span>
+      <span class="value"><AbText copy={s.value} /></span>
+      <span class="label"><AbText copy={s.label} /></span>
     </div>
   ))}
 </div>

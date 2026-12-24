@@ -2,13 +2,19 @@
 /**
  * Renders both the visual FAQ accordion AND the FAQPage JSON-LD from
  * a single source of truth. Never let the two drift.
+ *
+ * An answer that states the trial's terms can be cardTrial(control, test)
+ * (src/lib/ab.ts): the HTML and the JSON-LD carry the control answer, and
+ * the card-trial-7d test group reads the test one.
  */
 
 import SchemaOrg from './SchemaOrg.astro';
+import AbText from '../AbText.astro';
+import { controlCopy, type Copy } from '../../lib/ab';
 
 interface FAQ {
   question: string;
-  answer: string;
+  answer: Copy;
 }
 
 interface Props {
@@ -23,7 +29,7 @@ const mainEntity = faqs.map((f) => ({
   name: f.question,
   acceptedAnswer: {
     '@type': 'Answer',
-    text: f.answer,
+    text: controlCopy(f.answer),
   },
 }));
 ---
@@ -37,7 +43,7 @@ const mainEntity = faqs.map((f) => ({
       <details>
         <summary>{f.question}</summary>
         <div class="answer">
-          <p>{f.answer}</p>
+          <p><AbText copy={f.answer} /></p>
         </div>
       </details>
     ))}

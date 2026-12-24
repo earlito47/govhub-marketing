@@ -1,6 +1,9 @@
+import { cardTrial, type Copy } from '../lib/ab';
+
 export interface FAQ {
   question: string;
-  answer: string;
+  /** cardTrial(control, test) when it states the trial's terms (src/lib/ab.ts). */
+  answer: Copy;
   category?: string;
   /**
    * Pathnames whose FAQ block should surface this question (for on-page FAQPage
@@ -65,8 +68,10 @@ export const faqs: FAQ[] = [
   {
     category: 'Pricing',
     question: 'How much does government proposal software cost?',
-    answer:
+    answer: cardTrial(
       'GovHub plans run from $129/month (Solo) to $699/month (Team), with a $349/month Pro plan for teams responding regularly. Every plan includes a 14-day free trial, no credit card required. Many general-purpose RFP platforms are enterprise-priced with seat minimums.',
+      'GovHub plans run from $129/month (Solo) to $699/month (Team), with a $349/month Pro plan for teams responding regularly. New accounts can try Solo free for 7 days and pay nothing if they cancel before then. Many general-purpose RFP platforms are enterprise-priced with seat minimums.',
+    ),
     pages: ['/', '/pricing/'],
   },
   {

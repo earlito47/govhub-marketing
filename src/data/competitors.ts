@@ -10,6 +10,8 @@
 // named, not quoted. Each entry's `reviewed` date is when its facts were last
 // checked; the build warns when it is missing or over 120 days old.
 
+import { cardTrial, type Copy } from '../lib/ab';
+
 export interface Competitor {
   slug: string;
   name: string;
@@ -30,7 +32,8 @@ export interface Competitor {
   weaknesses: string[]; // sourced from actual reviews, not invented
   comparisonPoints: {
     label: string;
-    govhub: string;
+    /** cardTrial(control, test) when it states GovHub's trial (src/lib/ab.ts). */
+    govhub: Copy;
     competitor: string;
   }[];
   faqs: { question: string; answer: string }[];
@@ -218,7 +221,7 @@ export const competitors: Competitor[] = [
       { label: 'Bid summaries', govhub: 'A plain-English AI summary of every bid', competitor: 'Not offered' },
       { label: 'Proposal writing and scoring', govhub: 'A full draft, scored against the evaluation criteria', competitor: 'Not offered' },
       { label: 'Form filling', govhub: 'SF-33, SF-1449, reps and certs from your company profile', competitor: 'Not offered' },
-      { label: 'Pricing', govhub: 'Published tiers, the same price nationwide, 14-day free trial', competitor: 'Free for member agencies; $100 to $330/month by state coverage' },
+      { label: 'Pricing', govhub: cardTrial('Published tiers, the same price nationwide, 14-day free trial', 'Published tiers, the same price nationwide, 7-day free trial'), competitor: 'Free for member agencies; $100 to $330/month by state coverage' },
     ],
     faqs: [
       {
@@ -270,7 +273,7 @@ export const competitors: Competitor[] = [
       { label: 'Proposal writing', govhub: 'A full draft against the solicitation, in your firm’s voice', competitor: 'Outlines, compliance checklists and cover letters' },
       { label: 'Proposal scoring', govhub: 'Scored against the evaluation criteria before you submit', competitor: 'Not offered' },
       { label: 'Form filling', govhub: 'SF-33, SF-1449, reps and certs from your company profile', competitor: 'Not offered' },
-      { label: 'Pricing', govhub: 'Published tiers, 14-day free trial', competitor: 'Annual plans, quoted by sales' },
+      { label: 'Pricing', govhub: cardTrial('Published tiers, 14-day free trial', 'Published tiers, 7-day free trial'), competitor: 'Annual plans, quoted by sales' },
     ],
     faqs: [
       {
@@ -329,7 +332,7 @@ export const competitors: Competitor[] = [
       { label: 'Matching and bid briefs', govhub: 'Ranked against your NAICS codes, states and set-asides, with a summary of each bid', competitor: 'AI matching, AI bid briefs and a bid/no-bid suggestion (100 AI-analyzed bids a year on Pro Plus AI)' },
       { label: 'Proposal writing and scoring', govhub: 'A full draft, scored against the evaluation criteria', competitor: 'Not offered' },
       { label: 'Form filling', govhub: 'SF-33, SF-1449, reps and certs from your company profile', competitor: 'Not offered' },
-      { label: 'Pricing', govhub: 'Published monthly tiers, 14-day free trial', competitor: '$547 or $897 a year; bidding on PlanetBids agency projects is free' },
+      { label: 'Pricing', govhub: cardTrial('Published monthly tiers, 14-day free trial', 'Published monthly tiers, 7-day free trial'), competitor: '$547 or $897 a year; bidding on PlanetBids agency projects is free' },
     ],
     faqs: [
       {
@@ -394,7 +397,7 @@ export const competitors: Competitor[] = [
       { label: 'Submitting the bid', govhub: 'Not offered: you submit on the agency portal', competitor: 'eBidding to agencies on its network' },
       { label: 'Proposal writing and scoring', govhub: 'A full draft, scored against the evaluation criteria', competitor: 'Not offered; bid templates you build yourself' },
       { label: 'Form filling', govhub: 'SF-33, SF-1449, reps and certs from your company profile', competitor: 'Not offered' },
-      { label: 'Pricing', govhub: 'Published tiers, the same price nationwide, 14-day free trial', competitor: 'Free for one agency; $60/year a county to $2,699/year nationwide' },
+      { label: 'Pricing', govhub: cardTrial('Published tiers, the same price nationwide, 14-day free trial', 'Published tiers, the same price nationwide, 7-day free trial'), competitor: 'Free for one agency; $60/year a county to $2,699/year nationwide' },
     ],
     faqs: [
       {
@@ -638,7 +641,7 @@ export const competitors: Competitor[] = [
       { label: 'Finding open bids', govhub: 'Federal, state and local bids, matched to your NAICS codes, states and set-asides', competitor: 'Yes, bids ranked against an AI company profile, alongside spend and meeting signals' },
       { label: 'Purchase orders and agency contacts', govhub: "Not offered; GovHub's free contract data covers federal awards only", competitor: 'Yes, its core product' },
       { label: 'Proposal writing, scoring and forms', govhub: 'Drafts the proposal, scores it against the evaluation criteria, fills out SF-33, SF-1449, reps and certs', competitor: 'Not offered' },
-      { label: 'Pricing', govhub: 'Published monthly tiers, 14-day free trial', competitor: 'Quote only; about $3,000 to $6,000 a user a year per Vendr, 3+ users recommended' },
+      { label: 'Pricing', govhub: cardTrial('Published monthly tiers, 14-day free trial', 'Published monthly tiers, 7-day free trial'), competitor: 'Quote only; about $3,000 to $6,000 a user a year per Vendr, 3+ users recommended' },
       { label: 'Use case', govhub: 'Respond to the bids that fit you', competitor: 'Plan accounts and territories, and reach buyers before the bid' },
     ],
     faqs: [

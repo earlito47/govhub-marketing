@@ -18,6 +18,8 @@ import PageHero from '../../components/PageHero.astro';
 import Tldr from '../../components/Tldr.astro';
 import { getSolution } from '../../data/solutions';
 import { PLANS, formatUsd } from '../../data/pricing';
+import AbText from '../../components/AbText.astro';
+import { cardTrial } from '../../lib/ab';
 
 const solution = getSolution('government-contracting-software')!;
 const lowest = formatUsd(PLANS[0].monthlyUsd);
@@ -69,7 +71,10 @@ const faqs = [
   },
   {
     question: 'How much does government contracting software cost?',
-    answer: `It ranges widely. GovHub publishes its prices: ${lowest} to ${highest} a month, with a 14-day free trial. Enterprise intelligence and ERP systems are usually quoted per seat on annual contracts and cost far more; see our GovWin IQ pricing guide for real ranges.`,
+    answer: cardTrial(
+      `It ranges widely. GovHub publishes its prices: ${lowest} to ${highest} a month, with a 14-day free trial. Enterprise intelligence and ERP systems are usually quoted per seat on annual contracts and cost far more; see our GovWin IQ pricing guide for real ranges.`,
+      `It ranges widely. GovHub publishes its prices: ${lowest} to ${highest} a month, with a 7-day free trial. Enterprise intelligence and ERP systems are usually quoted per seat on annual contracts and cost far more; see our GovWin IQ pricing guide for real ranges.`,
+    ),
   },
   {
     question: 'Do government contractors need a CRM?',
@@ -247,9 +252,9 @@ const faqs = [
         <li>autofill the SF330, reps and certs and agency forms with the <a href="/solutions/form-autofiller/">form autofiller</a>.</li>
       </ul>
       <p>
-        Plans run from {lowest} to {highest} a month (<a href="/pricing/">see pricing</a>),
+        Plans run from {lowest} to {highest} a month (<a href="/pricing/">see pricing</a><AbText test="), with a 7-day free trial you can cancel anytime. For the proposal side in more depth, read about ">),
         with a 14-day free trial and no credit card. For the proposal side in more
-        depth, read about <a href="/solutions/government-proposal-management-software/">government
+        depth, read about </AbText><a href="/solutions/government-proposal-management-software/">government
         proposal management software</a>, or compare GovHub with
         <a href="/vs/">other tools</a>.
       </p>
@@ -259,7 +264,10 @@ const faqs = [
 
     <CTABand
       heading="Try GovHub on a real solicitation"
-      sub="Find matching bids and draft your next proposal. 14-day free trial, no credit card."
+      sub={cardTrial(
+        'Find matching bids and draft your next proposal. 14-day free trial, no credit card.',
+        'Find matching bids and draft your next proposal. 7-day free trial, cancel anytime.',
+      )}
       secondaryHref="/solutions/compliance-matrix-generator/"
       secondaryLabel="Try the free compliance matrix tool"
     />

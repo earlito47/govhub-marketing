@@ -22,6 +22,7 @@ export interface Plan {
   popular?: boolean;
 }
 
+/** The trial everyone outside the card-trial-7d test group gets: no card, then Free. */
 export const TRIAL_DAYS = 14;
 
 export const PLANS: Plan[] = [
@@ -70,6 +71,16 @@ export const PLANS: Plan[] = [
     ],
   },
 ];
+
+/**
+ * The card-trial-7d test (PostHog experiment from 2026-12-22, new signups
+ * only, half of them): a card to start, CARD_TRIAL_DAYS of CARD_TRIAL_PLAN
+ * free, then its monthly price, renewing, unless cancelled first; a cancelled
+ * trial stays on Free. Pages show it to the test group only (src/lib/ab.ts);
+ * the HTML keeps TRIAL_DAYS, the control offer.
+ */
+export const CARD_TRIAL_DAYS = 7;
+export const CARD_TRIAL_PLAN = PLANS[0];
 
 /** The plan everyone starts on, and keeps after the trial without paying. */
 export const FREE_PLAN = {

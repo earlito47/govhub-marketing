@@ -1,6 +1,10 @@
 ---
-import { PLANS, TRIAL_DAYS, formatUsd } from '../data/pricing';
+import { CARD_TRIAL_DAYS, CARD_TRIAL_PLAN, PLANS, TRIAL_DAYS, formatUsd } from '../data/pricing';
 import { SIGNUP_URL } from '../config';
+import AbText from './AbText.astro';
+import { testOnly } from '../lib/ab';
+// The card-trial-7d test group (src/lib/ab.ts) reads its own trial length on
+// the buttons and, under Solo's (its trial is on Solo), what Solo costs after.
 ---
 
 <div class="pricing">
@@ -14,7 +18,10 @@ import { SIGNUP_URL } from '../config';
         <span class="unit">/month</span>
       </p>
       <p class="annual">or {formatUsd(plan.annualUsd)}/year (2 months free)</p>
-      <a class="cta" href={SIGNUP_URL}>Start {TRIAL_DAYS}-day free trial</a>
+      <a class="cta" href={SIGNUP_URL}><AbText test={`Start ${CARD_TRIAL_DAYS}-day free trial`}>Start {TRIAL_DAYS}-day free trial</AbText></a>
+      {plan.id === CARD_TRIAL_PLAN.id && (
+        <p class="trial-note" {...testOnly()}><AbText test={`${CARD_TRIAL_DAYS} days free, then ${formatUsd(plan.monthlyUsd)}/month`} /></p>
+      )}
       <ul>
         {plan.features.map((f) => <li>{f}</li>)}
       </ul>
@@ -101,6 +108,12 @@ import { SIGNUP_URL } from '../config';
     background: var(--gh-maroon-700);
     transform: translateY(-1px);
     text-decoration: none;
+  }
+  .trial-note {
+    margin: -1rem 0 1.25rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
   }
   ul {
     list-style: none;

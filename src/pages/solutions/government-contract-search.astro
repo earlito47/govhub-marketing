@@ -8,6 +8,7 @@ import CTABand from '../../components/CTABand.astro';
 import { getSolution } from '../../data/solutions';
 import { CALENDLY_URL, ctaHref } from '../../config';
 import { getBidIndex } from '../../lib/bids/load';
+import { cardTrial } from '../../lib/ab';
 
 const solution = getSolution('government-contract-search')!;
 
@@ -43,7 +44,10 @@ const faqs = [
   },
   {
     question: 'Is there a free trial?',
-    answer: 'Yes. 14 days, no credit card. Your inbox fills with matched bids as soon as your company profile is set up.',
+    answer: cardTrial(
+      'Yes. 14 days, no credit card. Your inbox fills with matched bids as soon as your company profile is set up.',
+      'Yes. 7 days free, and you pay nothing if you cancel before then. Your inbox fills with matched bids as soon as your company profile is set up.',
+    ),
   },
 ];
 ---
@@ -127,7 +131,10 @@ const faqs = [
 
     <CTABand
       heading="Find the bids that fit you."
-      sub="14 days free, no card. Your inbox fills with matched bids as soon as your company profile is set up."
+      sub={cardTrial(
+        '14 days free, no card. Your inbox fills with matched bids as soon as your company profile is set up.',
+        '7 days free, cancel anytime. Your inbox fills with matched bids as soon as your company profile is set up.',
+      )}
       primaryHref={trialHref}
       secondaryHref={CALENDLY_URL}
       secondaryLabel="Book a demo"

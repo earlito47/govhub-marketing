@@ -12,6 +12,8 @@ import ComparisonMethod from '../../components/ComparisonMethod.astro';
 import { PLANS, formatUsd } from '../../data/pricing';
 import { CALENDLY_URL, ctaHref } from '../../config';
 import { asClause } from '../../lib/text';
+import AbText from '../../components/AbText.astro';
+import { cardTrial } from '../../lib/ab';
 
 export function getStaticPaths() {
   return competitors.map((c) => ({
@@ -181,7 +183,7 @@ const description = isOpportunityIntel
             {competitor.comparisonPoints.map((p) => (
               <tr>
                 <th scope="row">{p.label}</th>
-                <td>{p.govhub}</td>
+                <td><AbText copy={p.govhub} /></td>
                 <td>{p.competitor}</td>
               </tr>
             ))}
@@ -247,7 +249,10 @@ const description = isOpportunityIntel
 
     <CTABand
       heading={isBidSearch ? 'Find the bid and write the proposal in one place' : 'Try the government-specific option'}
-      sub={isBidSearch ? '14 days free, no card. Matched bids land in your GovHub inbox as soon as your company profile is set up.' : 'Bring your next solicitation, the first draft is ready before the trial ends.'}
+      sub={isBidSearch ? cardTrial(
+          '14 days free, no card. Matched bids land in your GovHub inbox as soon as your company profile is set up.',
+          '7 days free, cancel anytime. Matched bids land in your GovHub inbox as soon as your company profile is set up.',
+        ) : 'Bring your next solicitation, the first draft is ready before the trial ends.'}
       primaryHref={trialHref}
       secondaryHref="/pricing/"
       secondaryLabel="See pricing"

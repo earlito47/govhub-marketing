@@ -18,7 +18,7 @@ Each seat is for one named person. Seats may not be shared, but an organization 
 
 ## 3. Free trials
 
-We may offer a free trial, currently for 14 days. A trial gives you access to the features we choose to include in it, and it does not include agent access (see section 9). You do not need a payment card to start a trial, and a trial does not turn into a paid subscription unless you choose a plan and pay for it. If we ever offer a trial that converts automatically, we will tell you the price and the date of the first charge before you start, and you will be able to cancel before then at no cost.
+We may offer a free trial, currently for 14 days for most accounts. A trial gives you access to the features we choose to include in it, and it does not include agent access (see section 9). Most trials need no payment card and do not turn into a paid subscription unless you choose a plan and pay for it. Some new accounts are offered a trial that starts with a payment card instead (currently 7 days of the Solo plan). If you start one, we show you the price and the date of the first charge before you confirm, we email you before that date, and you can cancel any time before then in Settings, Billing at no cost; you then stay on the Free plan. If you do not cancel, your paid subscription starts on that date and renews automatically as described in section 4, and the money-back guarantee in section 5 covers that first payment.
 
 When a trial ends without a paid subscription, access to paid features stops. We may delete content from expired trial accounts as described in section 15.
 
