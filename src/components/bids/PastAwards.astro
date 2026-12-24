@@ -35,6 +35,8 @@ const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en
 const where = stateName ? ` in ${stateName}` : '';
 const code = `NAICS ${naics}${naicsTitle ? ` (${naicsTitle})` : ''}`;
 const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+// Contract end dates (entries since 2026-12-24), shown once the entry has them.
+const hasEnds = entry.recent.some((a) => a.end);
 ---
 
 <section class="past-awards" aria-labelledby="awards-heading">
@@ -67,7 +69,7 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString
         <table class="awards">
           <caption>The most recent {entry.recent.length === 1 ? 'award' : `${entry.recent.length} awards`}{where}</caption>
           <thead>
-            <tr><th scope="col">Awarded to</th><th scope="col">Value</th><th scope="col">Start</th></tr>
+            <tr><th scope="col">Awarded to</th><th scope="col">Value</th><th scope="col">Start</th>{hasEnds && <th scope="col">Ends</th>}</tr>
           </thead>
           <tbody>
             {entry.recent.map((a) => (
@@ -78,6 +80,9 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString
                 </td>
                 <td class="num">{money(a.amount)}</td>
                 <td class="date">{a.date ? day(a.date) : ''}</td>
+                {hasEnds && (
+                  <td class="date">{a.end ? day(a.end.slice(0, 10)) : ''}</td>
+                )}
               </tr>
             ))}
           </tbody>
