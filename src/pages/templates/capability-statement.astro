@@ -12,6 +12,7 @@ import FAQSchema from '../../components/seo/FAQSchema.astro';
 import CTABand from '../../components/CTABand.astro';
 import Tldr from '../../components/Tldr.astro';
 import CapabilityStatementBuilder from '../../components/CapabilityStatementBuilder.astro';
+import { cardTrial } from '../../lib/ab';
 
 const title = 'Capability Statement Template: Free Builder & Examples';
 const description =
@@ -248,7 +249,10 @@ const faqs = [
 
     <CTABand
       heading="Turn your capability statement into proposals"
-      sub="Upload it to GovHub and get bids matched to your NAICS codes, then draft responses from your own past performance. 14-day free trial."
+      sub={cardTrial(
+        'Upload it to GovHub and get bids matched to your NAICS codes, then draft responses from your own past performance. 14-day free trial.',
+        'Upload it to GovHub and get bids matched to your NAICS codes, then draft responses from your own past performance. 7-day free trial.',
+      )}
       secondaryHref="/templates/"
       secondaryLabel="See proposal templates"
     />

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
 import { CONTACT_EMAIL, SIGNUP_URL } from '../config';
 import PageHero from '../components/PageHero.astro';
+import AbText from '../components/AbText.astro';
 ---
 
 <BaseLayout
@@ -32,7 +33,7 @@ import PageHero from '../components/PageHero.astro';
         </div>
         <div class="card">
           <h2>Start a free trial</h2>
-          <p>See GovHub on a real solicitation, no credit card required.</p>
+          <p><AbText test="See GovHub on a real solicitation, free for 7 days.">See GovHub on a real solicitation, no credit card required.</AbText></p>
           <p><a href={SIGNUP_URL}>Create your account →</a></p>
         </div>
         <div class="card">

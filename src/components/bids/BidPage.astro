@@ -48,7 +48,7 @@ import {
   similarBids,
   titleKey,
 } from '../../lib/bids/load';
-import { pastAwardsFor } from '../../lib/bids/awards';
+import { estimatedRange, pastAwardsFor } from '../../lib/bids/awards';
 import { guidesFor, insightsFor } from '../../lib/bids/related';
 import { ctaHref } from '../../config';
 
@@ -119,6 +119,8 @@ const likeThis = primary ? `${fed}${categoryPhrase(primary)} bids${inPlace}` : `
 const formNames = [...new Set(bid.documents.filter((d) => d.form && d.tag).map((d) => d.tag!))];
 
 const awards = bid.federal ? pastAwardsFor(bid) : null;
+// No value from the agency: GovHub's estimate from the past awards below.
+const estimate = bid.estimatedValue ? null : estimatedRange(awards);
 const naicsInsights = awards && INSIGHTS_NAICS_CODES.has(awards.naics) ? `/insights/naics/${awards.naics}/` : null;
 const readNext = [...insightsFor(bid), ...guidesFor(bid)];
 
@@ -141,6 +143,9 @@ const description = `${summaryShort}${tail}`;
 
 const titleChanged = bid.rawTitle.toLowerCase().replace(/\W+/g, '') !== bid.title.toLowerCase().replace(/\W+/g, '');
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+// "$1.2M", "$450K", "$8,500": an estimate's ends, rounded as an estimate should be.
+const shortMoney = (n: number) =>
+  n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n).toLocaleString('en-US')}`;
 
 // What identifies the bid and when it is due, all public.
 const facts: { label: string; value: string | null }[] = [
@@ -155,6 +160,12 @@ const facts: { label: string; value: string | null }[] = [
   { label: 'Posted', value: posted },
   { label: bid.closed ? 'Closed' : 'Due', value: dueLong },
   { label: 'Estimated value', value: bid.estimatedValue ? money(bid.estimatedValue) : null },
+  {
+    label: 'Estimated value (GovHub)',
+    value: estimate
+      ? `${shortMoney(estimate.low)} to ${shortMoney(estimate.high)}, the middle half of ${estimate.sampled} recent ${awards!.agency} contracts like this (see Past awards below)`
+      : null,
+  },
   { label: 'Title as posted', value: titleChanged ? bid.rawTitle : null },
 ];
 

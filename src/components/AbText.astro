@@ -1,0 +1,28 @@
+---
+/**
+ * Text that reads differently for an A/B test's test group (src/lib/ab.ts).
+ *
+ *   <AbText test="7-day free trial">14-day free trial</AbText>
+ *   <AbText copy={cardTrial('14-day free trial', '7-day free trial')} />
+ *   <AbText copy={someString} />   (plain text: the same for everyone)
+ *
+ * The control wording is the real HTML text; the test wording is only in
+ * data-ab-test, and CSS in Analytics.astro swaps it in under
+ * <html data-ab-<flag>="test">. Inline and unstyled, so it takes the font,
+ * color and case of wherever it sits (a button, a heading, a list item).
+ * Test wording is plain text: no links or markup.
+ */
+import { CARD_TRIAL_FLAG, type Copy } from '../lib/ab';
+
+interface Props {
+  /** Test-group wording. The slot is the control wording (empty: nothing for control). */
+  test?: string;
+  /** Both wordings at once, or a plain string. Takes the place of test and the slot. */
+  copy?: Copy;
+  flag?: string;
+}
+
+const { test, copy, flag = CARD_TRIAL_FLAG } = Astro.props;
+const pair = copy !== undefined ? (typeof copy === 'string' ? null : copy) : test !== undefined ? { flag, control: null, test } : null;
+---
+{pair ? <span class="ab-text" data-ab-flag={pair.flag} data-ab-test={pair.test}><span class="ab-c">{pair.control ?? <slot />}</span></span> : typeof copy === 'string' ? copy : <slot />}

@@ -16,7 +16,8 @@
  * with the figures from their own site and the table shows those, sourced and
  * dated, instead of claiming there is no public price.
  */
-import { PLANS, TRIAL_DAYS, formatUsd } from '../data/pricing';
+import { CARD_TRIAL_DAYS, PLANS, TRIAL_DAYS, formatUsd } from '../data/pricing';
+import AbText from './AbText.astro';
 
 interface Props {
   competitorName: string;
@@ -68,7 +69,7 @@ const tiers = PLANS.map((p) => `${p.name} ${formatUsd(p.monthlyUsd)}/mo`).join('
         </tr>
         <tr>
           <th scope="row">Free trial</th>
-          <td>{TRIAL_DAYS}-day free trial, self-serve</td>
+          <td><AbText test={`${CARD_TRIAL_DAYS}-day free trial, self-serve`}>{TRIAL_DAYS}-day free trial, self-serve</AbText></td>
           <td>{published ? published.trial : 'Sales-led, varies'}</td>
         </tr>
       </tbody>

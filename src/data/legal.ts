@@ -55,11 +55,16 @@ export const LEGAL_DOCS = {
     metaTitle: 'Terms of Service | GovHub by Linkshub Ltd.',
     description:
       'The agreement between you and Linkshub Ltd. for GovHub: accounts, subscriptions, AI output, agent access, liability and how disputes are handled.',
+    // 2026-12-22: section 3 covers the trial that starts with a payment card
+    // (the card-trial-7d test: 7 days of Solo, then a renewing subscription
+    // unless cancelled first) beside the no-card trial. Nothing changes for
+    // existing users, so strata-parse src/lib/legal.ts should keep 2026-12-17
+    // (and what it already keeps) in alsoAccepted when it moves to this one.
     // 2026-12-17: the money-back window for new first payments went from 30
     // to 7 days (section 5). Existing users aren't asked to accept again:
     // their payments keep 30 days (strata-parse src/lib/legal.ts alsoAccepted).
-    version: '2026-12-17',
-    effective: 'December 17, 2026',
+    version: '2026-12-22',
+    effective: 'December 22, 2026',
   },
   acceptableUse: {
     name: 'AI and Acceptable Use Policy',

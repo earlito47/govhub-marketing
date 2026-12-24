@@ -13,8 +13,21 @@ export interface AwardsEntry {
   /** How many of the most recent the median and top winners are taken from (up to 100). */
   sampled: number;
   median: number | null;
+  /** The middle half of the sampled values (since 2026-12-24; absent on older entries). */
+  p25?: number | null;
+  p75?: number | null;
   top: { name: string; n: number; amount: number }[];
-  recent: { id: string; recipient: string; amount: number; date: string | null; state: string | null; what: string; ref: string }[];
+  recent: {
+    id: string;
+    recipient: string;
+    amount: number;
+    date: string | null;
+    /** The contract's current end date (since 2026-12-24). */
+    end?: string | null;
+    state: string | null;
+    what: string;
+    ref: string;
+  }[];
 }
 
 interface AwardsFile {
@@ -42,6 +55,21 @@ export interface PastAwardsView {
   inState: { n: number; name: string } | null;
   since: string;
   asOf: string;
+}
+
+/** Fewest sampled awards an estimate is made from: fewer and the range says little. */
+export const MIN_ESTIMATE_SAMPLE = 5;
+
+/**
+ * The bid's estimated value when the agency publishes none: the middle half
+ * (25th to 75th percentile) of the values of the agency's recent contracts
+ * under the bid's NAICS code, in its state when there are enough there. Null
+ * when there are too few awards, or the entry predates the quartiles.
+ */
+export function estimatedRange(view: PastAwardsView | null): { low: number; high: number; sampled: number } | null {
+  const e = view?.entry;
+  if (!e || e.sampled < MIN_ESTIMATE_SAMPLE || e.p25 == null || e.p75 == null || e.p75 <= 0) return null;
+  return { low: e.p25, high: e.p75, sampled: e.sampled };
 }
 
 export function pastAwardsFor(bid: Bid): PastAwardsView | null {

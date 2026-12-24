@@ -5,9 +5,19 @@ import PricingTable from '../components/PricingTable.astro';
 import FAQSchema from '../components/seo/FAQSchema.astro';
 import CTABand from '../components/CTABand.astro';
 import PricingCalculator from '../components/PricingCalculator.astro';
-import { ALERTS_PLAN, FREE_PLAN, PLANS, PRICE_RANGE, TRIAL_DAYS, formatUsd, opportunitiesADay } from '../data/pricing';
+import { ALERTS_PLAN, CARD_TRIAL_DAYS, CARD_TRIAL_PLAN, FREE_PLAN, PLANS, PRICE_RANGE, TRIAL_DAYS, formatUsd, opportunitiesADay } from '../data/pricing';
 import { faqsForPage } from '../data/faqs';
 import PageHero from '../components/PageHero.astro';
+import AbText from '../components/AbText.astro';
+import { cardTrial } from '../lib/ab';
+
+// The card-trial-7d test group (src/lib/ab.ts) adds a card to start and gets
+// 7 days of Solo free, so every line here that states the trial's terms has a
+// test wording beside the control one.
+const freeLimits = `${FREE_PLAN.proposals} proposal you can edit as much as you like, ${opportunitiesADay(FREE_PLAN.opportunityViewsPerDay)} to open, and email alerts`;
+const cardTrialPrice = `${formatUsd(CARD_TRIAL_PLAN.monthlyUsd)}/month`;
+// The lede's opening, for its test wording (the control stays in the markup).
+const ledeStart = "Plans scale with your proposal volume, from a solo consultant's first federal RFP to an agency's full pipeline. Every plan includes AI drafting, form autofill, and compliance-aware review,";
 
 // Cost FAQ comes from the shared data (single source of truth); the rest are
 // pricing-page specific.
@@ -15,7 +25,10 @@ const pricingFaqs = [
   ...faqsForPage('/pricing/'),
   {
     question: `Is there a free trial?`,
-    answer: `Yes. Every account starts with a ${TRIAL_DAYS}-day free trial, no credit card required: ${FREE_PLAN.proposals} proposal you can edit as much as you like, ${opportunitiesADay(FREE_PLAN.opportunityViewsPerDay)} to open, and email alerts. After the trial you stay on Free with the same limits until you choose a plan. Downloading proposals comes with Solo, Pro and Team.`,
+    answer: cardTrial(
+      `Yes. Every account starts with a ${TRIAL_DAYS}-day free trial, no credit card required: ${freeLimits}. After the trial you stay on Free with the same limits until you choose a plan. Downloading proposals comes with Solo, Pro and Team.`,
+      `Yes. New accounts get ${CARD_TRIAL_DAYS} days of ${CARD_TRIAL_PLAN.name} free: you add a card to start, and nothing is charged during the ${CARD_TRIAL_DAYS} days. After that, ${CARD_TRIAL_PLAN.name} is ${cardTrialPrice}, renewing monthly, unless you cancel first. If you cancel, you pay nothing and stay on the Free plan: ${freeLimits}. Downloading proposals comes with Solo, Pro and Team.`,
+    ),
   },
   {
     question: 'Can I cancel or change plans anytime?',
@@ -59,10 +72,11 @@ const pricingFaqs = [
     <header class="prose">
       <h1>Simple pricing for government proposal software</h1>
       <p class="lede">
+        <AbText test={`${ledeStart} and you can try ${CARD_TRIAL_PLAN.name} free for ${CARD_TRIAL_DAYS} days, then ${cardTrialPrice} unless you cancel.`}>
         Plans scale with your proposal volume, from a solo consultant's first
         federal RFP to an agency's full pipeline. Every plan includes AI drafting,
         form autofill, and compliance-aware review, with a {TRIAL_DAYS}-day free
-        trial and no credit card required.
+        trial and no credit card required.</AbText>
       </p>
     </header>
     </PageHero>
@@ -82,7 +96,10 @@ const pricingFaqs = [
 
     <CTABand
       heading="Start winning more government work"
-      sub={`Try GovHub free for ${TRIAL_DAYS} days. No credit card required.`}
+      sub={cardTrial(
+        `Try GovHub free for ${TRIAL_DAYS} days. No credit card required.`,
+        `Try ${CARD_TRIAL_PLAN.name} free for ${CARD_TRIAL_DAYS} days. Cancel before then and pay nothing.`,
+      )}
       secondaryHref="/solutions/"
       secondaryLabel="Explore the platform"
     />

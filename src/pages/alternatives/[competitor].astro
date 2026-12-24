@@ -10,6 +10,8 @@ import ComparisonMethod from '../../components/ComparisonMethod.astro';
 import { competitors, type Competitor } from '../../data/competitors';
 import { ctaHref } from '../../config';
 import { asClause } from '../../lib/text';
+import AbText from '../../components/AbText.astro';
+import { cardTrial, prefixCopy } from '../../lib/ab';
 
 export function getStaticPaths() {
   return competitors.map((c) => ({
@@ -161,7 +163,7 @@ const altFaqs = isOpportunityIntel
           <h2>What GovHub covers instead</h2>
           <ul>
             {competitor.comparisonPoints.map((p) => (
-              <li><strong>{p.label}:</strong> {p.govhub}</li>
+              <li><strong>{p.label}:</strong><AbText copy={prefixCopy(' ', p.govhub)} /></li>
             ))}
           </ul>
 
@@ -245,7 +247,7 @@ const altFaqs = isOpportunityIntel
           <h2>What GovHub does differently</h2>
           <ul>
             {competitor.comparisonPoints.map((p) => (
-              <li><strong>{p.label}:</strong> {p.govhub}</li>
+              <li><strong>{p.label}:</strong><AbText copy={prefixCopy(' ', p.govhub)} /></li>
             ))}
           </ul>
 
@@ -307,7 +309,10 @@ const altFaqs = isOpportunityIntel
 
     <CTABand
       heading={isBidSearch ? 'Find the bid and write the proposal in one place' : 'Try the government-specific alternative'}
-      sub={isBidSearch ? '14 days free, no card. Matched bids land in your GovHub inbox as soon as your company profile is set up.' : 'Bring your next solicitation, the first draft is ready before the trial ends.'}
+      sub={isBidSearch ? cardTrial(
+          '14 days free, no card. Matched bids land in your GovHub inbox as soon as your company profile is set up.',
+          '7 days free, cancel anytime. Matched bids land in your GovHub inbox as soon as your company profile is set up.',
+        ) : 'Bring your next solicitation, the first draft is ready before the trial ends.'}
       primaryHref={`${ctaHref(`alternatives_${competitor.slug}`)}${isBidSearch ? `&next=${encodeURIComponent('/v2/opportunities')}` : ''}`}
       secondaryHref="/pricing/"
       secondaryLabel="See pricing"
