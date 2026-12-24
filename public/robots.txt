@@ -44,3 +44,6 @@ Disallow: /data/
 
 Sitemap: https://www.govhub.online/sitemap-index.xml
 Sitemap: https://www.govhub.online/bids/new.xml
+# Temporary, until 2027-02-15: bid pages taken out of search in December 2026,
+# listed so search engines read them again (src/pages/sitemap-bids-recrawl.xml.ts).
+Sitemap: https://www.govhub.online/sitemap-bids-recrawl.xml
