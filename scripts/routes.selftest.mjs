@@ -59,7 +59,7 @@ test('pages and static files are served without a Function', () => {
     '/insights/', '/insights/naics/541512/', '/blog/', '/blog/some-post/', '/vs/', '/vs/govspend/',
     '/alternatives/govwin/', '/solutions/ai-proposal-generator/', '/for/small-business/', '/faq/', '/no-such-page/',
     '/_astro/index.abc123.css', '/_astro/hoisted.abc.js', '/brand/logo.svg', '/forms/sf330-rev-2021-07.pdf',
-    '/favicon.svg', '/robots.txt', '/llms.txt', '/sitemap-index.xml', '/bids/new.xml', '/data/bid-paths.json',
+    '/favicon.svg', '/robots.txt', '/llms.txt', '/sitemap-index.xml', '/sitemap-bids-recrawl.xml', '/bids/new.xml', '/data/bid-paths.json',
     '/data/bid-refs/12.json', '/data/open-bids/texas.json', '/embed/chart-1/', '/ee8d6b02d6564ed095a46c902816d279.txt',
   ]) {
     assert.ok(!runsFunction(path), `${path} should not run a Function`);

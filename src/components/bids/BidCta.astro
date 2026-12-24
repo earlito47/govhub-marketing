@@ -19,6 +19,11 @@
  * gh_cta=bid_forms when the card offers the files, bid_alerts otherwise; the
  * card-seen event in BidPage reads #gate-heading.
  *
+ * rel="nofollow": the link is unique to each bid (its id and title ride
+ * along), so crawlers followed thousands of noindexed sign-up pages on
+ * app.govhub.online (Ahrefs counted 1,050, 2026-12-22). Nofollow tells them
+ * not to spend the crawl there.
+ *
  * The kicker and the fine print state the trial's terms, so they read
  * differently for the card-trial-7d test group (src/lib/ab.ts), who add a
  * card to start and get 7 days of Solo free.
@@ -75,7 +80,7 @@ const lines = files
   <ul class="cta-lines">
     {lines.filter((l): l is string => !!l).map((l) => <li>{l}</li>)}
   </ul>
-  <a class="btn primary" href={href}>{files ? 'Start free trial and download' : 'Start free trial'}</a>
+  <a class="btn primary" href={href} rel="nofollow">{files ? 'Start free trial and download' : 'Start free trial'}</a>
   <p class="cta-fine"><AbText test={`You pay nothing for ${CARD_TRIAL_DAYS} days. ${CARD_TRIAL_PLAN.name} is ${formatUsd(CARD_TRIAL_PLAN.monthlyUsd)}/month after that unless you cancel.`}>A free plan stays on after the trial.</AbText></p>
 </section>
 
