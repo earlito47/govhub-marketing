@@ -33,6 +33,11 @@ const DROP_DAYS = 30;
 /** The page uses the state's awards from this many up; fewer reads as noise. */
 export const MIN_STATE_AWARDS = 3;
 const RECENT_SHOWN = 5;
+// Entries written before 2026-12-24 have no quartiles (p25, p75) or contract
+// end dates. They are fetched again this many a run, oldest data first, on top
+// of the normal refresh, so the first runs stay well inside the workflow's
+// timeout; the rest keep their data and show without the new parts until then.
+const UPGRADE_PER_RUN = Number(process.env.PAST_AWARDS_UPGRADE_PER_RUN ?? 400);
 
 const args = process.argv.slice(2);
 const flag = (name) => {
@@ -128,7 +133,7 @@ async function resolveAgency(client, samAgency) {
 }
 
 // ── One entry ────────────────────────────────────────────────────────────
-const FIELDS = ['Award ID', 'Recipient Name', 'Award Amount', 'Start Date', 'Place of Performance State Code', 'Description', 'generated_internal_id'];
+const FIELDS = ['Award ID', 'Recipient Name', 'Award Amount', 'Start Date', 'End Date', 'Place of Performance State Code', 'Description', 'generated_internal_id'];
 function filtersFor(agency, naics, state) {
   return {
     time_period: [{ start_date: SINCE, end_date: iso(today), date_type: 'new_awards_only' }],
@@ -141,6 +146,14 @@ function filtersFor(agency, naics, state) {
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
   return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null;
+};
+// The q-quantile of the sorted values, by linear interpolation (q 0.25: the 25th percentile).
+const quantile = (xs, q) => {
+  const s = [...xs].sort((a, b) => a - b);
+  if (!s.length) return null;
+  const i = (s.length - 1) * q;
+  const lo = Math.floor(i);
+  return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (i - lo);
 };
 const tidy = (s, n) => {
   const t = String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -163,17 +176,25 @@ async function fetchEntry(client, agency, naics, state) {
     r.amount += Math.max(0, a['Award Amount']);
     byRecipient.set(name, r);
   }
+  const positive = awards.map((a) => a['Award Amount']).filter((x) => x > 0);
+  const round = (x) => (x === null ? null : Math.round(x));
   return {
     at: iso(today),
     n: count.results?.contracts ?? awards.length,
     sampled: awards.length,
-    median: median(awards.map((a) => a['Award Amount']).filter((x) => x > 0)),
+    median: median(positive),
+    // The middle half of the sampled award values: the bid page's estimated
+    // value when the agency publishes none (src/lib/bids/awards.ts).
+    p25: round(quantile(positive, 0.25)),
+    p75: round(quantile(positive, 0.75)),
     top: [...byRecipient.values()].sort((a, b) => b.n - a.n || b.amount - a.amount).slice(0, 3).map((r) => ({ ...r, amount: Math.round(r.amount) })),
     recent: awards.slice(0, RECENT_SHOWN).map((a) => ({
       id: a['Award ID'],
       recipient: tidy(a['Recipient Name'], 80),
       amount: Math.round(a['Award Amount']),
       date: a['Start Date'],
+      // The contract's current end date (period of performance).
+      end: a['End Date'] ?? null,
       state: a['Place of Performance State Code'] ?? null,
       what: tidy(a['Description'], 110),
       ref: a.generated_internal_id,
@@ -208,6 +229,13 @@ const fresh = (key, e) => e && Date.now() - Date.parse(e.at) < (REFRESH_DAYS + s
 // "used" moves at most weekly, so an unchanged entry is an unchanged line.
 const usedNow = (e) => (e?.used && Date.now() - Date.parse(e.used) < 7 * 864e5 ? e.used : iso(today));
 const keys = [...wanted.keys()].sort((a, b) => a.split('|').length - b.split('|').length); // national first
+// Old-format entries to fetch again this run (UPGRADE_PER_RUN), oldest first.
+const upgrade = new Set(
+  keys
+    .filter((k) => prev.entries[k] && !('p25' in prev.entries[k]))
+    .sort((a, b) => Date.parse(prev.entries[a].at) - Date.parse(prev.entries[b].at))
+    .slice(0, UPGRADE_PER_RUN),
+);
 let queries = 0;
 let failed = 0;
 await Promise.all(
@@ -215,7 +243,7 @@ await Promise.all(
     const w = wanted.get(key);
     const agency = out.agencies[w.agencyKey];
     if (!agency) return;
-    if (fresh(key, prev.entries[key])) {
+    if (fresh(key, prev.entries[key]) && !upgrade.has(key)) {
       out.entries[key] = { ...prev.entries[key], used: usedNow(prev.entries[key]) };
       return;
     }
@@ -255,6 +283,6 @@ if (failed > Math.max(20, queries / 4)) {
 }
 // One entry per line, so a day's refresh reads as a small diff.
 const lines = (obj) => Object.entries(obj).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n');
-const text = `{"v":1,"since":${JSON.stringify(out.since)},\n"agencies":{\n${lines(out.agencies)}\n},\n"entries":{\n${lines(out.entries)}\n}}\n`;
+const text = `{"v":2,"since":${JSON.stringify(out.since)},\n"agencies":{\n${lines(out.agencies)}\n},\n"entries":{\n${lines(out.entries)}\n}}\n`;
 JSON.parse(text);
 if (!DRY_RUN) writeFileSync(OUT, text);
