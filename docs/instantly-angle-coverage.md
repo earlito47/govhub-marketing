@@ -8410,3 +8410,80 @@ Per campaign: A1 1.03%, A2 2.17%, A4 2.29%, A5 1.73%, **B4 2.25%**, **B2 2.87%
 7. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 49 days.
 8. **Whether to pause the campaigns on `no_push_dates`** — 18 people today;
    12-25 is tomorrow.
+
+## 2026-12-25 — 66 cold emails went out on Christmas Day
+
+Push created nothing (three runs, all `{"pushed":0,"note":"holiday
+(no_push_dates)"}`), every job 2xx, no cron-level failures, B2 still paused and
+contacting nobody. One thing happened.
+
+### B4 first-emailed 66 people on Christmas Day
+
+| B4 | sent | first-contacted |
+|---|---|---|
+| 12-22 | 63 | 0 |
+| 12-23 | 66 | 0 |
+| 12-24 | 60 | 18 |
+| **12-25** | **66** | **66** |
+
+**All 66 of Christmas Day's emails were first touches** — not one follow-up was
+due, so the entire day's capacity went to people being contacted cold for the
+first time, on Christmas Day. With Christmas Eve's 18 that is **84 over the two
+days**.
+
+This also settles yesterday's reading for good. B4's first-touch series —
+0, 0, 0, 14, 46, 0, 0, 0, 18, **66** — is not a recovery and never was. It is
+*total capacity minus follow-ups due*, and the follow-up schedule is lumpy
+because steps fire three and five days apart. On a holiday with no steps due,
+every slot is a first touch. The reversal I flagged on 12-21 and the surge today
+are the same mechanism read from opposite ends.
+
+Push honours `no_push_dates`. The campaigns do not, because nothing asks them
+to. That is the gap recorded on 11-26 and it has now cost **224 + 84 = 308**
+cold first-touches on federal holidays, Christmas Day included. The precedent
+for closing it is two months old — A1, A2 and A4 were deliberately paused for
+Veterans Day on 11-10 and resumed the next evening — and the remaining dates are
+**12-31, 01-01, 01-18 and 02-15**.
+
+I have not paused anything for it. The routine scopes my unilateral pausing to
+the bounce gate, and campaign scheduling belongs to whoever set the Veterans Day
+pause. But a month of asking has produced 308 emails, so it is worth saying
+plainly: the next one is **New Year's Eve, six days away**, and nothing in the
+system will stop it.
+
+### The gate is holding, not climbing
+
+**181 / 8,970 = 2.02%**, against 2.02% yesterday and 2.01% the day before. The
+numerator rose 1 and the denominator 66, so the ratio flattened — which is the
+arithmetic from yesterday's entry working in the other direction: clean contacts
+grow the denominator and pull the rate down. Sixty-six of them did that today.
+
+Per campaign: A1 1.03%, A2 2.17%, A4 2.29%, A5 1.73%, **B4 2.22%** (down from
+2.25%), **B2 2.87%, paused**. Nothing near the 5% line.
+
+### The rest
+
+Two replies, both out-of-office autoresponders and **both classified correctly
+by the live patterns** — one of them a "Happy Holidays!" closure of exactly the
+shape fixed yesterday, though it matched an older pattern on "out of the office"
+rather than the new closure one.
+
+Audit clean: 0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers. B2's past-close count holds at 7 with zero queued to a passed date.
+Queues B4 **8**, B2 **133**. Desk **needs_human 14, drafted 51**, `failed` now
+**4** and rising a day at a time; accepts behind `--apply` still **ten**, oldest
+50 days.
+
+### Waiting on a person
+
+1. **Whether to pause the campaigns on `no_push_dates`.** 308 cold emails on
+   federal holidays so far. Next: **12-31**.
+2. **B2 is paused.** When it resumes, and whether `daily_caps.B2` goes to 0
+   meanwhile.
+3. **Whether the 2% gate should read per-cohort rather than lifetime** — B4's
+   last nine cohorts are 0 bounces in 496 leads against a 2.22% lifetime figure.
+4. **21 dead mailboxes across seven domains.**
+5. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`, `cc3af17`).
+6. **Deploy `outreach-assign`** (`8606fd8b`).
+7. **Apply the signals index** (`20261201233000`).
+8. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 50 days.
