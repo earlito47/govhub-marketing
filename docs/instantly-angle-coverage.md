@@ -8487,3 +8487,86 @@ Queues B4 **8**, B2 **133**. Desk **needs_human 14, drafted 51**, `failed` now
 6. **Deploy `outreach-assign`** (`8606fd8b`).
 7. **Apply the signals index** (`20261201233000`).
 8. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 50 days.
+
+## 2026-12-28 — push fed the paused campaign, and the resource limit is back
+
+Covers the weekend too. Overall bounce **181 / 8,970 = 2.02%**, unchanged for
+four days because nobody has been first-emailed since Christmas Day: B4's
+contacted count is frozen at 1,353 and B2's at 698.
+
+### The cap question stopped being hypothetical
+
+Today was the first ordinary send day since B2 was paused on 12-23, and push
+put **13 B2 leads into the paused campaign**.
+
+| date | B2 leads pushed | campaign state |
+|---|---|---|
+| 12-23 | 50 | active until that evening, then paused |
+| 12-24, 12-25 | 0 | holidays |
+| 12-26, 12-27 | 0 | weekend |
+| **12-28** | **13** | **paused** |
+
+`daily_caps.B2` is still 50 and B2 has **133 ready** behind it, so this repeats
+every send day: leads created, charged against the queue, delivered to a
+campaign that will not send them. It is the B4 backlog pattern starting over
+from scratch, and the only reason it is 13 rather than 50 is that B2's queue is
+close-date limited.
+
+I raised this on 12-23 and have not acted on it, for the reason given then: the
+caps are what the B-line session set and the routine says not to undo them,
+while pausing on the bounce gate is explicitly mine. That still holds. What has
+changed is that the cost is now measured rather than predicted — 13 leads, and
+the same again on each of 12-29, 12-30 and the New Year days that are not
+holidays.
+
+### `WORKER_RESOURCE_LIMIT` has come back, about one a day
+
+| date | shard | retry |
+|---|---|---|
+| 12-19 | opportunities | succeeded |
+| 12-20 | opportunities_3 | succeeded |
+| 12-21 | opportunities | succeeded |
+| 12-24 | opportunities_3 | succeeded |
+| 12-26 | opportunities | succeeded |
+| 12-27 | opportunities | succeeded |
+
+**Six failures in ten days**, across two shards, every one caught by the guarded
+retry eight minutes later. Nothing has been lost. But this is the 11-08 failure
+mode that the 11-10 fix closed, and it was absent until 12-19.
+
+This is a frequency, not an extrapolation: six of the last ten days, each a
+single run, mostly shard 0. I am saying it carefully because three of my
+corrections this month were trend-readings off two or three points — here there
+are ten days and the pattern is a rate, not a direction.
+
+**The retry is now load-bearing.** It has absorbed all six, but a 546 whose
+retry also fails loses that shard's day silently, and the opportunities job is
+what makes B2's supply. Worth either raising the function's memory or
+re-checking whatever the 11-10 fix did, before the retry misses one.
+
+### The rest
+
+No replies since 12-25 — three days. Push today: **B4 5, B2 13**, both far under
+cap; B4 has **8 ready** and first-contacted nobody on 60 sent, which is the
+follow-up schedule consuming its three boxes as usual.
+
+Mailboxes unchanged at 21 of 52 across seven domains. Audit clean: 0 incomplete,
+0 missing first name, 0 leaked `{{token}}`, 0 bad openers; B2's past-close count
+holds at 7 with zero queued to a passed date. Desk **needs_human 14, drafted
+51**, `failed` steady at **4** after four days of rising — it has stopped.
+Accepts behind `--apply` still **ten**, oldest 53 days.
+
+### Waiting on a person
+
+1. **`daily_caps.B2` while B2 is paused.** 13 leads today, repeating every send
+   day.
+2. **Whether to pause the campaigns on `no_push_dates`.** 308 cold emails so
+   far; **12-31 is Thursday**.
+3. **The opportunities resource limit**, six days in ten, retry catching all of
+   them so far.
+4. **When B2 resumes**, and **whether the 2% gate should read per-cohort**.
+5. **21 dead mailboxes across seven domains.**
+6. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`, `cc3af17`).
+7. **Deploy `outreach-assign`** (`8606fd8b`).
+8. **Apply the signals index** (`20261201233000`).
+9. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 53 days.
