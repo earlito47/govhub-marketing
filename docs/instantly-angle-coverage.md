@@ -8570,3 +8570,91 @@ Accepts behind `--apply` still **ten**, oldest 53 days.
 7. **Deploy `outreach-assign`** (`8606fd8b`).
 8. **Apply the signals index** (`20261201233000`).
 9. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 53 days.
+
+## 2026-12-29 — the API credit ran out on Christmas Eve and I missed it for six days
+
+### The fit judge has been dead since 12-24
+
+360 of 360 verdicts `unknown` on **every day from 12-24 to 12-29**, 331 of the
+live ones carrying `judge HTTP 400: … "Your credit balance is too low to access
+the Anthropic API"`. Zero fits and zero plausibles for six days.
+
+**I missed it, and the reason is that I stopped running the check I wrote for
+exactly this.** On 11-25, after missing the first credit outage for two days, I
+recorded in this file: *"A function can fail with status 200: the fit judge
+returns 200 while writing API errors into the signal payload, so job_health
+based checks cannot see it. The fit-tally query is required."* I ran that query
+nightly for a fortnight, stopped somewhere around 12-21, and reported "all jobs
+2xx" on 12-24, 12-25 and 12-28 while the judge was returning nothing but errors
+underneath it.
+
+Six days against two the first time. The lesson was written down and the
+practice lapsed, which is worse than not having noticed the trap at all — the
+check exists, it works, and I simply left it out of the rounds once the
+headline moved to mailboxes and bounce gates. **The fit tally goes back in,
+every night, whatever else is happening.**
+
+Damage is contained the same way as last time: of the 338 poisoned verdicts,
+**331 are on unassigned companies** and the harvester rewrites those payloads,
+so they clear and re-judge when credit returns; 7 sit on companies that already
+have a final assignment and do not need a verdict. **B2-eligible supply is down
+to 36.**
+
+### The audit guard flipped: 20 B2 leads are queued to name a closed solicitation
+
+| date | queued to a passed date | leads past close |
+|---|---|---|
+| 12-17 | 0 | 2 |
+| 12-18 | 0 | 4 |
+| 12-21 → 12-28 | 0 | 7 |
+| **12-29** | **20** | **29** |
+
+For twelve days the guard held at zero while the second number crept up, and I
+wrote on 12-18 that if it kept growing it would mean the queue was outrunning
+its window. It has: all 20 are queued for a step stating *"Custodial Services
+for IA058 … closes Dec 28"* and similar — solicitations that closed yesterday.
+
+**B2 is paused (status 2, verified tonight), and that is the only reason none of
+this has gone out.** If B2 resumes as it stands, those 20 send copy naming a
+closed solicitation. So clearing or re-rendering them is now a **precondition on
+resuming B2**, not a separate task.
+
+### Both B queues emptied
+
+B2 **0 ready**, B4 **0** before tonight's hand run, which wrote **46** (all B4).
+Push created a single B4 lead this morning. B4 has 113 award signals available;
+B2 has the 36 above and cannot grow them until the credit returns.
+
+Yesterday's cap concern resolved itself in the least satisfying way: push put
+nothing into the paused campaign today because there was nothing left to put.
+
+### The rest
+
+`metrics` **504'd** — first since 12-02, and expected: the budget fix has been
+sitting undeployed since 11-26.
+
+Overall bounce **181 / 8,982 = 2.02%**, unchanged for a fifth day. A1 1.03%, A2
+2.17%, A4 2.29%, A5 1.73%, **B4 2.20%**, **B2 2.87% (paused)**. B4
+first-contacted 12 today. No cron-level failures and no resource limit today,
+breaking the run of six in ten days.
+
+No replies since 12-25 — four days. Desk **needs_human 14, drafted 51**,
+`failed` **5**. Accepts behind `--apply` still **ten**, oldest 54 days. Audit
+otherwise clean: 0 incomplete, 0 missing first name, 0 leaked `{{token}}`, 0 bad
+openers.
+
+### Waiting on a person
+
+1. **Top up the Anthropic API credit.** Six days dead; B2's supply engine
+   cannot refill without it.
+2. **Before B2 resumes:** 20 of its leads are queued to name a closed
+   solicitation. The pause is containing them.
+3. **Whether to pause the campaigns on `no_push_dates`** — **12-31 is Thursday**,
+   308 cold emails so far.
+4. **Whether the 2% gate should read per-cohort rather than lifetime.**
+5. **21 dead mailboxes across seven domains.**
+6. **Deploy `outreach-metrics`** (`5908b2e7`, `5f5e0bf`, `b50f487`, `cc3af17`)
+   — it 504'd again tonight.
+7. **Deploy `outreach-assign`** (`8606fd8b`).
+8. **Apply the signals index** (`20261201233000`).
+9. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 54 days.
