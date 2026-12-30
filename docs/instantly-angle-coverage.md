@@ -8658,3 +8658,118 @@ openers.
 7. **Deploy `outreach-assign`** (`8606fd8b`).
 8. **Apply the signals index** (`20261201233000`).
 9. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 54 days.
+
+## 2026-12-30 — assign could not see 52 of B4's 75 live signals
+
+Ran the fit tally first, as promised on 12-29. The credit is still out: 9 runs,
+**360/360 `unknown`**, `HTTP 400: "Your credit balance is too low"`. Day seven.
+
+### The thing worth finding: a 20,000-row ceiling eating supply
+
+`outreach-assign` paged its signal loader `for (let page = 0; page < 20;
+page++)` — 20,000 rows — written when the live table held a few thousand. The
+table now holds **23,257 rows with status new/approved**, so every run silently
+dropped 3,257 of them.
+
+`id` is a **UUID**, so ordering by it is effectively random. The dropped rows
+were not the oldest or the newest but a random 14% of all supply, and the cost
+landed where it hurt: **52 of B4's 75 live `competitor_award` signals fell past
+the cut.** Assign saw 23, wrote **1** assignment, and the B4 queue emptied to 0
+while the awards job kept writing hits. Nothing said so, because
+`signals_loaded: 20000` reads like a fact rather than a truncation.
+
+This is the recurring shape, and this file's third instance of it: a constant
+that was right at one size and silently wrong at the next. The PostgREST
+1,000-row cap documented *directly above it in the same function* is the same
+bug. Being in the room with the lesson is not the same as applying it.
+
+Fixed in `9b8725e`: the ceiling is a named constant far above the universe (200
+pages against 24 of live signals), and reaching it now sets `signals_truncated`
+on **every path that reports `signals_loaded`**, preview included. A loader that
+truncates must never again do it quietly.
+`assign-signal-loader.test.mjs` holds both rules; verified to fail on the old
+code and pass on the new. **Undeployed — the deploy was refused again, a fifth
+time.** Until it lands, B4 pushes from 23 visible signals instead of 75.
+
+### The audit was 99% noise and nobody had noticed
+
+`verify-live-leads` reported **2,085 problems**, 1,421 of them "ALL-CAPS name"
+on B4 and 641 on B2. It checks `firstName + companyName` for every campaign.
+Read the actual sequence copy: **`{{companyName}}` appears in A1's copy and
+nowhere else** — not A2, A4, A5, B4 or B2. The push writes SAM.gov's raw
+ALL-CAPS name into a field those campaigns never interpolate, so **2,062 of
+2,085 "defects" were over text no reader will ever see.** A5's two "known and
+unfixable" shouts are the same artifact.
+
+That is this file's 10-23 lesson one check along — an audit that cries FAIL
+every morning teaches everyone to scroll past it — and 2,062 lines of noise is
+exactly how the 21 real stale-step leads underneath them get missed.
+
+The inverse was true at the same time: A4 sends `{{competitor_name}}`, B4
+embeds the competitor name inside `{{opener}}`, and **none of it was checked**.
+The check guarded the field nobody reads and left the read ones unguarded.
+
+`d8b0155` derives the checked set from the campaign's own copy, so it cannot
+drift. **The first pass of that fix made things worse** — it included the
+agency shorts and the audit went from 2,085 problems to 2,775, because "DOT",
+"USDA", "DOI" and "DHS" are not shouting, they are those agencies' names. A
+field that is *supposed* to be an acronym can never fail a shouting check.
+Caught by running it, not by reading it. **Write that down: a fix to a noisy
+check has to be measured against the noise, not reasoned about.**
+
+The audit now reports **21 problems — all of them the one real defect.**
+
+### Ninth autoresponder shape
+
+> "I'm currently out of office and will return January 4, 2027. For urgent
+> matters, please contact Genji Jacobs at …"
+
+Only its `Automatic reply:` subject caught it. On the body alone `AUTO_BODY`
+read it as a **human reply**: "away from the office" has been in the list since
+the second shape, "out of office" never was. `436cd2a` adds it, requiring the
+return-or-span clause so it cannot eat "I'm out of the office this week but
+happy to talk" — a person saying yes. 37 cases, both controls holding.
+
+### State
+
+Bounce **182 / 9,024 = 2.02%**, unchanged a sixth day. A1 1.03%, A2 2.17%, A4
+2.29%, A5 1.73%, **B4 2.20%**, **B2 2.87% (paused, verified status 2)**.
+
+**A2 has gone to `completed`.** With A4 already completed and A5 retired at cap
+0, **B4 and A1 are the only campaigns that can still send** — and A1 has
+contacted nobody new since before 12-20. B4 contacted 42 today. The whole
+programme now rests on B4: **3 of its 12 mailboxes up, queue 0, and 52 of its 75
+signals invisible until the deploy lands.**
+
+All 335 `job_health` rows 2xx, no guarded retry fired, and **877 cron runs, all
+succeeded** — no startup timeouts, and no `WORKER_RESOURCE_LIMIT` for a second
+day. `metrics` returned **200 ok**, its first clean run in days.
+`queue_bid_alerts` (jobid 77) shows nothing since 12-14 because **it was
+replaced**, not revived: `prepare-bid-alerts` (95) and `queue-bid-alerts` (96)
+both ran clean today. Not a fault; closing that item.
+
+Push as a set: **B4 47** against cap 75, every other angle 0 against caps it has
+no supply for. Read today's B4 openers — competitor title-cased, real company,
+reader's NAICS and state matched on all sampled, 0 over 200 characters, 0 links.
+The 13 B2 leads pushed 12-28 carry all seven `REQUIRED_BLINE` fields and close
+2027-01-13, not a passed date.
+
+No human replies since 12-25 — five days. Desk **needs_human 14, drafted 51**,
+`failed` **5**, unchanged. Accepts behind `--apply` still **ten**, oldest 55
+days.
+
+### Waiting on a person
+
+1. **Deploy `outreach-assign`** (`9b8725e`, `8606fd8b`) — this is now the one
+   that costs sends every morning: 52 of B4's 75 signals, on the only campaign
+   still feeding the funnel. Refused five times.
+2. **Top up the Anthropic API credit.** Seven days dead; B2 cannot refill.
+3. **Before B2 resumes:** **21** of its leads are queued to name a solicitation
+   that closed 12-28. The pause is containing them.
+4. **Whether to pause campaigns on `no_push_dates`** — **12-31 is tomorrow**,
+   and it is in the list. 308 cold first-touches on holidays so far.
+5. **Whether the 2% gate should read per-cohort rather than lifetime.**
+6. **21 dead mailboxes across seven domains**; B4 is at 3 of 12.
+7. **Deploy `outreach-metrics`** (`436cd2a` and the four before it).
+8. **Apply the signals index** (`20261201233000`) — the table is 34,999 rows now.
+9. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 55 days.
