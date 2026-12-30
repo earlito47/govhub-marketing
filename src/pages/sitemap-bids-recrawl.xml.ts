@@ -1,6 +1,7 @@
 // /sitemap-bids-recrawl.xml: a TEMPORARY sitemap of the bid pages that were
 // taken out of search in December 2026, so Google reads them again and acts on
-// their noindex sooner.
+// their noindex sooner. Since 2026-12-30 it also lists the strict cleanup's
+// 'usac-listing' and 'no-added-value' pages (lib/bids/load.ts).
 //
 // Why: Google stopped showing the site on 2026-12-16 (its December core update,
 // which finished on 2026-12-18). On 2026-12-17 closed bids ('closed'),
@@ -36,6 +37,9 @@ const NOINDEX_SINCE: Partial<Record<NoindexReason, string>> = {
   'unknown-level': '2026-12-17T20:40:00Z',
   'federal-goods': '2026-12-17T20:40:00Z',
   'similar-summary': '2026-12-17T20:55:00Z',
+  // The strict cleanup (USAC forms, and bid pages that add nothing to the notice).
+  'usac-listing': '2026-12-30T23:30:00Z',
+  'no-added-value': '2026-12-30T23:30:00Z',
 };
 // A sitemap file holds at most 50,000 URLs.
 const MAX_URLS = 50_000;
