@@ -229,7 +229,9 @@ const naicsLabel = bid.federal ? (naicsShown.length > 1 ? 'NAICS codes' : 'NAICS
     </p>
   )}
 
-  <p class="lede">{bid.summary}</p>
+  {/* Labelled as AI-written since 2026-12-30: Google's guidance on AI content
+      asks sites to say how content was made where readers would expect it. */}
+  <p class="lede"><span class="ai-label">AI summary of the notice</span> {bid.summary}</p>
 
   {bid.closed && (
     <div class="closed-note">
@@ -341,7 +343,7 @@ const naicsLabel = bid.federal ? (naicsShown.length > 1 ? 'NAICS codes' : 'NAICS
   )}
 
   <p class="updated-line">
-    Listing checked {formatShortDate(index.builtAt.toISOString())}. The summary is written by GovHub from the notice; the
+    Listing checked {formatShortDate(index.builtAt.toISOString())}. The summary is written by AI from the agency's notice; the
     description is the agency's own. Confirm every detail on the official notice before you bid.
     {bid.url && (
       <>
@@ -568,5 +570,17 @@ const naicsLabel = bid.federal ? (naicsShown.length > 1 ? 'NAICS codes' : 'NAICS
   .ids strong {
     color: var(--fg);
     font-weight: 600;
+  }
+  .ai-label {
+    display: inline-block;
+    margin-right: 0.4rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    vertical-align: 0.15em;
+    color: var(--fg-muted);
+    background: color-mix(in srgb, var(--fg-muted) 12%, transparent);
   }
 </style>

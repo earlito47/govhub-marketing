@@ -26,6 +26,7 @@ import { CATEGORIES, CATEGORY_BY_SLUG, categorize } from './categories';
 import { cleanTitle, descriptionParagraphs, nearDuplicate, noEmDash, slugify, textPrint, type TextPrint } from './text';
 import { bidDocuments, type BidDocument } from './documents';
 import { awardsKey } from '../../../scripts/bids/awards-key.mjs';
+import { pastAwardsFor } from './awards';
 
 /** One row of public_bid_listings(). */
 export interface BidRow {
@@ -179,6 +180,28 @@ export interface Bid {
  *    'dla-parts'). 5.6 clicks per 100 pages and 4 of 218 trials over the same
  *    windows. Since 2026-12-17, with 'unknown-level': about 3,000 open pages
  *    out of search, 15% of bid-page clicks before, after Google's drop.
+ *  - 'usac-listing': an E-Rate Form 470 or a Rural Health Care request (USAC's
+ *    two programs), one page per school, library or clinic form (since
+ *    2026-12-30). About 2,500 open pages, 29% of the indexed bid pages, with
+ *    fixed-format descriptions ("Line Item 1: ..."); before Google's drop they
+ *    drew 5 to 6 clicks per 100 pages, the fewest of any group. The Telecom,
+ *    internet and E-Rate hubs (/bids/telecom/{state}/) list them for search.
+ *  - 'no-added-value': an open bid whose page adds nothing to the notice beyond
+ *    GovHub's AI-written summary and the facts: no past awards (federal bids
+ *    with USAspending data), and not both the posted files and an agency
+ *    description of 100 words or more (since 2026-12-30). Google's spam policy
+ *    counts many pages generated from feeds or with AI "without adding value"
+ *    as scaled content abuse, and the site lost its Google traffic, its own
+ *    name included, on 2026-12-16. Recovery advice is the same everywhere:
+ *    keep the indexed set small and strong ("quality indexing"). With
+ *    'usac-listing' this took the indexed bid pages from about 8,550 to about
+ *    2,000. The pages stay for visitors, the hubs and the app's links.
+ *  - 'daily-cap': past MAX_NEW_INDEXABLE_PER_DAY open bids posted on the same
+ *    day that pass every other rule; the strongest are kept (past awards
+ *    first, then the longest agency description). Publishing speed is one of
+ *    the patterns Google's spam systems look at, and on 2026-12-15 one day's
+ *    notices put 472 bid pages in the sitemap at once. A normal weekday under
+ *    the rules above adds 50 to 130, so the cap only catches a spike.
  */
 export type NoindexReason =
   | 'dla-parts'
@@ -188,7 +211,10 @@ export type NoindexReason =
   | 'similar-summary'
   | 'closed'
   | 'unknown-level'
-  | 'federal-goods';
+  | 'federal-goods'
+  | 'usac-listing'
+  | 'no-added-value'
+  | 'daily-cap';
 export const MIN_SUMMARY_WORDS = 15;
 
 export interface Hub {
@@ -561,8 +587,26 @@ export const isDlaParts = (b: Pick<Bid, 'agency'>) => /defense logistics agency/
 const isUnknownLevel = (b: Pick<Bid, 'level'>) => b.level === 'Local';
 /** A federal buy whose first NAICS match is in manufacturing, sectors 31-33 ('federal-goods'). */
 const isFederalGoods = (b: Pick<Bid, 'level' | 'naics'>) => b.level === 'Federal' && /^3[1-3]/.test(b.naics[0]?.code ?? '');
+/** E-Rate Form 470s and Rural Health Care requests: both of USAC's programs ('usac-listing'). */
+const isUsacListing = (b: Pick<Bid, 'sourceName'>) => /\bUSAC\b/.test(b.sourceName);
+/** Words in the agency's own description as the page shows it. */
+const descriptionWords = (b: Pick<Bid, 'description'>) => (b.description ?? []).reduce((n, p) => n + words(p), 0);
+/** The agency's description is substantial from this many words up ('no-added-value'). */
+export const MIN_DESCRIPTION_WORDS = 100;
+/**
+ * Whether the page adds something to the notice ('no-added-value'): the past
+ * awards panel with at least one award, or the posted files listed together
+ * with an agency description of MIN_DESCRIPTION_WORDS or more.
+ */
+export function addsValue(b: Bid): boolean {
+  if ((pastAwardsFor(b)?.entry.n ?? 0) > 0) return true;
+  return b.documents.length > 0 && descriptionWords(b) >= MIN_DESCRIPTION_WORDS;
+}
 
-function markIndexable(bids: Bid[]): void {
+/** The most open bids posted on one day that may be indexed ('daily-cap'). */
+export const MAX_NEW_INDEXABLE_PER_DAY = 150;
+
+function markIndexable(bids: Bid[], now: number): void {
   // A repeat is a later listing (by id) of the same notice: same title, and the
   // same summary or the same solicitation number. Bids arrive sorted by id.
   const byTitle = new Map<string, Bid[]>();
@@ -585,7 +629,12 @@ function markIndexable(bids: Bid[]): void {
             ? 'unknown-level'
             : isFederalGoods(b)
               ? 'federal-goods'
-              : null;
+              : // Open bids only: a closed one leaves search as 'closed' anyway.
+                !b.closed && isUsacListing(b)
+                ? 'usac-listing'
+                : !b.closed && !addsValue(b)
+                  ? 'no-added-value'
+                  : null;
     b.indexable = b.noindexReason === null;
     b.titleTag = titleTagFor(b);
   }
@@ -621,6 +670,24 @@ function markIndexable(bids: Bid[]): void {
       b.indexable = false;
     } else {
       kept.push(print);
+    }
+  }
+  // One day's notices: at most MAX_NEW_INDEXABLE_PER_DAY, the strongest first.
+  const byDay = new Map<string, Bid[]>();
+  for (const b of bids) {
+    if (b.noindexReason !== null || b.closed) continue;
+    const t = appearedAt(b, now);
+    if (t === null) continue;
+    const day = new Date(t).toISOString().slice(0, 10);
+    (byDay.get(day) ?? byDay.set(day, []).get(day)!).push(b);
+  }
+  const strength = (b: Bid) => ((pastAwardsFor(b)?.entry.n ?? 0) > 0 ? 1e6 : 0) + descriptionWords(b);
+  for (const group of byDay.values()) {
+    if (group.length <= MAX_NEW_INDEXABLE_PER_DAY) continue;
+    group.sort((a, b) => strength(b) - strength(a) || a.id.localeCompare(b.id));
+    for (const b of group.slice(MAX_NEW_INDEXABLE_PER_DAY)) {
+      b.noindexReason = 'daily-cap';
+      b.indexable = false;
     }
   }
   // Same name, number and date (a notice posted twice): the bid id breaks the tie.
@@ -708,7 +775,7 @@ async function build(): Promise<BidIndex> {
   });
   // Decided over every listing, so the page slots below can go to the bids
   // search can use first.
-  markIndexable(all);
+  markIndexable(all, now);
   const open = all.filter((b) => !b.closed).sort(byDue);
   const closed = all.filter((b) => b.closed).sort((a, b) => Date.parse(b.dueAt ?? '0') - Date.parse(a.dueAt ?? '0'));
   // The MAX_BID_PAGES slots, in order: indexable open bids, held-back open bids
