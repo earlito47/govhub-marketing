@@ -109,7 +109,7 @@ export const faqPages: FaqPage[] = [
   },
   {
     slug: 'how-do-i-find-government-contract-opportunities',
-    reviewed: '2026-11-04',
+    reviewed: '2026-12-31',
     question: 'How do I find government contract opportunities?',
     short:
       'Search SAM.gov for active solicitations in your NAICS codes, and watch sources sought notices to spot work before the formal RFP.',
@@ -121,11 +121,11 @@ export const faqPages: FaqPage[] = [
     glossary: ['sources-sought', 'naics-code', 'set-aside'],
     related: ['how-do-i-become-a-government-contractor', 'how-do-i-respond-to-a-sources-sought-notice', 'whats-the-difference-between-an-rfp-and-an-rfq', 'how-long-does-it-take-to-win-a-federal-contract'],
     solutions: [{ label: 'Government contract search and bid matching', href: '/solutions/government-contract-search/' }],
-    more: { label: 'Browse open government bids by state and category', href: '/bids/' },
+    more: { label: 'How to find and bid on government contracts', href: '/blog/how-to-find-and-bid-on-government-contracts/' },
   },
   {
     slug: 'how-do-i-become-a-government-contractor',
-    reviewed: '2026-11-04',
+    reviewed: '2026-12-31',
     question: 'How do I become a government contractor?',
     short:
       'Register in SAM.gov, identify your NAICS codes and any set-aside eligibility, then find and respond to solicitations that fit.',
@@ -136,7 +136,7 @@ export const faqPages: FaqPage[] = [
     glossary: ['sam-registration', 'naics-code', 'set-aside', '8a'],
     related: ['how-do-i-register-in-sam-gov', 'how-do-i-find-government-contract-opportunities', 'how-long-does-it-take-to-win-a-federal-contract'],
     solutions: [{ label: 'Draft your first proposal with AI', href: '/solutions/ai-proposal-generator/' }],
-    more: { label: 'How to write a government proposal', href: '/blog/how-to-write-a-government-proposal/' },
+    more: { label: 'How to find and bid on government contracts', href: '/blog/how-to-find-and-bid-on-government-contracts/' },
   },
   {
     slug: 'how-long-does-it-take-to-win-a-federal-contract',

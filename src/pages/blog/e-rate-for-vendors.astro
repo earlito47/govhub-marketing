@@ -1,0 +1,225 @@
+---
+/**
+ * Guide: E-Rate for vendors (service providers answering FCC Form 470s).
+ * An Astro page rather than Markdown so its figures are counted from the live
+ * listings (src/lib/bids/guides.ts); src/data/guides.ts lists it for the blog
+ * index and /llms.txt.
+ *
+ * Why (2026-12-31): E-Rate Form 470s were 29% of the indexed bid pages until
+ * the strict cleanup of 2026-12-30 took them out of search ('usac-listing' in
+ * lib/bids/load.ts): one templated page per school or library form. This page
+ * and the Telecom, internet and E-Rate state hubs are what search sees of them
+ * now. E-Rate bid pages brought 22 of 218 bid-page trials from 2026-11-01 to
+ * 2026-12-14, and "what is the e-rate program" and its variants draw about 300
+ * US searches a month (Ahrefs) with no page on the site answering them.
+ */
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import CTABand from '../../components/CTABand.astro';
+import { getBidIndex } from '../../lib/bids/load';
+import { erateStats } from '../../lib/bids/guides';
+import { dataGuide } from '../../data/guides';
+import { ctaHref } from '../../config';
+
+const guide = dataGuide('e-rate-for-vendors');
+const s = erateStats(await getBidIndex());
+const n = (x: number) => x.toLocaleString('en-US');
+const asOf = s.asOf.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+const wait = s.medianWaitDays === null ? '28 days' : `${Math.round(s.medianWaitDays)} days`;
+const trialHref = `${ctaHref('guide_erate')}&next=${encodeURIComponent('/v2/opportunities')}`;
+---
+
+<BlogPostLayout
+  title={guide.title}
+  description={guide.description}
+  publishDate={new Date(guide.publishDate)}
+  updatedDate={new Date(guide.reviewed)}
+  author="GovHub team"
+  slug={guide.slug}
+>
+  <p>
+    E-Rate is the Federal Communications Commission's program that pays part of what schools and libraries spend on
+    internet access and on the network equipment inside their buildings. The Universal Service Administrative Company
+    (USAC) runs it. For a vendor, every E-Rate sale starts with a public request: the FCC Form 470. GovHub reads every new
+    Form 470 each day; {n(s.open)} are open right now.
+  </p>
+
+  <aside class="live" aria-labelledby="live-heading">
+    <h2 id="live-heading">Open Form 470s</h2>
+    <p class="as-of">From GovHub's listings on {asOf}.</p>
+    <dl>
+      <div><dt>Open Form 470s</dt><dd>{n(s.open)}</dd></div>
+      <div><dt>Posted in the last 30 days</dt><dd>{n(s.postedLast30)}</dd></div>
+      <div><dt>Median wait from posting to earliest contract date</dt><dd>{wait}</dd></div>
+      <div><dt>Filed by school districts</dt><dd>{s.schoolDistrictPct}%</dd></div>
+      <div><dt>Filed by libraries</dt><dd>{s.libraryPct}%</dd></div>
+    </dl>
+  </aside>
+
+  <h2>How an E-Rate purchase works, from the vendor's side</h2>
+  <ol>
+    <li>
+      <strong>The applicant posts an FCC Form 470.</strong> A school, school district, library or consortium describes the
+      services and equipment it wants, often with an RFP attached, and USAC publishes it.
+    </li>
+    <li>
+      <strong>It waits at least 28 days.</strong> The applicant may not choose a vendor or sign a contract until the Form
+      470 has been public for 28 days. That wait is the bidding window: {s.wait28Pct}% of the open Form 470s on GovHub
+      give an earliest contract date 27 to 30 days after posting.
+    </li>
+    <li>
+      <strong>Bids are evaluated with price as the primary factor.</strong> FCC rules require the cost of eligible products
+      and services to weigh more heavily than any other single factor. The applicant may score other factors too, and
+      many attach their own scoring sheet.
+    </li>
+    <li>
+      <strong>The applicant signs a contract and files FCC Form 471</strong> in the application window USAC opens each
+      year, usually in the first quarter, to request discounts for the funding year that starts on July 1.
+    </li>
+    <li>
+      <strong>USAC reviews the request and issues a funding commitment.</strong> Services start. The discount reaches
+      the vendor either as a discounted bill (the vendor invoices USAC on FCC Form 474, SPI) or as a reimbursement to the
+      applicant after it pays in full (FCC Form 472, BEAR).
+    </li>
+  </ol>
+  <p>
+    Discounts run from 20% to 90% of the cost (85% at most for Category Two, below), set by how many of a school's students qualify for the National School
+    Lunch Program and whether it is rural. The applicant pays the rest.
+  </p>
+
+  <h2>What the program pays for</h2>
+  <ul>
+    <li><strong>Category One:</strong> data transmission and internet access, from a school or library's connection to the internet to the circuits between its buildings.</li>
+    <li><strong>Category Two:</strong> equipment and services inside the buildings: internal connections (switches, routers, wireless access points and the cabling between them), managed internal broadband services (MIBS) and basic maintenance of internal connections (BMIC). Category Two has a set budget per school or library over a five-year cycle.</li>
+  </ul>
+  {s.services.length > 0 && (
+    <div class="table-wrap">
+      <table>
+        <caption>What open Form 470s on GovHub mention ({asOf})</caption>
+        <thead><tr><th scope="col">Service or equipment</th><th scope="col" class="num">Share of open Form 470s</th></tr></thead>
+        <tbody>
+          {s.services.map((x) => (
+            <tr><td>{x.label}</td><td class="num">{x.pct}%</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+  <p class="note">Matched on the words in each form's title, summary and description; one form can ask for several.</p>
+
+  <h2>What you need before you bid</h2>
+  <ul>
+    <li><strong>An FCC Registration Number (FRN)</strong> from the FCC's CORES system.</li>
+    <li><strong>A 498 ID</strong> (formerly called a SPIN, the Service Provider Identification Number), which USAC issues when you file FCC Form 498. Applicants put it on their Form 471, so without one you cannot be paid through the program.</li>
+    <li>
+      <strong>The competitive bidding rules.</strong> Do not help an applicant write the Form 470 or RFP you plan to bid
+      on, do not offer gifts beyond the program's small limits, and offer E-Rate applicants your lowest corresponding
+      price: no more than you charge similar customers for similar services.
+    </li>
+  </ul>
+
+  <h2>Finding the right Form 470s</h2>
+  <p>
+    A Form 470 is short. The detail is usually in the attached RFP and in the narrative, so read both, note the earliest
+    contract date, and check whether the RFP sets its own bid due date, which can fall later than the 28th day. Then send questions to the contact named on the form. Applicants can post more than one Form 470 a year, and
+    consortia buy for many schools at once.
+  </p>
+  {s.topStates.length > 0 && (
+    <>
+      <p>Where open Form 470s are today, with every open E-Rate and telecom bid in each state:</p>
+      <ul class="two-col">
+        {s.topStates.map((x) => (
+          <li><a href={x.href}>{x.label}</a> <span class="count">{n(x.n)} open</span></li>
+        ))}
+      </ul>
+    </>
+  )}
+  <p>
+    The E-Rate bids sit under <a href="/bids/telecom/">Telecom, internet and E-Rate bids</a>, with a page for each state.
+  </p>
+
+  <h2>Rural health care: the sister program</h2>
+  <p>
+    USAC also runs the Rural Health Care program, which pays toward broadband and telecommunications for rural health
+    care providers. Its requests are FCC Form 461 (Healthcare Connect Fund) and Form 465 (Telecommunications Program),
+    and the same 28-day wait applies before a provider signs a contract. GovHub lists {n(s.rhcOpen)} open requests now.
+  </p>
+
+  <p>
+    For bids outside E-Rate, see <a href="/blog/how-to-find-and-bid-on-government-contracts/">how to find and bid on
+    government contracts</a>.
+  </p>
+
+  <CTABand
+    heading="Get new Form 470s in your states, the day they post"
+    sub="GovHub reads every new Form 470 and sends the ones that match your services and states to your inbox, with the RFP, the earliest contract date and a drafted response."
+    primaryHref={trialHref}
+  />
+</BlogPostLayout>
+
+<style>
+  .live {
+    margin: 1.75rem 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+  }
+  .live h2 {
+    margin: 0;
+  }
+  .as-of {
+    margin: 0.2rem 0 0.75rem;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+  .live dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.75rem 1.5rem;
+    margin: 0;
+  }
+  .live dt {
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+  .live dd {
+    margin: 0.15rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .note {
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    min-width: 18rem;
+  }
+  caption {
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+    padding-bottom: 0.35rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.4rem 1.25rem 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .num {
+    text-align: right;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0 2rem;
+  }
+  .count {
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+</style>

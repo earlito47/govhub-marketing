@@ -10,6 +10,7 @@
 // (mid-November) to 5-12.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { DATA_GUIDES } from '../data/guides';
 import { solutions } from '../data/solutions';
 import { competitors } from '../data/competitors';
 import { audiences } from '../data/audiences';
@@ -105,6 +106,7 @@ export const GET: APIRoute = async () => {
     '',
     '## Guides',
     '',
+    ...DATA_GUIDES.map((g) => link(g.title, `/blog/${g.slug}/`, g.description)),
     ...posts.map((p) => link(p.data.title, `/blog/${p.id}/`, p.data.description)),
     '',
     '## Glossary',

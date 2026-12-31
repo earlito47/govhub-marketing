@@ -1,0 +1,280 @@
+---
+/**
+ * Guide: how to find and bid on government contracts (federal, state, local).
+ * A Markdown post could not carry live figures, so this post is an Astro page;
+ * src/data/guides.ts lists it for the blog index and /llms.txt.
+ *
+ * Why this page (2026-12-31): "how to get / bid on / find government
+ * contracts" and its variants are the most-asked questions in GovHub's space
+ * (about 3,700 US searches a month, Ahrefs), asked of AI assistants as well as
+ * Google, and the site had no real answer: two short FAQ entries, and 2 Search
+ * Console impressions for the whole cluster in seven weeks. Google's AI
+ * features guidance asks for a "unique point of view" over commodity how-tos;
+ * what GovHub has that nobody else does is the live count of what is open, how
+ * long buyers give, and what they post, so every figure here is counted from
+ * the listings at build time (src/lib/bids/guides.ts) and dated.
+ */
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import CTABand from '../../components/CTABand.astro';
+import { getBidIndex } from '../../lib/bids/load';
+import { contractStats } from '../../lib/bids/guides';
+import { dataGuide } from '../../data/guides';
+import { hrefForTerm } from '../../data/glossary';
+import { ctaHref } from '../../config';
+
+const guide = dataGuide('how-to-find-and-bid-on-government-contracts');
+const s = contractStats(await getBidIndex());
+const n = (x: number) => x.toLocaleString('en-US');
+const days = (x: number | null) => (x === null ? 'n/a' : `${Math.round(x)} days`);
+const asOf = s.asOf.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+const nonFederal = s.byLevel.filter((l) => l.level !== 'Federal').reduce((t, l) => t + l.n, 0);
+// "SDVOSB (120), Small business (90) and 8(a) (30)": the most common set-asides.
+const andList = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] ?? '');
+const topSetAsides = andList(s.setAsides.slice(0, 3).map((x) => `${x.label} (${n(x.n)})`));
+const trialHref = `${ctaHref('guide_find_contracts')}&next=${encodeURIComponent('/v2/opportunities')}`;
+---
+
+<BlogPostLayout
+  title={guide.title}
+  description={guide.description}
+  publishDate={new Date(guide.publishDate)}
+  updatedDate={new Date(guide.reviewed)}
+  author="GovHub team"
+  slug={guide.slug}
+>
+  <p>
+    Government buyers post most of their work in public. The hard part is knowing where each kind of buyer posts,
+    whether you qualify, and getting a complete response in before the deadline. This guide goes through it in order.
+    The figures in it are counted from the {n(s.sources)} federal, state and local sources GovHub reads every day, and
+    they update each time this site is rebuilt.
+  </p>
+
+  <aside class="live" aria-labelledby="live-heading">
+    <h2 id="live-heading">Open right now</h2>
+    <p class="as-of">From GovHub's listings on {asOf}.</p>
+    <dl>
+      <div><dt>Open bids GovHub tracks</dt><dd>{n(s.openAll)}</dd></div>
+      <div><dt>Federal</dt><dd>{n(s.openFederal)}</dd></div>
+      <div><dt>Typical time to respond, federal</dt><dd>{days(s.medianDaysFederal)}</dd></div>
+      <div><dt>Typical time to respond, state and local</dt><dd>{days(s.medianDaysOther)}</dd></div>
+      <div><dt>Open federal bids set aside for small or certified businesses</dt><dd>{s.federalSetAsidePct}%</dd></div>
+      <div><dt>Bids that post their documents</dt><dd>{s.docsPct}%</dd></div>
+    </dl>
+    <p class="note">
+      "Typical time" is the median number of days between a notice being posted and its deadline. Of the {n(s.open)}
+      open bids listed on GovHub's bid pages, {n(s.dueIn14)} are due within the next 14 days.
+    </p>
+  </aside>
+
+  <h2>1. Register before you need to</h2>
+  <p>
+    <strong>Federal work</strong> starts with an entity registration in SAM.gov, the government's System for Award
+    Management. It is free, it gives your business its Unique Entity ID (UEI), and it has to be renewed every year. Do it
+    before you find the bid you want: a new registration can take weeks to clear. Services that charge to "register" you
+    are optional; SAM.gov itself never charges. See <a href="/faq/how-do-i-register-in-sam-gov/">how to register in SAM.gov</a>
+    and <a href="/faq/how-long-is-a-sam-registration-valid/">how long a registration lasts</a>.
+  </p>
+  <p>
+    Pick the <a href={hrefForTerm('naics-code')}>NAICS codes</a> that describe what you sell. Agencies tag each notice
+    with one, it sets the size standard that decides whether you count as a small business, and it is how you filter
+    every bid source, GovHub included.
+  </p>
+  <p>
+    <strong>State and local work</strong> has no single registration. Each state runs its own vendor registration,
+    usually on its procurement portal, and many counties, cities and school districts keep their own supplier lists or
+    use a bidding platform. Register with the buyers you actually plan to bid to.
+  </p>
+  <p>
+    If you qualify for a small business program, certify early: <a href="/glossary/set-asides/">set-asides</a> reserve
+    work for small businesses, 8(a) firms, HUBZone firms, women-owned businesses and service-disabled veteran-owned
+    businesses (<a href="/blog/sdvosb/">SDVOSB</a>). Right now {s.federalSetAsidePct}% of open federal bids are set
+    aside{topSetAsides ? `, most often for ${topSetAsides}` : ''}.
+  </p>
+
+  <h2>2. Know where each kind of buyer posts</h2>
+  <p>
+    <strong>Federal agencies</strong> post on SAM.gov, under Contract Opportunities. The Federal Acquisition Regulation
+    (Part 5) requires agencies to publicize most contract actions expected to exceed $25,000 there. A notice is one of a
+    few types, and the early ones are worth watching because they come before the formal solicitation:
+  </p>
+  <ul>
+    <li><a href={hrefForTerm('sources-sought')}>Sources sought</a> and requests for information: the agency is checking who can do the work. Answering can shape the solicitation, or decide whether it is set aside.</li>
+    <li>Presolicitation: a solicitation is coming.</li>
+    <li>Solicitation, or combined synopsis/solicitation: the request itself, with a deadline.</li>
+  </ul>
+  {s.federalNoticeTypes.length > 0 && (
+    <p>
+      Among open federal notices on GovHub today:{' '}
+      {s.federalNoticeTypes.map((t) => `${t.type} ${n(t.n)}`).join('; ')}.{' '}
+      See <a href="/glossary/solicitation-types/">federal solicitation types</a> for what each means.
+    </p>
+  )}
+  <p>
+    <strong>States</strong> post on a central procurement portal, but universities, transportation departments and other
+    agencies often run their own. <strong>Local governments</strong> (counties, cities, school districts and special
+    districts such as water, transit and housing authorities) post on their own websites or a bidding platform, and
+    there are thousands of them. That is why most firms that sell to state and local government miss bids: no single site
+    has them all. More on that market in <a href="/blog/sled-contracts/">SLED contracts</a>.
+  </p>
+  <p>
+    <strong>Schools and libraries</strong> buying internet and network equipment through the FCC's E-Rate program post
+    an FCC Form 470 instead. That has its own rules, covered in <a href="/blog/e-rate-for-vendors/">E-Rate for vendors</a>.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Open bids listed on GovHub's bid pages, by level of government ({asOf})</caption>
+      <thead><tr><th scope="col">Level</th><th scope="col" class="num">Open bids</th></tr></thead>
+      <tbody>
+        {s.byLevel.map((l) => (
+          <tr><td>{l.level}</td><td class="num">{n(l.n)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    {n(nonFederal)} of them are state and local. To see what is open in your area or trade:
+  </p>
+  <div class="two-col">
+    <ul>
+      {s.topStates.map((x) => (
+        <li><a href={x.href}>{x.label} bids</a> <span class="count">{n(x.n)} open</span></li>
+      ))}
+    </ul>
+    <ul>
+      {s.topCategories.map((x) => (
+        <li><a href={x.href}>{x.label} bids</a> <span class="count">{n(x.n)} open</span></li>
+      ))}
+    </ul>
+  </div>
+  <p>Every state and category is on the <a href="/bids/">bids page</a>.</p>
+
+  <h2>3. Decide quickly whether to bid</h2>
+  <p>
+    Time is the constraint. On GovHub today the median federal bid gives {days(s.medianDaysFederal)} from posting to
+    deadline, and the median state or local bid {days(s.medianDaysOther)}. Some of that time has usually gone by the time
+    you find it. Before you start writing, check:
+  </p>
+  <ul>
+    <li>Your NAICS code and size standard match, and you meet any set-aside on the notice.</li>
+    <li>Licenses, bonding and insurance the solicitation requires, and any local presence or registration.</li>
+    <li>Past performance: most solicitations ask for references on similar work (<a href="/faq/how-many-past-performance-references-do-i-need/">how many you need</a>).</li>
+    <li>Who won the last contract. For federal work, USAspending shows past awards, and GovHub's federal bid pages show what the agency has awarded under the same NAICS code. Contracts coming up for renewal are in <a href="/insights/expiring-federal-contracts/">expiring federal contracts</a>.</li>
+    <li>Whether you can staff and price it at a profit.</li>
+  </ul>
+  <p>A short, honest yes-or-no saves weeks: see <a href="/blog/bid-no-bid-decision/">the bid/no-bid decision</a>.</p>
+
+  <h2>4. Read the whole solicitation, and keep reading it</h2>
+  <p>
+    {s.docsPct}% of open bids on GovHub post their files, a median of {s.medianDocs === null ? 'several' : Math.round(s.medianDocs)} files each.
+    {s.formPct}% of those include a form the bidder fills out, and {s.amendmentPct}% already carry an amendment. Agencies change
+    deadlines, quantities and requirements through amendments up to the due date, so check for new files until you submit.
+  </p>
+  <p>
+    In a federal solicitation, Section L says what to submit and how, and Section M says how it will be scored: read them
+    first (<a href="/blog/read-federal-rfp-section-l-m/">how to read Sections L and M</a>). Local governments often use an
+    invitation for bid (IFB), awarded to the lowest responsive and responsible bidder, rather than a request for proposals
+    (<a href={hrefForTerm('rfp')}>RFP</a>), which is scored on several criteria. The format decides how much your price
+    matters against your approach.
+  </p>
+
+  <h2>5. Build a complete, compliant response</h2>
+  <p>
+    Most rejected bids are incomplete, not weak. Build a <a href="/blog/what-is-a-compliance-matrix/">compliance matrix</a>
+    that maps every instruction and requirement to where your response answers it, fill out every required form, follow
+    page limits and file formats exactly, and price the way the pricing sheet asks. Note the deadline's time zone and
+    submission method, and submit early: portals slow down near deadlines. The full process is in
+    <a href="/blog/how-to-respond-to-a-government-rfp/">how to respond to a government RFP</a>.
+  </p>
+
+  <h2>6. After you submit</h2>
+  <p>
+    Watch for the award notice. If you lose a negotiated federal contract you can usually ask for a debriefing, and the
+    window to ask is short, so check the solicitation and ask in writing as soon as you are notified. Losing bids are the
+    cheapest market research there is. Then track when the contract comes up again.
+  </p>
+
+  <h2>Free help</h2>
+  <p>
+    <a href="https://www.apexaccelerators.us/" rel="noopener" target="_blank">APEX Accelerators</a> (formerly Procurement
+    Technical Assistance Centers) give free, one-to-one help with registration, finding bids and preparing responses.
+    The SBA's <a href="https://www.sba.gov/federal-contracting" rel="noopener" target="_blank">federal contracting pages</a>
+    cover small business programs and certifications, and Small Business Development Centers advise on state and local
+    work.
+  </p>
+
+  <CTABand
+    heading="Get the bids that fit, the day they post"
+    sub="GovHub reads federal, state and local sources every day and sends the bids that match your NAICS codes, states and set-asides to your inbox, with the documents and forms ready to work on."
+    primaryHref={trialHref}
+  />
+</BlogPostLayout>
+
+<style>
+  .live {
+    margin: 1.75rem 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+  }
+  .live h2 {
+    margin: 0;
+  }
+  .as-of {
+    margin: 0.2rem 0 0.75rem;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+  .live dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.75rem 1.5rem;
+    margin: 0;
+  }
+  .live dt {
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+  .live dd {
+    margin: 0.15rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .note {
+    margin: 0.9rem 0 0;
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    min-width: 18rem;
+  }
+  caption {
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+    padding-bottom: 0.35rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.4rem 1.25rem 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .num {
+    text-align: right;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0 2rem;
+  }
+  .count {
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+</style>

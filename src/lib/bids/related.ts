@@ -75,6 +75,13 @@ const text = (b: Bid) => `${b.noticeType ?? ''} ${b.rawTitle}`;
 
 export function guidesFor(bid: Bid): RelatedLink[] {
   const out: RelatedLink[] = [];
+  // E-Rate and Rural Health Care forms (USAC) have their own guide; every other
+  // bid starts with the general one. Both are the data guides of 2026-12-31.
+  if (/\bUSAC\b/.test(bid.sourceName)) {
+    out.push({ label: 'E-Rate for vendors', href: '/blog/e-rate-for-vendors/', note: 'The Form 470, the 28-day wait, the 498 ID and Form 471, with live counts by state.' });
+  } else {
+    out.push({ label: 'How to find and bid on government contracts', href: '/blog/how-to-find-and-bid-on-government-contracts/', note: 'Where each kind of buyer posts, how long you get, and what to file.' });
+  }
   const t = text(bid);
   const ae = bid.naics.some((n) => /^5413[1-7]/.test(n.code)) || bid.documents.some((d) => /sf\s*-?330/i.test(`${d.name} ${d.tag ?? ''}`));
   if (/sources sought/i.test(t)) {
