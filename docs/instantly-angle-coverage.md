@@ -8773,3 +8773,55 @@ days.
 7. **Deploy `outreach-metrics`** (`436cd2a` and the four before it).
 8. **Apply the signals index** (`20261201233000`) — the table is 34,999 rows now.
 9. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 55 days.
+
+## 2026-12-31 — the holiday skip stops push, not the sending
+
+Fit tally first: **day eight**, 9 runs, 360/360 `unknown`, same credit error.
+
+Push did exactly the right thing: all three runs returned
+`{"pushed":0,"note":"holiday (no_push_dates)"}` and created no leads. **B4 still
+first-contacted 61 people on New Year's Eve.** Instantly's own step-1 queue
+fires for leads pushed on earlier days, so the `no_push_dates` guard stops the
+pipeline from *adding* holiday sends and does nothing about the ones already
+queued. That is the measured answer to the open question: the guard cannot do
+this job, and **pausing the campaign is the only thing that would**. Holiday
+cold first-touches now **369** — 224 on 11-26/27, 18 on 12-24, 66 on 12-25, 61
+tonight.
+
+`signals_loaded: 20000, signals_truncated: null` in tonight's assign run — the
+null is the proof the fix is still undeployed, since the deployed build has no
+such field. B4's live award supply is **24 visible, 51 hidden**, queue 0, wrote
+0. Live signals 23,273.
+
+Bounce **182 / 9,085 = 2.00%**, sitting exactly on the gate: unchanged
+numerator, denominator grown by B4's 61. A1 1.03%, A2 2.17%, A4 2.29%, A5
+1.73%, **B4 2.11%**, **B2 2.87% (paused)**.
+
+The audit's scoping fix is holding: **0** ALL-CAPS across all six campaigns, 0
+incomplete, 0 missing names, 0 leaked tokens, 0 bad openers. The one real
+finding is the only thing it reports, and it is **growing: 24 B2 leads queued to
+state a passed date, of 35 now past close** (21 of 30 yesterday). The pause
+contains them; the pool does not stop filling.
+
+All jobs 2xx, no retries, **875 cron runs all succeeded**. One new autoresponder
+("Our office is closed between the Holidays … returning tothe office on January
+4th") — caught on both subject and body, no new shape. **No human replies for
+six days.** Desk 295 emails, `needs_human` **14**, `drafted` **51**, `failed`
+**5**, unchanged; the new autoresponders landed in `no_action`. Mailboxes
+unchanged at 21 of 52 down.
+
+### Waiting on a person — unchanged, and reordered by what it costs
+
+1. **Deploy `outreach-assign`** (`9b8725e`, `8606fd8b`) — 51 of B4's 75 signals,
+   on the only campaign still feeding the funnel. Refused six times.
+2. **Top up the Anthropic API credit** — eight days.
+3. **Whether to pause campaigns on `no_push_dates`.** Now answered on the
+   mechanism, still a decision: only a pause stops it, and 369 have gone.
+4. **Before B2 resumes: 24** leads queued to name a solicitation that closed
+   12-28.
+5. **Whether the 2% gate should read per-cohort rather than lifetime** — the
+   overall number is on the gate exactly.
+6. **21 dead mailboxes**; B4 at 3 of 12.
+7. **Deploy `outreach-metrics`** (`436cd2a` and the four before it).
+8. **Apply the signals index** (`20261201233000`).
+9. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 56 days.
