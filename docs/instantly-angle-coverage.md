@@ -8825,3 +8825,47 @@ unchanged at 21 of 52 down.
 7. **Deploy `outreach-metrics`** (`436cd2a` and the four before it).
 8. **Apply the signals index** (`20261201233000`).
 9. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 56 days.
+
+## 2027-01-01 — the bounce gate "improved" because we emailed on a holiday
+
+Fit tally first: **day nine**, 9 runs, 360/360 `unknown`, same credit error.
+
+Overall bounce **182 / 9,134 = 1.99%** — under the 2% gate for the first time.
+**That is not an improvement and should not be read as one.** The numerator has
+not moved since 12-30; every bit of the fall came from the denominator growing,
+and what grew it was B4 first-contacting **49 people on New Year's Day** and 61
+on New Year's Eve — the holiday sending flagged yesterday as the thing to stop.
+The gate looks better because of the defect, which is the divide-on-different-
+clocks trap wearing new clothes. Holiday cold first-touches now **418**.
+
+Push did the right thing for the second day running: three runs, all
+`{"pushed":0,"note":"holiday (no_push_dates)"}`.
+
+**B4's queue is 2.** Assign wrote 2 today and `signals_loaded: 20000,
+signals_truncated: null` again — the null still proving the fix is undeployed.
+Supply is **33 visible, 51 hidden**. The push crons are weekday-only, so the next
+push is Monday 01-04, and on today's rate B4 will push **single digits against a
+cap of 75** while 51 of its signals sit on the far side of the ceiling.
+
+Nothing else moved. All jobs 2xx, no retries, **875 cron runs all succeeded**.
+**No received mail at all today, and no human reply for seven days** (since
+12-25). Desk 295, `needs_human` **14**, `drafted` **51**, `failed` **5**.
+Mailboxes 21 of 52 down. The audit's only finding is still its one real one, and
+still climbing: **27 B2 leads queued to state a passed date, of 40 past close**
+(24 of 35 yesterday, 21 of 30 the day before) — contained by the pause, filling
+at about three a day.
+
+### Waiting on a person — unchanged
+
+1. **Deploy `outreach-assign`** (`9b8725e`, `8606fd8b`) — refused seven times.
+   Monday's B4 push is the cost.
+2. **Top up the Anthropic API credit** — nine days.
+3. **Whether to pause campaigns on `no_push_dates`** — 418 sent, and it is now
+   also distorting the bounce gate.
+4. **Before B2 resumes: 27** leads queued to name a closed solicitation.
+5. **Whether the 2% gate should read per-cohort rather than lifetime** — today is
+   the argument for it.
+6. **21 dead mailboxes**; B4 at 3 of 12.
+7. **Deploy `outreach-metrics`** (`436cd2a` and the four before it).
+8. **Apply the signals index** (`20261201233000`).
+9. **Ten accepts** behind `sync-proposal-accepts.mjs --apply`, oldest 57 days.
